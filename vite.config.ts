@@ -89,7 +89,7 @@ export default defineConfig({
         name: "LIFE HUB",
         short_name: "LIFE HUB",
         description: "生活を一元管理するダッシュボード",
-        theme_color: "#121416",
+        theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",
         start_url: "/",
