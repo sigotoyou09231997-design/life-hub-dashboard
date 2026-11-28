@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Type check, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # 日付のテストは、使う人と同じ日本時間で書いてある(手元の Mac と同じ条件にする)。
+      TZ: Asia/Tokyo
+      # 秘密の値は使わない。Supabase などのキーが無いと、アプリは同期なしのローカル版としてビルドされる。
+      # 本番の列チェック(scripts/check-prod-schema.mjs)は本番の DB を見に行くので、CI では行わない
+      # (本番に出す時は Vercel のビルドで走る)。
+      SKIP_PROD_SCHEMA_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        # 型チェックは上で済ませたので、ビルドでは飛ばす。
+        run: npm run build
+        env:
+          SKIP_BUILD_TSC: "1"
