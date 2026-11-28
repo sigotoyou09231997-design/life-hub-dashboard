@@ -10,7 +10,7 @@ import {
   spendingByCategory,
   summarizeCategoryBudgets,
 } from "../../lib/categoryBudget";
-import { payPeriodProgress } from "../../lib/payPeriod";
+import { formatPerDayUsable, payPeriodProgress } from "../../lib/payPeriod";
 import { planSavingsGoals } from "../../lib/savingsGoal";
 import { usePayPeriodBudget } from "../../hooks/usePayPeriodBudget";
 import { useDelayedFlag } from "../../hooks/useDelayedFlag";
@@ -195,7 +195,7 @@ export function ExpenseSummary({ onAddSalary }: Props) {
         <dl className="lh-money__stats lh-finance__stats">
           <div>
             <dt>1日あたり使える金額</dt>
-            <dd key={perDayUsable} className="value-change">{yen(perDayUsable)}</dd>
+            <dd key={perDayUsable} className="value-change">{formatPerDayUsable(perDayUsable)}</dd>
           </div>
           <div>
             <dt>給料日まで</dt>

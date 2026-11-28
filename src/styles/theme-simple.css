@@ -194,7 +194,6 @@ body {
   letter-spacing: 0.04em;
 }
 .app-header :is(button, a):not(.app-header__add):not(.app-header__search-field) { color: var(--s-ink) !important; }
-.app-header__home.is-active { background: var(--s-fill) !important; color: var(--s-ink) !important; }
 .app-header .bg-accent { background: var(--s-accent) !important; }
 
 /* PC の検索欄と「＋追加」 */
@@ -1683,7 +1682,6 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 /* 22 = 下のナビ・上の帯・PCの左メニュー */
 .glass-nav nav svg.lucide,
 .app-header .app-header__actions svg.lucide,
-.app-header .app-header__home svg.lucide,
 .sidebar-link svg.lucide {
   width: 22px !important;
   height: 22px !important;
@@ -2169,3 +2167,22 @@ p { text-wrap: pretty; }
   color: #ffffff !important;
   box-shadow: var(--s-btn-shadow) !important;
 }
+
+/* ------------------------------------------------------------------------
+   2026-11-29 本人の判断5つのうち、見た目の3つ。
+   ------------------------------------------------------------------------ */
+/* アカウント画面のタグライン: プロフィールの見出しの下から、画面のいちばん下の静かな1行へ(小さく・補足の灰)。 */
+.account-footer-tagline {
+  margin: 1.75rem 0 0;
+  padding-inline: 1.25rem;
+  color: var(--s-ink-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* 予定の「今日のタスク」: 並ぶタスクが無い時は、中身の高さに縮める(空の表示は引き伸ばさない)。
+   スマホ・タブレットの min-height(index.css の 12rem / 13rem)と、文を下端へ寄せる flex-end も外す。 */
+.planning-task-module.is-hugging { min-height: 0 !important; }
+.planning-task-module.is-hugging .planning-task-list { flex: none; justify-content: flex-start; }

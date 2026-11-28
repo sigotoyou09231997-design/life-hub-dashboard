@@ -1,5 +1,6 @@
 import { getDaysInMonth, format, differenceInCalendarDays } from "date-fns";
 import type { SalaryEntry } from "../types";
+import { formatYen } from "./yen";
 
 function stripTime(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -124,4 +125,13 @@ export function calculatePayPeriodBudget(input: PayPeriodBudgetInput): PayPeriod
   const perDayUsable =
     input.daysUntilNextPayday > 0 ? remaining / input.daysUntilNextPayday : remaining;
   return { remaining, perDayUsable };
+}
+
+/**
+ * 「1日あたり使える金額」の表示。ホーム(TopPage の「1日あたり」)とお金管理のサマリー(ExpenseSummary)の両方がこれを使う。
+ * 使いすぎた時は 0 で止めずにマイナスのまま出す(2026-11-29、本人の判断)。前はホームだけ 0 で止めていて、
+ * 同じ日にホームは「¥0」・サマリーは「−¥88,836」と食い違っていた。
+ */
+export function formatPerDayUsable(perDayUsable: number): string {
+  return formatYen(perDayUsable);
 }

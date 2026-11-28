@@ -81,7 +81,9 @@ export function TodayView({ events, tasks, tripAgenda, onEditEvent, onDeleteEven
           </div>
         </Card>
 
-        <Card className="planning-task-module flex min-h-[250px] flex-col">
+        {/* 一覧に並ぶタスクが無い時(0件・全部終わった)は、決まった高さ(250px)を持たせず中身の高さに縮める
+            (2026-11-29、本人「空の表示は引き伸ばさない」。前は1行の文の上に大きな空きが残っていた)。 */}
+        <Card className={`planning-task-module flex flex-col ${dueTodayTasks.length === 0 ? "is-hugging" : "min-h-[250px]"}`}>
           <div className="planning-module-heading"><div><p>今日のタスク</p></div><b>{completedTodayCount} / {allDueTodayTasks.length}</b></div>
           {/* タスクが0件の日は、輪(0%)も箱の中の箱も出さず、1行の文と「＋タスクを追加」だけ(第8弾 S-1)。 */}
           {allDueTodayTasks.length > 0 && (
