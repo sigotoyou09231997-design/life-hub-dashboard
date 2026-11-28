@@ -78,9 +78,11 @@ export function EventList({ events, onEdit, onDelete, emptyMessage = "予定は�
                     </span>
                   )}
                   {ev.location && (
-                    <span className="flex items-center gap-1">
-                      <MapPin size={12} />
-                      {ev.location}
+                    // 長い住所(「東京都千代田区丸の内…23階 大会議室」)で印が縮んで点になり、文が印の下へ回り込んでいた。
+                    // 印は縮めず1行目にそろえ、住所は2行までで切る(全文は編集を開けば見える・title でも出る)。
+                    <span className="flex min-w-0 items-start gap-1" title={ev.location}>
+                      <MapPin size={12} className="mt-[0.2em] shrink-0" />
+                      <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{ev.location}</span>
                     </span>
                   )}
                   {soccer ? (

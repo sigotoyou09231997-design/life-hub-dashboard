@@ -60,7 +60,7 @@ export function ExpenseList({ transactions, onEdit, onDelete }: Props) {
                         t.type === "income" ? "text-success" : "text-slate-900"
                       }`}
                     >
-                      {t.type === "income" ? "+" : "-"}¥{t.amount.toLocaleString()}
+                      {t.type === "income" ? "+" : "−"}¥{t.amount.toLocaleString()}
                     </span>
                     <button
                       type="button"

@@ -24,6 +24,7 @@ import { useConfirm } from "../ui/ConfirmProvider";
 import { useToast } from "../ui/ToastProvider";
 import { FixedCostForm } from "./FixedCostForm";
 import { FixedCostPhotoButton } from "./FixedCostPhotoButton";
+import { formatYen } from "../../lib/yen";
 
 /** お金管理の「＋」(固定費のタブを見ている時)から、追加のシートを開く合図。 */
 const OPEN_ADD_EVENT = "lifehub:open-fixed-cost-add";
@@ -32,7 +33,7 @@ export function openFixedCostAdd() {
   window.dispatchEvent(new Event(OPEN_ADD_EVENT));
 }
 
-const yen = (n: number) => `¥${Math.round(n).toLocaleString()}`;
+const yen = formatYen;
 
 /** 一覧の左の日付の札。毎月は「27日」、年に1回は「3月 / 1日」。 */
 function DayBadge({ item }: { item: SubscriptionItem }) {
