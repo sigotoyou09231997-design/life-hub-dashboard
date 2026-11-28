@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  // hover: を「マウスで指せる端末」だけに効かせる(2026-11-29)。iPhone では押したあとに hover の見た目が
+  // 残り、選んだように見えていた。押した手応えは :active と src/lib/pressFeedback.ts が受け持つ。
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

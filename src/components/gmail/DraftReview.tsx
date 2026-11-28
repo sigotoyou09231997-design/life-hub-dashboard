@@ -569,7 +569,7 @@ export function DraftReview({ email, account, onSent, variant = "pane", stacked 
             onClick={() => setPlanImportOpen(true)}
             aria-label="予定に追加する"
             title="このメールの内容から、旅行計画(日程・ルート)・予定・タスクを作る"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm transition-all duration-200 ease-out active:translate-y-px active:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 motion-reduce:transition-none motion-reduce:active:translate-y-0"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm transition-[background-color,transform] duration-200 ease-out active:translate-y-px active:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 motion-reduce:transition-none motion-reduce:active:translate-y-0"
           >
             <CalendarPlus size={14} />
             <span className="hidden sm:inline">予定に追加する</span>

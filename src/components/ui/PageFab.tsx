@@ -46,7 +46,7 @@ export function PageFab({ onClick, label, children }: Props) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem-var(--viewport-gap,0px))] right-5 z-40 flex h-14 w-14 transform-gpu items-center justify-center rounded-full bg-accent text-white shadow-lg transition-all active:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
+      className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem-var(--viewport-gap,0px))] right-5 z-40 flex h-14 w-14 transform-gpu items-center justify-center rounded-full bg-accent text-white shadow-lg transition-[background-color,box-shadow] active:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
     >
       {children}
     </button>
