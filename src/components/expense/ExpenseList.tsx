@@ -44,7 +44,7 @@ export function ExpenseList({ transactions, onEdit, onDelete }: Props) {
                   aria-label={`${t.category}を編集`}
                   className="absolute inset-0 z-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                 />
-                <div className="pointer-events-none relative z-10 flex items-center justify-between gap-3 p-3.5">
+                <div className="pointer-events-none relative z-10 flex items-center justify-between gap-3 py-3 pl-1 pr-0.5">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="truncate text-sm font-medium text-slate-900">{t.category}</span>
@@ -69,7 +69,7 @@ export function ExpenseList({ transactions, onEdit, onDelete }: Props) {
                       onClick={() => {
                         if (t.id) onDelete(t.id);
                       }}
-                      aria-label="削除"
+                      aria-label={`${t.category} ¥${t.amount.toLocaleString()}を削除`}
                       className="pointer-events-auto rounded-full p-1.5 text-slate-300 transition-colors active:bg-red-50 active:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
                     >
                       <Trash2 size={16} />
