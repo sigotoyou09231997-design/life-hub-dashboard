@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Bell, Home, Plus, Search, Settings as SettingsIcon } from "lucide-react";
+import { Bell, Plus, Search, Settings as SettingsIcon } from "lucide-react";
 import type { Session } from "@supabase/auth-js";
 import { auth, isSupabaseConfigured } from "../../lib/supabase";
 import { avatarColor, avatarInitial, parseSender } from "../../lib/gmail";
@@ -75,17 +75,9 @@ export function AppHeader() {
           >
             {avatar}
           </button>
-          {/* ホームを開いている時は、この家の印を光らせる。下のナビにホームを入れていない人は、
-              前は「すべて」が光っていて、いちばん見る画面なのに「その他」の中にいるように見えた
-              (UI/UX 調査メモ 第2弾 S-2)。 */}
-          <Link
-            to="/"
-            aria-label="ホーム"
-            aria-current={pathname === "/" ? "page" : undefined}
-            className={`app-header__home flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${pathname === "/" ? "is-active" : ""}`}
-          >
-            <Home size={19} />
-          </Link>
+          {/* 家の印(ホームへ)は外した(2026-11-29、本人「下のナビと同じなので要らない」)。ホームへは下のナビ、
+              下のナビからホームを外した人は「すべて」から(その時は、ホームにいる間「すべて」が光る。QuickActionBar.tsx)。
+              PC はもともとこの左の並びを出さない(index.css)。 */}
         </div>
 
         <div className="app-header__title">

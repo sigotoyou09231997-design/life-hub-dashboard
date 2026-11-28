@@ -33,8 +33,8 @@ export function QuickActionBar() {
   const actions = (visibleKeys.length > 0 ? visibleKeys : (["home"] as QuickActionKey[])).map(getQuickAction);
   // 今いる画面がナビに無い時(ナビから外したメモ・ふりかえり・設定など)は「すべて」を
   // 光らせる。どれも光らないと現在地が分からなかった(UI/UX 調査メモ A-2)。
-  // ホームだけは別 — ナビに無ければヘッダーの家の印が光る(AppHeader.tsx、第2弾 S-2)。
-  const allActive = activeKey !== "home" && (activeKey === null || !visibleKeys.includes(activeKey));
+  // ホームも同じ(2026-11-29 に上の帯の家の印を外したので、ナビにホームが無ければ「すべて」が光る。ホームは「すべて」の中にある)。
+  const allActive = activeKey === null || !visibleKeys.includes(activeKey);
   // 真ん中の「＋」(2026-11-26「静かな白」)。前は右下に浮いた丸(PageFab)で、その真上の「修正」と重なって見えていた。
   // ナビの中に置き、PC の上の帯の「＋追加」と同じく、画面に追加があればその働き(旅行を追加・新規メール…)、
   // 無ければ「何を追加しますか?」を開く(src/lib/pageAddAction.ts)。

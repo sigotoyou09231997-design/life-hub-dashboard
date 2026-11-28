@@ -5,6 +5,7 @@ import {
   nextPeriodStart,
   resolveCurrentPeriod,
   calculatePayPeriodBudget,
+  formatPerDayUsable,
 } from "./payPeriod";
 import type { SalaryEntry } from "../types";
 
@@ -109,5 +110,22 @@ describe("calculatePayPeriodBudget", () => {
       daysUntilNextPayday: 0,
     });
     expect(result.perDayUsable).toBe(result.remaining);
+  });
+
+  it("使いすぎた時は1日あたりもマイナスのまま(ホームとサマリーで同じ「−¥88,836」。0で止めない)", () => {
+    const result = calculatePayPeriodBudget({
+      salaryAmount: 200000,
+      totalFixedCosts: 100000,
+      actualSpending: 544180,
+      daysUntilNextPayday: 5,
+    });
+    expect(result.remaining).toBe(-444180);
+    expect(result.perDayUsable).toBe(-88836);
+    expect(formatPerDayUsable(result.perDayUsable)).toBe("−¥88,836");
+  });
+
+  it("1日あたりの表示は円に丸めて、プラスはそのまま", () => {
+    expect(formatPerDayUsable(7000.4)).toBe("¥7,000");
+    expect(formatPerDayUsable(0)).toBe("¥0");
   });
 });

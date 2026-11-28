@@ -63,6 +63,18 @@ describe("QuickActionBar customization UI", () => {
     expect(screen.getByRole("link", { name: "予定" }).className).not.toContain("is-active");
   });
 
+  it("ナビからホームを外した人がホームにいる時は「すべて」が光る(上の帯の家の印は 2026-11-29 に外した)", () => {
+    localStorage.setItem(QUICK_ACTION_STORAGE_KEY, JSON.stringify(["schedule", "money", "gmail", "trips"]));
+    renderBar("/");
+    expect(screen.queryByRole("link", { name: "ホーム" })).toBeNull();
+    expect(screen.getByRole("button", { name: "すべての機能" }).className).toContain("is-active");
+  });
+
+  it("ナビにホームがあれば、ホームにいる時に「すべて」は光らない", () => {
+    renderBar("/");
+    expect(screen.getByRole("button", { name: "すべての機能" }).className).not.toContain("is-active");
+  });
+
   it("shows the configured Travel action as active on travel routes", () => {
     localStorage.setItem(QUICK_ACTION_STORAGE_KEY, JSON.stringify(["trips", "money"]));
     const { container } = renderBar("/trips");

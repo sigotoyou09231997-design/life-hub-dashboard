@@ -10,6 +10,7 @@ import { parseSender } from "../lib/gmail";
 import { pullBlockedSendersIfDue } from "../lib/blockedSenders";
 import { useTripCover } from "../hooks/useTripCover";
 import { usePayPeriodBudget } from "../hooks/usePayPeriodBudget";
+import { formatPerDayUsable } from "../lib/payPeriod";
 import { useHubMotion } from "../hooks/useHubMotion";
 import { useReplyWaiting } from "../hooks/useReplyWaiting";
 import { useGoogleCalendarAutoSync } from "../hooks/useGoogleCalendarAutoSync";
@@ -256,7 +257,8 @@ export default function TopPage() {
             <dl className="lh-money__stats lh-money__stats--home">
               <div>
                 <dt>1日あたり</dt>
-                <dd>¥{Math.round(Math.max(0, budget.perDayUsable)).toLocaleString()}</dd>
+                {/* 使いすぎた時はマイナスのまま(サマリーと同じ表示。src/lib/payPeriod.ts の formatPerDayUsable)。 */}
+                <dd>{formatPerDayUsable(budget.perDayUsable)}</dd>
               </div>
               <div>
                 <dt>給料日まで</dt>

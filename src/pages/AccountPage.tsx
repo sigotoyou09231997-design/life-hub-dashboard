@@ -77,7 +77,7 @@ export default function AccountPage() {
       <div className="profile-control-panel settings-account-grid grid gap-3 px-5 lg:grid-cols-2 lg:px-8 lg:pt-1">
         <Card className="profile-identity-module lg:col-span-2">
           <div className="profile-module__header">
-            <div className="system-section__identity"><span><UserRound size={17} /></span><div><h2>プロフィール</h2><p className="brand-tagline">LIFE HUB — くらしを、ひとつに。</p></div></div>
+            <div className="system-section__identity"><span><UserRound size={17} /></span><div><h2>プロフィール</h2></div></div>
             <div className={`system-status ${session || IS_DEMO ? "is-online" : ""}`}><i />{IS_DEMO ? "ログイン中(デモ)" : !isSupabaseConfigured ? "利用不可" : session ? "ログイン中" : "未ログイン"}</div>
           </div>
           <div className="profile-identity-content">
@@ -211,6 +211,9 @@ export default function AccountPage() {
           </div>
         )}
       </div>
+
+      {/* タグラインは、プロフィールの見出しの下では場違いに見えたので、画面のいちばん下に小さく置く(2026-11-29、本人の判断)。 */}
+      <p className="account-footer-tagline">LIFE HUB — くらしを、ひとつに。</p>
     </div>
   );
 }
