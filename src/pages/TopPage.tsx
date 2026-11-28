@@ -33,6 +33,7 @@ import { pairSubscriptions } from "../lib/subscriptions";
 import { useHiddenFeatures } from "../hooks/useHiddenFeatures";
 import { aheadDates, buildConcerns, homeStatusLine, homeSubscriptions, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "../lib/homeLayout";
 import { TripCoverArt } from "../components/trips/TripCoverArt";
+import { formatYenDigits, yenSign } from "../lib/yen";
 
 const TRIP_STATUS_LABEL: Record<string, string> = { ongoing: "旅行中", planning: "計画中", completed: "完了済み" };
 
@@ -236,9 +237,11 @@ export default function TopPage() {
               </span>
             </div>
             <p className={`warm-amount ${budget.remaining < 0 ? "is-negative" : ""}`}>
+              {/* 使いすぎた時は「−¥2,309,749」(印は ¥ の前)。前は「¥-2,309,749」になっていた。 */}
+              {yenSign(budget.remaining) && <span className="warm-amount__sign">{yenSign(budget.remaining)}</span>}
               <small>¥</small>
               {/* 支出を記録すると、減った額が「−¥1,280」と浮かんでから、前の残りから数え下がる(第4弾 A-5)。 */}
-              <CountingAmount value={budget.remaining} resetKey={toDateStr(budget.period.periodStart)} showDelta />
+              <CountingAmount value={budget.remaining} format={formatYenDigits} resetKey={toDateStr(budget.period.periodStart)} showDelta />
             </p>
             {/* 細い線は「残り」の割合(使った額＋残りに対する残り)。2026-11-26(仕上げ①)に「使った割合」から変えた —
                 給料日の直後は使った割合がほぼ0%で、線がほとんど空に見え、何を表すのか分からなかった。

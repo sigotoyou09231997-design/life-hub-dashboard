@@ -22,10 +22,9 @@ import { ListSkeleton } from "../ui/ListSkeleton";
 import { CashBalanceCard } from "./CashBalanceCard";
 import { CategoryIcon } from "./CategoryIcon";
 import { CountingAmount } from "../ui/CountingAmount";
+import { formatYen } from "../../lib/yen";
 
-function yen(n: number): string {
-  return `¥${Math.round(n).toLocaleString()}`;
-}
+const yen = formatYen;
 
 function BalanceTrend({ expenses }: { expenses: Transaction[] }) {
   const sorted = [...expenses].sort((a, b) => a.date.localeCompare(b.date));
