@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { fileURLToPath, URL } from "node:url";
 
 /** Emits dist/version.json with an id unique to this deploy — Netlify's COMMIT_REF
  * (falling back to Vercel's equivalent, then a timestamp for a plain local build).
@@ -23,6 +24,10 @@ function writeVersionFile(): Plugin {
 const APP_COMMIT = process.env.COMMIT_REF || process.env.VERCEL_GIT_COMMIT_SHA || "dev";
 
 export default defineConfig({
+  // shadcn/ui・Magic UI の部品が使う「@/…」の書き方(src を指す)。2026-11-28 に部品の土台を入れた時に足した。
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
+  },
   build: {
     // pdf.js の文字の対応表(.bcmap、src/lib/payslipPdf.ts)は小さくても JS に埋め込まず、別のファイルにして要る時だけ読む。
     assetsInlineLimit: (file: string) => (file.endsWith(".bcmap") ? false : undefined),

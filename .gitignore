@@ -40,3 +40,4 @@ AGENTS.md
 .feedback-daemon-STOP
 # 修正を出すのにかかった時間の記録(scripts/ship.sh が書く。scripts/fix-times.mjs で見る)。
 .fix-times.log
+storybook-static
