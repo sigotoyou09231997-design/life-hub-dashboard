@@ -344,7 +344,7 @@ export default function SettingsPage() {
               <div className="system-section__actions">
                 <Link
                   to="/changelog"
-                  className="app-button inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-none border border-white/60 bg-white/35 px-4 py-2.5 text-sm font-medium text-accent shadow-[inset_0_1px_0_rgba(255,255,255,.6)] transition-all duration-200 ease-out hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  className="app-button inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-none border border-white/60 bg-white/35 px-4 py-2.5 text-sm font-medium text-accent shadow-[inset_0_1px_0_rgba(255,255,255,.6)] transition-[background-color,box-shadow] duration-200 ease-out hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
                   何が変わったかを見る
                 </Link>

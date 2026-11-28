@@ -10,14 +10,14 @@ interface Props {
 }
 
 const BACK_BUTTON_CLASS =
-  "-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors active:bg-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+  "-ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors active:bg-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
 
 export function PageHeader({ title, subtitle, right, backTo }: Props) {
   return (
     // Safe-area top spacing is handled once by the global AppHeader above this;
     // this only needs a normal-flow gap beneath it.
     <div className="spatial-page-header flex items-center justify-between gap-3 px-5 pb-4 pt-6 lg:px-8 lg:pb-5 lg:pt-7">
-      <div className="flex items-center gap-2 min-w-0">
+      <div className="flex items-center gap-1 min-w-0">
         {backTo && (
           <Link to={backTo} aria-label="戻る" className={`${BACK_BUTTON_CLASS} ${backTo === "/" ? "lg:hidden" : ""}`}>
             <ChevronLeft size={22} />

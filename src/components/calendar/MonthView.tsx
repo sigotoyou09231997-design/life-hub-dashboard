@@ -142,7 +142,7 @@ export function MonthView({
               className={`spatial-calendar__cell relative flex min-h-[66px] flex-col items-center gap-0.5 border-b border-r border-white/20 py-1.5 transition-colors hover:bg-white/15 disabled:cursor-not-allowed lg:min-h-[82px] ${withChips ? "spatial-calendar__cell--chips" : ""} ${selected ? "is-selected bg-white/20" : ""} ${isToday(day) ? "is-today" : ""}`}
             >
               <span
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm transition-all ${
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-sm transition-[background-color,color,box-shadow] ${
                   disabled
                     ? "text-slate-200"
                     : selected

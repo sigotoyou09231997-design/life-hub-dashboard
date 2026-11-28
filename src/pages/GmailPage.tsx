@@ -32,7 +32,7 @@ import { PullToRefreshIndicator } from "../components/ui/PullToRefreshIndicator"
 import { recordRecent } from "../lib/recentItems";
 
 const BACK_BUTTON_CLASS =
-  "-ml-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 transition-colors active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+  "-ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-900 transition-colors active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
 
 /** PCで一覧からメールを開いた時に、履歴(location.state)へ付ける印。これがある時だけ
  * 「閉じる」をブラウザの「戻る」と同じにする(直前の履歴が、この一覧だと分かっているため)。 */
@@ -363,7 +363,7 @@ export default function GmailPage() {
               </div>
               <div className="mail-connect-action">
                 <span><i />未接続</span>
-                <button type="button" onClick={() => navigate("/settings")} className="app-button rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 motion-reduce:transition-none motion-reduce:active:translate-y-0">
+                <button type="button" onClick={() => navigate("/settings")} className="app-button rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 motion-reduce:transition-none motion-reduce:active:translate-y-0">
                   Gmailを接続 →
                 </button>
               </div>
@@ -386,7 +386,7 @@ export default function GmailPage() {
                 <button
                   type="button"
                   onClick={() => startGmailOAuth()}
-                  className="app-button shrink-0 rounded-lg bg-danger px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 motion-reduce:transition-none motion-reduce:active:translate-y-0"
+                  className="app-button shrink-0 rounded-lg bg-danger px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50 motion-reduce:transition-none motion-reduce:active:translate-y-0"
                 >
                   つなぎ直す
                 </button>

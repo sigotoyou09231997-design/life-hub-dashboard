@@ -56,7 +56,7 @@ export function FeedbackButton({ shareToken, standalone = false }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={ariaState ? `${ariaState}。直してほしいことを送る` : "直してほしいことを送る"}
-        className={`feedback-button fixed ${position} z-40 flex transform-gpu items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${working ? "text-accent" : held ? "text-amber-700" : "text-slate-600"}`}
+        className={`feedback-button fixed ${position} z-40 flex transform-gpu items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold transition-[background-color,color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${working ? "text-accent" : held ? "text-amber-700" : "text-slate-600"}`}
       >
         {working ? <WorkingDot /> : held ? <span className="h-2.5 w-2.5 rounded-full bg-amber-500" aria-hidden="true" /> : <MessageSquarePlus size={15} aria-hidden="true" />}
         {label}

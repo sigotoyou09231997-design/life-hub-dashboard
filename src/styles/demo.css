@@ -43,7 +43,9 @@
   font-size: 12px;
 }
 
-.demo-banner__exit:hover {
-  background: var(--ref-700, #1b5e57);
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .demo-banner__exit:hover {
+    background: var(--ref-700, #1b5e57);
+    color: #fff;
+  }
 }
