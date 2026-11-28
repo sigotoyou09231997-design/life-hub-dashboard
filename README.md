@@ -1,7 +1,4 @@
-<!--
-  LOGO: 新しいロゴができたら、この下のコメントを外して画像のパスを差し替える。
-  <p align="center"><img src="docs/logo.svg" alt="LIFE HUB" width="96" height="96"></p>
--->
+<p align="center"><img src="docs/logo.svg" alt="LIFE HUB" width="96" height="96"></p>
 
 # LIFE HUB — くらしを、ひとつに。
 

@@ -7,6 +7,7 @@ import { Input } from "../components/ui/Input";
 import { useToast } from "../components/ui/ToastProvider";
 import { Tabs } from "../components/ui/Tabs";
 import { hasLoggedInBefore } from "../lib/loginMemory";
+import { BrandMark } from "../components/ui/BrandMark";
 
 type Mode = "register" | "login";
 
@@ -100,6 +101,8 @@ export default function AuthGatePage({ addingAccount = false }: Props) {
   return (
     <div className="flex min-h-screen items-center justify-center px-5">
       <Card className="w-full max-w-sm">
+        {/* ロゴの印(2026-11-29 決定「屋根の下の時計」)。アカウントの追加の時は出さない(名前の行が別の文になるため)。 */}
+        {!addingAccount && <BrandMark size={44} className="auth-brand-mark" />}
         <p className="mb-1 text-center text-lg font-semibold text-slate-900">
           {addingAccount ? "アカウントを追加" : "LIFE HUB"}
         </p>

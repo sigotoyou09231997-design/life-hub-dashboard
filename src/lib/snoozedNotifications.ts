@@ -125,8 +125,8 @@ export async function flushDueSnoozedNotifications(nowMs: number = Date.now()): 
   for (const record of due) {
     await registration.showNotification(record.title, {
       body: record.body,
-      icon: "/apple-touch-icon.png",
-      badge: "/apple-touch-icon.png",
+      icon: "/apple-touch-icon-v2.png",
+      badge: "/apple-touch-icon-v2.png",
       data: { url: record.url },
     });
   }

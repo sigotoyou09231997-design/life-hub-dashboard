@@ -79,10 +79,12 @@
         });
       })();
     </script>
-    <!-- タブのアイコンはサイドバーのロゴ（黒地＋青緑の葉）。SVG を読めないブラウザは PNG を使う。 -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- タブのアイコンはロゴ(2026-11-29 決定「屋根の下の時計」: 白いタイル＋青緑 #00A493)。SVG を読めないブラウザは PNG を使う。
+         名前に -v2 を付けたのは、iOS・ブラウザがアイコンを URL ごとに覚えていて、同じ名前だと古い葉のまま出るため。
+         ホーム画面のアイコンは白の四角いっぱい(角丸は iOS が付ける)。次に変える時も名前を変えること。 -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v2.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png" />
     <!-- 数字用の文字(UI/UX 調査メモ 第4弾 B-1)。金額・時刻・件数の大きな数字だけを Manrope にする。
          text= で「数字と、金額・時刻に使う記号」だけに絞って読む(0-9 ¥ , . : + - − % / —。約5KB)。
          日本語はここに入っていないので、端末の文字(ヒラギノ)のまま。使う所は src/styles/numbers-empty.css。

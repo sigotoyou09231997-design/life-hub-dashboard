@@ -42,6 +42,8 @@ import "./styles/undo-toast.css";
 import "./styles/theme-ref.css";
 // 静かな白＋柔らかい影(2026-11-26・「A+影」)。上の全部の層の上に塗る。この1行を外せば前の見た目に戻る。
 import "./styles/theme-simple.css";
+// ロゴの青緑をアプリの色に(2026-11-29)。主ボタン・選んでいるタブ・グラフ・今日の印。この1行を外せば黒い主ボタンと深い青緑に戻る。
+import "./styles/theme-brand.css";
 // デモ(/demo)の時だけ出す上の帯(src/components/layout/DemoBanner.tsx)。
 import "./styles/demo.css";
 

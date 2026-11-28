@@ -4,7 +4,6 @@ import {
   ChevronRight,
   Home,
   Landmark,
-  Leaf,
   LineChart,
   Mail,
   NotebookPen,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { useHiddenFeatures } from "../../hooks/useHiddenFeatures";
 import { isPathHidden } from "../../lib/hiddenFeatures";
+import { BrandMark } from "../ui/BrandMark";
 
 const PRIMARY_NAV = [
   { to: "/", label: "ホーム", icon: Home },
@@ -57,8 +57,8 @@ export function DesktopSidebar() {
   return (
     <aside className="desktop-sidebar" aria-label="メインナビゲーション">
       <NavLink to="/" className="sidebar-brand" aria-label="LIFE HUB ホーム">
-        {/* 参考デザインのロゴまわりの葉のモチーフ。 */}
-        <span className="sidebar-brand__mark"><Leaf size={18} strokeWidth={1.7} /></span>
+        {/* ロゴの印(2026-11-29 決定「屋根の下の時計」)。タイル無しの印だけを青緑で。 */}
+        <span className="sidebar-brand__mark"><BrandMark /></span>
         <span>
           <span className="sidebar-brand__name">LIFE HUB</span>
         </span>

@@ -93,8 +93,8 @@ function flushDueSnoozes() {
         due.map((record) =>
           self.registration.showNotification(record.title, {
             body: record.body || "",
-            icon: "/apple-touch-icon.png",
-            badge: "/apple-touch-icon.png",
+            icon: "/apple-touch-icon-v2.png",
+            badge: "/apple-touch-icon-v2.png",
             data: { url: record.url || "/" },
             actions: SNOOZE_CHOICES.map((choice) => ({ action: choice.action, title: choice.title })),
           }),
@@ -114,8 +114,8 @@ self.addEventListener("push", (event) => {
   const title = data.title || "LIFE HUB";
   const options = {
     body: data.body || "",
-    icon: "/apple-touch-icon.png",
-    badge: "/apple-touch-icon.png",
+    icon: "/apple-touch-icon-v2.png",
+    badge: "/apple-touch-icon-v2.png",
     data: { url: data.url || "/" },
     // 「あとで」のボタン。対応していない端末(iOSのSafariなど)では無視され、
     // 通知そのものは今までどおり出る。

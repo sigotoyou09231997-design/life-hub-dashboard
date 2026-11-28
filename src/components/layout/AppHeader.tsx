@@ -15,6 +15,7 @@ import { GlobalSearch, usePaletteShortcut } from "./GlobalSearch";
 import { openAddChooser } from "./AddChooser";
 import { usePageAddAction } from "../../lib/pageAddAction";
 import { IS_DEMO } from "../../lib/demoMode";
+import { BrandMark } from "../ui/BrandMark";
 
 /** Persistent, app-wide header (avatar / "LIFE HUB" / bell / settings) — shown
  * above every page's own PageHeader (back arrow + title), which keeps its
@@ -81,7 +82,7 @@ export function AppHeader() {
         </div>
 
         <div className="app-header__title">
-          <span className="app-header__mobile-brand">LIFE HUB</span>
+          <span className="app-header__mobile-brand"><BrandMark className="app-header__brand-mark" />LIFE HUB</span>
 
         </div>
 
