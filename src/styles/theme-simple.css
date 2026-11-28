@@ -1817,8 +1817,8 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 
 /* Gmail の絞り込み: 横に流せる列が、選んだ黒いボタンの影を四角く切り、後ろに灰色の四角が見えていた。影の分だけ内側に余白。 */
 .mail-filter-chips {
-  margin: -0.375rem -0.2rem -0.875rem !important;
-  padding: 0.375rem 0.2rem 0.875rem !important;
+  margin: -0.375rem -0.2rem -1.5rem !important;
+  padding: 0.375rem 0.2rem 1.5rem !important;
 }
 /* メールの行: 中の押せる所が角の丸みからわずかに出ていた(押した時の面が角ばって見える)。 */
 .mail-row { overflow: clip; }
@@ -2117,4 +2117,40 @@ p { text-wrap: pretty; }
 .app-header__search-field:focus-visible {
   outline: 2px solid var(--s-accent) !important;
   outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   18. 一覧の行は白のまま線で区切る(2026-11-29・決めごと3のとおりに)
+   予定の「今日」・今日のタスク・Gmail の一覧だけ、行が薄い灰の丸い箱を縦に積んでいた
+   (3. の「灰色の面をやめ」の上書きが灰に塗っていた)。ホームの「今日と、この先」・お金の履歴と同じく、
+   白いカードの中の行は白のまま、1px の線で区切る。押せる・払える(スワイプ)動きは変えない。
+   ------------------------------------------------------------------------ */
+.app-shell .planning-timeline-content > .space-y-2 > .glass-row:not(.note-widget),
+.app-shell .spatial-page .space-y-2 > .glass-row.spatial-control:not(.note-widget),
+.app-shell .swipe-row__surface > .glass-row:not(.note-widget),
+.app-shell .spatial-page .mail-row.glass-row:not(.note-widget) {
+  border-radius: 0 !important;
+  background: #ffffff !important;
+}
+/* 行と行の間: 隙間ではなく線。 */
+.planning-timeline-content > .space-y-2 > .glass-row + .glass-row,
+.spatial-page .space-y-2 > .glass-row.spatial-control + .glass-row.spatial-control { margin-top: 0 !important; box-shadow: inset 0 1px 0 var(--s-sep) !important; }
+.swipe-row + .swipe-row > .swipe-row__surface > :is(.glass-row, .mail-row) { box-shadow: inset 0 1px 0 var(--s-sep) !important; }
+.swipe-row + .swipe-row { margin-top: 0 !important; }
+/* 今日のタスク: 行は1つずつ包まれている(完了の時にたたむため)。包みの間の隙間を線に。 */
+.planning-task-list > .space-y-2 > * + * { margin-top: 0 !important; }
+.planning-task-list > .space-y-2 > * + * .swipe-row__surface > .glass-row { box-shadow: inset 0 1px 0 var(--s-sep) !important; }
+/* Gmail: 行を並べる列の隙間(8px)を無くし、線で区切る。 */
+.mail-inbox > div:has(> .swipe-row) { gap: 0 !important; }
+/* 開いているメール(PC の2列)だけは、薄い灰の面で「いま右に出ている行」と分かるように。 */
+.app-shell .spatial-page .mail-row.glass-row.is-selected { background: var(--s-fill) !important; }
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .spatial-page .mail-row.glass-row:not(.is-selected):hover,
+  .app-shell .swipe-row__surface > .glass-row.is-pressable:not(.note-widget):hover { background: #fafbfb !important; }
+}
+
+/* Gmail の PC の上の操作(自動下書き・今すぐ同期・設定): 薄い灰の面だったのを、ほかの副ボタンと同じ白＋柔らかい影に。 */
+.app-shell .mail-page-header .glass-row:not(.note-widget) {
+  background: #ffffff !important;
+  box-shadow: var(--s-soft-shadow) !important;
 }

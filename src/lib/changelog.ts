@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-217",
+    date: "2026-11-29",
+    area: "デザイン",
+    title: "一覧を、白い行と細い線ですっきりさせました",
+    description:
+      "予定の「今日」・今日のタスク・Gmail・お金の履歴で、行が灰色の箱を積み重ねた見た目だったのを、ホームと同じ白い行と細い線の区切りにそろえました。PC の Gmail の上のボタンも、ほかの画面と同じ白いボタンに。お金の履歴の削除ボタンは、読み上げで「何を消すか」が分かる名前にしました。",
+  },
+  {
     id: "2026-11-29-216",
     date: "2026-11-29",
     area: "全体",
