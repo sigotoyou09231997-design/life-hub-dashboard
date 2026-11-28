@@ -107,8 +107,8 @@ async function notify(reminder: PlaceReminder): Promise<void> {
   const owner = await ownerTitle(reminder);
   await registration.showNotification(describePlaceReminder(reminder), {
     body: owner ?? "リマインドがあります",
-    icon: "/apple-touch-icon.png",
-    badge: "/apple-touch-icon.png",
+    icon: "/apple-touch-icon-v2.png",
+    badge: "/apple-touch-icon-v2.png",
     tag: `place-reminder-${reminder.id}`,
     data: { url: reminder.ownerType === "task" ? "/schedule" : "/records/notes" },
   });

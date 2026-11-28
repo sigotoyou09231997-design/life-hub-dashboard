@@ -30,7 +30,11 @@ import type { CSSProperties } from "react";
  * 2026-11-09: 深い青緑 #1b5e57 へ(src/styles/theme-ref.css の --ref-700 と同じ値。変えるときは両方を直すこと)。
  * ここがインラインで #17a199 のままだったので、各画面の中の主役のボタン(bg-accent)だけが前の明るい青緑で残っていた。
  */
-const TEAL_ACCENT = { "--color-accent": "#1b5e57", "--color-accent-light": "rgba(238, 246, 244, .9)" } as CSSProperties;
+/**
+ * 2026-11-29: ロゴ(#00A493)と同じ色みの青緑 #00796d へ(src/styles/theme-brand.css の --brand-700 と同じ値。
+ * 変えるときは両方を直すこと)。白い字を載せて 5.31:1、白地の文字として 5.31:1。
+ */
+const TEAL_ACCENT = { "--color-accent": "#00796d", "--color-accent-light": "#f2f8f7" } as CSSProperties;
 
 export const AREA_ACCENT_STYLE: Record<"money" | "schedule" | "notes" | "trips" | "gmail", CSSProperties> = {
   money: TEAL_ACCENT,

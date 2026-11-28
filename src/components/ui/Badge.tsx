@@ -9,7 +9,8 @@ const toneClasses: Record<Tone, string> = {
   success: "bg-[#e5f1ea] text-success",
   warning: "bg-[#fbf0e2] text-warning",
   danger: "bg-[#fbe9e7] text-danger",
-  accent: "bg-[#dfece9] text-accent",
+  // 2026-11-29: ロゴの青緑の段へ。面は --brand-100、字は --brand-800(面の上で 6.04:1。700 の字だと 4.38:1 で届かなかった)。
+  accent: "bg-[var(--brand-100)] text-[var(--brand-800)]",
 };
 
 export function Badge({ tone = "neutral", className = "", children }: { tone?: Tone; className?: string; children: ReactNode }) {

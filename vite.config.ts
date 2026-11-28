@@ -50,7 +50,7 @@ export default defineConfig({
       injectRegister: false,
       // Time-of-day scenes are local fallbacks as well as the default visual
       // source, so keep all four available when the installed PWA is offline.
-      includeAssets: ["favicon.svg", "favicon-32.png", "apple-touch-icon.png", "backgrounds/*.jpg"],
+      includeAssets: ["favicon-v2.svg", "favicon-32-v2.png", "apple-touch-icon-v2.png", "backgrounds/*.jpg"],
       workbox: {
         // Loads push-sw.js's push/notificationclick listeners into the existing
         // generateSW-mode service worker via a plain importScripts() call — the
@@ -98,16 +98,27 @@ export default defineConfig({
         background_color: "#ffffff",
         display: "standalone",
         start_url: "/",
+        // ロゴ(2026-11-29 決定「屋根の下の時計」)。PNG にしたのは、SVG のアイコンを使えない端末(Android の
+        // ホーム画面など)があるため。名前の -v2 は、端末が URL ごとに覚えた古い葉のアイコンを使い回さないため。
+        // maskable は白の四角いっぱいに同じ大きさの印(印は中心から 40% の円の中に収まっていて、丸く切られても欠けない)。
         icons: [
           {
-            src: "icon-192.svg",
+            src: "icon-192-v2.png",
             sizes: "192x192",
-            type: "image/svg+xml",
+            type: "image/png",
+            purpose: "any",
           },
           {
-            src: "icon-512.svg",
+            src: "icon-512-v2.png",
             sizes: "512x512",
-            type: "image/svg+xml",
+            type: "image/png",
+            purpose: "any",
+          },
+          {
+            src: "icon-maskable-512-v2.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
         // アプリアイコンの長押し(iOSはホーム画面、Androidはランチャー)から出る近道。

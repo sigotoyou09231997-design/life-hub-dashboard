@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Leaf } from "lucide-react";
 import type { Concern } from "../../lib/homeLayout";
 import { openQuickAdd } from "../layout/AddChooser";
+import { BrandMark } from "../ui/BrandMark";
 
 /** 解消した行が右へすっと消える時間(ms)。CSS の .is-leaving と同じ長さ。 */
 export const LEAVE_MS = 260;
@@ -34,7 +34,7 @@ export function HomeAttention({ concerns }: { concerns: Concern[] }) {
   if (concerns.length === 0 && leaving.length === 0) {
     return (
       <p className="lh-concern-none">
-        <Leaf size={15} strokeWidth={1.75} aria-hidden="true" />
+        <BrandMark size={15} className="lh-concern-none__mark" />
         気になることはありません
       </p>
     );
