@@ -212,6 +212,13 @@ input[type="range"] { accent-color: var(--brand-700); }
 .lh-setup__ring-bar { stroke: var(--brand-500); }
 .lh-setup__ring-track { stroke: var(--brand-100); }
 .chart-line { stroke: var(--brand-500); }
+/* ふりかえりの棒(日ごと・月ごと)・上の帯のベルの点・月のカレンダーの予定の点・要望の目安のゲージ。
+   どれも bg-accent(= 700)で塗っていた絵なので、ロゴの色に。 */
+.review-bars .bg-accent,
+.review-trend .bg-accent,
+.app-header .bg-accent,
+.spatial-calendar .bg-accent,
+[data-testid="feedback-gauge"] .bg-accent { background-color: var(--brand-500) !important; }
 .finance-balance-module svg .chart-line { stroke-width: 2.25; }
 
 /* ---------------------------------------------------------------------------
