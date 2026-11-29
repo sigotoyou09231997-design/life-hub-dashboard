@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-import { BrandMark } from "../ui/BrandMark";
 import type { TripCoverResult } from "../../hooks/useTripCover";
 
 interface Props {
@@ -13,15 +11,16 @@ interface Props {
 }
 
 /**
- * 写真が無い旅行の表紙(2026-11-27、見せる品質 その3)。行き先ごとの淡い色の面に、大きな地名と、
- * LIFE HUB のロゴの印(屋根の下の時計。2026-11-29 までは葉)を薄く置く。写真がある旅行は、各画面が今までどおり写真を出す。
+ * 写真が無い旅行の表紙(2026-11-27、見せる品質 その3。2026-11-30 に組み直し)。
+ * 白に近い面に、地図の等高線のような細い青緑の線(src/assets/trip-contours.svg)を右側へ置き、
+ * 左下に短い青緑の線・大きな地名・あと何日を組む。前は行き先ごとの淡い色の面に地名とロゴを薄く置いただけで、
+ * 「作りかけに見える」と言われた(採点)。写真がある旅行は、各画面が今までどおり写真を出す。
  * 読み上げでは何も言わない(地名・日付は、カードの本文に同じことが書いてある)。
  */
 export function TripCoverArt({ cover, className, size = "hero", note }: Props) {
-  const style = { "--cover-bg": cover.tone.bg, "--cover-ink": cover.tone.ink } as CSSProperties;
   return (
-    <div className={`${className} trip-cover-art trip-cover-art--${size}`} style={style} aria-hidden="true">
-      <BrandMark className="trip-cover-art__leaf" />
+    <div className={`${className} trip-cover-art trip-cover-art--${size}`} aria-hidden="true">
+      {size === "hero" && <span className="trip-cover-art__rule" />}
       <span className="trip-cover-art__place">{cover.place}</span>
       {size === "hero" && note && <span className="trip-cover-art__note">{note}</span>}
     </div>

@@ -37,6 +37,7 @@ import { HiddenFeaturesSync } from "./components/layout/HiddenFeaturesSync";
 
 import AuthGatePage from "./pages/AuthGatePage";
 import { markLoggedIn } from "./lib/loginMemory";
+import { SkipLink } from "./components/layout/SkipLink";
 import TopPage from "./pages/TopPage";
 import AuthCallbackPage from "./pages/AuthCallbackPage";
 
@@ -352,14 +353,14 @@ export default function App() {
       <AmbientBackground />
       <UpdateBanner />
       <div className="app-viewport">
-        {/* キーボードで開いた時、最初の Tab で出る「本文へ移動」(2026-11-29)。PC はサイドバーの11個を飛ばせる。 */}
-        <a href="#main-content" className="skip-link">本文へ移動</a>
+        {/* キーボードで開いた時、最初の Tab で出る「本文へ移動」(src/components/layout/SkipLink.tsx)。 */}
+        <SkipLink />
         <div className={`app-shell glass-shell ${isGmailListRoute ? "app-shell--fixed" : ""}`}>
           <DesktopSidebar />
           <div className="app-workspace">
             <DemoBanner />
             <AppHeader />
-            <main id="main-content" tabIndex={-1} className={`app-main ${isGmailListRoute ? "app-main--fixed" : ""}`}>
+            <main id="main-content" className={`app-main ${isGmailListRoute ? "app-main--fixed" : ""}`}>
               <div key={location.pathname} ref={pageMotionRef} className="page-transition">
                 <Routes location={location}>
               <Route path="/" element={<TopPage />} />

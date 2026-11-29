@@ -99,7 +99,7 @@ a.warm-card {
   border-radius: var(--r-pill);
   background: var(--warm-surface-sunk);
   padding: 0.16rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -280,7 +280,7 @@ a.warm-card {
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.22);
   padding: 0.2rem 0.6rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 
@@ -354,7 +354,7 @@ a.warm-card {
 .warm-list__meta {
   flex: 0 0 auto;
   padding-top: 0.06rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   color: var(--warm-ink-3);
   white-space: nowrap;
 }
@@ -450,7 +450,7 @@ a.warm-card {
   height: 1.8rem;
   place-items: center;
   border-radius: 50%;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   color: #fff;
 }
@@ -525,7 +525,7 @@ a.warm-card {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--warm-ink-3);
@@ -551,7 +551,7 @@ a.warm-card {
 
 .warm-brief__note {
   overflow: hidden;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--warm-ink-3);

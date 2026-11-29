@@ -612,7 +612,7 @@
 
 .hub-ring small {
   color: var(--hub-ink-3);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 
@@ -830,7 +830,7 @@
 .hub-trip__count {
   align-self: flex-start;
   margin-top: 0.75rem;
-  padding: 0.3rem 0.68rem;
+  padding: 0.3rem 0.6875rem;
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.22);
   font-size: 0.88rem;

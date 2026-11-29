@@ -349,7 +349,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   flex-shrink: 0;
   border-radius: var(--r-pill);
   padding: 0.08rem 0.42rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   background: var(--teal-50);
   color: var(--teal-700);
   font-weight: 700;

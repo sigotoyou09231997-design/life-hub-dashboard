@@ -95,7 +95,7 @@ export function EventPeopleManager() {
         </div>
         <div className={`system-status ${people.length > 0 ? "is-online" : ""}`}>
           <i />
-          {people.length > 0 ? `${people.length} 人` : "未設定"}
+          {people.length > 0 ? `${people.length}人` : "未設定"}
         </div>
       </div>
       <p className="system-section__description text-xs text-slate-500">

@@ -92,12 +92,12 @@ export function SoccerTeamsCard() {
     try {
       if (next.length === 0) {
         const removed = await removeAllSoccerEvents();
-        if (removed > 0) showToast(`今後のサッカーの試合 ${removed} 件を予定から外しました`);
+        if (removed > 0) showToast(`今後のサッカーの試合 ${removed}件を予定から外しました`);
         return;
       }
       const r = await syncSoccerFixtures(next);
       if (r.failedTeams > 0) {
-        showToast(`${r.failedTeams} チームの日程を取れませんでした。少し待ってからもう一度お試しください`, "error");
+        showToast(`${r.failedTeams}チームの日程を取れませんでした。少し待ってからもう一度お試しください`, "error");
       } else if (r.added + r.updated + r.removed > 0) {
         showToast(`試合を取り込みました(追加 ${r.added}・変更 ${r.updated}・削除 ${r.removed})`);
       } else if (!quietIfNothing) {
@@ -133,9 +133,9 @@ export function SoccerTeamsCard() {
             <span><Trophy size={17} aria-hidden /></span>
             <div><h2>海外サッカー</h2></div>
           </div>
-          <div className={`system-status ${teams.length > 0 ? "is-online" : ""}`}><i />{teams.length} チーム</div>
+          <div className={`system-status ${teams.length > 0 ? "is-online" : ""}`}><i />{teams.length}チーム</div>
         </div>
-        <p className="soccer__lead">
+        <p className="soccer__lead system-section__description text-xs text-slate-500">
           見たいチームを選ぶと、リーグ戦とCL/ELの日程が日本時間で予定に入ります(カップ戦は入りません)。
         </p>
         {teams.length > 0 && (

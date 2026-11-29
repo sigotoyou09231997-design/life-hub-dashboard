@@ -780,6 +780,16 @@ input[type="range"] { accent-color: var(--s-ink); }
   .lh-money__col small { color: var(--s-ink-2) !important; font-size: 0.6875rem; }
   .lh-money__col.is-today small { color: var(--s-ink) !important; font-weight: 700; }
   .lh-money__chart-note { color: var(--s-ink-2) !important; }
+  /* 右の列: 上に「今期の内訳」、下に直近7日の棒(2026-11-30。前は棒だけが下に寄り、右上が空いていた)。 */
+  .lh-home .lh-money__side { align-self: stretch; justify-content: space-between; gap: 1.25rem; }
+  .lh-money__week { display: flex; flex-direction: column; gap: 0.35rem; }
+  .lh-money__breakdown { display: flex; flex-direction: column; gap: 0.5rem; }
+  .lh-money__breakdown ul { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .lh-money__breakdown li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.25rem; align-items: baseline; }
+  .lh-money__breakdown-name { overflow: hidden; color: var(--s-ink); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
+  .lh-money__breakdown-amount { color: var(--s-ink); font-family: var(--font-num); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lh-money__breakdown-bar { grid-column: 1 / -1; display: block; height: 4px; overflow: hidden; border-radius: 999px; background: #eef1f0; }
+  .lh-money__breakdown-bar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-500); }
 }
 /* 給与がまだ無い時の「今月の支出」・すぐ記録する欄も同じ白い面に。 */
 .lh-home > .lh-money.is-unset .warm-amount,
@@ -883,7 +893,7 @@ input[type="range"] { accent-color: var(--s-ink); }
   border-radius: 12px;
   filter: none !important;
 }
-.lh-home .warm-trip__photo:not([style]) { background: var(--s-fill) !important; }
+.lh-home .warm-trip__photo:not([style]):not(.trip-cover-art) { background: var(--s-fill) !important; }
 .lh-home .warm-trip__veil { display: none !important; }
 .lh-home .warm-trip__kicker {
   grid-area: kicker;
@@ -1846,60 +1856,69 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 .note-widget p[title] { font-weight: 700 !important; }
 
 /* ---------------------------------------------------------------------------
-   旅行の表紙の「色の面」(2026-11-27、見せる品質 その3。src/components/trips/TripCoverArt.tsx)
-   写真が無い旅行は、行き先ごとの淡い色の面に、大きな地名と、ロゴの葉を薄く置く。
+   写真が無い旅行の表紙(src/components/trips/TripCoverArt.tsx。2026-11-27、2026-11-30 に組み直し)
+   白に近い面＋右側に地図の等高線のような細い青緑の線(--brand-500 の線画)。左下に短い青緑の線・地名・あと何日。
    大きさ・角丸は、それぞれの写真の枠(trip-detail-hero__photo など)のまま。
    ------------------------------------------------------------------------ */
-.trip-cover-art {
+.trip-cover-art.trip-cover-art {
   position: relative;
-  display: flex !important;
+  display: flex;
   overflow: hidden;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 0.25rem;
+  align-items: flex-start;
+  gap: 0.375rem;
   padding: 1.25rem 1.375rem;
-  background: var(--cover-bg) !important;
-  background-image: none !important;
-  color: var(--cover-ink);
+  border: 1px solid #e6ecea;
+  background-color: #f6f8f7;
+  background-image: url("../assets/trip-contours.svg"), linear-gradient(115deg, #ffffff 0%, #f6f8f7 55%, #eef4f2 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -6rem center, center;
+  background-size: auto 230%, cover;
+  color: var(--s-ink);
 }
-.trip-cover-art__leaf {
-  position: absolute;
-  top: -1.5rem;
-  right: -1.25rem;
-  width: 11rem !important;
-  height: 11rem !important;
-  color: var(--cover-ink);
-  opacity: 0.12;
-  transform: rotate(-12deg);
+.trip-cover-art__rule {
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.25rem;
+  border-radius: 2px;
+  background: var(--brand-500);
 }
 .trip-cover-art__place {
   position: relative;
   font-size: 2rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
 .trip-cover-art__note {
   position: relative;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #dbe6e3;
+  color: var(--brand-700);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .trip-plan__photo.trip-cover-art .trip-cover-art__place { font-size: 1.5rem; }
-/* 日程以外のタブで畳んだ表紙には、色の面も出さない(写真と同じ扱い)。 */
+/* 日程以外のタブで畳んだ表紙には、面も出さない(写真と同じ扱い)。 */
 .trip-detail-hero.is-compact .trip-cover-art { display: none !important; }
-.trip-plan__photo.trip-cover-art .trip-cover-art__leaf { width: 8rem !important; height: 8rem !important; }
 @media (min-width: 1024px) {
-  .trip-detail-hero__photo.trip-cover-art .trip-cover-art__place { font-size: 2.75rem; }
-  .trip-detail-hero__photo.trip-cover-art .trip-cover-art__leaf { width: 16rem !important; height: 16rem !important; top: -2rem; right: 2rem; }
+  .trip-detail-hero__photo.trip-cover-art.trip-cover-art { padding: 1.75rem 2.25rem; background-position: right -2rem center, center; background-size: auto 240%, cover; }
+  .trip-detail-hero__photo.trip-cover-art .trip-cover-art__place { font-size: 3rem; }
 }
-/* 小さな四角(ホームの次の旅行・終わった旅行): 地名だけを真ん中に。 */
-.trip-cover-art--thumb {
+/* 小さな四角(ホームの次の旅行・終わった旅行): 地名だけ。 */
+.trip-cover-art.trip-cover-art--thumb {
   justify-content: center;
   align-items: center;
   padding: 0.375rem;
   text-align: center;
+  background-position: right -4rem center, center;
+  background-size: auto 280%, cover;
 }
 .trip-cover-art--thumb .trip-cover-art__place {
   display: -webkit-box;
@@ -1909,11 +1928,9 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
   font-size: 0.9375rem;
   letter-spacing: 0.02em;
 }
-.trip-cover-art--thumb .trip-cover-art__leaf { top: auto; right: -0.75rem; bottom: -0.75rem; width: 3.25rem !important; height: 3.25rem !important; opacity: 0.16; }
 @media (min-width: 1024px) {
-  .lh-home .trip-cover-art--thumb { justify-content: flex-end; align-items: flex-start; padding: 0.875rem 1rem; text-align: left; }
+  .lh-home .trip-cover-art.trip-cover-art--thumb { justify-content: flex-end; align-items: flex-start; padding: 0.875rem 1rem; text-align: left; }
   .lh-home .trip-cover-art--thumb .trip-cover-art__place { font-size: 1.5rem; }
-  .lh-home .trip-cover-art--thumb .trip-cover-art__leaf { width: 7rem !important; height: 7rem !important; top: -1rem; bottom: auto; right: -0.5rem; }
 }
 
 /* ロゴの葉を、スマホの上の帯の「LIFE HUB」の前にも小さく置く(PC の左のメニューのロゴと同じ印)。 */

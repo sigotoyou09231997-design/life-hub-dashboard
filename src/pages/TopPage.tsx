@@ -32,7 +32,7 @@ import { HomeSubscriptions } from "../components/home/HomeSubscriptions";
 import { HomeAiNews } from "../components/home/HomeAiNews";
 import { pairSubscriptions } from "../lib/subscriptions";
 import { useHiddenFeatures } from "../hooks/useHiddenFeatures";
-import { aheadDates, buildConcerns, homeStatusLine, homeSubscriptions, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "../lib/homeLayout";
+import { aheadDates, buildConcerns, homeStatusLine, homeSubscriptions, topSpendCategories, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "../lib/homeLayout";
 import { TripCoverArt } from "../components/trips/TripCoverArt";
 import { formatYenDigits, yenSign } from "../lib/yen";
 
@@ -105,6 +105,13 @@ export default function TopPage() {
     return last7.map((date) => rows.filter((row) => row.type === "expense" && row.date === date).reduce((sum, row) => sum + row.amount, 0));
   }, [today]);
   const weekBars = weekSpend ? weekSpendBars(last7, weekSpend) : [];
+  // 今期(給料日から)の支出の多いカテゴリ(2026-11-30)。PC のお金のカードの右上が空いていたので、棒の上に小さく出す。
+  const periodStart = budget ? toDateStr(budget.period.periodStart) : null;
+  const periodTop = useLiveQuery(async () => {
+    if (!periodStart) return [];
+    const rows = await db.transactions.where("date").between(periodStart, today, true, true).toArray();
+    return topSpendCategories(rows);
+  }, [periodStart, today]);
   const todaySpend = weekSpend ? weekSpend[weekSpend.length - 1] : 0;
   // 使った割合 = 使った額 ÷ (使った額 ＋ 残り)。残りがマイナス(使いすぎ)なら満タン。
   const usedRatio = budget ? (budget.remaining < 0 ? 1 : budget.actualSpending / Math.max(1, budget.actualSpending + budget.remaining)) : 0;
@@ -272,20 +279,38 @@ export default function TopPage() {
             </dl>
           </div>
           {/* 右側: 直近7日の支出の棒(第8弾 H-1)。PC の広い幅でだけ出す(スマホは上の3つの数字で足りる)。 */}
-          <div className="lh-money__side" aria-label="直近7日の支出">
-            <span className="lh-money__side-label">直近7日の支出</span>
-            {weekBars.length > 0 ? (
-              <div className="lh-money__chart" role="img" aria-label={weekBars.map((bar) => `${formatShortDate(bar.date)} ¥${Math.round(bar.amount).toLocaleString()}`).join("、")}>
-                {weekBars.map((bar) => (
-                  <span key={bar.date} className={`lh-money__col${bar.date === today ? " is-today" : ""}`}>
-                    <i style={{ height: `${bar.heightPercent}%` }} />
-                    <small>{Number(bar.date.slice(8, 10))}</small>
-                  </span>
-                ))}
+          <div className="lh-money__side">
+            {periodTop && periodTop.length > 0 && (
+              <div className="lh-money__breakdown" role="group" aria-label="今期の内訳">
+                <span className="lh-money__side-label">今期の内訳</span>
+                <ul>
+                  {periodTop.map((row) => (
+                    <li key={row.category}>
+                      <span className="lh-money__breakdown-name">{row.category}</span>
+                      <span className="lh-money__breakdown-amount">¥{Math.round(row.amount).toLocaleString()}</span>
+                      <span className="lh-money__breakdown-bar" aria-hidden="true">
+                        <i style={{ width: `${Math.max(4, row.percent)}%` }} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ) : (
-              <p className="lh-money__chart-note">記録するとここにペースが出ます</p>
             )}
+            <div className="lh-money__week" role="group" aria-label="直近7日の支出">
+              <span className="lh-money__side-label">直近7日の支出</span>
+              {weekBars.length > 0 ? (
+                <div className="lh-money__chart" role="img" aria-label={weekBars.map((bar) => `${formatShortDate(bar.date)} ¥${Math.round(bar.amount).toLocaleString()}`).join("、")}>
+                  {weekBars.map((bar) => (
+                    <span key={bar.date} className={`lh-money__col${bar.date === today ? " is-today" : ""}`}>
+                      <i style={{ height: `${bar.heightPercent}%` }} />
+                      <small>{Number(bar.date.slice(8, 10))}</small>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="lh-money__chart-note">記録するとここにペースが出ます</p>
+              )}
+            </div>
           </div>
         </Link>
       ) : (

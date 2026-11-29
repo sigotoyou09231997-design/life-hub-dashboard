@@ -271,7 +271,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 .lh-home .warm-brief__note {
   overflow: hidden;
   max-width: 100%;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1083,7 +1083,7 @@ button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
 .lh-week__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; }
 .lh-week__dot.is-event { background: var(--teal-500); }
 .lh-week__dot.is-task { background: var(--warm-ink-2); }
-.lh-week__dots em { font-family: var(--font-num); font-size: 0.68rem; font-style: normal; font-weight: 700; color: var(--warm-ink-2); }
+.lh-week__dots em { font-family: var(--font-num); font-size: 0.6875rem; font-style: normal; font-weight: 700; color: var(--warm-ink-2); }
 .lh-week__rows { display: flex; flex-direction: column; margin-top: 0.5rem; border-top: 1px solid var(--warm-line); }
 .lh-week__row {
   display: flex;

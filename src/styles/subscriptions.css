@@ -198,7 +198,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.subs-total__value small { margin-left: 0.1rem; color: rgba(255, 255, 255, 0.55); font-size: 0.68rem; }
+.subs-total__value small { margin-left: 0.1rem; color: rgba(255, 255, 255, 0.55); font-size: 0.6875rem; }
 
 @keyframes subs-fade-in {
   from { opacity: 0; transform: translateY(-4px); }
@@ -291,7 +291,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 .subs-row__amount small {
   margin-left: 0.1rem;
   color: var(--warm-ink-3);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 .subs-row__meta {
@@ -301,7 +301,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 }
 .subs-row__sub {
   color: var(--warm-ink-3);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -309,7 +309,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 .subs-days {
   border-radius: var(--r-pill);
   padding: 0.1rem 0.45rem;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -463,7 +463,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 }
 .subs-tile small {
   color: var(--warm-ink-3);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
 }
 .subs-tile--custom { border-style: dashed; box-shadow: none; }
@@ -581,7 +581,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 .subs-calendar__weekdays span {
   padding: 0.2rem 0;
   color: var(--warm-ink-3);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   text-align: center;
 }
@@ -672,7 +672,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
-.subs-donut__center small { color: var(--warm-ink-3); font-size: 0.68rem; font-weight: 700; }
+.subs-donut__center small { color: var(--warm-ink-3); font-size: 0.6875rem; font-weight: 700; }
 
 .subs-legend { padding: 0.2rem 0 0; }
 .subs-legend__group + .subs-legend__group { border-top: 1px solid var(--warm-line); }

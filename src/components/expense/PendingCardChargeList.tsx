@@ -78,7 +78,7 @@ export function PendingCardChargeList({ onImport }: Props) {
         </p>
         <p className="mt-2 text-xs text-slate-500">
           この金額は「使えるお金」から先に引いています。
-          {settledCount > 0 && ` すでに支出として記録された ${settledCount} 件は除いています。`}
+          {settledCount > 0 && ` すでに支出として記録された ${settledCount}件は除いています。`}
         </p>
         <Button className="mt-4 w-fit" variant="secondary" onClick={onImport}>
           利用明細CSVを取り込む
@@ -127,7 +127,7 @@ export function PendingCardChargeList({ onImport }: Props) {
 
       {settledCount > 0 && (
         <p className="text-[11px] text-slate-400">
-          支出として記録済みの {settledCount} 件は、二重に数えないためこの一覧から外しています。
+          支出として記録済みの {settledCount}件は、二重に数えないためこの一覧から外しています。
           利用日と金額が同じ支出があるものも、記録済みとして扱います。
         </p>
       )}
