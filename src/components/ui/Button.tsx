@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
@@ -22,6 +22,10 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: Size;
   /** 処理中。くるくると aria-busy を付け、押せなくする。文字は薄くせず読めるまま(第29弾・@kawai_design 16)。 */
   loading?: boolean;
+  /** 文字の右に添える小さな札(例: 保存する金額「¥1,280」)。押すと何が起きるかを、ボタンの中で言い切る
+   *  (2026-11-30、X の参考 @AmenaiSabuwala の「Send 3 requests  $138」)。入力欄に見えている値の繰り返しなので、
+   *  読み上げには含めない(ボタンの名前は「記録する」のまま変わらない)。 */
+  chip?: ReactNode;
 }
 
 export function Button({
@@ -29,6 +33,7 @@ export function Button({
   size = "md",
   className = "",
   loading = false,
+  chip,
   disabled,
   children,
   ...props
@@ -50,6 +55,11 @@ export function Button({
     >
       {loading && <span className="button-spinner" aria-hidden />}
       {children}
+      {chip != null && chip !== false && (
+        <span className="app-button__chip" aria-hidden="true">
+          {chip}
+        </span>
+      )}
     </button>
   );
 }

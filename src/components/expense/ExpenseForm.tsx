@@ -20,6 +20,7 @@ import { DateField } from "../ui/DateField";
 import { FormPanel } from "../ui/FormPanel";
 import { FormActions } from "../ui/FormActions";
 import { Button } from "../ui/Button";
+import { formatYenDigits } from "../../lib/yen";
 
 interface Props {
   initial?: Transaction;
@@ -281,7 +282,7 @@ export function ExpenseForm({ initial, defaultType = "expense", submitLabel, onS
         <Button type="button" variant="secondary" onClick={onCancel}>
           キャンセル
         </Button>
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" disabled={saving} chip={Number(amount) > 0 ? `¥${formatYenDigits(Number(amount))}` : null}>
           {submitLabel ?? (initial ? "変更を保存" : "記録する")}
         </Button>
       </FormActions>

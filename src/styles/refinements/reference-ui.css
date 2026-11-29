@@ -7,12 +7,6 @@
    ------------------------------------------------------------------------ */
 .lh-home { gap: 1.5rem; }
 .lh-today { display: flex; flex-direction: column; padding-top: 0.25rem; }
-.lh-today__hello {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: var(--fs-body);
-  font-weight: 500;
-}
 .lh-home .lh-today__date {
   margin: 0;
   line-height: 1.2;

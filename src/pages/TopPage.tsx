@@ -34,11 +34,12 @@ import { pairSubscriptions } from "../lib/subscriptions";
 import { useHiddenFeatures } from "../hooks/useHiddenFeatures";
 import { aheadDates, buildConcerns, homeStatusLine, homeSubscriptions, topSpendCategories, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "../lib/homeLayout";
 import { TripCoverArt } from "../components/trips/TripCoverArt";
+import { DotMatrix } from "../components/ui/DotMatrix";
 import { formatYenDigits, yenSign } from "../lib/yen";
 
 const TRIP_STATUS_LABEL: Record<string, string> = { ongoing: "旅行中", planning: "計画中", completed: "完了済み" };
 
-/** 見出しの上の小さなあいさつ(参考 UI の「Good morning, Alex」)。時刻だけで決める。 */
+/** 見出しの1行目(灰色)のあいさつ。時刻だけで決める。 */
 function greeting(hour: number): string {
   if (hour >= 4 && hour < 11) return "おはようございます";
   if (hour >= 11 && hour < 18) return "こんにちは";
@@ -226,11 +227,17 @@ export default function TopPage() {
 
   return (
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>
-      {/* 1. 今日の1行。表紙ではなく見出しの大きさ(--fs-page)。 */}
+      {/* 1. 今日の見出し。2色の2行(2026-11-30、X の参考 @AmenaiSabuwala の「Sunlight in. / Bills down.」):
+          あいさつを灰、日付を黒で、同じ大きさ・太さに並べる。右に点描のロゴの絵(src/components/ui/DotMatrix.tsx)。 */}
       <header className="lh-today">
-        <p className="lh-today__hello">{greeting(new Date().getHours())}</p>
-        <h1 className="lh-today__date">{formatDisplayDate(today)}</h1>
-        <p className="lh-today__status">{statusLine || " "}</p>
+        <div className="lh-today__text">
+          <h1 className="lh-today__headline">
+            <span className="lh-today__hello">{greeting(new Date().getHours())}。</span>
+            <span className="lh-today__date">{formatDisplayDate(today)}</span>
+          </h1>
+          <p className="lh-today__status">{statusLine || " "}</p>
+        </div>
+        <DotMatrix className="lh-today__art" />
       </header>
 
       {/* 2. 今月のお金。白い面に大きな数字1つが主役(2026-11-26「静かな白」で、濃い緑の面をやめた)。
