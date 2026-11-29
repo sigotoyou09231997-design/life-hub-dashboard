@@ -1,0 +1,2 @@
+# Vercel の関数にしないもの(api/ の下のテスト。関数は api/*.ts だけ)。
+api/__tests__/
