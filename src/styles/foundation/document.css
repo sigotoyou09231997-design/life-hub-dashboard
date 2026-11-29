@@ -1,0 +1,318 @@
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.app-viewport {
+  position: relative;
+  z-index: 0;
+  padding: 0;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: visible;
+  border: 0;
+  box-shadow: none;
+}
+
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-workspace {
+  min-width: 0;
+  min-height: inherit;
+}
+
+/* A restrained contrast lift for content over photography. Keep the existing
+   primary/secondary/muted hierarchy and leave every glass/background layer as-is. */
+
+.desktop-sidebar {
+  display: none;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.9rem;
+  padding: calc(env(safe-area-inset-top) + 0.65rem) 1rem 0.65rem;
+}
+
+.app-header__mobile-left,
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.app-header__mobile-left { justify-content: flex-start; }
+.app-header__actions { justify-content: flex-end; }
+.app-header__title { min-width: 0; }
+.app-header__mobile-brand {
+  white-space: nowrap;
+}
+
+.desktop-sidebar {
+  position: relative;
+  flex: 0 0 13rem;
+  flex-direction: column;
+  padding: 1.5rem 0.9rem 1rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 0.65rem 1.25rem;
+}
+
+.sidebar-brand__mark {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sidebar-brand__name { display: block; }
+.sidebar-brand__name { font-size: 0.86rem; font-weight: 700; }
+.sidebar-nav { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+.sidebar-nav__group { display: grid; gap: .2rem; }
+.sidebar-nav__divider { height: 1px; margin: .85rem .75rem; }
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .72rem;
+  min-height: 2.8rem;
+  padding: .65rem .72rem .65rem .88rem;
+  font-size: .78rem;
+  letter-spacing: .01em;
+}
+
+.sidebar-link svg,
+.sidebar-link > span:last-child {
+  transition: color 200ms ease-out, transform 200ms ease-out;
+}
+.sidebar-link:hover svg { transform: translateX(1.5px); }
+.sidebar-link:hover > span:last-child { transform: translateX(.5px); }
+.sidebar-link__indicator {
+  position: absolute;
+  left: 0;
+  top: .5rem;
+  bottom: .5rem;
+  width: 2px;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  transform: scaleY(.58);
+  transform-origin: center;
+  transition: background 220ms ease-out, box-shadow 220ms ease-out, opacity 220ms ease-out, transform 220ms ease-out;
+}
+.sidebar-link:hover .sidebar-link__indicator { background: rgba(106,128,255,.72); opacity: .58; transform: scaleY(.82); }
+.sidebar-link--active .sidebar-link__indicator { transform: scaleY(1); }
+
+.sidebar-account {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+.sidebar-account__avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+/* fill-mode(both/forwards)を付けない — .page-transitionにopacity/transform/filterの他の
+   ベーススタイルはなく、アニメーション終了後は元々のtransform:none/filter:noneに自然に戻るので
+   forwardsは不要。むしろforwardsを付けると、キーフレームの終端値をnoneにしても(Chromiumは
+   fill-modeでアニメーションが"有効"な間、transform/filterの算出値をnoneではなく恒等
+   行列/blur(0)として扱うため)アニメーション終了後もposition:fixedの子要素(Sheetモーダル等)の
+   containing blockがこの要素になってしまう。結果、ページ全体を包むこの要素が「fixedの基準点」
+   になり、縦に長いページ(カレンダータブ等)でスクロールした状態で「+」からSheetを開くと、
+   背景の暗転は見えるがダイアログ本体は現在のビューポート外(ページ最下部)に描画され、
+   「画面がぼやけるだけで何も出ない」ように見えていた。 */
+.page-transition { animation: page-enter 340ms cubic-bezier(.16,.78,.24,1); }
+
+.card-interactive {
+  transition: transform 260ms ease-out, box-shadow 260ms ease-out, border-color 220ms ease-out;
+}
+
+.empty-state > :first-child,
+.empty-state > :nth-child(2),
+.empty-state > .app-button {
+  opacity: 0;
+  animation: detail-fade-in 220ms ease-out both;
+}
+.empty-state > :nth-child(2) { animation-delay: 45ms; }
+.empty-state > .app-button { animation-delay: 90ms; }
+
+.value-change { animation: value-change 240ms ease-out both; }
+.glass-nav a > span.absolute { animation: nav-indicator-in 220ms ease-out both; }
+
+.task-completion > button:first-child,
+.task-completion p,
+.task-completion > a {
+  transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, opacity 180ms ease-out, transform 180ms ease-out;
+}
+.task-completion--done p,
+.task-completion--done > a { animation: task-text-settle 180ms ease-out 70ms both; }
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes detail-fade-in {
+  from { opacity: 0; transform: translate3d(0, 3px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes value-change {
+  from { opacity: .55; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes nav-indicator-in {
+  from { opacity: 0; transform: scaleX(.45); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes task-text-settle {
+  from { opacity: .78; transform: translate3d(0, -1px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes background-crossfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes background-drift { from { transform: scale(1.025) translate3d(-.25%, -.15%, 0); } to { transform: scale(1.065) translate3d(.35%, .2%, 0); } }
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 680ms cubic-bezier(.2,.75,.2,1) 120ms forwards;
+}
+
+@media (min-width: 1024px) {
+  .app-viewport { height: 100dvh; padding: 0; }
+  .app-shell {
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+  }
+  .desktop-sidebar { display: flex; }
+  .app-workspace { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+  .app-header {
+    position: relative;
+    grid-template-columns: 1fr auto;
+    min-height: 4.1rem;
+    padding: .65rem 2rem;
+  }
+  .app-header__mobile-left,
+  .app-header__mobile-brand { display: none; }
+  .app-header__actions { grid-column: 2; }
+  .app-main { min-height: 0; flex: 1; overflow-y: auto; }
+  .app-main--fixed { overflow: hidden; }
+  .app-main--fixed > .page-transition { height: 100%; }
+  .page-transition { min-height: 100%; }
+
+  /* Final micro-polish: raise type contrast without changing any glass layer. */
+  .micro-contrast .text-slate-400 { color: rgb(100 116 139 / .86); }
+  .micro-contrast .text-slate-500 { color: rgb(71 85 105 / .9); }
+  .micro-contrast .text-slate-600 { color: rgb(51 65 85 / .94); }
+  .micro-contrast .text-slate-700 { color: rgb(30 41 59 / .95); }
+
+  .settings-account-grid { column-gap: 1.25rem; row-gap: 1.1rem; }
+  .settings-account-grid .glass-card > p:first-child { letter-spacing: -.005em; }
+  .settings-account-grid .glass-card p + p { line-height: 1.55; }
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-button:hover { filter: brightness(1.025) drop-shadow(0 4px 7px rgba(35,58,88,.07)); }
+  .card-interactive:hover {
+    transform: translateY(-3px);
+  }
+  .card-interactive:active { transform: translateY(0); }
+}
+
+@media (min-width: 1280px) {
+  .desktop-sidebar { flex-basis: 14.5rem; padding-inline: 1rem; }
+}
+
+@media (max-width: 639px) {
+  .glass-card { border-color: rgba(255,255,255,.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .empty-state > :first-child,
+  .empty-state > :nth-child(2),
+  .empty-state > .app-button {
+    opacity: 1;
+    transform: none !important;
+  }
+  .sidebar-link:hover,
+  .sidebar-link:hover svg,
+  .sidebar-link:hover > span:last-child,
+  .card-interactive:hover,
+  .card-interactive:active { transform: none; }
+}
+
+body .text-\[10px\] { font-size: .74rem; }
+body .text-\[11px\] { font-size: .8rem; }
+body .text-xs { font-size: .84rem; }
+body .text-sm { font-size: .95rem; }
+body .text-base { font-size: 1.05rem; }
+
+/* HOME sits directly on photography, so it darkens the top of the ambient wash
+   and floats a transparent header over it — the only route that does either. */
+
+.app-header--home {
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ここには以前、HOMEが全画面の写真を背負っていた頃の
+   `.app-shell:has(.hub-home) …`（サイドバー・ナビの文字を写真の上で読ませるための
+   青灰）が4つあった。暖色刷新でHOMEの根っこが .warm-home に変わり、地も写真では
+   なく生成りになったので、いまの受け持ちは look/base/ の
+   `.app-shell:has(.warm-home) …` 側にある。残しておくと当たらない規則が
+   「効いているつもり」で読まれるので消した(2026-08-30)。 */

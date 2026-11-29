@@ -1,0 +1,24 @@
+/* ---------------------------------------------------------------------------
+   11. 設定・アカウント
+
+   この2画面は「読むより探す」画面なので、カードを積むより一覧の見通しを優先する。
+   小見出しの左に画面の色の細い棒を置いて、区切りが目で拾えるようにする。
+   ------------------------------------------------------------------------ */
+
+.spatial-page .system-section__header,
+.spatial-page .profile-module__header {
+  position: relative;
+}
+
+.spatial-page .system-section__header::before,
+.spatial-page .profile-module__header::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  left: 0;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--page-tone, var(--ink-2));
+  opacity: 0.65;
+}

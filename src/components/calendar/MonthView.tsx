@@ -88,7 +88,7 @@ export function MonthView({
       className={`spatial-calendar${swipeable ? " spatial-calendar--swipe" : ""}`}
       {...swipe.rootProps}
     >
-      {/* スマホでは月表示のカードを画面いっぱいまで広げる(src/styles/pages-warm.css)。
+      {/* スマホでは月表示のカードを画面いっぱいまで広げる(src/styles/pages/schedule.css)。
           マスは端まで使ってよいが、この見出しだけは端に貼りつくと窮屈なので、
           そちらで内側の余白を戻せるよう名前を付けておく。 */}
       <div className="spatial-calendar__header mb-3 flex items-center justify-between">
@@ -193,7 +193,7 @@ export function MonthView({
                   )}
                   {/* スマホ幅の月表示だけで使う、小さな印(色の点＋件数)。マスが狭いと帯の予定名は
                       「家賃 ¥7…」のように切れて読めないので、スマホでは帯を隠してこちらを出し、
-                      予定そのものはカレンダーの下の「その日の予定」で読む(pages-warm.css の 639px 以下)。
+                      予定そのものはカレンダーの下の「その日の予定」で読む(pages/schedule.css の 639px 以下)。
                       PC 幅では出さない(帯で読めるため)。 */}
                   {(chips.length > 0 || hasTask || hasTrip) && (
                     <span className="spatial-calendar__marks">

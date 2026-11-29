@@ -1,0 +1,86 @@
+/* ---------------------------------------------------------------------------
+   7. 下のナビ — アイコンは灰、選んでいる所だけ青緑。下線の代わりに、
+      選んだ項目の後ろへ薄い青緑のつまみが滑っていく（位置はJSが --ind-* で渡す）。
+   ------------------------------------------------------------------------ */
+.glass-nav {
+  border-color: rgba(18, 28, 30, 0.06);
+}
+.glass-nav nav { position: relative; isolation: isolate; }
+.glass-nav nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--ind-w, 0px);
+  height: var(--ind-h, 0px);
+  opacity: var(--ind-o, 0);
+  transform: translate(var(--ind-x, 0px), var(--ind-y, 0px));
+  transition:
+    transform 520ms var(--spring),
+    width 520ms var(--spring),
+    opacity 200ms ease;
+}
+.glass-nav nav.is-ind-instant::before { transition: none; }
+
+/* ---------------------------------------------------------------------------
+   8. 数字のカウントアップ中は、桁が揺れないように等幅の数字にしておく
+   ------------------------------------------------------------------------ */
+.is-counting { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------------------
+   動きを減らす設定では、ここで足した動きを全部止める
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .warm-card,
+  .glass-card,
+  .warm-brief__item,
+  .spatial-tabs button,
+  #page-fab-root > button,
+  .glass-nav nav::before,
+  .lh-home > a.lh-money {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .is-sheen::after,
+  .task-progress > div::after { animation: none !important; display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   青緑への統一の取りこぼし（2026-10-12、UI/UX 調査メモ C-1）
+   予定・タスクの「今日」の「＋予定を追加」「＋タスクを追加」、時間軸の点、カレンダーの
+   選んだ日・今日の印が、base/tokens.css の --tone-schedule（予定のデータの色＝青）のまま
+   だった。決まり: 操作の部分（ボタン・リンク・選んでいる状態・今日の印）は青緑。
+   予定のカテゴリ・人・メモの種類の色はデータの色なので、そのまま。
+   ------------------------------------------------------------------------ */
+.spatial-page .planning-empty-footer > span i,
+.spatial-page .planning-time-rail i {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(27, 94, 87, 0.14);
+}
+.spatial-page .planning-empty-footer button { color: var(--accent-ink); }
+.spatial-page .spatial-calendar__cell.is-selected { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Tailwind の text-slate-400(#94a3b8)も、同じ濃さにそろえる(第5弾 C-1)。TSX に約97か所あり、白地で約2.6:1と薄い。
+   :root を前に付けて、Tailwind の同名の指定(と foundation/ の .micro-contrast .text-slate-400)より強くする。 */
+:root .text-slate-400 {
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------------------
+   文字の段(第6弾 D-8、2026-10-16)。ページ見出しは 24px、セクション見出しは 16px・600。
+   foundation/ の PC 幅の 1.85rem !important より、.app-shell を付けた分だけ詳細度が高いのでこちらが勝つ。
+   ------------------------------------------------------------------------ */
+.app-shell .spatial-page-header__title,
+.app-shell .spatial-page-header h1 {
+  font-size: var(--fs-page);
+}
+.app-shell .lh-section__title,
+.app-shell .lh-home .warm-brief .warm-card__title,
+.app-shell .warm-card__title {
+  font-size: var(--fs-section);
+  font-weight: 600;
+}
+/* 黒いお金のカードの「今月のお金」は見出しではなく小さな札なので、段に入れない。 */
+.app-shell .lh-home > .lh-money .warm-card__title { font-size: 0.9rem; }

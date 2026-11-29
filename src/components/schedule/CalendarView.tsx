@@ -267,7 +267,7 @@ export function CalendarView({
           </div>
 
           {/* 固定費の支払日。PC はマスの帯で名前と金額まで読めるが、スマホのマスは点と件数だけなので、
-              ここで読めるようにする(PC 幅では出さない。pages-warm.css)。予定ではないので、予定の一覧とは分ける。 */}
+              ここで読めるようにする(PC 幅では出さない。components/person-tags.css)。予定ではないので、予定の一覧とは分ける。 */}
           {dayFixedCostChips.length > 0 && (
             <div className="calendar-day-payments">
               <p className="mb-2 text-sm font-medium text-slate-600">{formatDisplayDate(selectedDate)}の支払い</p>

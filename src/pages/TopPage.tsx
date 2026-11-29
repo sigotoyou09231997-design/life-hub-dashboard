@@ -74,7 +74,7 @@ function SectionHead({ title, to, trailing, icon: Icon }: { title: string; to?: 
  *   4. 次の旅行(写真。30日より先なら1行の帯)＋Gmail(未処理・重要な未読の2行)
  * 外した: 今日のまとめ(3 と Gmail に重なる)、最近使われていない機能(ふりかえりとベルで見る)、
  * LIFE HUB をそろえる(残りの項目は「気になること」へ)。中身・リンク・ボタンの働きは前と同じ。
- * DOM の順番はスマホの並び順。PC の並びは layout-teal.css のグリッドが決める。
+ * DOM の順番はスマホの並び順。PC の並びは look/palette/ のグリッドが決める。
  */
 export default function TopPage() {
   const motionRef = useHubMotion<HTMLDivElement>();

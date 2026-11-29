@@ -1,0 +1,82 @@
+/* ---------------------------------------------------------------------------
+   10. 旅行
+
+   旅行だけは「写真そのものが中身」の画面なので、ヒーローは白抜き文字のまま
+   残す（look/base/ の .warm-trip と同じ扱い）。ただし膜の色は青黒から
+   暖色の焦茶へ替えて、他の画面と同じ family に入れる。
+   ------------------------------------------------------------------------ */
+
+.spatial-page .trip-detail-hero {
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.spatial-page .trip-detail-hero__photo {
+  filter: saturate(0.98) brightness(1.02);
+}
+
+.spatial-page .trip-detail-hero__veil {
+  background: linear-gradient(90deg, rgba(18, 22, 30, 0.8), rgba(18, 22, 30, 0.34) 58%, rgba(18, 22, 30, 0.12));
+}
+
+.spatial-page .trip-detail-hero__content span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.spatial-page .trip-detail-hero__content p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 一覧の見出し（「これから行く」「行ってきた」）は、旅行の写真が全画面の地に
+   敷かれていた頃の作り — 暗いガラスの丸い札に白抜き — のままだった。地が生成りに
+   なった今は、ただの灰色の塊が本文の上に置いてあるようにしか見えないので、
+   札をやめて普通の見出しに戻す。 */
+.spatial-page .trips-head {
+  padding-left: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.spatial-page .trips-head h2 {
+  color: var(--ink);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.spatial-page .trips-head span {
+  border-color: var(--line);
+  background: var(--fill-strong);
+  color: var(--ink-2);
+  text-shadow: none;
+}
+
+/* 旅行カードの写真はヒーローと同じ膜の掛け方に揃える。
+   2026-08-31（2回目）: ここに掛けていた sepia(0.16) は外した（写真が黄色く転ぶ）。 */
+.spatial-page .trip-lead__photo,
+.spatial-page .trip-plan__photo {
+  filter: saturate(0.98) brightness(1.02);
+}
+
+.spatial-page .trip-lead__veil {
+  background: linear-gradient(180deg, rgba(18, 22, 30, 0.22) 0%, rgba(18, 22, 30, 0.3) 34%, rgba(16, 20, 27, 0.74) 66%, rgba(14, 18, 24, 0.92) 100%);
+}
+
+.spatial-page .trip-plan__veil {
+  background: linear-gradient(180deg, rgba(18, 22, 30, 0.18) 0%, rgba(18, 22, 30, 0.32) 40%, rgba(16, 20, 27, 0.76) 72%, rgba(14, 18, 24, 0.92) 100%);
+}
+
+.spatial-page .destination-empty-control__visual {
+  border-color: var(--line-strong);
+}
+
+.spatial-page .destination-empty-control__visual::before,
+.spatial-page .destination-empty-control__visual::after {
+  border-color: rgba(74, 168, 160, 0.22);
+}
+
+.spatial-page .destination-empty-control__visual i {
+  background: rgba(74, 168, 160, 0.5);
+}

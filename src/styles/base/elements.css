@@ -1,0 +1,94 @@
+/* 要素そのもの(html・body・p・button などの「クラスを持たない」セレクタ)の既定の見た目。レイヤーは defaults。
+   どのクラスの指定(Tailwind のユーティリティ・部品・画面)よりも弱い(前から詳細度で負けていた物だけを集めた)。
+   2026-11-30 に、各ファイルに散らばっていたものを元の順のまま集めた。 */
+
+/* もと foundation/document.css:11 */
+html {
+  /* Everything in this codebase is sized in rem, so the root size moves text,
+     spacing and controls together rather than leaving 11px labels next to 16px
+     ones. 一度17pxまで上げたが、スマホでタスクが1.5件・明細が3行しか入らない
+     ほど密度が落ちたため16pxに戻した。読みやすさは字の大きさではなく、面の
+     コントラスト(--surface)と3段のインクで担保する。 */
+  font-size: 16px;
+}
+
+/* もと foundation/document.css:20 */
+body {
+  /* 前は @apply text-slate-900 antialiased。CSS を1枚(main.css)にまとめた後は、@apply が別のファイルの
+     「.app-shell .text-slate-900」などの上書きまで body に写してしまうので、書き出した結果をそのまま書く。 */
+  --tw-text-opacity: 1;
+  color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-width: 320px;
+  margin: 0;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* もと foundation/document.css:39 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* もと foundation/document.css:46 */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* もと foundation/document.css:53 */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* もと foundation/document.css:345 */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* もと look/base/surfaces.css:5 */
+html {
+  background: var(--surface);
+}
+
+/* もと components/press-and-icons.css:17 */
+b,
+strong {
+  font-weight: 700;
+}
+
+/* もと refinements/reference-ui.css:484 */
+body {
+  word-break: auto-phrase;
+}
+
+/* もと look/current/page.css:27 */
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-feature-settings: "palt";
+}
+
+/* もと look/current/page.css:32 */
+::selection { background: #dcebe8; color: var(--ink); }
+
+/* もと look/current/finish.css:6 */
+:where(button, a, [role="button"], [role="tab"], summary, label, select) { touch-action: manipulation; }
+
+/* もと look/current/finish.css:7 */
+:where(button, [role="button"], [role="tab"], .glass-nav nav a, .sidebar-link) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* もと look/current/finish.css:18 */
+body { line-break: strict; overflow-wrap: break-word; }
+
+/* もと look/current/finish.css:20 */
+p { text-wrap: pretty; }

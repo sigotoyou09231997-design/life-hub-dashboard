@@ -1,0 +1,252 @@
+/* ##########################################################################
+   面・文字・角丸の土台(2026-08-30 の全面刷新。もと theme-warm.css)
+   ########################################################################## */
+
+/* 背景は写真でも生成りでもなく、ただの白。AmbientBackground はこの1枚だけを描く。
+   foundation/ 側の水色〜生成りのグラデーションを、色を持たない面で塗りつぶす。 */
+.ambient-background {
+  background: var(--surface);
+}
+
+.app-shell::before {
+  background: none;
+}
+
+/* 文字の3段。foundation/ が .app-shell 内で青灰に寄せているので、無彩色の灰に戻す。 */
+.app-shell .text-slate-400 { color: var(--ink-2); }
+.app-shell .text-slate-500 { color: var(--ink-2); }
+.app-shell .text-slate-600 { color: #4f545c; }
+.app-shell .text-slate-700 { color: #3a3f47; }
+.app-shell .text-slate-800,
+.app-shell .text-slate-900 { color: var(--ink); }
+
+/* 不透明にする理由は下の .glass-nav のコメントを参照（同じ理由・同じ直し方）。 */
+.glass-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ガラスの照り返しは新しいトーンに無い装飾なので消す。 */
+
+.glass-row {
+  border: 1px solid var(--line);
+  background: var(--fill);
+  box-shadow: none;
+}
+
+.glass-modal {
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* backdrop-filter が無い環境向けの旧フォールバックも暖色に合わせる。
+   ヘッダーと追従ナビは上の規則でもう透けさせていないので、ここでも不透明にする
+   （0.98 のままだと、この環境でだけ下の文字がうっすら透ける）。 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-shell::before { background: none; }
+  .glass-header { background: var(--surface); }
+  .glass-card { background: var(--surface); }
+  .glass-row { background: var(--fill); }
+  .glass-modal { background: var(--surface); }
+}
+
+/* ---- サイドバー ------------------------------------------------------- */
+
+.sidebar-brand__mark {
+  border-radius: var(--r-control);
+}
+
+/* サイドバーが白になったので、hover は白より明るくできない。少し沈ませて示す。 */
+
+.sidebar-link--active {
+  box-shadow: none;
+}
+
+/* 選択中は「薄い色のかたまり」で示す（左の光る棒は使わない）。 */
+.sidebar-link__indicator,
+.sidebar-link:hover .sidebar-link__indicator,
+.sidebar-link--active .sidebar-link__indicator { display: none; }
+
+/* 2026-08-31: 参考デザインに合わせて、ここだけ「区切り線の下の1行」ではなく
+   独立したカードにする。foundation/ が付けている上の区切り線は外す
+   （カードの縁と二重になって、線が2本並んで見えるため）。 */
+.sidebar-account {
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-control);
+  color: var(--ink);
+}
+
+.sidebar-account:hover {
+  border-color: var(--line-strong);
+  background: var(--fill-strong);
+}
+
+.sidebar-account__avatar {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-2);
+}
+
+.sidebar-account__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.sidebar-account__name {
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-account__sub {
+  overflow: hidden;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-account__chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+/* ---- ヘッダー / モバイルナビ ------------------------------------------ */
+
+.glass-nav a svg { color: var(--ink-2); }
+
+/* foundation/ 側は !important 付きの強い指定で、ヘッダーを「写真の上に浮く透明な帯」
+   または白〜水色の面として描いている。同じ強さで後から書いて、暖色の面にする。 */
+.glass-header,
+.app-header,
+.glass-header:not(.app-header--home),
+.app-header:not(.app-header--home) {
+  border-bottom: 1px solid var(--line);
+  /* 不透明にする理由は .glass-nav のコメントを参照。ここが実際に効いている方の
+     指定なので（上の .glass-header は foundation/ の !important に負ける）、
+     透けを外すにはこちらも直す必要がある。 */
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ヘッダーの裏に敷いていた「中身をぼかして落とす暗い幕」。地が写真でなくなった
+   いまは、画面のいちばん上に灰色の帯が残るだけなので外す。 */
+.app-header::before,
+.app-header:not(.app-header--home)::before { content: none; }
+
+.app-header__mobile-brand,
+.app-header [aria-label="ホーム"],
+.app-header [aria-label="通知"],
+.app-header [aria-label="設定"],
+.app-header:not(.app-header--home) .app-header__mobile-brand,
+.app-header:not(.app-header--home) [aria-label="ホーム"],
+.app-header:not(.app-header--home) [aria-label="通知"],
+.app-header:not(.app-header--home) [aria-label="設定"] {
+  color: var(--ink-2);
+  filter: none;
+}
+
+/* ---- 「写真の上の白抜き文字」をやめる ---------------------------------
+   全画面に敷いていた写真が無くなったので、白い文字は生成りの地に溶けて読めない。
+   ページタイトル・戻る・カード列の見出しを、すべて濃いインクに戻す。 */
+
+.app-shell .spatial-page-header__title,
+.app-shell .spatial-page-header h1,
+.app-shell .mail-page-header h1 {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.app-shell .spatial-page-header p,
+.app-shell .mail-page-header p {
+  color: var(--ink-2);
+  text-shadow: none;
+}
+
+.app-shell .spatial-page-header a[aria-label="戻る"],
+.app-shell .spatial-page-header button[aria-label="戻る"],
+.app-shell .mail-page-header a[aria-label="戻る"],
+.app-shell .mail-page-header button[aria-label="戻る"],
+.app-shell .spatial-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .spatial-page-header a:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .mail-page-header span:not(:where(.glass-row *)),
+.app-shell .mail-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)) {
+  color: var(--ink-2);
+  filter: none;
+}
+
+.app-shell .label-on-photo {
+  color: var(--ink-2);
+  text-shadow: none;
+}
+
+/* ホームのヘッダーは、以前は全画面の写真の上に透過で乗っていたので文字が白
+   だった。地がクリームになった今は白だと読めないので、他の画面と同じ扱いに戻す。 */
+.app-header--home {
+  border-bottom-color: var(--line);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.app-header--home .app-header__mobile-brand,
+.app-header--home [aria-label="ホーム"],
+.app-header--home [aria-label="通知"],
+.app-header--home [aria-label="設定"] {
+  color: var(--ink-2);
+  filter: none;
+}
+
+.app-header--home .app-header__mobile-brand { color: var(--ink); }
+
+.app-shell:has(.warm-home) .sidebar-link:not(.sidebar-link--active) { color: var(--ink-2); }
+.app-shell:has(.warm-home) .sidebar-account__avatar { color: var(--ink-2); }
+.app-shell:has(.warm-home) .glass-nav a > span:not(.absolute) { color: var(--ink-2); }
+
+/* ---- 角丸・影のならし -------------------------------------------------- */
+
+/* 旧デザインの「小さい角丸＋強い縁」を、大きめの角丸と薄い縁に寄せる。
+   2026-10-12（UI/UX 調査メモ 第4弾 B-3）: 角丸の4段（look/palette/ の --r-*）に合わせた。
+   tailwind.config.js の borderRadius も同じ対応にしてある。 */
+.app-shell .rounded-xl { border-radius: var(--r-control); }
+.app-shell .rounded-2xl { border-radius: var(--r-card); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-float);
+  }
+}

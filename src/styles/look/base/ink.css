@@ -1,0 +1,89 @@
+/* ---------------------------------------------------------------------------
+   6. 見出し・小物のインク
+
+   各画面のモジュールには青いインク（#213550 / #1c314d 系）が直書きされている。
+   面が生成りになった今は青が浮くので、暖色の3段（--ink / -2 / -3）へ寄せる。
+   「小見出しの英字ラベル」はどれも大文字・字間広めの同じ書き方なので、
+   まとめて --ink-2 に落として脇役に戻す。
+   ------------------------------------------------------------------------ */
+
+.spatial-page .planning-module-heading p,
+.spatial-page .planning-task-overview > div:last-child strong,
+.spatial-page .planning-compact-empty strong,
+.spatial-page .calendar-detail-date,
+.spatial-page .note-widget__shopping strong,
+.spatial-page .notes-empty-control__heading h2,
+.spatial-page .notes-empty-control__types strong,
+.spatial-page .notes-empty-control__action p strong,
+.spatial-page .destination-empty-control__copy h2,
+.spatial-page .destination-empty-control__copy > div b,
+.spatial-page .destination-empty-control__copy > div strong,
+.spatial-page .mail-connect-copy h2,
+.spatial-page .system-section__identity h2,
+.spatial-page .profile-module__header h2,
+.spatial-page .system-state-control strong,
+.spatial-page .profile-state-row strong,
+.spatial-page .planning-secondary-module > p {
+  color: var(--ink);
+}
+
+.spatial-page .planning-module-heading span,
+.spatial-page .planning-module-heading b,
+.spatial-page .planning-time-rail,
+.spatial-page .planning-compact-empty,
+.spatial-page .planning-compact-empty p,
+.spatial-page .planning-progress-ring small,
+.spatial-page .planning-task-overview > div:last-child p,
+.spatial-page .planning-empty-footer > span,
+.spatial-page .notes-empty-control__heading span,
+.spatial-page .notes-empty-control__heading > strong,
+.spatial-page .notes-empty-control__types span,
+.spatial-page .notes-empty-control__action p span,
+.spatial-page .note-widget__shopping > span,
+.spatial-page .destination-empty-control__copy > span,
+.spatial-page .destination-empty-control__action > span,
+.spatial-page .destination-empty-control__copy p,
+.spatial-page .mail-connect-kicker,
+.spatial-page .mail-connect-visual > span,
+.spatial-page .mail-connect-capability,
+.spatial-page .mail-connect-capability strong,
+.spatial-page .mail-connect-action > span,
+.spatial-page .mail-connect-copy > p:last-of-type,
+.spatial-page .system-section__identity p,
+.spatial-page .profile-module__header span,
+.spatial-page .system-status,
+.spatial-page .system-state-control span,
+.spatial-page .profile-state-row span,
+.spatial-page .system-state-control small,
+.spatial-page .profile-module__header > svg {
+  color: var(--ink-2);
+}
+
+/* 丸いアイコンの下敷きは、その画面の色のごく薄い面に。 */
+.spatial-page .planning-date-glyph,
+.spatial-page .mail-connect-visual__icon,
+.spatial-page .system-section__identity > span,
+.spatial-page .profile-placeholder-avatar,
+.spatial-page .destination-empty-control__visual > span {
+  border-radius: var(--r-control);
+  background: var(--page-tint, var(--fill-strong));
+  box-shadow: none;
+  color: var(--page-tone, var(--ink-2));
+}
+
+.spatial-page .profile-placeholder-avatar,
+.spatial-page .destination-empty-control__visual > span {
+  border-radius: 50%;
+}
+
+/* 区切り線・仕切り。白い線は生成りの面では見えない。 */
+.spatial-page .system-section__actions,
+.spatial-page .profile-module__actions,
+.spatial-page .notes-empty-control__action,
+.spatial-page .planning-empty-footer {
+  border-top-color: var(--line);
+}
+
+.spatial-page .spatial-calendar__weekdays {
+  border-color: var(--line);
+}

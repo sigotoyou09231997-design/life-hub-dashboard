@@ -1,0 +1,89 @@
+/* ---------------------------------------------------------------------------
+   8. メモ・リスト
+
+   3種類（メモ／チェックリスト／買い物）を色の違うカードで見分けていたが、
+   面は白で揃え、上端の細い帯だけを種類の色にする。参考デザインの
+   「白いカード＋色は小さく効かせる」に合わせるため。
+   ------------------------------------------------------------------------ */
+
+.spatial-page .note-widget {
+  position: relative;
+  overflow: hidden;
+}
+
+.spatial-page .note-widget::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--tone-notes);
+}
+
+.spatial-page .note-widget--checklist::before {
+  background: var(--tone-task);
+}
+
+.spatial-page .note-widget--shopping::before {
+  background: var(--tone-trip);
+}
+
+.spatial-page .note-widget__progress > span {
+  background: var(--fill-strong);
+}
+
+.spatial-page .note-widget__progress i {
+  background: var(--tone-task);
+}
+
+.spatial-page .note-widget__progress small,
+.spatial-page .note-widget__shopping small {
+  color: var(--ink-2);
+}
+
+/* 買い物リストの「あと 2 品」。「あと」と数字の間を少し空ける。 */
+.spatial-page .note-widget__shopping > span:first-child {
+  margin-right: 0.25em;
+  margin-left: 0;
+}
+
+/* チェックリスト・買い物リストの、まだ済んでいない項目(3つまで・PC 幅だけ)。 */
+.spatial-page .note-widget__preview {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.spatial-page .note-widget__preview li {
+  position: relative;
+  overflow: hidden;
+  padding-left: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spatial-page .note-widget__preview li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.1rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.125rem;
+  opacity: 0.55;
+}
+
+.spatial-page .note-widget__preview .note-widget__preview-more {
+  color: var(--ink-2);
+}
+
+.spatial-page .note-widget__preview .note-widget__preview-more::before {
+  content: none;
+}
+
+/* .spatial-page .notes-toolbar の角丸を「丸いボタン(--r-pill)」にしていたのをやめた(2026-10-13、本人「角丸にしすぎて、
+   ボタンが飛び出たりしてる」)。検索欄と絞り込みのボタンが入った高さ約110pxの箱が半円の角になり、中身が角からはみ出していた。
+   ほかのカードと同じ角丸(上の .spatial-page .notes-toolbar のまとまりの --r-card)に戻す。 */

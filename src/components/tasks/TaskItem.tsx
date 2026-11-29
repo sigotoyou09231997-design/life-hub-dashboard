@@ -34,7 +34,7 @@ const PRIORITY_LABEL = { high: "高", medium: "中", low: "低" } as const;
 
 /**
  * 完了の演出(UI/UX 調査メモ 第4弾 A-4)の時間。チェックが跳ねる(check-pop 220ms)のと同時に
- * 取り消し線を左から引き(gestures.css の task-strike-draw、120ms 遅れで 280ms)、
+ * 取り消し線を左から引き(components/gestures.css の task-strike-draw、120ms 遅れで 280ms)、
  * 引き終わったら行をたたむ(task-row-collapse)。たたみ終わってから完了を書き込む —
  * 先に書き込むと、行はその瞬間に一覧から抜けて(完了済みの組へ移る・今日の一覧から消える)、
  * 演出を見せる前に消えてしまう。
@@ -158,11 +158,11 @@ export function TaskItem({ task, allTasks, onToggle, onEdit, onDelete, onAddSubt
               task.completed ? "text-[#6b7473] line-through" : completion ? "text-slate-400" : "text-slate-900"
             }`}
           >
-            {/* 完了にした瞬間だけ、取り消し線を左から引く(2行に折り返していても1行目→2行目と続けて引く。gestures.css)。
+            {/* 完了にした瞬間だけ、取り消し線を左から引く(2行に折り返していても1行目→2行目と続けて引く。components/gestures.css)。
                 書き込みが済んだら、ふつうの line-through に入れ替わる。 */}
             <span className={completion ? "task-strike is-striking" : "task-strike"}>{task.title}</span>
           </p>
-          {/* 補足の札。色を付けるのは「期限切れ」と「優先度 高」だけ(60/30/10 の色の配分。theme.css の .task-meta)。 */}
+          {/* 補足の札。色を付けるのは「期限切れ」と「優先度 高」だけ(60/30/10 の色の配分。look/current/ の .task-meta)。 */}
           <div className="task-meta mt-1 flex flex-wrap items-center gap-1.5">
             <Badge tone={PRIORITY_TONE[task.priority]} className={`task-meta__priority is-${task.priority}`}>優先度 {PRIORITY_LABEL[task.priority]}</Badge>
             {task.dueDate && (

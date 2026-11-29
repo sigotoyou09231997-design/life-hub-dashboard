@@ -1,0 +1,125 @@
+/* ---------------------------------------------------------------------------
+   4. タブ — 選んでいるものだけ黒く塗ったチップ（ボタンは1つずつ離したまま）
+   ------------------------------------------------------------------------ */
+.spatial-page .spatial-tabs button,
+.spatial-tabs .spatial-tabs__tab {
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: #e9eded;
+  color: var(--ink-2);
+  font-weight: 700;
+  transition:
+    transform 380ms var(--spring),
+    background-color 260ms ease,
+    color 260ms ease,
+    box-shadow 260ms ease;
+}
+.spatial-page .spatial-tabs button:hover,
+.spatial-tabs .spatial-tabs__tab:hover {
+  background: #dfe5e5;
+  color: var(--ink);
+}
+.spatial-page .spatial-tabs button[aria-selected="true"],
+.spatial-tabs .spatial-tabs__tab.is-selected {
+  box-shadow: var(--shadow-card);
+  animation: teal-chip-pop 460ms var(--spring);
+}
+
+@keyframes teal-chip-pop {
+  0% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+/* ---------------------------------------------------------------------------
+   5. ボタン・小物
+   ------------------------------------------------------------------------ */
+.app-button.bg-accent {
+  border-color: transparent;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-card);
+}
+.app-button.bg-accent:hover { background: color-mix(in srgb, var(--color-accent) 88%, #000); }
+
+/* 右下の「＋」は参考と同じ黒い丸に。押すと弾む。
+   look/base/ が画面ごとの色を `.app-shell:has(.planning-page) #page-fab-root > button`
+   （詳細度が高い）で塗っているので、ここだけ !important で上から塗る。 */
+#page-fab-root > button {
+  transition: transform 420ms var(--spring), box-shadow 300ms ease;
+}
+#page-fab-root > button:hover {
+  transform: translateY(-2px) rotate(90deg);
+  box-shadow: var(--shadow-float), 0 0 0 6px rgba(27, 94, 87, 0.16);
+}
+
+/* 「あと12分」など。参考の「今日・明日・あと N 日」の色付きの札。 */
+.warm-list__row {
+  border-radius: var(--r-control);
+  transition: background-color 220ms ease, transform 300ms var(--spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.warm-list__row:hover { background: var(--fill); transform: translateX(2px); }
+}
+
+/* 進捗のバーは青緑のグラデーションに、伸びたあと一度だけ光が走る。 */
+.task-progress > div.bg-accent,
+.task-progress > div.bg-success {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent));
+  background-color: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+.task-progress > div.bg-accent::after,
+.task-progress > div.bg-success::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-100%);
+  animation: teal-bar-shine 1400ms 500ms var(--ease-out-expo) both;
+}
+@keyframes teal-bar-shine {
+  to { transform: translateX(100%); }
+}
+
+/* カレンダーの今日は、参考と同じ黒い丸。 */
+.spatial-calendar__cell.is-today > span:first-child,
+.spatial-calendar__cell.is-today > :first-child {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   6. ページ名・ヘッダー・サイドバー
+   ------------------------------------------------------------------------ */
+.app-shell .spatial-page-header__title,
+.app-shell .spatial-page-header h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.spatial-page-header__title::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--brand-50);
+}
+
+.sidebar-brand__mark {
+  border-color: transparent;
+}
+.sidebar-link { transition: background-color 220ms ease, color 220ms ease; }
+.sidebar-link--active .sidebar-link__indicator {
+  position: absolute;
+  left: 0.35rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  box-shadow: none;
+  opacity: 1;
+  animation: teal-indicator-in 420ms var(--spring) both;
+}
+@keyframes teal-indicator-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}

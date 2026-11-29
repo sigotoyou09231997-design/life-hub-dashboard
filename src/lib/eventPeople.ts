@@ -27,7 +27,7 @@ export interface PersonColorDef {
 
 /**
  * 選べる色。暖色・写真ベースの新デザインの機能別の色(src/lib/areaColors.ts と
- * src/styles/pages-warm.css の --tone-*)と同じ、彩度を落とした調子で揃えてある —
+ * src/styles/look/base/ の --tone-*)と同じ、彩度を落とした調子で揃えてある —
  * ここだけ原色にすると、カレンダーの中でこの点だけが浮くため。
  *
  * 予定の行に入れるのは色そのもの(#rrggbb)ではなくこの value。あとで色味を調整した時に、

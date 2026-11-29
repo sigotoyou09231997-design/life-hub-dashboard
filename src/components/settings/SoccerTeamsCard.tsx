@@ -42,7 +42,7 @@ function Crest({ team, size = 28 }: { team: SoccerTeam; size?: number }) {
 /**
  * 設定の「海外サッカー」。見たいチームを選ぶと、そのチームのリーグ戦・CL/EL の日程が予定に入る(日本時間)。
  * 上に「選んだチーム」をリーグごとに並べ、下で「リーグを切り替えながら、紋章つきのチームを押して選ぶ」。
- * 選び直すと、外したチームの今後の試合は予定から消える。しくみは src/lib/soccerFixtures.ts、見た目は src/styles/soccer.css。
+ * 選び直すと、外したチームの今後の試合は予定から消える。しくみは src/lib/soccerFixtures.ts、見た目は src/styles/pages/settings-soccer.css。
  */
 export function SoccerTeamsCard() {
   const [teams, setTeams] = useState<SoccerTeam[]>(() => loadSoccerTeams());

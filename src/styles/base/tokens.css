@@ -1,0 +1,94 @@
+/* デザイントークン。色・文字・角丸・影・動きの値は、ここだけで決める。部品の CSS は var(--…) で読む。
+   レイヤーは defaults(src/styles/main.css の順番)。どのレイヤーからも読めるので、ほかのファイルで同じ名前を作り直さないこと。
+
+   名前の決まり(2026-11-30 に整理):
+   - 役目で呼ぶ(--ink は文字の色、--surface はカードの面)。前は見た目を重ねた時代ごとの名前
+     (--warm-* / --teal-* / --ref-* / --hub-* / --glass-* / --spatial-* / --s-*)が別名として残り、
+     「--teal-700 の中身は青緑ではなく濃い墨」「--font-mincho の中身はゴシック」のように、名前と値が食い違っていた。
+   - 例外は --brand-*(ロゴの色そのもの)と --tone-*(機能ごとの色)。どちらも値の名前ではなく、何の色かの名前。 */
+
+:root {
+  /* ロゴの青緑。#00A493(500)は絵・線だけ。文字と主ボタンは 700(#00796D)、押した時と札の字は 800(#0E645A) */
+  --brand-50: #f2f8f7;
+  --brand-100: #def2ee;
+  --brand-300: #71decc;
+  --brand-400: #38c7b4;
+  --brand-500: #00a493;
+  --brand-700: #00796d;
+  --brand-800: #0e645a;
+  --brand-900: #18463f;
+  --brand-shadow: 0 3px 10px rgba(0, 121, 109, 0.18);
+  --brand-shadow-soft: 0 2px 6px rgba(0, 121, 109, 0.14);
+
+  /* 差し色(リンク・選んでいる物)。--color-accent は画面ごとに差し替える「いまの画面の差し色」(src/lib/areaColors.ts) */
+  --accent: var(--brand-700);
+  --accent-ink: var(--brand-900);
+  --accent-muted: #2f8a80;
+  --color-accent: var(--accent);
+  --color-accent-light: var(--brand-50);
+
+  /* 文字の色(墨) */
+  --ink: #14181a;
+  --ink-2: #5f6b6a;
+  --ink-3: #6a7573;
+  --ink-black-2: #2a3032;
+
+  /* 面と線 */
+  --surface: #ffffff;
+  --fill: #f3f5f4;
+  --fill-strong: #eef1f0;
+  --line: #e8eceb;
+  --line-soft: #eef1f0;
+  --line-strong: #dce2e0;
+  /* 前のガラスの見た目のなごり。いまはどれも「無し」(枠は透明・ぼかし無し・内側の影無し)。 */
+  --surface-edge: transparent;
+  --surface-blur: none;
+  --shadow-inset: none;
+  --on-photo-shadow: none;
+
+  /* 影 */
+  --shadow-card: 0 1px 2px rgba(20, 24, 26, 0.04), 0 6px 20px rgba(20, 24, 26, 0.07);
+  --shadow-card-hover: 0 2px 4px rgba(20, 24, 26, 0.05), 0 10px 28px rgba(20, 24, 26, 0.1);
+  --shadow-soft: 0 1px 2px rgba(20, 24, 26, 0.05), 0 3px 10px rgba(20, 24, 26, 0.07);
+  --shadow-button: 0 6px 16px rgba(20, 24, 26, 0.22);
+  --shadow-float: 0 2px 6px rgba(20, 24, 26, 0.06), 0 16px 40px rgba(20, 24, 26, 0.14);
+  --shadow-press: 0 1px 2px rgba(20, 24, 26, 0.05), 0 2px 8px rgba(20, 24, 26, 0.06);
+  --shadow-nav: 0 -4px 20px rgba(20, 24, 26, 0.06);
+
+  /* 文字の大きさと書体。書体は端末のゴシック1つだけ(見出し・数字も同じ。役目ごとに名前だけ分けてある) */
+  --fs-display: 2.25rem;
+  --fs-page: 1.75rem;
+  --fs-section: 1.0625rem;
+  --fs-body: 0.9375rem;
+  --fs-caption: 0.8125rem;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic", "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-num: var(--font-sans);
+
+  /* 角丸 */
+  --r-pill: 999px;
+  --r-card: 16px;
+  --r-control: 12px;
+  --r-tag: 8px;
+  --r-nested: 12px;
+  --r-hero: 20px;
+
+  /* 機能ごとの色(予定・タスク・お金・メモ・Gmail・旅行)。
+     src/lib/areaColors.ts と tailwind.config.js(success/danger)にも同じ値がある。変える時は3か所とも直す。 */
+  --tone-schedule: #5e8bbc;
+  --tone-task: #3f9c82;
+  --tone-money: #7b71c0;
+  --tone-notes: #d08a55;
+  --tone-gmail: #dc6355;
+  --tone-trip: #4e9e9b;
+
+  /* 動き・余白などの部品の値 */
+  --ease-standard: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --ease-decelerate: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press-ease: cubic-bezier(0.34, 1.3, 0.44, 1);
+  --empty-fill: 13rem;
+  --empty-fill-plain: 15rem;
+}

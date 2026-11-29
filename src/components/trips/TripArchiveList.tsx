@@ -51,7 +51,7 @@ function TripArchiveRow({ trip, onDelete }: { trip: Trip; onDelete: (id: string)
       </div>
       <div className="flex shrink-0 items-center gap-0.5">
         <TripRemoveButton trip={trip} onDelete={onDelete} variant="inline" />
-        <ChevronRight size={18} className="text-[color:var(--hub-ink-3)]" />
+        <ChevronRight size={18} className="text-[color:var(--ink-2)]" />
       </div>
     </Link>
   );

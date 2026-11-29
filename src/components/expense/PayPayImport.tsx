@@ -67,7 +67,7 @@ export function PayPayImport() {
 
   // 残高もまだ入れておらず、取り込みも1件も無いときは、カード2枚で画面の半分ほどしか
   // 埋まらず、下に背景写真だけの帯が残る。読み込みカードを画面の下まで伸ばして、
-  // 空くぶんを取込結果が出る場所に渡す(.is-empty-fill、index.css)。
+  // 空くぶんを取込結果が出る場所に渡す(.is-empty-fill、foundation/surfaces.css)。
   const nothingYet = importedCount === 0 && !balanceInfo?.anchor;
 
   return (

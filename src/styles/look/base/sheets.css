@@ -1,0 +1,111 @@
+/* ---------------------------------------------------------------------------
+   13. 入力シート（8画面すべての「追加・編集」）
+
+   components/forms.css の大半は --hub-* を通しているので既に暖色に乗っているが、
+   シートの地・入力欄・下の操作帯・選択中の色だけが青灰のまま直書きされていて、
+   どの画面から追加を開いてもそこだけ前のデザインに戻って見えていた。
+
+   選択中・フォーカスの色を --color-accent にしているのは、シートを開いた画面の
+   色（予定なら青、お金管理なら紫…）をそのまま引き継ぐため。シートは
+   .app-shell 直下ではなくページの中に出るので、エリア色が届く。
+   ------------------------------------------------------------------------ */
+
+.spatial-sheet .sheet-body,
+.glass-modal .sheet-body {
+  background: var(--surface);
+}
+
+/* 後ろを落とす幕。青黒（rgba(10,24,46,·)）でも焦茶（rgba(46,36,24,·)）でも、
+   シートを開くたびに画面全体がその色へ振れて見える。色を持たない黒にする。 */
+
+.form-panel,
+.choice-grid__option,
+.shopping-total {
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.field-shell,
+.segmented {
+  box-shadow: none;
+}
+
+.field-shell:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.field-shell:focus,
+.field-shell:focus-visible,
+.field-shell:focus-within,
+.field-shell--button.is-open {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
+}
+
+.field.has-error .field-shell {
+  border-color: var(--tone-gmail);
+  background: rgba(253, 240, 238, 0.95);
+}
+
+.field.has-error .field-shell:focus {
+  box-shadow: 0 0 0 3px rgba(221, 92, 82, 0.16);
+}
+
+.segmented__option[aria-pressed="true"] {
+  box-shadow: var(--shadow-card);
+}
+
+.segmented.segmented--separate {
+  background: transparent;
+}
+
+.segmented--separate .segmented__option {
+  border-color: var(--line);
+}
+
+.segmented--separate .segmented__option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.date-popover {
+  box-shadow: var(--shadow-float);
+}
+
+.form-actions {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sheet-grip span,
+.switch {
+  background: var(--line-strong);
+}
+
+.sheet-close:hover {
+  background: var(--fill-strong);
+}
+
+.switch__knob {
+  box-shadow: 0 2px 6px rgba(28, 45, 75, 0.26);
+}
+
+.choice-grid__icon {
+  background: var(--page-tint, var(--fill-strong));
+  color: var(--color-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice-grid__option:hover {
+    box-shadow: var(--shadow-float);
+  }
+}
+
+/* 枠線の外側に出る輪郭は、青の直書きだとエリア色とちぐはぐになる。 */
+.sheet-close:focus-visible,
+.switch-row:focus-visible,
+.choice-grid__option:focus-visible {
+  outline-color: var(--color-accent);
+}

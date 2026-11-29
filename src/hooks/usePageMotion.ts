@@ -81,14 +81,14 @@ function collectBlocks(root: HTMLElement): HTMLElement[] {
  * 増える画面も自動で同じ作法に乗る。HOME(`.warm-home`)は自前で useHubMotion を
  * 持っているので、ここでは何もしない。
  *
- * 出現の見た目は index.css の `.is-page-reveal` が持つ。HOMEの `[data-reveal]` を
+ * 出現の見た目は foundation/motion.css の `.is-page-reveal` が持つ。HOMEの `[data-reveal]` を
  * そのまま借りないのは、既存画面の要素には別の由来で `.is-revealed` が残っている
  * ものがあり、借りると `[data-reveal].is-revealed` の方が強く当たって出現前の
  * 状態(opacity:0)が一度も適用されない — つまり一瞬で終わってしまうため。
  *
  * 出現し終えた要素からはクラスを外す。出現前の状態は transform と filter を持って
  * おり、これが残っていると position:fixed の子(シート)の基準点がこの要素になって
- * しまうため — `.page-transition` で同じ罠を踏んだのと同じ理由(index.cssの
+ * しまうため — `.page-transition` で同じ罠を踏んだのと同じ理由(foundation/の
  * page-enterのコメント参照)。
  */
 export function usePageMotion<T extends HTMLElement>(routeKey: string) {

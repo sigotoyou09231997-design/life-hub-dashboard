@@ -1,0 +1,40 @@
+/* ==========================================================================
+   小さいラベルの日本語化(2026-08)
+
+   画面のあちこちにあった AVAILABLE BALANCE / TODAY TIMELINE / Connection status
+   のような英字の飾りラベルを日本語に置き換えた。これらの字送りは英字の大文字を
+   前提に .5〜.6rem(= 8〜9px)まで詰められていて、日本語を入れると単純に読めない。
+   大文字変換をやめ、日本語が読める下限まで上げ、字間で小ささを補う。
+   ========================================================================== */
+
+.planning-module-heading span,
+.planning-module-heading b,
+.planning-empty-footer > span,
+.note-widget__shopping > span,
+.mail-connect-visual > span,
+.mail-connect-kicker,
+.mail-connect-capability,
+.mail-connect-action > span,
+.notes-empty-control__heading span,
+.notes-empty-control__heading > strong,
+.destination-empty-control__copy > span,
+.destination-empty-control__action > span,
+.system-section__identity p,
+.profile-module__header span,
+.system-status,
+.system-state-control span,
+.profile-state-row span,
+.system-state-control small,
+.trip-detail-hero__content span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+/* 時刻の目盛りは数字なので小さいままでよいが、8pxは潰れていた。 */
+.planning-time-rail { font-size: 0.62rem; }
+
+@media (max-width: 1023px) {
+  .planning-empty-footer > span { font-size: 0.7rem; }
+}

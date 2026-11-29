@@ -1,0 +1,44 @@
+/* Desktop navigation. The previous pass collapsed this to a 71px icon-only rail
+   with hover tooltips, which was too small to read or aim at — it is a full
+   labelled sidebar again, sized to match the app's larger type scale. */
+@media (min-width: 1024px) {
+  .desktop-sidebar {
+    position: fixed;
+    z-index: 50;
+    top: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: 15.5rem;
+    padding: 1.15rem .8rem 1rem;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: var(--r-card);
+  }
+  .app-workspace { margin-left: 16.75rem; }
+
+  .sidebar-brand { gap: .8rem; min-height: 3.4rem; padding: .1rem .5rem 1.15rem; }
+  .sidebar-brand__mark {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: .88rem;
+  }
+  .sidebar-brand__name { font-size: 1.02rem; font-weight: 700; }
+
+  .sidebar-link {
+    min-height: 3.05rem;
+    gap: .85rem;
+    padding: .7rem .8rem .7rem .95rem;
+    font-size: .97rem;
+  }
+  .sidebar-link svg { width: 1.35rem; height: 1.35rem; }
+  .sidebar-link__indicator { top: .7rem; bottom: .7rem; left: -.3rem; width: 3px; border-radius: var(--r-pill); }
+
+  .sidebar-account {
+    margin-top: .5rem;
+    border-top-color: rgba(23,46,78,.1);
+  }
+  .sidebar-account__avatar {
+    border-color: transparent;
+  }
+
+  .app-header--home .app-header__title { visibility: hidden; }
+}

@@ -1,0 +1,51 @@
+/* ---------------------------------------------------------------------------
+   4. ボタン
+   ------------------------------------------------------------------------ */
+/* 主ボタン: 黒＋白い字＋影 */
+.app-button.bg-accent,
+.app-shell .app-button.bg-accent,
+.spatial-page .app-button.bg-accent,
+.lh-money__cta,
+.lh-empty .app-button.bg-accent {
+  border: 0;
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
+}
+@media (hover: hover) and (pointer: fine) { .app-button.bg-accent:hover:not(:disabled) { background: #2a3032; } }
+
+/* 副ボタン: 白＋柔らかい影＋黒い字 */
+.app-button.bg-white\/35,
+.app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger),
+.system-section__actions .app-button:not(.bg-accent),
+.profile-module__actions .app-button:not(.bg-accent) {
+  border: 0;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+.app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger) svg { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .app-button:not(.bg-accent):not(.bg-transparent):hover:not(:disabled) { background: #fafbfb; } }
+
+/* 文字だけのボタン */
+.app-button.bg-transparent {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink-2);
+}
+@media (hover: hover) and (pointer: fine) { .app-button.bg-transparent:hover:not(:disabled) { background: var(--fill) !important; } }
+
+/* 削除などの赤いボタン: 白地に赤い字(面は塗らない) */
+.app-button.text-danger {
+  border: 0 !important;
+  background: #ffffff !important;
+  color: #b42318 !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.app-button,
+.spatial-page .app-button {
+  border-radius: var(--r-control);
+  font-weight: 600;
+}

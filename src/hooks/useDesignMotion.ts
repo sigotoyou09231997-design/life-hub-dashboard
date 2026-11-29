@@ -2,7 +2,7 @@ import { IS_DEMO } from "../lib/demoMode";
 import { useEffect, useRef } from "react";
 
 /**
- * 白＋青緑の上塗り（src/styles/layout-teal.css）の「動き」の部分。2026-10-12。
+ * 白＋青緑の上塗り（src/styles/look/palette/）の「動き」の部分。2026-10-12。
  *
  *  1. 金額や件数が、画面に入ったときに 0 から数え上がる（カウントアップ）
  *  2. ホームの黒いお金カードが、PC でマウスの位置に合わせて少し傾く

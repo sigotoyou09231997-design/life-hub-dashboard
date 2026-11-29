@@ -1,19 +1,18 @@
 // 見た目が変わっていないかを、画素で見比べる道具(2026-11-29)。CSS の整理のように「見た目は1画素も変えない」
 // 作業の前に基準を撮り、作業のたびに撮り直して比べる。
 //
-//   node scripts/visual-diff.mjs capture <出力フォルダ> [--only <名前の一部>] [--port 5176]
+//   node scripts/visual-diff.mjs capture <出力フォルダ> [--only <名前の一部>] [--port 5176] [--reduced-motion]
 //   node scripts/visual-diff.mjs compare <基準フォルダ> <比べるフォルダ> [--tolerance 24] [--diff <差分画像のフォルダ>]
 //   node scripts/visual-diff.mjs check <基準フォルダ> [--only …]   … 撮って、すぐ基準と比べる(差があれば終了コード 1)
 //
-// 撮るのは /demo(見本のデータ)の主な画面とタブを PC 幅(1440)とスマホ幅(390)で。毎回同じ絵になるように:
-//   - 時計を固定する(見本の日付・「あと何日」が撮るたびに変わらないように)
-//   - アニメーションと transition を 0 秒にする(終わった後の形で撮る)
-//   - 外への通信は文字(Google Fonts)だけ通し、ほかは止める(地図・天気・写真の読み込み待ちで絵が揺れないように)
-//   - 開発サーバーは Supabase を空にして自分で立てる(動いていればそれを使う)
-import { spawn } from "node:child_process";
+// 撮るのは /demo(見本のデータ)の主な画面とタブを PC 幅(1440)とスマホ幅(390)で。開く画面の一覧と、毎回同じ絵に
+// するための手順(時計・乱数・通信・アニメーションを止める)は scripts/visualStates.mjs にまとめてある。
+// --reduced-motion を付けると「視差効果を減らす」の端末として撮る(prefers-reduced-motion の CSS も比べられる)。
+// 乗せた時・選んだ時の見た目や、画素に出ない違いは scripts/style-diff.mjs(計算後のスタイル)で比べる。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
+import { closeState, ensureServer, newStableContext, openDemo, openState, screensFor, VIEWS } from "./visualStates.mjs";
 
 const args = process.argv.slice(2);
 const mode = args[0];
@@ -28,168 +27,22 @@ const ONLY = opt("only", "");
 const TOLERANCE = Number(opt("tolerance", 24));
 /** 固定する時計。見本の日付はこの日を「今日」にして入る。 */
 const FIXED_NOW = new Date(opt("now", "2026-11-30T10:00:00+09:00"));
-
-const TRIP = "/trips/demo-trip-1";
-
-/** [名前, パス, { tab, click, storage, pcOnly, phoneOnly }] */
-const SCREENS = [
-  ["home", "/"],
-  ["schedule-today", "/schedule"],
-  ["schedule-calendar", "/schedule?view=calendar"],
-  ["schedule-list", "/schedule?view=list"],
-  ["money-summary", "/records/expense?tab=summary"],
-  ["money-history", "/records/expense?tab=history"],
-  ["money-fixed", "/records/expense?tab=fixed"],
-  ["money-subs", "/records/expense?tab=subs"],
-  ["money-subs-calendar", "/records/expense?tab=subs", { tab: "カレンダー" }],
-  ["money-subs-analysis", "/records/expense?tab=subs", { tab: "分析" }],
-  ["money-salary", "/records/expense?tab=salary"],
-  ["notes", "/records/notes"],
-  ["gmail", "/gmail"],
-  ["trips", "/trips"],
-  ["trip-schedule", TRIP],
-  ["trip-route", `${TRIP}?tab=route`],
-  ["trip-route-time", `${TRIP}?tab=route`, { storage: ["lifehub.tripRouteView", "time"], click: "2日目" }],
-  ["trip-expense", `${TRIP}?tab=expense`],
-  ["trip-packing", `${TRIP}?tab=packing`],
-  ["trip-diary", `${TRIP}?tab=diary`],
-  ["trip-documents", `${TRIP}?tab=documents`],
-  ["trip2", "/trips/demo-trip-2"],
-  ["review", "/review"],
-  ["settings", "/settings"],
-  ...["news", "features", "data", "schedule", "trip", "money", "gmail"].map((id) => [
-    `settings-${id}`,
-    `/settings?section=settings-${id}`,
-    { phoneOnly: true },
-  ]),
-  ["account", "/account"],
-  ["ai-news", "/ai-news"],
-  ["changelog", "/changelog"],
-  // 開いた状態(シート・フォーム・メール1通・検索・通知)。フォームの見た目(forms.css など)も比べられるように。
-  ["mail-open", "/gmail?mail=demo-mail-1"],
-  ["form-event", "/schedule?new=event"],
-  ["form-task", "/schedule?new=task"],
-  ["form-expense", "/records/expense?new=expense"],
-  ["form-salary", "/records/expense?new=salary"],
-  ["form-note", "/records/notes?new=note"],
-  ["add-chooser", "/", { click: "^追加$", pcOnly: true }],
-  ["search-palette", "/", { press: "ControlOrMeta+k", pcOnly: true }],
-  ["notifications", "/", { click: "^通知" }],
-];
-
-const VIEWS = [
-  ["pc", { width: 1440, height: 900 }],
-  ["phone", { width: 390, height: 844 }],
-];
-
-const FREEZE_CSS = `*, *::before, *::after {
-  animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
-  transition-duration: 0s !important; transition-delay: 0s !important; caret-color: transparent !important;
-}`;
-
-async function isUp() {
-  try {
-    return (await fetch(BASE + "/")).ok;
-  } catch {
-    return false;
-  }
-}
-
-async function ensureServer() {
-  if (await isUp()) return null;
-  const child = spawn("npx", ["vite", "--port", String(PORT), "--strictPort"], {
-    env: { ...process.env, VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "" },
-    stdio: "ignore",
-  });
-  for (let i = 0; i < 90; i++) {
-    if (await isUp()) return child;
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  child.kill();
-  throw new Error(`開発サーバーが ${PORT} 番で立ち上がりませんでした`);
-}
+/** 「視差効果を減らす」の端末として撮る(prefers-reduced-motion: reduce の CSS も比べるため)。 */
+const REDUCED_MOTION = args.includes("--reduced-motion");
 
 async function shootView(browser, viewName, viewport, outDir) {
-  const phone = viewName === "phone";
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: "ja-JP", timezoneId: "Asia/Tokyo", isMobile: phone, hasTouch: phone });
-  await context.clock.setFixedTime(FIXED_NOW);
-  await context.addInitScript((css) => {
-    // 見本の行は同じ時刻で入るので、並びが id(乱数)で決まり、撮るたびに入れ替わっていた。乱数を毎回同じ列にする。
-    let seed = 20261129;
-    const next = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    Math.random = next;
-    if (window.crypto?.randomUUID) {
-      window.crypto.randomUUID = () =>
-        "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-          const r = Math.floor(next() * 16);
-          return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-        });
-    }
-    const add = () => {
-      const style = document.createElement("style");
-      style.dataset.visualDiff = "1";
-      style.textContent = css;
-      document.head.appendChild(style);
-    };
-    if (document.head) add();
-    else document.addEventListener("DOMContentLoaded", add);
-  }, FREEZE_CSS);
-  await context.route("**/*", async (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin === BASE) {
-      if (url.pathname.startsWith("/api/")) return route.fulfill({ status: 404, contentType: "application/json", body: "{}" });
-      return route.continue();
-    }
-    if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") return route.continue();
-    return route.abort();
-  });
+  const context = await newStableContext(browser, { base: BASE, viewName, viewport, now: FIXED_NOW, reducedMotion: REDUCED_MOTION });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(BASE + "/demo", { waitUntil: "networkidle" });
-  await page.waitForSelector(".demo-banner", { timeout: 20000 });
-  await page.waitForTimeout(1500);
+  await openDemo(page, BASE);
 
-  for (const [label, path, extra = {}] of SCREENS) {
-    if (ONLY && !label.includes(ONLY)) continue;
-    if (extra.phoneOnly && !phone) continue;
-    if (extra.pcOnly && phone) continue;
-    if (extra.storage) await page.evaluate(([k, v]) => window.localStorage.setItem(k, v), extra.storage);
-    await page.goto(BASE + path, { waitUntil: "networkidle" });
-    await page.waitForTimeout(900);
-    if (extra.click) {
-      await page.getByRole("button", { name: new RegExp(extra.click) }).first().click();
-      await page.waitForTimeout(500);
-    }
-    if (extra.press) {
-      await page.keyboard.press(extra.press);
-      await page.waitForTimeout(500);
-    }
-    if (extra.tab) {
-      await page.getByRole("tab", { name: extra.tab, exact: true }).first().click();
-      await page.waitForTimeout(500);
-    }
-    await page.evaluate(async () => {
-      const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
-      const max = document.documentElement.scrollHeight;
-      for (let y = 0; y < max; y += step) {
-        window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 60));
-      }
-      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
-      window.scrollTo(0, 0);
-      await document.fonts.ready;
-    });
-    // 数字の数え上げ(約1.1秒)が終わるまで待つ。
-    await page.waitForTimeout(1400);
-    await page.mouse.move(0, 0);
+  for (const [label, path, extra = {}] of screensFor(viewName, ONLY)) {
+    await openState(page, BASE, path, extra);
     // PC は本文が画面の中の入れ物でスクロールするので、全体を1枚に撮っても1画面ぶんしか写らない。
     // 縦にスクロールする物が無くなるまで、画面の高さを伸ばしてから撮る(上限 16000)。
     for (let i = 0; i < 5; i++) {
-      const extra = await page.evaluate(() => {
+      const extraHeight = await page.evaluate(() => {
         let most = document.documentElement.scrollHeight - window.innerHeight;
         for (const el of document.querySelectorAll("body *")) {
           const oy = getComputedStyle(el).overflowY;
@@ -197,9 +50,9 @@ async function shootView(browser, viewName, viewport, outDir) {
         }
         return most;
       });
-      if (extra <= 0) break;
+      if (extraHeight <= 0) break;
       const current = page.viewportSize();
-      const height = Math.min(16000, current.height + extra);
+      const height = Math.min(16000, current.height + extraHeight);
       if (height === current.height) break;
       await page.setViewportSize({ width: viewport.width, height });
       await page.waitForTimeout(300);
@@ -207,7 +60,7 @@ async function shootView(browser, viewName, viewport, outDir) {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: join(outDir, `${label}__${viewName}.png`), animations: "disabled", caret: "hide" });
     await page.setViewportSize(viewport);
-    if (extra.storage) await page.evaluate(([k]) => window.localStorage.removeItem(k), extra.storage);
+    await closeState(page, extra);
     process.stdout.write(".");
   }
   await context.close();
@@ -217,7 +70,7 @@ async function shootView(browser, viewName, viewport, outDir) {
 async function capture(outDir) {
   mkdirSync(outDir, { recursive: true });
   if (!ONLY) for (const f of readdirSync(outDir)) if (f.endsWith(".png")) rmSync(join(outDir, f));
-  const server = await ensureServer();
+  const server = await ensureServer(PORT);
   const browser = await chromium.launch();
   try {
     const results = await Promise.all(VIEWS.map(([name, vp]) => shootView(browser, name, vp, outDir)));

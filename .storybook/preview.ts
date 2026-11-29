@@ -1,7 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
-import "../src/styles/tokens.css";
-import "../src/index.css";
-import "../src/styles/theme.css";
+import "../src/styles/main.css";
 
 const preview: Preview = {
   parameters: { layout: "centered" },

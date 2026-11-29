@@ -38,7 +38,7 @@ export function pickActiveSection(
   return active;
 }
 
-/** スクロールしている枠。PC では画面全体ではなく .app-main が縦にスクロールする(index.css)。 */
+/** スクロールしている枠。PC では画面全体ではなく .app-main が縦にスクロールする(foundation/)。 */
 function scrollParentOf(element: HTMLElement): HTMLElement | null {
   for (let node = element.parentElement; node; node = node.parentElement) {
     const { overflowY } = getComputedStyle(node);
@@ -127,7 +127,7 @@ export function SettingsToc({ items }: { items: SettingsTocItem[] }) {
 
   return (
     <nav ref={navRef} aria-label="設定の目次" className="hidden lg:sticky lg:top-6 lg:block lg:self-start">
-      <p className="mb-2 px-3 text-xs font-semibold text-[var(--warm-ink-3)]">目次</p>
+      <p className="mb-2 px-3 text-xs font-semibold text-[var(--ink-2)]">目次</p>
       <ul className="flex flex-col gap-1">
         {items.map(({ id, label, icon: Icon }) => {
           const active = id === activeId;
@@ -137,13 +137,13 @@ export function SettingsToc({ items }: { items: SettingsTocItem[] }) {
                 href={`#${id}`}
                 onClick={(event) => jumpTo(event, id)}
                 aria-current={active ? "location" : undefined}
-                className={`flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal-500)] ${
+                className={`flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   active
-                    ? "bg-[var(--teal-50)] font-semibold text-[var(--s-ink,#14181a)]"
-                    : "text-[var(--warm-ink-2)] hover:bg-[var(--warm-surface-sunk)] hover:text-[var(--warm-ink)]"
+                    ? "bg-[var(--brand-50)] font-semibold text-[var(--ink,#14181a)]"
+                    : "text-[var(--ink-2)] hover:bg-[var(--fill-strong)] hover:text-[var(--ink)]"
                 }`}
               >
-                <Icon size={16} aria-hidden="true" className={active ? "text-[var(--s-ink,#14181a)]" : ""} />
+                <Icon size={16} aria-hidden="true" className={active ? "text-[var(--ink,#14181a)]" : ""} />
                 {label}
               </a>
             </li>
@@ -177,7 +177,7 @@ export function SettingsSection({
       tabIndex={-1}
       className="contents outline-none lg:grid lg:scroll-mt-6 lg:grid-cols-2 lg:gap-x-5 lg:gap-y-4"
     >
-      {showLabel && <p className="hidden px-1 text-sm font-bold text-[var(--warm-ink-2)] lg:col-span-2 lg:block">{label}</p>}
+      {showLabel && <p className="hidden px-1 text-sm font-bold text-[var(--ink-2)] lg:col-span-2 lg:block">{label}</p>}
       {children}
     </section>
   );

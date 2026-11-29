@@ -80,7 +80,7 @@ export function Tabs<T extends string>({ options, value, onChange, dense = false
   }, [value]);
 
   // className(mb-4 など、置き場所の余白)は外側の箱に付ける。内側の帯は影を切らないための
-  // 負の余白を持っているので、そこに付けると打ち消されてしまう(layout-teal.css)。
+  // 負の余白を持っているので、そこに付けると打ち消されてしまう(look/palette/)。
   return (
     <div className={className}>
       <div

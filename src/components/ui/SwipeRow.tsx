@@ -28,7 +28,7 @@ function SwipeUnderlay({ side, action }: { side: SwipeSide; action: SwipeAction 
 
 /**
  * 指で横へ払える行(UI/UX 調査メモ 第4弾 A-3)。中身(ListRow など)を包むだけで、中身の見た目は変えない。
- * 指の追い方は src/hooks/useSwipeAction.ts、見た目は src/styles/gestures.css。
+ * 指の追い方は src/hooks/useSwipeAction.ts、見た目は src/styles/components/gestures.css。
  *
  * 払える向きの無い行(left も right も無い・disabled)では何もしない — 行の触り心地は今までどおり。
  */

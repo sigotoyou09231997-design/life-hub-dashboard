@@ -1,0 +1,3 @@
+/* Tailwind の状態つきのクラス(hover: / md: / lg: など)。
+   foundation/ の後・ページの見た目の前に出す(前からこの位置で、ここより後のファイルが同じ強さの時に勝つ)。 */
+@tailwind variants;

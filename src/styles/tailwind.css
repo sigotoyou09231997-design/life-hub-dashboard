@@ -1,0 +1,28 @@
+/* Tailwind の出力。
+   - preflight(ブラウザの既定を消す土台)はレイヤー reset(いちばん弱い)。
+   - ユーティリティ(p-4・text-slate-500 など)はレイヤー app の先頭。app の中では後ろのファイルが
+     同じ詳細度なら勝つので、部品・画面の CSS は前から変わらずユーティリティを上書きできる。
+   下の「@layer utilities」は Tailwind の書き方(使われているクラスだけ出力に入る)で、カスケードレイヤーの
+   名前ではない(Tailwind が @tailwind utilities の場所 = レイヤー app の中へ移す)。そのため、カスケード
+   レイヤーには base / components / utilities という名前を使わない(Tailwind の書き方と取り違えられる)。 */
+@layer reset {
+  @tailwind base;
+}
+
+@layer app {
+  @tailwind components;
+  @tailwind utilities;
+}
+
+@layer utilities {
+  .glass-shell { border-radius: 0 !important; }
+
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slide-down { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes check-pop { 0% { opacity: 0; transform: scale(.45); } 70% { transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+  .animate-fade-in { animation: fade-in 200ms ease-out; }
+  .animate-slide-up { animation: slide-up 220ms ease-out; }
+  .animate-slide-down { animation: slide-down 220ms ease-out; }
+  .animate-check-pop { animation: check-pop 220ms cubic-bezier(.2,.85,.3,1) both; }
+}

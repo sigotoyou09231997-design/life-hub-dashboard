@@ -1,0 +1,363 @@
+/* ============================================================================
+   ホームの組み直し(2026-10-17、Cowork「LIFE HUB ホームのレイアウト案」)
+   4ブロック: 今日の1行 ／ お金(黒)＋気になること(白) ／ 今日と、この先 ／ 次の旅行(写真)＋Gmail(白)。
+   面は白・黒(お金だけ)・写真(旅行だけ)。余白は8の倍数。青緑は押せるものだけ。
+   ========================================================================= */
+.lh-today {
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 0.25rem 0.2rem 0;
+}
+.lh-today__date {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-page);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.lh-today__status {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+/* 5-1 主役は1つ。残り額は 40px(PC 48px)・Manrope 600・字間 −2%。 */
+.lh-home > .lh-money .warm-amount {
+  font-family: var(--font-num);
+}
+.lh-money__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.4rem;
+  margin: 0.6rem 0 0;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+}
+.lh-money__line b {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 気になること: 色の点で重さを分ける(赤＝放っておくと困る、琥珀＝設定が未完)。文字色は黒のまま。 */
+.lh-concern-none {
+  margin: 0;
+  padding: 0.25rem 0.2rem;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+}
+.lh-concern__row {
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+}
+.lh-concern__row + .lh-concern__row::before { left: 1rem; }
+.lh-concern__dot {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.lh-concern__dot.is-red { background: #dc6355; box-shadow: 0 0 0 3px rgba(220, 99, 85, 0.16); }
+.lh-concern__dot.is-amber { background: #cf9448; box-shadow: 0 0 0 3px rgba(207, 148, 72, 0.16); }
+.lh-concern .lh-row__copy strong { font-size: var(--fs-body); white-space: normal; }
+.lh-concern__cta {
+  flex: 0 0 auto;
+  color: var(--accent-ink);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .lh-today { grid-column: 1 / -1; }
+  .lh-section--concern { grid-column: 8 / span 3; align-self: stretch; }
+  .lh-home--no-money .lh-section--concern { grid-column: 1 / -1; }
+  .lh-section--ahead { grid-column: 1 / -1; }
+  .lh-section--subs { grid-column: 5 / span 3; align-self: start; }
+  .lh-section--gmail { grid-column: 8 / span 3; align-self: start; }
+  .lh-home--no-subs .lh-section--trip { grid-column: 1 / span 5; }
+  .lh-home--no-subs .lh-section--gmail { grid-column: 6 / span 5; }
+  .lh-home--no-trips .lh-section--subs { grid-column: 1 / span 5; }
+  .lh-home--no-trips .lh-section--gmail { grid-column: 6 / span 5; }
+  .lh-home--no-trips.lh-home--no-subs .lh-section--gmail { grid-column: 1 / -1; }
+  .lh-section--trip { align-self: start; }
+  .lh-home { --fs-money-pc: 3rem; }
+}
+
+/* 解消した「気になること」の行は右へすっと消える(HomeAttention)。 */
+.lh-concern__row.is-leaving {
+  pointer-events: none;
+  animation: lh-concern-leave 260ms var(--ease-out-expo) both;
+}
+@keyframes lh-concern-leave {
+  to { opacity: 0; transform: translateX(24px); max-height: 0; padding-top: 0; padding-bottom: 0; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-concern__row.is-leaving { animation: none; display: none; }
+}
+/* Gmail が両方0の日は1行。 */
+.lh-gmail-clear { margin: 0; padding: 0.7rem 1rem; color: var(--ink-2); font-size: var(--fs-body); }
+
+/* ============================================================================
+   「寂しくないホーム」1本目(2026-10-18): 7日の帯・旅行の写真カード(控えめな高さ)・次の請求
+   ========================================================================= */
+.lh-week { overflow: hidden; padding: 0.75rem 0 0.6rem; }
+.lh-week__strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0 0.75rem;
+}
+.lh-week__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-height: 3.6rem;
+  border-radius: 12px;
+  padding: 0.4rem 0 0.35rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.lh-week__day small { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
+.lh-week__day b {
+  font-family: var(--font-num);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.lh-week__day.is-today { background: var(--brand-50); color: var(--accent-ink); }
+.lh-week__day.is-today small { color: var(--accent-ink); }
+.lh-week__dots { display: inline-flex; align-items: center; gap: 0.2rem; min-height: 0.5rem; }
+.lh-week__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; }
+.lh-week__dot.is-event { background: var(--accent); }
+.lh-week__dots em { font-family: var(--font-num); font-size: 0.6875rem; font-style: normal; font-weight: 700; color: var(--ink-2); }
+.lh-week__rows { display: flex; flex-direction: column; margin-top: 0.5rem; }
+.lh-week__row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 1rem;
+  color: var(--ink);
+  font-size: var(--fs-body);
+}
+.lh-week__row + .lh-week__row { border-top: 1px solid var(--line); }
+.lh-week__time { font-family: var(--font-num); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+.lh-week__row strong { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lh-week__row small { flex: 0 0 auto; font-size: var(--fs-caption); }
+.lh-week__empty { padding: 0.6rem 1rem 0; }
+.lh-week__empty p { margin: 0 0 0.5rem; color: var(--ink-2); font-size: var(--fs-body); }
+.lh-week__add { display: flex; gap: 0.5rem; padding: 0.6rem 1rem 0; }
+.lh-week__rows + .lh-week__add { border-top: 1px solid var(--line); }
+
+/* 旅行の写真カード: 30日より先は高さを控えめに。大きな文字は「あと◯日」。 */
+.warm-trip.is-compact { min-height: 9.4rem; }
+.warm-trip__count {
+  position: relative;
+  margin: 0.1rem 0 0;
+  font-family: var(--font-num);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.lh-trip-loading { background: var(--fill); }
+/* 日付・持ち物・使った額・予定の件数は「・」で区切り、1つの項目の途中では折り返さない。 */
+.warm-trip__facts { display: flex; flex-wrap: wrap; gap: 0 0.2rem; }
+.warm-trip__facts > span { white-space: nowrap; }
+.warm-trip__facts > span + span::before { margin-right: 0.2rem; }
+
+/* 次の請求 */
+.lh-concern__dot.is-none { background: transparent; box-shadow: none; }
+.lh-subs__days { flex: 0 0 auto; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.lh-subs__total { margin: 0; border-top: 1px solid var(--line); font-size: var(--fs-caption); font-weight: 600; }
+.lh-subs__total b { margin-left: 0.25rem; font-family: var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 1024px) {
+  .warm-trip.is-compact { min-height: 10.6rem; }
+  .lh-section--trip .warm-trip { min-height: 12rem; }
+  .lh-section--trip.is-compact .warm-trip { min-height: 10.6rem; }
+  .lh-week__strip { gap: 0.4rem; padding: 0 1rem; }
+}
+
+/* ============================================================================
+   「寂しくないホーム」2本目(2026-10-18): 面・形で華やかに(色は白＋青緑＋黒のまま)
+   ========================================================================= */
+/* 2-5 のページの地の青緑のにじみは、2026-10-19 に外した(本人「背景は白がいい」)。 */
+.lh-home { position: relative; }
+/* 2-2 見出しの左の札 */
+.lh-section__icon {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--brand-50);
+  color: var(--accent-ink);
+}
+.lh-money__bar {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 4px;
+  margin-top: 0.8rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.lh-money__bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); transition: width 600ms var(--ease-out-expo); }
+.lh-money__bar-note { position: relative; z-index: 1; margin-top: 0.35rem; color: rgba(244, 247, 247, 0.55); font-size: var(--fs-caption); }
+.lh-money > * { position: relative; z-index: 1; }
+/* 2-3 7日の帯のタイルに表情。今日は薄い面＋細い青緑の線。PC ではホバーで少し持ち上がる。 */
+.lh-week__day { border: 1px solid transparent; transition: transform 300ms var(--spring), background-color 200ms ease, border-color 200ms ease; }
+.lh-week__day.is-today { border-color: rgba(27, 94, 87, 0.3); }
+@media (hover: hover) and (pointer: fine) {
+  .lh-week__day:hover { transform: translateY(-2px); background: var(--fill); }
+  .lh-week__day.is-today:hover { background: var(--brand-50); }
+}
+.lh-subs__initial {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+}
+/* 2-4 空の状態に絵 */
+.lh-week__empty { display: flex; flex-direction: column; gap: 0.35rem; }
+.lh-concern-none { display: inline-flex; align-items: center; gap: 0.4rem; }
+@media (prefers-reduced-motion: reduce) {
+  .lh-week__day, .lh-money__bar i { transition: none; }
+  .lh-week__day:hover { transform: none; }
+}
+
+/* 「寂しくないホーム」3本目(2026-10-18): 7日の帯の点が、開いた時に左から順にぽんと出る(60ms ずつ)。 */
+@keyframes lh-dot-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.25); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lh-week__dot,
+.lh-week__dots em {
+  animation: lh-dot-pop 360ms var(--spring) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lh-week__dot, .lh-week__dots em { animation: none; }
+}
+
+/* ============================================================================
+   第8弾 3本目(2026-10-18) ホーム: H-1〜H-5
+   ========================================================================= */
+/* H-1 黒いカード: 左に残り額、右に直近7日の支出の細い棒(今日だけ白)。 */
+.lh-home > .lh-money { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; }
+.lh-money__main { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.lh-money__side { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.lh-money__side-label { color: rgba(244, 247, 247, 0.55); font-size: var(--fs-caption); font-weight: 600; }
+.lh-money__chart { display: flex; align-items: flex-end; gap: 0.35rem; height: 3.4rem; }
+.lh-money__col { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.lh-money__col i { display: block; width: 100%; max-width: 1.1rem; border-radius: 3px 3px 1px 1px; background: var(--accent); opacity: 0.85; }
+.lh-money__col.is-today i { opacity: 1; }
+.lh-money__col small { margin-top: 0.2rem; font-family: var(--font-num); font-size: 0.62rem; color: rgba(244, 247, 247, 0.5); font-variant-numeric: tabular-nums; }
+.lh-money__col.is-today small { color: #fff; }
+.lh-money__chart-note { margin: 0.2rem 0 0; color: rgba(244, 247, 247, 0.55); font-size: var(--fs-caption); }
+.lh-money__bar, .lh-money__bar-note { grid-column: 1 / -1; }
+.lh-money .lh-money__side { position: relative; z-index: 1; }
+@media (min-width: 1024px) {
+  .lh-home > .lh-money { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2rem; align-items: end; }
+  .lh-money__side { padding-bottom: 0.4rem; }
+}
+/* H-2 7日とも空の時は、絵と文を中央に。 */
+.lh-week__empty { align-items: center; text-align: center; }
+/* H-4 旅行カード: 「計画中」は黒の半透明の札。下の1行は 12px・500。 */
+.warm-trip__kicker { border-radius: var(--r-pill); background: rgba(8, 16, 28, 0.55); padding: 0.15rem 0.55rem; color: #fff; font-size: var(--fs-caption); font-weight: 600; }
+.warm-trip__facts { font-size: var(--fs-caption); font-weight: 500; }
+/* H-5 次の請求: 区切り線はカードの端から端まで。同じ日の2件目以降は名前・金額だけ。 */
+.lh-subs__row.is-grouped { padding-top: 0.3rem; }
+@media (min-width: 1024px) {
+  /* H-3 下の3枚は同じ高さ(中身は上づめ、最低 150px)。 */
+  .lh-section--trip, .lh-section--subs, .lh-section--gmail { align-self: stretch; }
+  .lh-section--subs .lh-subs, .lh-section--gmail .lh-group { flex: 1 1 auto; min-height: 9.4rem; align-content: start; }
+  .lh-section--trip .warm-trip, .lh-section--trip.is-compact .warm-trip { flex: 1 1 auto; min-height: 9.4rem; }
+}
+
+/* 第8弾 3本目 予定・タスク S-1: 予定0件の日は目盛りの列を無くす。タスク0件は1行＋追加。 */
+.planning-timeline-detail.is-plain { grid-template-columns: minmax(0, 1fr); }
+.planning-task-clear { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.35rem 0.2rem; }
+.planning-task-clear p { margin: 0; color: var(--ink-2); font-size: var(--fs-body); }
+
+/* 第8弾 3本目 予定・タスク S-2/S-3 */
+.week-view__rolling { margin-left: 0.4rem; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); padding: 0.25rem 0.7rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 600; }
+.week-view__rolling.is-on { border-color: var(--accent); background: var(--brand-50); color: var(--accent-ink); }
+.week-view__bar.is-group { cursor: pointer; font-weight: 700; }
+.trip-agenda-groups { display: flex; flex-direction: column; gap: 0.5rem; }
+.trip-agenda-group { border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); overflow: hidden; }
+.trip-agenda-group__head { display: flex; width: 100%; align-items: center; gap: 0.7rem; min-height: 2.75rem; border: 0; background: transparent; padding: 0.55rem 0.85rem; text-align: left; color: var(--ink); }
+.trip-agenda-group__icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: var(--r-control); background: var(--brand-50); color: var(--accent-ink); }
+.trip-agenda-group__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
+.trip-agenda-group__copy strong { font-size: var(--fs-body); font-weight: 700; }
+.trip-agenda-group__copy small { color: var(--ink-2); font-size: var(--fs-caption); }
+.trip-agenda-group__count { flex: 0 0 auto; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip-agenda-group__chevron { flex: 0 0 auto; color: var(--ink-2); transition: transform 240ms var(--ease-out-expo); }
+.trip-agenda-group.is-open .trip-agenda-group__chevron { transform: rotate(180deg); }
+.trip-agenda-group__days { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 0.85rem 0.85rem; border-top: 1px solid var(--line); }
+.trip-agenda-group__date { margin: 0.6rem 0 0.35rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 700; }
+
+/* 第8弾 3本目 お金 M-2: サブスクの行の線に「次の請求まで」。解約で浮いたお金の青緑の帯は白い面＋細い線に。 */
+.subs-row.is-cancelled .subs-row__track-label { display: none; }
+.subs-row__track-label { position: absolute; left: 3.95rem; color: var(--ink-2); font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
+.subs-row__track { bottom: 0.45rem; }
+.spatial-page .lh-savings.subs-saved,
+.lh-savings.subs-saved { border: 1px solid var(--line); background: var(--surface); }
+
+/* 第8弾 3本目 お金 M-3: 記録0件の黒いカードの1行。 */
+.finance-trend-empty { margin: 0; padding: 1.2rem 0; color: rgba(244, 247, 247, 0.62); font-size: var(--fs-body); }
+
+/* 第8弾 3本目 メモ N-1/N-2: 上の橙の線をやめる。本文は行間 1.7。
+   「タスク化・予定化」を PC では乗せた時だけ出していたのは 2026-11-30 にやめた。見えない
+   ボタンの行がカードの下に場所だけ取り、PC のカードの下半分が空いて見えていたため。
+   (行ごと半透明にもしない。文字の濃さが 4.5:1 に届かなくなるため。) */
+.spatial-page .note-widget::before,
+.spatial-page .note-widget--checklist::before { display: none; }
+.note-widget__body { line-height: 1.7; }
+
+/* 第8弾 3本目 Gmail G-2/G-3: PC の行は 1行目＝差出人＋印＋日付、2行目＝件名、3行目＝抜粋(1行で切る)。絞り込みのチップは 13px・高さ 32px、件数は外側に小さく。 */
+.mail-compact {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "from marks time"
+    "text text text";
+  align-items: center;
+  row-gap: 0.15rem;
+  padding: 0.55rem 0.25rem 0.55rem 0.8rem;
+  font-size: 0.8125rem;
+}
+@container (min-width: 40rem) {
+  .mail-compact {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "from marks time"
+      "text text text";
+  }
+}
+.mail-compact__text { display: grid; row-gap: 0.1rem; }
+.mail-compact__text > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-compact__snippet::before { content: none; margin: 0; }
+.mail-compact__snippet { font-size: var(--fs-caption); }
+.mail-inbox .lh-chip.mail-filter-chip { min-height: 2rem; padding: 0 0.8rem; font-size: 0.8125rem; }
+.lh-chip__count { margin-left: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--ink-2); }
+.lh-chip[aria-pressed="true"] .lh-chip__count { color: inherit; opacity: 0.8; }
+
+/* 第8弾 3本目 ふりかえり R-2: アプリの使われ方は折りたたみ(初期は閉じる)。 */
+.review-usage-fold { margin-top: 1.25rem; }
+.review-usage-fold__toggle { display: flex; width: 100%; align-items: center; gap: 0.6rem; border-radius: var(--r-card); padding: 0.75rem 1rem; text-align: left; color: var(--ink); }
+.review-usage-fold__title { white-space: nowrap; flex: none; font-size: var(--fs-section); font-weight: 600; }
+.review-usage-fold__toggle small { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ink-2); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
+.review-usage-fold__chevron { flex: 0 0 auto; color: var(--ink-2); transition: transform 240ms var(--ease-out-expo); }
+.review-usage-fold__toggle[aria-expanded="true"] .review-usage-fold__chevron { transform: rotate(180deg); }

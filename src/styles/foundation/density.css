@@ -1,0 +1,323 @@
+/* ==========================================================================
+   密度(2026-08)
+
+   ルートを17px→16pxに落としたぶん、面の内側の余白も同じ比率で詰める。狙いは
+   「文字を小さくする」ことではなく、1画面に入る行数を増やすこと — 金額や時刻
+   のように大きいままにすべき数値は、各画面が明示サイズで持っているので縮まない。
+   ========================================================================== */
+
+/* 面の内側の余白は Card / ListRow (src/components/ui/) の既定クラスで持たせる。
+   ここで .glass-card { padding } のように上書きすると、個別に p-0 / p-6 を指定して
+   いる箇所(EventListの行、家計簿のヒーロー等)まで巻き添えで潰れる。 */
+
+body .text-xs { line-height: 1.45; }
+body .text-sm { line-height: 1.5; }
+
+.app-main { padding-bottom: 6.5rem; }
+
+@media (min-width: 1024px) {
+  .spatial-page-header { padding-top: 1.35rem; padding-bottom: 0.9rem; }
+
+  /* 上の .app-main { padding-bottom: 6.5rem } はスマホのクイックアクションバーの
+     ぶんの逃げ。PCではバーが非表示(lg:hidden)なので、画面下端まで使い切る
+     固定レイアウト(Gmail一覧)では、その帯がただの空白として残っていた。 */
+  .app-main--fixed { padding-bottom: 0; }
+}
+
+@media (max-width: 1023px) {
+  /* スマホは1カラムなので、カードの高さを揃える理由がない。2〜3行のメモでも
+     10rem分の高さを確保していて、カードの下半分がただの空白になっていた。 */
+  .note-widget { min-height: 0; }
+}
+
+/* ページタイトルは、面を持たない濃いインクが写真の上に乗る唯一の場所。スマホ
+   では上のヘッダーと地続きの一枚のガラス帯として扱い、そこだけ確実に読める
+   ようにする(帯の素材はヘッダーと同じ)。 */
+@media (max-width: 1023px) {
+  .app-header:not(.app-header--home) {
+    border-bottom-color: transparent;
+  }
+
+  .spatial-page-header,
+  .mail-page-header {
+    padding-top: 0.3rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .spatial-page-header__title,
+  .spatial-page-header h1 {
+    font-size: 1.22rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* 面をわずかに暖色寄りの紙白にする。青白い写真の上に置いたとき、純白より
+   ざらつきのない上質な紙に見える。 */
+
+/* ヘッダーは全ルートで面を持たない。スクロールした中身がアイコンと重なって
+   読めなくなるのを防ぐため、ヘッダー自身の背面に少し背の高いスクリーンを敷き、
+   その下をくぐる中身をぼかして落とす(::before はヘッダーの重ね順の内側にあるので、
+   ページの中身より前・ヘッダーの文字より後ろに描かれる)。 */
+.glass-header,
+.app-header,
+.glass-header:not(.app-header--home),
+.app-header:not(.app-header--home) {
+  position: sticky;
+  border-bottom-color: transparent;
+}
+
+.app-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px 0 -1.75rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 20, 37, 0.2) 0%, rgba(9, 20, 37, 0.08) 58%, transparent 100%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+}
+
+.app-header__mobile-brand,
+.app-header [aria-label="ホーム"],
+.app-header [aria-label="通知"],
+.app-header [aria-label="設定"] {
+  color: rgba(255, 255, 255, 0.94);
+  filter: var(--on-photo-shadow);
+}
+
+/* --- TOP以外のヘッダーは、はっきりした面にする --------------------------
+   上の作りでは、ヘッダーは透明のままその裏(::before)で中身をぼかして落として
+   いた。写真の上では収まりが良い一方、画面のいちばん上にぼけた帯が残るのが
+   気になる、という話だったので(2026-08-26の指示)、TOP以外は素直に面を敷いて
+   ぼかしをやめる。TOPは写真の上に文字を直接置くのが元からの姿なのでそのまま。 */
+.app-header:not(.app-header--home) {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #ffffff, #f5f9fd);
+  box-shadow: 0 1px 0 rgba(16, 32, 58, 0.04);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ぼかすためのスクリーンごと外す。 */
+.app-header:not(.app-header--home)::before {
+  content: none;
+}
+
+/* 面が明るくなったので、写真前提の白い字とその影はインクに戻す。 */
+.app-header:not(.app-header--home) .app-header__mobile-brand,
+.app-header:not(.app-header--home) [aria-label="ホーム"],
+.app-header:not(.app-header--home) [aria-label="通知"],
+.app-header:not(.app-header--home) [aria-label="設定"] {
+  color: var(--ink-2);
+  filter: none;
+}
+
+/* ページタイトルもTOPの挨拶と同じく、写真の上に直接置く白抜きの文字にする。 */
+.spatial-page-header,
+.mail-page-header {
+  margin-top: 0;
+  border-bottom: 0;
+}
+
+/* .app-shell を噛ませて、Tailwindのtext-slate-*を上書きしている前段のインク
+   補正(同じ 0,2,0 の詳細度)より後ろに立たせる。 */
+
+.app-shell .spatial-page-header a[aria-label="戻る"],
+.app-shell .spatial-page-header button[aria-label="戻る"],
+.app-shell .mail-page-header a[aria-label="戻る"],
+.app-shell .mail-page-header button[aria-label="戻る"] {
+  color: rgba(255, 255, 255, 0.9);
+  filter: var(--on-photo-shadow);
+}
+
+/* ヘッダー右の「+」など、塗りを持つボタンはそのままの色で問題ない。面を持たない
+   ラベルとアイコンボタン — 旅行詳細の編集/削除、Gmailの「同期済み」「自動下書き」—
+   は写真の上に直接乗るので、タイトルと同じ白抜きに揃える。ピル(.glass-row)の中身は
+   面の上に乗る濃いインクなので除外する。 */
+/* カードの列に付く見出し(旅行の「1日目・…」「必需品」「登録した場所」など)は、
+   面ではなく写真の上に直接置かれる。ページタイトルと同じ扱いにして白抜きにする —
+   面の中の見出しには付けないこと(その場合は濃いインクのままが正しい)。 */
+
+.app-shell .spatial-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .spatial-page-header a:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .mail-page-header span:not(:where(.glass-row *)),
+.app-shell .mail-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)) {
+  color: var(--ink-2);
+  filter: var(--on-photo-shadow);
+}
+
+/* --- 2. 見出しの明朝 ------------------------------------------------------
+   本文・数値・ボタン・ラベルはゴシックのまま。明朝は「そのページ/カードが何か」
+   を名乗る見出しにだけ使う。太字の明朝は潰れて安っぽく見えるので、太らせずに
+   字間で品を出す。 */
+.app-shell h1,
+.app-shell h2,
+.spatial-page-header__title,
+.planning-module-heading p,
+.system-section__identity h2,
+.empty-state h3,
+.trip-detail-hero__content h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.app-shell .spatial-page-header__title,
+.app-shell .mail-page-header h1 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.tabular-nums {
+  font-family: inherit;
+}
+
+/* --- 3. 触り心地 ----------------------------------------------------------
+   押せるものは全部、押した瞬間に沈む。面(カード・行)は控えめに、ボタンや
+   チップのような小さい的ははっきり反応させる。 */
+.app-button,
+.spatial-tabs button,
+.glass-nav a,
+.card-interactive,
+.is-pressable,
+.note-widget,
+.hub-tap {
+  transition:
+    transform 260ms var(--press-ease),
+    box-shadow 260ms var(--press-ease),
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+  will-change: transform;
+}
+
+/* 押した瞬間に沈む動きは、2026-10-12 から src/lib/pressFeedback.ts に1つにまとめた
+   （UI/UX 調査メモ 第4弾 A-1）。ここにあった :active { transform: scale(…) } は、
+   ホームの黒いカードの傾きを打ち消し、戻りも速いだけで「ばね」にならなかった。
+   押している間の影は components/press-and-icons.css（data-pressed）。 */
+
+/* 選択中のナビは、色だけでなくアイコンの大きさでも分かるようにする。 */
+.glass-nav a svg {
+  transition: transform 320ms var(--press-ease);
+}
+
+/* ボタン。単色の塗りではなく、上端が明るい微妙な階調と内側のハイライトを持たせ、
+   押すと沈んで影が浅くなる。 */
+.app-button {
+  border-radius: var(--r-control);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-card);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover,
+  .note-widget:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-inset), var(--shadow-float);
+  }
+
+  /* 一覧の行(.is-pressable)は、カードよりずっと控えめに反応させる。
+     行は密に並んでいて、普段は影の無い平らな面なので、カードと同じ持ち上げ方
+     (-3px + 大きな影)を当てると、指を乗せた1行だけが別の紙のように飛び出して
+     見えてしまう。触れているのが分かる程度に留める。 */
+  .is-pressable:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .app-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive:hover,
+  .is-pressable:hover,
+  .note-widget:hover,
+  .app-button:hover,
+  .glass-nav a[aria-current="page"] svg {
+    transform: none !important;
+  }
+}
+
+/* --- 触り心地の仕上げ ------------------------------------------------------ */
+
+/* ページ右上の「+」。このアプリで一番よく押すボタンなので、他のどのボタンより
+   はっきり反応させる — 押すと縮んで影が沈み、離すと戻る。
+   縮む動きと沈む影は pressFeedback.ts と components/press-and-icons.css（--press-scale: 0.92）。 */
+.spatial-page-header button[aria-label$="を追加"],
+.mail-page-header button[aria-label$="を追加"] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), var(--shadow-card);
+  transition:
+    transform 260ms var(--press-ease),
+    box-shadow 260ms var(--press-ease),
+    background-color 200ms ease-out;
+}
+
+.spatial-page-header button[aria-label$="を追加"] svg,
+.mail-page-header button[aria-label$="を追加"] svg {
+  transition: transform 320ms var(--press-ease);
+}
+
+.spatial-page-header button[aria-label$="を追加"]:active svg,
+.mail-page-header button[aria-label$="を追加"]:active svg {
+  transform: rotate(90deg);
+}
+
+/* シートは「せり上がって、わずかに行き過ぎてから収まる」。距離も少し長くとって、
+   下から実体が出てくる感じにする。 */
+@keyframes sheet-rise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.spatial-sheet {
+  animation: sheet-rise 420ms var(--press-ease);
+}
+
+/* カードの上を光が滑る反射。TOPのタイルにしか無かったものを、他のページの
+   押せるカードにも広げる(装飾専用・操作は一切受けない)。 */
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive::after,
+  .note-widget::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(104deg, transparent 26%, rgba(255, 255, 255, 0.6) 46%, transparent 66%);
+    opacity: 0;
+    transform: translate3d(-42%, 0, 0);
+    transition: transform 760ms var(--ease-standard), opacity 320ms ease;
+  }
+
+  .card-interactive:hover::after,
+  .note-widget:hover::after {
+    opacity: 0.7;
+    transform: translate3d(42%, 0, 0);
+  }
+
+  /* 反射は中身より後ろに置く。z-indexを持つ擬似要素は、位置指定のない中身より
+     手前に描かれてしまうため、直下の子だけ1段持ち上げる(TOPのタイルと同じ手当て)。
+
+     面いっぱいに敷く装飾(旅行カードのカバー写真とその上のヴェール、行全体を覆う
+     透明ボタン)は絶対配置のままでなければならない。ここで position:relative に
+     戻すと、flexのカードでは幅0の子に潰れて写真ごと消え、白い面に白い文字だけが
+     残って読めなくなる。 */
+  .card-interactive > *:not(:where(.absolute)),
+  .note-widget > *:not(:where(.absolute)) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-sheet { animation: none; }
+  .spatial-page-header button[aria-label$="を追加"]:active svg,
+  .mail-page-header button[aria-label$="を追加"]:active svg { transform: none !important; }
+  .card-interactive::after,
+  .note-widget::after { display: none; }
+}

@@ -109,8 +109,9 @@ flowchart LR
 - **同期の失敗を局所化**: 1件がサーバーに弾かれてもキュー全体を止めず、その行に印を付けて他を送り続けます。通信切れ・トークン切れの時だけ止めて、あとでまとめて再送します。
 - **本番の列チェック**: アプリが送る列が本番の DB に揃っているかをビルド前に確かめ（`scripts/check-prod-schema.mjs`）、マイグレーションの流し忘れのままデプロイされるのを防ぎます。
 - **アクセシビリティ**: `/demo` の主な16画面を PC 幅（1440px）とスマホ幅（390px）で開き、axe-core（WCAG 2.2 A/AA ＋ best-practice）にかけるテスト（`e2e/axe-demo.mjs`）を CI で毎回実行しています。違反は 0 件で、1件でも出れば CI が落ちます。部品単位でも axe-core を Vitest から実行しています。
-- **デザインシステム**: 白地＋柔らかい影の「静かな白」テーマ。色・文字の大きさ・角丸・影の値はデザイントークンとして `src/styles/tokens.css` の1か所にまとめ、部品の CSS は `var(--…)` で読みます。共通部品は Storybook で確認できます（Button から順に追加中）。
-- **見た目を変えない整理の確かめ方**: `scripts/visual-diff.mjs` が、時計と乱数を固定した `/demo` の77枚（PC 1440px・スマホ 390px。シートやフォームを開いた状態も含む）を撮り、画素単位で前後を比べます。CSS を約15%減らし `!important` を約1,030 → 約280 にした整理（2026-11-30）は、この比較で全画面が変わらないことを確かめてから出しています。
+- **デザインシステム**: 白地＋柔らかい影の「静かな白」テーマ。色・文字の大きさ・角丸・影の値はデザイントークンとして `src/styles/base/tokens.css` の1か所にまとめ、`--ink` `--surface` `--accent` のように役目の名前で読みます。共通部品は Storybook で確認できます（Button から順に追加中）。
+- **CSS の構成**: 入口は `src/styles/main.css` の1枚。ファイルは役目ごと（`base/` `foundation/` `components/` `pages/` `look/` `refinements/`）に分け、強さはカスケードレイヤー `@layer reset, defaults, app` で宣言しています（Tailwind の preflight < トークンと要素の既定 < ユーティリティと部品・画面）。`!important` は 283 → 186（残りは勝ち負けに要る物と、確かめられない物）。
+- **見た目を変えない整理の確かめ方**: 3つの道具で前後を比べます。`scripts/visual-diff.mjs` は時計と乱数を固定した `/demo` の77枚（PC 1440px・スマホ 390px。シートやフォームを開いた状態も含む）を画素単位で、`scripts/style-diff.mjs` は全要素の計算後のスタイルを、乗せた時・押した時・キーボードで選んだ時と「視差効果を減らす」設定まで、`scripts/cascade-audit.mjs` は要素・性質ごとに「どの宣言が勝つか」を計算して比べます。cascade-audit は、外しても勝ち負けが変わらない `!important` を見つけて外す時にも使っています。
 - **デモモード**: `/demo` は別の IndexedDB と別のログイン枠を使い、Supabase を無効化して起動します。本物のデータ・セッション・同期には触れず、AI の窓口も画面側で止めます。
 - **AI の窓口を保護**: 料金のかかる AI の読み取り・下書き・提案の4つのサーバー関数は、ログイン中のユーザーのトークンを検証してから動きます（未ログインは 401）。
 
@@ -157,7 +158,7 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 │   ├── lib/            ロジック（sync.ts、お金・日付・旅行の計算、デモモード …）
 │   ├── db/             Dexie のスキーマ
 │   ├── hooks/          React フック
-│   └── styles/         テーマと画面ごとのスタイル
+│   └── styles/         CSS（入口は main.css。base / foundation / components / pages / look / refinements）
 ├── supabase/sql/       テーブル・RLS の定義（番号順）
 ├── scripts/            開発用ツール（画面の確認、本番の列チェック、リリース）
 └── docs/screenshots/   この README の画像
@@ -172,5 +173,5 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 - **Live demo (no sign-in, sample data):** https://life-hub-dashboard.vercel.app/demo
 - **Stack:** React 18 + TypeScript + Vite + Tailwind CSS, Dexie (IndexedDB), Supabase (Postgres with RLS, Realtime, Auth), Vercel Functions, vite-plugin-pwa.
 - **Offline-first sync:** the UI reads and writes only IndexedDB. Dexie hooks enqueue changes, which are pushed to Supabase when online. Pulls are incremental on a server-assigned `server_updated_at` cursor, Realtime applies remote changes live, and conflicts resolve last-write-wins on `updatedAt`.
-- **Quality:** 3,300+ Vitest tests, ESLint (typescript-eslint, react-hooks), an axe-core check of 16 `/demo` screens at desktop and phone widths that runs in CI with zero violations, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
+- **Quality:** 3,300+ Vitest tests, ESLint (typescript-eslint, react-hooks), an axe-core check of 16 `/demo` screens at desktop and phone widths that runs in CI with zero violations, CSS organised by role with cascade layers (`@layer reset, defaults, app`) and verified pixel/computed-style/cascade diff tooling, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
 - **Demo mode:** `/demo` boots against a separate IndexedDB with Supabase disabled, so visitors never touch real data.

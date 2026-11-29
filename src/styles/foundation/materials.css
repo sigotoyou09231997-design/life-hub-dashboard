@@ -1,0 +1,177 @@
+/* ==========================================================================
+   共通マテリアル(2026-08)
+
+   HOME(src/styles/pages/home-hub.css の Liquid Glass)で定義したガラスの語彙 --hub-* を、
+   残りの画面にもそのまま共有させるブロック。
+
+   ここには以前 "Interim readability lift" という暫定ブロックがあった。まだ作り
+   直していない画面のカードを一律で不透明な白(0.87)に潰すもので、結果として
+   「HOMEだけ写真の上に浮くガラス、他は白いカードの別アプリ」という2つの素材が
+   同居していた。角丸も 8/10/.86rem と、HOMEの 20/28/32px と噛み合っていない。
+   潰す代わりに、同じトークン(面・角丸・影・インク)を全画面で共有する。
+
+   面の不透明度(--surface = 0.88)は下げない。0.24 alphaの旧ガラスが写真の上
+   で読めなかったことが元々の問題で、ここで薄くすると同じ失敗を繰り返す。統一
+   するのは「素材のルール」であって「透け具合」ではない。写真は、カードの内側
+   ではなくカードの外(--ambient wash)で見せる。
+
+   角丸は面の役割で決める:
+     ページ全体を包む面・シート・ナビ    --r-card (28px)
+     カード / モジュール                --r-control (20px)
+     カード内の行・入力欄・チップ        --r-control (14px)
+   ========================================================================== */
+.glass-card,
+.spatial-module,
+.note-widget,
+.notes-toolbar,
+.notes-empty-control,
+.destination-empty-control,
+.planning-timeline-module,
+.planning-task-module,
+.planning-secondary-module,
+.planning-list-module,
+.calendar-workspace__detail,
+.finance-balance-module,
+.finance-summary-module,
+.finance-metric-module,
+.trip-memo-note {
+  border: 1px solid var(--surface-edge);
+  background-image: none;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+/* 一段外側の「作業面」— 中にモジュールを並べる器なので、HOMEのタイルと同じ
+   大きい角丸を使い、影は内側のカードより浅くして階層を保つ。 */
+.mail-inbox-workspace,
+.finance-ledger-workspace {
+  border-radius: var(--r-card);
+  border: 1px solid var(--surface-edge);
+  background-image: none;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+/* 写真そのものが中身のヒーローは、白い面を敷かず角丸と影だけ合わせる。 */
+.trip-detail-hero {
+  border-radius: var(--r-card);
+  border-color: var(--surface-edge);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+}
+
+/* --- カード内の行・くぼみ ------------------------------------------------ */
+.glass-row:not(.note-widget),
+.spatial-control:not(.note-widget),
+.mail-row,
+.system-state-control,
+.profile-state-row,
+.calendar-compact-empty,
+.mail-connect-visual,
+.notes-empty-control__types > div {
+  background-color: var(--fill);
+}
+
+/* --- 面に載っていない行は、行ではなくカードにする ------------------------
+   --fill は「面の中のくぼみ」であって、それ自体は面ではない(alpha .045)。
+   カードの中に置かれている限り正しく見えるが、カードの外 — つまり写真の上 —
+   に直接置かれると、濃いインクが夜の空に沈んで読めなくなる。日記・目標・習慣
+   の一覧、Gmailヘッダーのボタンがこれに当たっていた。
+
+   祖先に面が無いときだけ、行自身を面(--surface)に昇格させる。除外リストは
+   上の2ブロックで面を与えているクラス + 前面に出る面(シート・ヘッダー・ナビ)。
+   :where() で書くのは詳細度を上げないため — 素の :not() だと (0,N,0) に育って
+   後段の状態指定(選択中の行など)を食い潰す。 */
+.glass-row:not(.note-widget):not(:where(
+  .glass-card *, .spatial-module *, .note-widget *, .notes-toolbar *,
+  .notes-empty-control *, .destination-empty-control *,
+  .planning-timeline-module *, .planning-task-module *,
+  .planning-secondary-module *, .planning-list-module *,
+  .calendar-workspace__detail *, .finance-balance-module *,
+  .finance-summary-module *, .finance-metric-module *,
+  .trip-memo-note *, .trip-detail-hero *,
+  .mail-inbox-workspace *, .finance-ledger-workspace *,
+  .spatial-sheet *, .glass-modal *, .app-header *, .desktop-sidebar *, .glass-nav *
+)),
+.spatial-control:not(.note-widget):not(:where(
+  .glass-card *, .spatial-module *, .note-widget *, .notes-toolbar *,
+  .notes-empty-control *, .destination-empty-control *,
+  .planning-timeline-module *, .planning-task-module *,
+  .planning-secondary-module *, .planning-list-module *,
+  .calendar-workspace__detail *, .finance-balance-module *,
+  .finance-summary-module *, .finance-metric-module *,
+  .trip-memo-note *, .trip-detail-hero *,
+  .mail-inbox-workspace *, .finance-ledger-workspace *,
+  .spatial-sheet *, .glass-modal *, .app-header *, .desktop-sidebar *, .glass-nav *
+)) {
+  border-color: var(--surface-edge);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+/* --- 入力・タブ・ボタン -------------------------------------------------- */
+.spatial-tabs {
+  background: none;
+  box-shadow: none;
+}
+
+.spatial-tabs__tab {
+  border-radius: var(--r-control);
+  border-color: var(--surface-edge);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+}
+
+.spatial-tabs__tab.is-selected {
+  border-color: var(--line);
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+}
+
+.spatial-page .app-button {
+  border-radius: var(--r-control);
+}
+
+/* --- 前面に出る面(シート・モーダル・ナビ) -------------------------------- */
+.spatial-sheet,
+.glass-modal {
+  border-radius: var(--r-card);
+  border-color: var(--surface-edge);
+}
+
+/* HOMEだけはヘッダーを写真の上に透過させる(.app-header--home を参照)。 */
+.glass-header:not(.app-header--home),
+.app-header:not(.app-header--home) {
+  background: rgba(255, 255, 255, 0.74);
+  border-bottom-color: var(--line);
+  box-shadow: none;
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+/* --- インク --------------------------------------------------------------
+   Tailwindのslateではなく、HOMEと同じ3段のインク(--ink / -2 / -3)に寄せる。
+   面が近似不透明なので、写真前提だった旧コントラスト補正はここで打ち消す。
+   ただし .app-header--home の内側は除外する — TOPのヘッダーアイコン(ホーム/通知/
+   設定)は写真の上に直接乗るため上の .app-header--home ルールの白い扱いが必要で、
+   同一詳細度かつ後方にあるこの規則がソース順で勝ってしまう(97b325d の修正を維持)。
+   除外は :not(:where(...)) で書く。:where() は詳細度ゼロなので、この規則は (0,2,0)
+   のまま保たれる — 素の :not() だと (0,3,0) に上がり、下の
+   .app-shell .spatial-page-header__title(白抜き、同じ 0,2,0 で後方に立つ前提)に
+   勝ってしまい、全ページのタイトルが写真の上で黒く潰れる。 */
+.app-shell .text-slate-400:not(:where(.app-header--home *)) { color: var(--ink-2); }
+.app-shell .text-slate-500:not(:where(.app-header--home *)) { color: #667a90; }
+.app-shell .text-slate-600:not(:where(.app-header--home *)) { color: var(--ink-2); }
+.app-shell .text-slate-700:not(:where(.app-header--home *)) { color: #34485e; }
+.app-shell .text-slate-800:not(:where(.app-header--home *)),
+.app-shell .text-slate-900:not(:where(.app-header--home *)) { color: var(--ink); }
+
+.spatial-page-header__title,
+.spatial-page-header h1 { color: var(--ink); }
+
+/* 背景の扱いは、この下の「写真の統一」セクションで全ルート共通にしている。 */

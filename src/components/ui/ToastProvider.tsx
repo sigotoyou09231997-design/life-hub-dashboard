@@ -55,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         // bottom から引いている --viewport-gap は、追従ボタンと同じ位置直し
         // (iOSが画面の高さを戻し損ねている間だけ効く。src/lib/viewport.ts)。
         // undo-toast-region--action: 「元に戻す」付きは横に長いので、スマホで右下の「＋」がある時は
-        // その幅だけ右を空ける(重ならないように。src/styles/undo-toast.css)。
+        // その幅だけ右を空ける(重ならないように。src/styles/components/undo-toast.css)。
         className={`undo-toast-region pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem-var(--viewport-gap,0px))] z-[60] flex justify-center px-5 lg:bottom-8 ${
           hasAction ? "undo-toast-region--action" : ""
         }`}
@@ -79,7 +79,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             )}
             <span className={hasAction ? "undo-toast__message" : undefined}>{toast.message}</span>
             {toast.count > 1 && (
-              // 同じお知らせが続けて出た回数。数が変わるたびに描き直して、揺れを1回だけ流す(theme.css の .toast-repeat)。
+              // 同じお知らせが続けて出た回数。数が変わるたびに描き直して、揺れを1回だけ流す(refinements/reference-ui.css の .toast-repeat)。
               <span key={toast.count} className="toast-repeat" aria-label={`${toast.count}回目`}>
                 ×{toast.count}
               </span>

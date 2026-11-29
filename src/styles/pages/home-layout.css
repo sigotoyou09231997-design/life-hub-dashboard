@@ -1,0 +1,386 @@
+/* ##########################################################################
+   ホームの並び(もと home-warm.css)
+   ########################################################################## */
+
+/* ============================================================================
+   ホーム（暖色・写真ベース） — 2026-08-30
+
+   参考デザイン（docs/requests/screenshots/デザイン参考_LIFEHUB案.png）の組み方に
+   合わせたホーム専用のCSS。共通の色・角丸・影は look/base/ のトークンを使う。
+
+   モバイル1列 → 1024px 以上で 3列（ヒーロー／ハイライト／旅行）＋
+   4分割のリストカード、という2段階だけの素直な組み方にしている。
+   ========================================================================= */
+
+.warm-home {
+  --warm-gap: 0.9rem;
+  /* 左右の余白。ヒーローだけはこのぶん外へ広げて画面の端まで届かせる（下の
+     「スマホでは一番上をカードにしない」を参照）ので、数値ではなく変数で持つ。 */
+  --warm-pad: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--warm-gap);
+  padding: 0.5rem var(--warm-pad) 1.5rem;
+  color: var(--ink);
+}
+
+/* 出現アニメーション（useHubMotion が [data-reveal] に is-revealed を付ける）。
+   2026-10-18(「寂しくないホーム」3本目): 下から 8px・240ms・40ms ずつずらす(ずらしは useHubMotion 側)。 */
+.warm-home [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.warm-home [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), transform 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* ---- 共通のカード ------------------------------------------------------ */
+
+.warm-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 1.05rem 1.1rem;
+  min-width: 0;
+}
+
+a.warm-card {
+  color: inherit;
+  transition: transform 240ms var(--ease-standard, ease), box-shadow 240ms ease;
+}
+
+.warm-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.warm-card__title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.warm-card__go {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.warm-card__badge {
+  flex: 0 1 auto;
+  overflow: hidden;
+  margin-left: auto;
+  border-radius: var(--r-pill);
+  padding: 0.16rem 0.55rem;
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warm-card__foot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  font-size: 0.76rem;
+}
+
+/* ---- 旅行（写真つき） -------------------------------------------------- */
+
+.warm-trip {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 11rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem;
+  color: #ffffff;
+}
+
+.warm-trip__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: saturate(0.96);
+}
+
+.warm-trip__veil {
+  position: absolute;
+  inset: 0;
+  /* 第6弾 D-5(2026-10-16): 上 40% は写真をそのまま見せ、文字の下だけ暗く。 */
+  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 40%, rgba(8, 16, 28, 0.72) 100%);
+}
+
+.warm-trip__kicker,
+.warm-trip__place,
+.warm-trip__when {
+  position: relative;
+  margin: 0;
+}
+
+.warm-trip__kicker {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+}
+
+.warm-trip__place {
+  margin-top: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.warm-trip__when {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  opacity: 0.88;
+}
+
+/* 2026-08-31: 色分けされた丸アイコンの行（.warm-quick）は本人の指示で削除した。
+   同じ行き先へは下の追従ナビと各画面のヘッダーから行ける。 */
+
+/* ---- 4分割のリストカード ----------------------------------------------- */
+
+.warm-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.warm-list__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  color: inherit;
+}
+
+.warm-list__copy { min-width: 0; flex: 1; }
+
+.warm-list__copy strong {
+  display: block;
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.warm-list__copy small {
+  display: block;
+  overflow: hidden;
+  margin-top: 0.1rem;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.warm-list__row.is-past { opacity: 0.5; }
+
+.warm-list__row.is-done .warm-list__copy strong {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+/* お金カードの数字 */
+.warm-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12rem;
+  margin: 0;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.warm-amount small { font-size: 0.52em; font-weight: 700; color: var(--ink-2); }
+.warm-amount.is-negative { color: var(--tone-gmail); }
+
+.warm-amount__note {
+  margin: 0.3rem 0 0;
+  font-size: 0.73rem;
+  color: var(--ink-2);
+}
+
+/* 何も無いときの見せ方 */
+.warm-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: var(--r-control);
+  background: var(--fill-strong);
+  padding: 0.75rem 0.85rem;
+  min-width: 0;
+}
+
+.warm-empty__icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.warm-empty strong {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.warm-empty p {
+  margin: 0.1rem 0 0;
+  font-size: 0.7rem;
+  color: var(--ink-2);
+}
+
+/* 使われなくなった機能のお知らせ（2026-09-13）。お知らせがある月だけ出る1枚。
+   ボタンは1つの溝に詰めず、1つずつ分けて並べる（本人の好み）。 */
+.warm-usage__icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fill-strong);
+  color: var(--ink-2);
+}
+
+.warm-usage__more {
+  margin: 0.55rem 0 0;
+  font-size: 0.7rem;
+  color: var(--ink-2);
+}
+
+.warm-usage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.warm-usage__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.warm-usage__button.is-primary {
+  background: var(--fill-strong);
+  color: var(--ink);
+}
+
+/* 今日のまとめ（2026-09-16）。ホームのいちばん上で、今日の予定・重要な未読・返信待ちを
+   1枚に並べる。3つは1つずつ別の箱にして、それぞれ押せる（ボタンを1つの溝に詰めない、
+   本人の好み）。Gmail 未連携の日は予定の1つだけになるので、列の数は中身に任せる。 */
+.warm-brief__grid {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+}
+
+.warm-brief__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  border-radius: var(--r-card, 0.85rem);
+  padding: 0.6rem 0.7rem 0.65rem;
+  color: inherit;
+}
+
+.warm-brief__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.warm-brief__count {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.warm-brief__count small {
+  margin-left: 0.12rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* 重要な未読・返信待ちがある時だけ、数字を Tailwind の danger と同じ色にする。 */
+.warm-brief__item.is-alert .warm-brief__count { color: #dc6355; }
+
+.warm-brief__note {
+  overflow: hidden;
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2026-08-31: 一番下にあった「写真つきの機能カード」6枚（予定・タスク／お金管理／
+   メモ・リスト／Gmail／旅行計画／設定）は本人の指示で削除した。同じ行き先へは
+   下の追従ナビから行ける。
+
+   ---- 広い画面 ---------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .warm-home {
+    --warm-gap: 1.1rem;
+    --warm-pad: 2rem;
+    padding: 0.75rem var(--warm-pad) 2.5rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.warm-card:hover,
+  .warm-trip:hover {
+    box-shadow: var(--shadow-float);
+    transform: translateY(-2px);
+  }
+
+  .warm-trip { transition: transform 240ms ease, box-shadow 240ms ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-home [data-reveal] { opacity: 1; transform: none; }
+}

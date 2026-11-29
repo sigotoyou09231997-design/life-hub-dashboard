@@ -117,7 +117,7 @@ export default function ExpensePage() {
   const showSalarySkeleton = useDelayedFlag(salaries === undefined);
   const showHistorySkeleton = useDelayedFlag(transactions === undefined);
 
-  // 0件のときだけ、作業面を画面の下まで伸ばす(.is-empty-fill、index.css)。読み込み中
+  // 0件のときだけ、作業面を画面の下まで伸ばす(.is-empty-fill、foundation/surfaces.css)。読み込み中
   // (undefined)は伸ばさない — 中身が入るかどうかがまだ分からないため。
   const noSalaries = salaries?.length === 0;
   const noTransactions = transactions?.length === 0;

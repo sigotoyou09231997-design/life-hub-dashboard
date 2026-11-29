@@ -254,7 +254,7 @@ function TripRoutePicks({
  * 地図を立てて回る順で矢印でつなぐと、キー無しの埋め込みのままでも「どこを・
  * どの順に」が絵で分かる。矢印自体もその区間の経路検索への入り口になる。
  *
- * 縦(スマホ)と横(PC)の切り替えは trips.css 側。矢印はCSSで回すので、DOMは
+ * 縦(スマホ)と横(PC)の切り替えは pages/trips.css 側。矢印はCSSで回すので、DOMは
  * どちらでも同じ1本の鎖のまま。
  *
  * PCでは1本の列のまま横へ流し、はみ出すぶんは左右のボタン(と普通の横スクロール)
@@ -313,7 +313,7 @@ export function TripRouteView({
   const [hiddenIds, setHiddenIds] = useState<string[]>(() => readHiddenPlaceIds(tripId));
   /** 「地図に出す場所を選ぶ」の一覧を開いているか。 */
   const [pickingPlaces, setPickingPlaces] = useState(false);
-  /** 検索は絞り込まず、一致した場所を鎖の中で光らせるだけにする(src/styles/trips.css
+  /** 検索は絞り込まず、一致した場所を鎖の中で光らせるだけにする(src/styles/pages/trips.css
    * の.trip-route-card--match) — 間を抜くと区間(誰から誰まで)の意味が崩れるため。 */
   const [query, setQuery] = useState("");
   /** 地図で見るか、時間で見るか。最後に選んだほうを、この端末では覚えておく。 */

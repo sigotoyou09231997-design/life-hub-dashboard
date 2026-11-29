@@ -1,0 +1,145 @@
+/* ##########################################################################
+   白＋青緑の上塗り(2026-10-12。もと theme-teal.css)
+   ########################################################################## */
+
+/* ---------------------------------------------------------------------------
+   1. カード（白・細い線・柔らかい影）＋ PC では指の位置に薄い光
+   ------------------------------------------------------------------------ */
+.warm-card,
+.glass-card {
+  border-color: var(--line);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(27, 94, 87, 0.07), transparent 42%),
+    var(--surface);
+  transition:
+    transform 420ms var(--ease-out-expo),
+    box-shadow 420ms var(--ease-out-expo),
+    border-color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.warm-card:hover { transform: translateY(-3px); }
+}
+
+/* 押した時に沈む動きは src/lib/pressFeedback.ts（UI/UX 調査メモ 第4弾 A-1）。ここにあった
+   :active { transform: scale() } は、ホームの黒いカードの傾き（transform）を打ち消していた。 */
+
+/* foundation/ の `.app-shell h2 { font-weight: 600 }`（見出しの土台）に勝つよう .app-shell を付ける。
+   参考の見出しは太いゴシック。 */
+.app-shell .warm-card__title { font-weight: 700; letter-spacing: 0.01em; }
+.warm-card__go { color: var(--accent); font-weight: 700; }
+.warm-card__go svg { transition: transform 300ms var(--spring); }
+.warm-card__go:hover svg { transform: translateX(3px); }
+.warm-card__badge {
+  background: var(--brand-50);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.warm-card__foot { color: var(--accent-ink); font-weight: 700; }
+.warm-card__foot svg { transition: transform 300ms var(--spring); }
+.warm-card__foot:hover svg,
+a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
+
+/* ---------------------------------------------------------------------------
+   2. 今日のまとめ — 参考の「節約実績」の、青緑の薄い面＋大きな青緑の数字
+   ------------------------------------------------------------------------ */
+.warm-brief__item {
+  border: 1px solid rgba(27, 94, 87, 0.16);
+  background: linear-gradient(135deg, var(--brand-50), #f5fbfa 70%);
+  transition: transform 360ms var(--spring), box-shadow 300ms ease, border-color 300ms ease;
+}
+.warm-brief__item:hover {
+  border-color: rgba(27, 94, 87, 0.32);
+  box-shadow: var(--shadow-float);
+  transform: translateY(-2px);
+}
+.warm-brief__label { color: var(--accent-ink); font-weight: 700; }
+.warm-brief__count {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.warm-brief__count small { color: var(--accent); }
+.warm-brief__note { color: rgba(15, 115, 110, 0.72); }
+.warm-brief__item.is-alert {
+  border-color: rgba(220, 99, 85, 0.2);
+  background: linear-gradient(135deg, #fdf0ee, #fff7f6 70%);
+}
+.warm-brief__item.is-alert .warm-brief__label,
+.warm-brief__item.is-alert .warm-brief__note { color: #b7493c; }
+
+/* ---------------------------------------------------------------------------
+   3. 合計金額の黒いカード（ホーム「今月のお金」・お金管理「使えるお金」）
+      参考の「今月のサブスク合計支払い」。そこに、指の位置で動く光と
+      ゆっくり流れる光沢を足す（傾きは useDesignMotion.ts）。
+   ------------------------------------------------------------------------ */
+.lh-home > .lh-money,
+.finance-control-center > .finance-balance-module {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    /* 右上の青緑の光は 2026-10-18(「寂しくないホーム」2-1)に少し強めた(.28/46% → .34/58%)。 */
+    radial-gradient(520px circle at var(--mx, 85%) var(--my, 10%), rgba(27, 94, 87, 0.34), transparent 58%),
+    radial-gradient(380px circle at 110% 120%, rgba(27, 94, 87, 0.18), transparent 55%),
+    linear-gradient(160deg, #1d2226 0%, var(--ink) 62%);
+  color: #f4f7f7;
+}
+
+/* 傾くのはホームのカードだけ。お金管理の方は中に入力シートを持っていて、シートは
+   position:fixed のままその場に描かれる（Sheet.tsx はポータルを使っていない）。
+   transform を持つ箱の中では fixed の基準がその箱になり、シートがカードの中に
+   閉じ込められてしまうので、お金管理のカードには transform を一切付けない。 */
+.lh-home > a.lh-money {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--lift, 0px));
+  transition:
+    transform 600ms var(--ease-out-expo),
+    box-shadow 400ms ease;
+}
+
+/* 光沢の帯。カードが現れたあと一度だけ斜めに流れ、PCで乗せると流れ直す。 */
+.lh-home > .lh-money::after,
+.finance-control-center > .finance-balance-module::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.09) 50%, transparent 60%);
+  transform: translateX(-60%);
+  pointer-events: none;
+}
+.is-sheen::after { animation: teal-sheen 1600ms var(--ease-out-expo) both; }
+
+@keyframes teal-sheen {
+  from { transform: translateX(-60%); }
+  to { transform: translateX(60%); }
+}
+
+.lh-home > a.lh-money:hover {
+  --lift: -3px;
+  /* 出現の順番待ち（useHubMotion が付ける transition-delay）が残っていると、
+     傾きがマウスから0.3秒遅れてついてくるので、乗っている間は待たない。 */
+  transition-delay: 0s !important;
+}
+
+/* 給与がまだ無い時の「今月の支出」(TopPage.tsx)は中にリンクを2つ持つのでカード自体は
+   リンクではない(div)。色はリンクの時と同じにする。傾き・浮き上がりはリンクの時だけ。 */
+.lh-home > .lh-money .warm-card__title { color: rgba(244, 247, 247, 0.72); font-weight: 700; }
+.lh-home > .lh-money .warm-amount.is-negative { color: #ff8f80; }
+
+/* お金管理の「使えるお金」。中は Tailwind の文字色クラスなので、カードの中だけ白へ。 */
+.finance-control-center > .finance-balance-module {
+  --color-accent: var(--accent);
+}
+.finance-control-center > .finance-balance-module .tabular-nums { font-weight: 700; letter-spacing: -0.035em; }
+.finance-control-center > .finance-balance-module .app-button {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
