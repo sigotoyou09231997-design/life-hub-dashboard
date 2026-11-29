@@ -262,7 +262,8 @@ export default function TopPage() {
               </div>
               <div>
                 <dt>給料日まで</dt>
-                <dd>{budget.period.daysUntilNextPayday}日</dd>
+                {/* 単位は数字より小さく(2026-11-29、X の参考 @marcelkargul の「5 days」)。 */}
+                <dd>{budget.period.daysUntilNextPayday}<small className="stat-unit">日</small></dd>
               </div>
               <div>
                 <dt>今日の支出</dt>

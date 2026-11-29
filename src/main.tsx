@@ -44,6 +44,8 @@ import "./styles/theme-ref.css";
 import "./styles/theme-simple.css";
 // ロゴの青緑をアプリの色に(2026-11-29)。主ボタン・選んでいるタブ・グラフ・今日の印。この1行を外せば黒い主ボタンと深い青緑に戻る。
 import "./styles/theme-brand.css";
+// X のシンプルなアプリ画面から取り入れた形(2026-11-29。金額の ¥・数字のタイル・下のナビ・上の帯の丸い台)。この1行を外せば前の見た目に戻る。
+import "./styles/theme-xref.css";
 // デモ(/demo)の時だけ出す上の帯(src/components/layout/DemoBanner.tsx)。
 import "./styles/demo.css";
 

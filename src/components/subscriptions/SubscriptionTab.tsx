@@ -19,6 +19,7 @@ import { Sheet } from "../ui/Sheet";
 import { Button } from "../ui/Button";
 import { Tabs } from "../ui/Tabs";
 import { EmptyState } from "../ui/EmptyState";
+import { YenFigure } from "../ui/YenFigure";
 import { ListSkeleton } from "../ui/ListSkeleton";
 import { useToast } from "../ui/ToastProvider";
 import { useDelayedFlag } from "../../hooks/useDelayedFlag";
@@ -143,7 +144,7 @@ export function SubscriptionTab() {
           </div>
         </div>
         <p key={`${unit}-${Math.round(total)}`} className="subs-total__amount tabular-nums">
-          {yen(total)}
+          <YenFigure amount={total} />
           <small>{unitLabel}</small>
         </p>
         <p className="subs-total__note">

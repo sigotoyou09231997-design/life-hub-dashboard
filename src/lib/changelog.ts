@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-221",
+    date: "2026-11-29",
+    area: "お金管理",
+    title: "大きな金額と小さな数字を見やすく",
+    description:
+      "「あと使える」「使えるお金」「月あたりの支払い」などの大きな金額は、¥を小さく上にそろえて数字が目に入りやすくしました。1日あたり・給料日までなどの小さな数字は、薄い灰色のタイルに1つずつ分け、「日」などの単位を小さくしました。",
+  },
+  {
     id: "2026-11-29-220",
     date: "2026-11-29",
     area: "全体",
