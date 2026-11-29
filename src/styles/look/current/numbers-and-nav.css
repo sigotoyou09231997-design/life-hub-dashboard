@@ -81,11 +81,11 @@
   padding: 0.625rem 0.75rem 0.6875rem;
   border: 0;
   border-radius: 14px;
-  background: var(--s-fill);
+  background: var(--fill);
 }
 .lh-money__stats--home dt,
 .lh-finance__stats dt {
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.35;
@@ -93,7 +93,7 @@
 .lh-money__stats--home dd,
 .lh-finance__stats dd {
   margin-top: 0.25rem;
-  color: var(--s-ink);
+  color: var(--ink);
   font-weight: 700;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -109,7 +109,7 @@
 /* 単位(「26日」の「日」)は数字より小さく・灰。 */
 .stat-unit {
   margin-left: 0.1em;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: max(0.72em, 0.6875rem);
   font-weight: 600;
 }
@@ -126,7 +126,7 @@
   min-width: 0;
   padding: 0.625rem 0.75rem 0.6875rem;
   border-radius: 14px;
-  background: var(--s-fill);
+  background: var(--fill);
 }
 /* タイルにして内側の余白が増えたので、長い名前(「11月中の引き落とし」)は省略せず折り返す。数字は下にそろえる。 */
 .subs-total__stats > div { display: flex; flex-direction: column; justify-content: space-between; }
@@ -165,8 +165,8 @@
   /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
   width: 2.25rem;
   height: 2.25rem;
-  background: var(--s-fill);
-  color: var(--s-ink);
+  background: var(--fill);
+  color: var(--ink);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-header__actions > :is(button, a).h-9:hover { background: #e9edec !important; }
@@ -176,7 +176,7 @@
 .app-header__actions > button.h-9 > span.absolute {
   top: 0.3125rem;
   right: 0.3125rem;
-  box-shadow: 0 0 0 2px var(--s-fill);
+  box-shadow: 0 0 0 2px var(--fill);
 }
 /* ページの見出しの「戻る」: 左に食い込ませていた負の余白をやめ、36px の薄い灰の丸に。 */
 .app-shell .spatial-page-header a[aria-label="戻る"],
@@ -185,7 +185,7 @@
   height: 2.25rem;
   margin-left: 0;
   margin-right: 0.25rem;
-  background: var(--s-fill);
+  background: var(--fill);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
@@ -212,8 +212,8 @@
   height: 2.25rem;
   place-items: center;
   border-radius: 999px;
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.8125rem;
   font-weight: 700;
 }

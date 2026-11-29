@@ -3,13 +3,13 @@
    ########################################################################## */
 
 html {
-  background: var(--warm-ground);
+  background: var(--surface);
 }
 
 /* 背景は写真でも生成りでもなく、ただの白。AmbientBackground はこの1枚だけを描く。
    foundation/ 側の水色〜生成りのグラデーションを、色を持たない面で塗りつぶす。 */
 .ambient-background {
-  background: var(--warm-ground);
+  background: var(--surface);
 }
 
 .app-shell::before {
@@ -17,17 +17,17 @@ html {
 }
 
 /* 文字の3段。foundation/ が .app-shell 内で青灰に寄せているので、無彩色の灰に戻す。 */
-.app-shell .text-slate-400 { color: var(--warm-ink-3); }
-.app-shell .text-slate-500 { color: var(--warm-ink-2); }
+.app-shell .text-slate-400 { color: var(--ink-2); }
+.app-shell .text-slate-500 { color: var(--ink-2); }
 .app-shell .text-slate-600 { color: #4f545c; }
 .app-shell .text-slate-700 { color: #3a3f47; }
 .app-shell .text-slate-800,
-.app-shell .text-slate-900 { color: var(--warm-ink); }
+.app-shell .text-slate-900 { color: var(--ink); }
 
 /* 不透明にする理由は下の .glass-nav のコメントを参照（同じ理由・同じ直し方）。 */
 .glass-header {
-  background: var(--warm-ground-2);
-  border-bottom: 1px solid var(--warm-line);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -36,10 +36,10 @@ html {
 .glass-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-lg) !important;
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card) !important;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -47,15 +47,15 @@ html {
 /* ガラスの照り返しは新しいトーンに無い装飾なので消す。 */
 
 .glass-row {
-  border: 1px solid var(--warm-line);
-  background: var(--warm-surface-soft);
+  border: 1px solid var(--line);
+  background: var(--fill);
   box-shadow: none;
 }
 
 .glass-modal {
-  border: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-xl);
-  background: var(--warm-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
   box-shadow: var(--shadow-float);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -66,16 +66,16 @@ html {
    （0.98 のままだと、この環境でだけ下の文字がうっすら透ける）。 */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .app-shell::before { background: none; }
-  .glass-header { background: var(--warm-ground-2); }
-  .glass-card { background: var(--warm-surface); }
-  .glass-row { background: var(--warm-surface-soft); }
-  .glass-modal { background: var(--warm-surface); }
+  .glass-header { background: var(--surface); }
+  .glass-card { background: var(--surface); }
+  .glass-row { background: var(--fill); }
+  .glass-modal { background: var(--surface); }
 }
 
 /* ---- サイドバー ------------------------------------------------------- */
 
 .sidebar-brand__mark {
-  border-radius: var(--warm-r-sm);
+  border-radius: var(--r-control);
 }
 
 /* サイドバーが白になったので、hover は白より明るくできない。少し沈ませて示す。 */
@@ -95,14 +95,14 @@ html {
 .sidebar-account {
   gap: 0.6rem;
   padding: 0.6rem 0.7rem;
-  border-top: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-md);
-  color: var(--warm-ink);
+  border-top: 1px solid var(--line);
+  border-radius: var(--r-control);
+  color: var(--ink);
 }
 
 .sidebar-account:hover {
-  border-color: var(--warm-line-strong);
-  background: var(--warm-surface-sunk);
+  border-color: var(--line-strong);
+  background: var(--fill-strong);
 }
 
 .sidebar-account__avatar {
@@ -110,9 +110,9 @@ html {
   width: 2.4rem;
   height: 2.4rem;
   border: 0;
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
-  color: var(--warm-ink-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-2);
 }
 
 .sidebar-account__text {
@@ -127,7 +127,7 @@ html {
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--warm-ink);
+  color: var(--ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -137,7 +137,7 @@ html {
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -145,12 +145,12 @@ html {
 .sidebar-account__chevron {
   flex: 0 0 auto;
   margin-left: auto;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* ---- ヘッダー / モバイルナビ ------------------------------------------ */
 
-.glass-nav a svg { color: var(--warm-ink-3); }
+.glass-nav a svg { color: var(--ink-2); }
 
 /* foundation/ 側は !important 付きの強い指定で、ヘッダーを「写真の上に浮く透明な帯」
    または白〜水色の面として描いている。同じ強さで後から書いて、暖色の面にする。 */
@@ -158,11 +158,11 @@ html {
 .app-header,
 .glass-header:not(.app-header--home),
 .app-header:not(.app-header--home) {
-  border-bottom: 1px solid var(--warm-line);
+  border-bottom: 1px solid var(--line);
   /* 不透明にする理由は .glass-nav のコメントを参照。ここが実際に効いている方の
      指定なので（上の .glass-header は foundation/ の !important に負ける）、
      透けを外すにはこちらも直す必要がある。 */
-  background: var(--warm-ground-2);
+  background: var(--surface);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -181,7 +181,7 @@ html {
 .app-header:not(.app-header--home) [aria-label="ホーム"],
 .app-header:not(.app-header--home) [aria-label="通知"],
 .app-header:not(.app-header--home) [aria-label="設定"] {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   filter: none;
 }
 
@@ -192,13 +192,13 @@ html {
 .app-shell .spatial-page-header__title,
 .app-shell .spatial-page-header h1,
 .app-shell .mail-page-header h1 {
-  color: var(--warm-ink);
+  color: var(--ink);
   text-shadow: none;
 }
 
 .app-shell .spatial-page-header p,
 .app-shell .mail-page-header p {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   text-shadow: none;
 }
 
@@ -210,19 +210,19 @@ html {
 .app-shell .spatial-page-header a:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
 .app-shell .mail-page-header span:not(:where(.glass-row *)),
 .app-shell .mail-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)) {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   filter: none;
 }
 
 .app-shell .label-on-photo {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   text-shadow: none;
 }
 
 /* ホームのヘッダーは、以前は全画面の写真の上に透過で乗っていたので文字が白
    だった。地がクリームになった今は白だと読めないので、他の画面と同じ扱いに戻す。 */
 .app-header--home {
-  border-bottom-color: var(--warm-line);
+  border-bottom-color: var(--line);
   background: rgba(255, 255, 255, 0.94);
 }
 
@@ -230,15 +230,15 @@ html {
 .app-header--home [aria-label="ホーム"],
 .app-header--home [aria-label="通知"],
 .app-header--home [aria-label="設定"] {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   filter: none;
 }
 
-.app-header--home .app-header__mobile-brand { color: var(--warm-ink); }
+.app-header--home .app-header__mobile-brand { color: var(--ink); }
 
-.app-shell:has(.warm-home) .sidebar-link:not(.sidebar-link--active) { color: var(--warm-ink-2); }
-.app-shell:has(.warm-home) .sidebar-account__avatar { color: var(--warm-ink-2); }
-.app-shell:has(.warm-home) .glass-nav a > span:not(.absolute) { color: var(--warm-ink-2); }
+.app-shell:has(.warm-home) .sidebar-link:not(.sidebar-link--active) { color: var(--ink-2); }
+.app-shell:has(.warm-home) .sidebar-account__avatar { color: var(--ink-2); }
+.app-shell:has(.warm-home) .glass-nav a > span:not(.absolute) { color: var(--ink-2); }
 
 /* ---- 角丸・影のならし -------------------------------------------------- */
 
@@ -250,7 +250,7 @@ html {
 
 @media (hover: hover) and (pointer: fine) {
   .card-interactive:hover {
-    border-color: var(--warm-line-strong);
+    border-color: var(--line-strong);
     box-shadow: var(--shadow-float);
   }
 }

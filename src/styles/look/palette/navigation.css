@@ -56,16 +56,16 @@
    ------------------------------------------------------------------------ */
 .spatial-page .planning-empty-footer > span i,
 .spatial-page .planning-time-rail i {
-  background: var(--teal-500);
+  background: var(--accent);
   box-shadow: 0 0 0 3px rgba(27, 94, 87, 0.14);
 }
-.spatial-page .planning-empty-footer button { color: var(--teal-700); }
-.spatial-page .spatial-calendar__cell.is-selected { box-shadow: inset 0 0 0 1px var(--teal-500); }
+.spatial-page .planning-empty-footer button { color: var(--accent-ink); }
+.spatial-page .spatial-calendar__cell.is-selected { box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* Tailwind の text-slate-400(#94a3b8)も、同じ濃さにそろえる(第5弾 C-1)。TSX に約97か所あり、白地で約2.6:1と薄い。
    :root を前に付けて、Tailwind の同名の指定(と foundation/ の .micro-contrast .text-slate-400)より強くする。 */
 :root .text-slate-400 {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* ---------------------------------------------------------------------------

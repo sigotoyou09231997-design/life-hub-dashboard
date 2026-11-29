@@ -56,8 +56,8 @@
   left: calc(100% + 0.45rem);
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: var(--teal-50);
-  color: var(--teal-700);
+  background: var(--brand-50);
+  color: var(--accent-ink);
   font-family: var(--font-num);
   font-size: 0.86rem;
   font-variant-numeric: tabular-nums lining-nums;
@@ -91,23 +91,23 @@
 /* ---------------------------------------------------------------------------
    B-6 空の表示の線画（src/components/ui/EmptyIllustration.tsx）
 
-   青緑1色。線は --teal-600、下敷きの丸は薄い青緑、差し色の面は --teal-100、紙は白。
+   青緑1色。線は --accent、下敷きの丸は薄い青緑、差し色の面は --brand-100、紙は白。
    色は svg 自身に持たせる — 置き場所（予定の「今日」など）の文字色を引き継ぐと灰色になるため。
    ------------------------------------------------------------------------ */
 .empty-illust {
   flex: 0 0 auto;
   overflow: visible;
-  color: var(--teal-600);
+  color: var(--accent);
 }
 /* 下敷きは透ける青緑。白い面でも、お金管理の履歴のような灰色の面でも、同じくらい見える。 */
 .empty-illust .ei-blob { fill: rgba(27, 94, 87, 0.1); stroke: none; }
-.empty-illust .ei-paper { fill: var(--warm-surface, #fff); }
-.empty-illust .ei-accent { fill: var(--teal-100); }
-.empty-illust .ei-soft { stroke: var(--teal-400); }
-.empty-illust .ei-dots { stroke: var(--teal-400); stroke-width: 3.2; }
-.empty-illust .ei-trail { stroke: var(--teal-400); stroke-dasharray: 0.1 4.6; }
-.empty-illust .ei-sparkle { stroke: var(--teal-500); }
-.empty-illust .ei-dot { fill: var(--teal-500); stroke: none; }
+.empty-illust .ei-paper { fill: var(--surface, #fff); }
+.empty-illust .ei-accent { fill: var(--brand-100); }
+.empty-illust .ei-soft { stroke: var(--accent); }
+.empty-illust .ei-dots { stroke: var(--accent); stroke-width: 3.2; }
+.empty-illust .ei-trail { stroke: var(--accent); stroke-dasharray: 0.1 4.6; }
+.empty-illust .ei-sparkle { stroke: var(--accent); }
+.empty-illust .ei-dot { fill: var(--accent); stroke: none; }
 
 /* 現れる時に、下敷きの丸がふわっと広がり、きらめきが2回だけ瞬く。ずっと動かし続けはしない。 */
 @media (prefers-reduced-motion: no-preference) {

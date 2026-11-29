@@ -7,11 +7,11 @@
    ------------------------------------------------------------------------ */
 
 .spatial-page .planning-time-rail::before {
-  background: linear-gradient(transparent, var(--warm-line-strong), transparent);
+  background: linear-gradient(transparent, var(--line-strong), transparent);
 }
 
 .spatial-page .planning-time-rail i {
-  border-color: var(--warm-surface);
+  border-color: var(--surface);
   background: var(--tone-schedule);
   box-shadow: 0 0 0 3px rgba(75, 131, 224, 0.13);
 }
@@ -21,18 +21,18 @@
 }
 
 .spatial-page .planning-progress-ring::before {
-  background: var(--warm-surface);
+  background: var(--surface);
   box-shadow: none;
   backdrop-filter: none;
 }
 
 .spatial-page .planning-progress-ring span {
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .spatial-page .planning-empty-control--timeline {
-  border-radius: var(--warm-r-md);
-  background-color: var(--warm-surface-sunk);
+  border-radius: var(--r-control);
+  background-color: var(--fill-strong);
 }
 
 .spatial-page .planning-empty-footer > span i {
@@ -45,20 +45,20 @@
 }
 
 .spatial-page .planning-empty-footer button:hover {
-  background: var(--page-tint, var(--warm-surface-sunk));
+  background: var(--page-tint, var(--fill-strong));
 }
 
 /* カレンダーの選択中・今日。今日は左の棒ではなく、参考デザインの丸い印にする。 */
 .spatial-page .spatial-calendar__cell {
-  border-radius: var(--warm-r-sm);
+  border-radius: var(--r-control);
 }
 
 .spatial-page .spatial-calendar__cell:hover {
-  background: var(--warm-surface-sunk);
+  background: var(--fill-strong);
 }
 
 .spatial-page .spatial-calendar__cell.is-selected {
-  background: var(--page-tint, var(--warm-surface-sunk));
+  background: var(--page-tint, var(--fill-strong));
 }
 
 .spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after {
@@ -75,7 +75,7 @@
 
 .spatial-page .spatial-calendar__cell .text-slate-300,
 .spatial-page .spatial-calendar__cell .text-slate-200 {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* ---------------------------------------------------------------------------
@@ -106,7 +106,7 @@
 
 .planning-week__day {
   padding-block: 0.6rem;
-  border-top: 1px solid var(--warm-line);
+  border-top: 1px solid var(--line);
 }
 
 .planning-week__day:first-child {
@@ -119,11 +119,11 @@
   align-items: baseline;
   gap: 0.35rem;
   margin: 0 0 0.35rem;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
 }
 
 .planning-week__date b {
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -136,8 +136,8 @@
 .planning-week__date em {
   padding: 0.05rem 0.45rem;
   border-radius: var(--r-pill);
-  background: var(--teal-50);
-  color: var(--teal-700);
+  background: var(--brand-50);
+  color: var(--accent-ink);
   font-size: 0.6875rem;
   font-style: normal;
   font-weight: 700;
@@ -177,7 +177,7 @@
 
 .planning-week__none {
   margin: 0;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.75rem;
 }
 
@@ -209,7 +209,7 @@
 }
 
 .planning-week__item:focus-visible {
-  outline: 2px solid var(--teal-500);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -218,14 +218,14 @@
   --chip-color: #cf9448;
   border: 1px dashed color-mix(in srgb, var(--chip-color) 55%, transparent);
   border-left: 3px solid var(--chip-color);
-  background: var(--warm-surface);
+  background: var(--surface);
 }
 
 .planning-week__time {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -240,7 +240,7 @@
 
 .planning-week__copy strong {
   overflow: hidden;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
@@ -250,7 +250,7 @@
 
 .planning-week__copy small {
   overflow: hidden;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -283,29 +283,29 @@
   min-width: 2.9rem;
   min-height: 2.1rem;
   padding: 0.3rem 0.9rem;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
-  background: var(--warm-surface);
-  color: var(--warm-ink-2);
+  background: var(--surface);
+  color: var(--ink-2);
   font-size: 0.8125rem;
   font-weight: 700;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .calendar-mode__btn:hover {
-  border-color: var(--teal-400);
-  color: var(--teal-700);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .calendar-mode__btn.is-on {
-  border-color: var(--ink-black);
-  background: var(--ink-black);
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
 .calendar-mode__btn:focus-visible,
 .week-view button:focus-visible {
-  outline: 2px solid var(--teal-500);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -327,7 +327,7 @@
 
 .week-view__title {
   margin: 0 0.4rem;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -338,36 +338,36 @@
   width: 2.1rem;
   height: 2.1rem;
   place-items: center;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
-  background: var(--warm-surface);
-  color: var(--warm-ink-2);
+  background: var(--surface);
+  color: var(--ink-2);
 }
 
 .week-view__nav-btn:hover {
-  border-color: var(--teal-400);
-  color: var(--teal-700);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .week-view__this-week {
   min-height: 2.1rem;
   margin-left: auto;
   padding: 0.3rem 0.95rem;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-pill);
-  background: var(--warm-surface);
-  color: var(--teal-700);
+  background: var(--surface);
+  color: var(--accent-ink);
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .week-view__this-week:hover:not(:disabled) {
-  border-color: var(--teal-400);
+  border-color: var(--accent);
 }
 
 /* 今週を見ている間は押しても変わらないので、押せない見た目にする。 */
 .week-view__this-week:disabled {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   cursor: default;
 }
 
@@ -378,7 +378,7 @@
 
 .week-view__row--head {
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--warm-line);
+  border-bottom: 1px solid var(--line);
 }
 
 .week-view__day-head {
@@ -391,7 +391,7 @@
 }
 
 .week-view__weekday {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -402,7 +402,7 @@
   height: 2.1rem;
   place-items: center;
   border-radius: var(--r-pill);
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: 1.05rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -420,7 +420,7 @@
 
 /* 今日は月表示と同じ黒い丸。 */
 .week-view__day-head.is-today .week-view__date {
-  background: var(--ink-black);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -448,13 +448,13 @@
 
 .week-view__row--strip {
   padding-block: 0.3rem;
-  border-bottom: 1px solid var(--warm-line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .week-view__axis-label {
   align-self: start;
   padding: 0.3rem 0.55rem 0 0;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.7rem;
   text-align: right;
 }
@@ -468,7 +468,7 @@
 
 /* 帯の後ろに敷く、日ごとの「ここを押すと追加」。帯はこの上に重ねる。 */
 .week-view__strip-add {
-  border-left: 1px solid var(--warm-line);
+  border-left: 1px solid var(--line);
   background: transparent;
 }
 
@@ -523,7 +523,7 @@ button.week-view__bar:hover {
 .week-view__bar.is-task {
   border: 1px dashed color-mix(in srgb, var(--chip-color) 55%, transparent);
   border-left: 3px solid var(--chip-color);
-  background: var(--warm-surface);
+  background: var(--surface);
 }
 
 .week-view__bar svg {
@@ -548,7 +548,7 @@ button.week-view__bar:hover {
 .week-view__axis span {
   position: absolute;
   right: 0.55rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
   transform: translateY(-50%);
@@ -560,8 +560,8 @@ button.week-view__bar:hover {
 }
 
 .week-view__day {
-  border-left: 1px solid var(--warm-line);
-  background-image: linear-gradient(to bottom, var(--warm-line) 1px, transparent 1px);
+  border-left: 1px solid var(--line);
+  background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 100% var(--week-hour);
 }
 
@@ -585,7 +585,7 @@ button.week-view__bar:hover {
 .week-view__slot:hover,
 .week-view__slot:focus-visible {
   background: rgba(27, 94, 87, 0.08);
-  color: var(--teal-700);
+  color: var(--accent-ink);
 }
 
 .week-view__event {
@@ -602,7 +602,7 @@ button.week-view__bar:hover {
   border-radius: 0.4rem;
   background: color-mix(in srgb, var(--chip-color) 16%, #fff);
   /* 重なって横に並んだ箱どうしの境目を、白い細線で分ける。 */
-  box-shadow: 0 0 0 1px var(--warm-surface);
+  box-shadow: 0 0 0 1px var(--surface);
   color: color-mix(in srgb, var(--chip-color) 82%, #1f2937);
   text-align: left;
 }
@@ -667,7 +667,7 @@ button.week-view__bar:hover {
   right: 0;
   z-index: 3;
   height: 2px;
-  background: var(--teal-500);
+  background: var(--accent);
   pointer-events: none;
 }
 
@@ -679,5 +679,5 @@ button.week-view__bar:hover {
   width: 8px;
   height: 8px;
   border-radius: var(--r-pill);
-  background: var(--teal-500);
+  background: var(--accent);
 }

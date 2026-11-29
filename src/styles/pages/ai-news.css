@@ -7,11 +7,11 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--warm-line, rgba(0, 0, 0, 0.08));
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.08));
   border-radius: var(--r-card, 18px);
-  background: var(--warm-surface, #fff);
-  box-shadow: var(--shadow-rest, 0 1px 2px rgba(0, 0, 0, 0.04));
-  color: var(--warm-ink, #1a1a1a);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-card, 0 1px 2px rgba(0, 0, 0, 0.04));
+  color: var(--ink, #1a1a1a);
   text-decoration: none;
   transition: transform 180ms var(--ease-out-expo, ease-out), box-shadow 180ms var(--ease-out-expo, ease-out);
 }
@@ -36,9 +36,9 @@
 .ai-news-card--tone-e { --ai-tone: #e7efe4; --ai-tone-ink: #3b6a2e; }
 
 .ai-news-card__body { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.4rem; padding: 0.8rem 2.2rem 0.95rem 0.95rem; }
-.ai-news-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; color: var(--warm-ink-3, #777); font-size: var(--fs-caption, 0.75rem); }
+.ai-news-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; color: var(--ink-2, #777); font-size: var(--fs-caption, 0.75rem); }
 .ai-news-card__source { color: #1b5e57; font-weight: 600; }
-.ai-news-card__lang { border: 1px solid var(--warm-line, rgba(0, 0, 0, 0.12)); border-radius: 999px; padding: 0 0.4rem; font-size: 0.6875rem; }
+.ai-news-card__lang { border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); border-radius: 999px; padding: 0 0.4rem; font-size: 0.6875rem; }
 .ai-news-card__title {
   display: -webkit-box;
   overflow: hidden;
@@ -53,11 +53,11 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  color: var(--warm-ink-2, #555);
+  color: var(--ink-2, #555);
   font-size: var(--fs-caption, 0.8125rem);
   line-height: 1.55;
 }
-.ai-news-card__go { position: absolute; right: 0.8rem; bottom: 0.9rem; color: var(--warm-ink-3, #999); }
+.ai-news-card__go { position: absolute; right: 0.8rem; bottom: 0.9rem; color: var(--ink-2, #999); }
 
 /* ホーム: スマホは横に流す(次のカードが少し見えて、横に動かせると分かる)。PC は3枚を並べる。 */
 .ai-news-row {
@@ -80,11 +80,11 @@
 
 /* ページ: 幅に応じて並ぶ。 */
 .ai-news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 0.85rem; }
-.ai-news-note { margin: 0; color: var(--warm-ink-2, #666); font-size: var(--fs-caption, 0.8125rem); }
-.ai-news-foot { margin: 0.5rem 0 0; color: var(--warm-ink-3, #888); font-size: var(--fs-caption, 0.75rem); line-height: 1.6; }
+.ai-news-note { margin: 0; color: var(--ink-2, #666); font-size: var(--fs-caption, 0.8125rem); }
+.ai-news-foot { margin: 0.5rem 0 0; color: var(--ink-2, #888); font-size: var(--fs-caption, 0.75rem); line-height: 1.6; }
 .ai-news-refresh {
   display: flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center;
-  border: 1px solid var(--warm-line, rgba(0, 0, 0, 0.1)); border-radius: 999px; background: var(--warm-surface, #fff); color: var(--warm-ink, #222);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.1)); border-radius: 999px; background: var(--surface, #fff); color: var(--ink, #222);
 }
 .ai-news-refresh:disabled { opacity: 0.5; }
 .ai-news-refresh__spin { animation: ai-news-spin 900ms linear infinite; }

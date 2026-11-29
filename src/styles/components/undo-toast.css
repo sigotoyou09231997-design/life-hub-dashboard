@@ -31,7 +31,7 @@
   min-height: 2.75rem;
   border-radius: 0.6rem;
   padding: 0 0.75rem;
-  color: var(--teal-400, #3cbab2);
+  color: var(--accent, #3cbab2);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -45,7 +45,7 @@
 
 .undo-toast__action:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--teal-400, #3cbab2);
+  box-shadow: 0 0 0 2px var(--accent, #3cbab2);
 }
 
 /* 残り時間の線。右から左へ縮み、なくなった時にお知らせが閉じる(時間は toastStore が数える)。 */
@@ -55,7 +55,7 @@
   bottom: 0;
   left: 0;
   height: 3px;
-  background: var(--teal-400, #3cbab2);
+  background: var(--accent, #3cbab2);
   transform-origin: left center;
   animation: undo-toast-countdown var(--undo-toast-duration, 5000ms) linear forwards;
 }

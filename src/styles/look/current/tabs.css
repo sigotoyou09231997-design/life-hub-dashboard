@@ -9,28 +9,28 @@
   border: 0 !important;
   border-radius: 999px !important;
   background: #ffffff;
-  color: var(--s-ink);
+  color: var(--ink);
   font-size: 0.875rem;
   font-weight: 500;
-  box-shadow: var(--s-soft-shadow);
+  box-shadow: var(--shadow-soft);
   animation: none !important;
 }
 @media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { background: #fafbfb !important; } }
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
 .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected {
-  background: var(--s-ink);
+  background: var(--ink);
   color: #ffffff;
   font-weight: 700;
-  box-shadow: var(--s-btn-shadow);
+  box-shadow: var(--shadow-button);
 }
 @media (min-width: 1024px) {
   .spatial-page-tabs .spatial-tabs .spatial-tabs__tab { flex-grow: 0; }
 }
 /* 中身の中のタブ(サブスクの「一覧・カレンダー・分析」・シートの中の切り替え)は、1段下の階層なので
    下線の形のまま(look/palette/ の P-4)。線と色だけ新しい決まりに。 */
-.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) { border-bottom-color: var(--s-line); }
+.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) { border-bottom-color: var(--line); }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab {
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-weight: 500;
 }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected {
@@ -56,8 +56,8 @@
 .trip-day-pick__chip {
   border: 0 !important;
   background: #ffffff !important;
-  color: var(--s-ink) !important;
-  box-shadow: var(--s-soft-shadow) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-soft) !important;
 }
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"],
@@ -69,8 +69,8 @@
 .person-filter .person-chip--all.is-on,
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
-  background: var(--s-ink) !important;
+  background: var(--ink) !important;
   color: #ffffff !important;
-  box-shadow: var(--s-btn-shadow) !important;
+  box-shadow: var(--shadow-button) !important;
 }
 .segmented__option[aria-pressed="true"] svg { color: #ffffff !important; }

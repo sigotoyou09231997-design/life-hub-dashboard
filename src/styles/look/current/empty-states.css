@@ -4,9 +4,9 @@
 .lh-empty.has-illustration > svg:first-child,
 .lh-empty.empty-state.spatial-empty > .empty-state-icon,
 .lh-empty .empty-state-icon {
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   box-shadow: none;
 }
-.lh-empty__title { color: var(--s-ink); font-size: 1rem; font-weight: 700; }
-.lh-empty__desc { color: var(--s-ink-2); }
+.lh-empty__title { color: var(--ink); font-size: 1rem; font-weight: 700; }
+.lh-empty__desc { color: var(--ink-2); }

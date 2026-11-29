@@ -10,14 +10,14 @@
 }
 .lh-today__date {
   margin: 0;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: var(--fs-page);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .lh-today__status {
   margin: 0;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: var(--fs-body);
   font-weight: 600;
 }
@@ -44,7 +44,7 @@
 .lh-concern-none {
   margin: 0;
   padding: 0.25rem 0.2rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: var(--fs-body);
 }
 .lh-concern__row {
@@ -68,7 +68,7 @@
 .lh-concern .lh-row__copy strong { font-size: var(--fs-body); white-space: normal; }
 .lh-concern__cta {
   flex: 0 0 auto;
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: var(--fs-caption);
   font-weight: 700;
   white-space: nowrap;
@@ -102,7 +102,7 @@
   .lh-concern__row.is-leaving { animation: none; display: none; }
 }
 /* Gmail が両方0の日は1行。 */
-.lh-gmail-clear { margin: 0; padding: 0.7rem 1rem; color: var(--warm-ink-3); font-size: var(--fs-body); }
+.lh-gmail-clear { margin: 0; padding: 0.7rem 1rem; color: var(--ink-2); font-size: var(--fs-body); }
 
 /* ============================================================================
    「寂しくないホーム」1本目(2026-10-18): 7日の帯・旅行の写真カード(控えめな高さ)・次の請求
@@ -122,10 +122,10 @@
   min-height: 3.6rem;
   border-radius: 12px;
   padding: 0.4rem 0 0.35rem;
-  color: var(--warm-ink);
+  color: var(--ink);
   text-decoration: none;
 }
-.lh-week__day small { font-size: var(--fs-caption); font-weight: 600; color: var(--warm-ink-3); }
+.lh-week__day small { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); }
 .lh-week__day b {
   font-family: var(--font-num);
   font-size: 0.95rem;
@@ -133,12 +133,12 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
-.lh-week__day.is-today { background: var(--teal-50); color: var(--teal-700); }
-.lh-week__day.is-today small { color: var(--teal-700); }
+.lh-week__day.is-today { background: var(--brand-50); color: var(--accent-ink); }
+.lh-week__day.is-today small { color: var(--accent-ink); }
 .lh-week__dots { display: inline-flex; align-items: center; gap: 0.2rem; min-height: 0.5rem; }
 .lh-week__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; }
-.lh-week__dot.is-event { background: var(--teal-500); }
-.lh-week__dots em { font-family: var(--font-num); font-size: 0.6875rem; font-style: normal; font-weight: 700; color: var(--warm-ink-2); }
+.lh-week__dot.is-event { background: var(--accent); }
+.lh-week__dots em { font-family: var(--font-num); font-size: 0.6875rem; font-style: normal; font-weight: 700; color: var(--ink-2); }
 .lh-week__rows { display: flex; flex-direction: column; margin-top: 0.5rem; }
 .lh-week__row {
   display: flex;
@@ -146,17 +146,17 @@
   gap: 0.6rem;
   min-height: 2.25rem;
   padding: 0.35rem 1rem;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: var(--fs-body);
 }
-.lh-week__row + .lh-week__row { border-top: 1px solid var(--warm-line); }
+.lh-week__row + .lh-week__row { border-top: 1px solid var(--line); }
 .lh-week__time { font-family: var(--font-num); font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
 .lh-week__row strong { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lh-week__row small { flex: 0 0 auto; font-size: var(--fs-caption); }
 .lh-week__empty { padding: 0.6rem 1rem 0; }
-.lh-week__empty p { margin: 0 0 0.5rem; color: var(--warm-ink-3); font-size: var(--fs-body); }
+.lh-week__empty p { margin: 0 0 0.5rem; color: var(--ink-2); font-size: var(--fs-body); }
 .lh-week__add { display: flex; gap: 0.5rem; padding: 0.6rem 1rem 0; }
-.lh-week__rows + .lh-week__add { border-top: 1px solid var(--warm-line); }
+.lh-week__rows + .lh-week__add { border-top: 1px solid var(--line); }
 
 /* 旅行の写真カード: 30日より先は高さを控えめに。大きな文字は「あと◯日」。 */
 .warm-trip.is-compact { min-height: 9.4rem; }
@@ -169,7 +169,7 @@
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
-.lh-trip-loading { background: var(--warm-surface-soft); }
+.lh-trip-loading { background: var(--fill); }
 /* 日付・持ち物・使った額・予定の件数は「・」で区切り、1つの項目の途中では折り返さない。 */
 .warm-trip__facts { display: flex; flex-wrap: wrap; gap: 0 0.2rem; }
 .warm-trip__facts > span { white-space: nowrap; }
@@ -178,8 +178,8 @@
 /* 次の請求 */
 .lh-concern__dot.is-none { background: transparent; box-shadow: none; }
 .lh-subs__days { flex: 0 0 auto; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
-.lh-subs__total { margin: 0; border-top: 1px solid var(--warm-line); font-size: var(--fs-caption); font-weight: 600; }
-.lh-subs__total b { margin-left: 0.25rem; font-family: var(--font-num); color: var(--warm-ink); font-variant-numeric: tabular-nums; }
+.lh-subs__total { margin: 0; border-top: 1px solid var(--line); font-size: var(--fs-caption); font-weight: 600; }
+.lh-subs__total b { margin-left: 0.25rem; font-family: var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums; }
 
 @media (min-width: 1024px) {
   .warm-trip.is-compact { min-height: 10.6rem; }
@@ -200,8 +200,8 @@
   height: 1.75rem;
   place-items: center;
   border-radius: 8px;
-  background: var(--teal-50);
-  color: var(--teal-700);
+  background: var(--brand-50);
+  color: var(--accent-ink);
 }
 .lh-money__bar {
   position: relative;
@@ -213,15 +213,15 @@
   background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
-.lh-money__bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--teal-400); transition: width 600ms var(--ease-out-expo); }
+.lh-money__bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); transition: width 600ms var(--ease-out-expo); }
 .lh-money__bar-note { position: relative; z-index: 1; margin-top: 0.35rem; color: rgba(244, 247, 247, 0.55); font-size: var(--fs-caption); }
 .lh-money > * { position: relative; z-index: 1; }
 /* 2-3 7日の帯のタイルに表情。今日は薄い面＋細い青緑の線。PC ではホバーで少し持ち上がる。 */
 .lh-week__day { border: 1px solid transparent; transition: transform 300ms var(--spring), background-color 200ms ease, border-color 200ms ease; }
 .lh-week__day.is-today { border-color: rgba(27, 94, 87, 0.3); }
 @media (hover: hover) and (pointer: fine) {
-  .lh-week__day:hover { transform: translateY(-2px); background: var(--warm-surface-soft); }
-  .lh-week__day.is-today:hover { background: var(--teal-50); }
+  .lh-week__day:hover { transform: translateY(-2px); background: var(--fill); }
+  .lh-week__day.is-today:hover { background: var(--brand-50); }
 }
 .lh-subs__initial {
   display: grid;
@@ -262,7 +262,7 @@
 .lh-money__side-label { color: rgba(244, 247, 247, 0.55); font-size: var(--fs-caption); font-weight: 600; }
 .lh-money__chart { display: flex; align-items: flex-end; gap: 0.35rem; height: 3.4rem; }
 .lh-money__col { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
-.lh-money__col i { display: block; width: 100%; max-width: 1.1rem; border-radius: 3px 3px 1px 1px; background: var(--teal-400); opacity: 0.85; }
+.lh-money__col i { display: block; width: 100%; max-width: 1.1rem; border-radius: 3px 3px 1px 1px; background: var(--accent); opacity: 0.85; }
 .lh-money__col.is-today i { opacity: 1; }
 .lh-money__col small { margin-top: 0.2rem; font-family: var(--font-num); font-size: 0.62rem; color: rgba(244, 247, 247, 0.5); font-variant-numeric: tabular-nums; }
 .lh-money__col.is-today small { color: #fff; }
@@ -290,31 +290,31 @@
 /* 第8弾 3本目 予定・タスク S-1: 予定0件の日は目盛りの列を無くす。タスク0件は1行＋追加。 */
 .planning-timeline-detail.is-plain { grid-template-columns: minmax(0, 1fr); }
 .planning-task-clear { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.35rem 0.2rem; }
-.planning-task-clear p { margin: 0; color: var(--warm-ink-3); font-size: var(--fs-body); }
+.planning-task-clear p { margin: 0; color: var(--ink-2); font-size: var(--fs-body); }
 
 /* 第8弾 3本目 予定・タスク S-2/S-3 */
-.week-view__rolling { margin-left: 0.4rem; border: 1px solid var(--warm-line-strong); border-radius: var(--r-pill); background: var(--warm-surface); padding: 0.25rem 0.7rem; color: var(--warm-ink-2); font-size: var(--fs-caption); font-weight: 600; }
-.week-view__rolling.is-on { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); }
+.week-view__rolling { margin-left: 0.4rem; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); padding: 0.25rem 0.7rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 600; }
+.week-view__rolling.is-on { border-color: var(--accent); background: var(--brand-50); color: var(--accent-ink); }
 .week-view__bar.is-group { cursor: pointer; font-weight: 700; }
 .trip-agenda-groups { display: flex; flex-direction: column; gap: 0.5rem; }
-.trip-agenda-group { border: 1px solid var(--warm-line); border-radius: var(--r-control); background: var(--warm-surface); overflow: hidden; }
-.trip-agenda-group__head { display: flex; width: 100%; align-items: center; gap: 0.7rem; min-height: 2.75rem; border: 0; background: transparent; padding: 0.55rem 0.85rem; text-align: left; color: var(--warm-ink); }
-.trip-agenda-group__icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: var(--r-control); background: var(--teal-50); color: var(--teal-700); }
+.trip-agenda-group { border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); overflow: hidden; }
+.trip-agenda-group__head { display: flex; width: 100%; align-items: center; gap: 0.7rem; min-height: 2.75rem; border: 0; background: transparent; padding: 0.55rem 0.85rem; text-align: left; color: var(--ink); }
+.trip-agenda-group__icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: var(--r-control); background: var(--brand-50); color: var(--accent-ink); }
 .trip-agenda-group__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
 .trip-agenda-group__copy strong { font-size: var(--fs-body); font-weight: 700; }
-.trip-agenda-group__copy small { color: var(--warm-ink-3); font-size: var(--fs-caption); }
-.trip-agenda-group__count { flex: 0 0 auto; color: var(--warm-ink-3); font-size: var(--fs-caption); font-weight: 700; font-variant-numeric: tabular-nums; }
-.trip-agenda-group__chevron { flex: 0 0 auto; color: var(--warm-ink-3); transition: transform 240ms var(--ease-out-expo); }
+.trip-agenda-group__copy small { color: var(--ink-2); font-size: var(--fs-caption); }
+.trip-agenda-group__count { flex: 0 0 auto; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip-agenda-group__chevron { flex: 0 0 auto; color: var(--ink-2); transition: transform 240ms var(--ease-out-expo); }
 .trip-agenda-group.is-open .trip-agenda-group__chevron { transform: rotate(180deg); }
-.trip-agenda-group__days { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 0.85rem 0.85rem; border-top: 1px solid var(--warm-line); }
-.trip-agenda-group__date { margin: 0.6rem 0 0.35rem; color: var(--warm-ink-2); font-size: var(--fs-caption); font-weight: 700; }
+.trip-agenda-group__days { display: flex; flex-direction: column; gap: 0.6rem; padding: 0 0.85rem 0.85rem; border-top: 1px solid var(--line); }
+.trip-agenda-group__date { margin: 0.6rem 0 0.35rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 700; }
 
 /* 第8弾 3本目 お金 M-2: サブスクの行の線に「次の請求まで」。解約で浮いたお金の青緑の帯は白い面＋細い線に。 */
 .subs-row.is-cancelled .subs-row__track-label { display: none; }
-.subs-row__track-label { position: absolute; left: 3.95rem; color: var(--warm-ink-3); font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
+.subs-row__track-label { position: absolute; left: 3.95rem; color: var(--ink-2); font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
 .subs-row__track { bottom: 0.45rem; }
 .spatial-page .lh-savings.subs-saved,
-.lh-savings.subs-saved { border: 1px solid var(--warm-line) !important; background: var(--warm-surface); }
+.lh-savings.subs-saved { border: 1px solid var(--line) !important; background: var(--surface); }
 
 /* 第8弾 3本目 お金 M-3: 記録0件の黒いカードの1行。 */
 .finance-trend-empty { margin: 0; padding: 1.2rem 0; color: rgba(244, 247, 247, 0.62); font-size: var(--fs-body); }
@@ -351,13 +351,13 @@
 .mail-compact__snippet::before { content: none; margin: 0; }
 .mail-compact__snippet { font-size: var(--fs-caption); }
 .mail-inbox .lh-chip.mail-filter-chip { min-height: 2rem; padding: 0 0.8rem; font-size: 0.8125rem; }
-.lh-chip__count { margin-left: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--warm-ink-3); }
+.lh-chip__count { margin-left: 0.35rem; font-size: 0.7rem; font-weight: 700; color: var(--ink-2); }
 .lh-chip[aria-pressed="true"] .lh-chip__count { color: inherit; opacity: 0.8; }
 
 /* 第8弾 3本目 ふりかえり R-2: アプリの使われ方は折りたたみ(初期は閉じる)。 */
 .review-usage-fold { margin-top: 1.25rem; }
-.review-usage-fold__toggle { display: flex; width: 100%; align-items: center; gap: 0.6rem; border-radius: var(--r-card); padding: 0.75rem 1rem; text-align: left; color: var(--warm-ink); }
+.review-usage-fold__toggle { display: flex; width: 100%; align-items: center; gap: 0.6rem; border-radius: var(--r-card); padding: 0.75rem 1rem; text-align: left; color: var(--ink); }
 .review-usage-fold__title { white-space: nowrap; flex: none; font-size: var(--fs-section); font-weight: 600; }
-.review-usage-fold__toggle small { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--warm-ink-3); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
-.review-usage-fold__chevron { flex: 0 0 auto; color: var(--warm-ink-3); transition: transform 240ms var(--ease-out-expo); }
+.review-usage-fold__toggle small { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--ink-2); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
+.review-usage-fold__chevron { flex: 0 0 auto; color: var(--ink-2); transition: transform 240ms var(--ease-out-expo); }
 .review-usage-fold__toggle[aria-expanded="true"] .review-usage-fold__chevron { transform: rotate(180deg); }

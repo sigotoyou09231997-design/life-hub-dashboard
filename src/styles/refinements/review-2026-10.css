@@ -18,7 +18,7 @@
   border-radius: var(--r-pill);
   padding: 0.35rem 1rem;
   background: #fff;
-  color: var(--ink-black);
+  color: var(--ink);
   font-size: 0.82rem;
   font-weight: 700;
   transition: transform 300ms var(--spring);
@@ -31,28 +31,28 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.6rem;
-  border: 1px solid var(--warm-line);
+  border: 1px solid var(--line);
   border-radius: var(--r-card);
   padding: 0.65rem 1rem;
   /* 第6弾 D-6(2026-10-16): 灰色の帯をやめ、白いカード＋細い線の1行に。 */
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
-  color: var(--warm-ink-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
 }
-.warm-usage-band > svg { flex: 0 0 auto; color: var(--warm-ink-3); }
+.warm-usage-band > svg { flex: 0 0 auto; color: var(--ink-2); }
 .warm-usage-band__link {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 .warm-usage-band__dismiss {
   margin-left: auto;
   border: 0;
   background: none;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.74rem;
   font-weight: 600;
 }
@@ -65,16 +65,16 @@
   gap: 0.6rem;
   border-radius: var(--r-card);
   padding: 0.85rem 1rem;
-  border: 1px solid var(--warm-line);
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
-  color: var(--warm-ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
   font-size: 0.86rem;
   font-weight: 700;
 }
-.warm-brief__clear > svg:first-child { flex: 0 0 auto; color: var(--teal-600); }
+.warm-brief__clear > svg:first-child { flex: 0 0 auto; color: var(--accent); }
 .warm-brief__clear > span { min-width: 0; flex: 1; }
-.warm-brief__clear > svg:last-child { flex: 0 0 auto; color: var(--warm-ink-3); }
+.warm-brief__clear > svg:last-child { flex: 0 0 auto; color: var(--ink-2); }
 
 /* B-4 お金管理・履歴タブ — 「収支を追加」を大きく1つ、残りは「ほかの方法」 */
 .finance-history-actions { display: grid; gap: 0.5rem; }
@@ -88,12 +88,12 @@
   border: 0;
   background: none;
   padding: 0.2rem 0;
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: 0.84rem;
   font-weight: 700;
 }
 .finance-more-methods { display: grid; }
-.finance-more-methods__row + .finance-more-methods__row { border-top: 1px solid var(--warm-line); }
+.finance-more-methods__row + .finance-more-methods__row { border-top: 1px solid var(--line); }
 .finance-more-methods__row::before { display: none; }
 
 /* C-2 タブは1段のまま横に流す(ui/Tabs.tsx)。横に流せる箱は、はみ出した影まで四角く
@@ -163,7 +163,7 @@
    ------------------------------------------------------------------------ */
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"] {
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
 }
 
 /* 絞り込みのチップ(メモの種類など)。お金管理のサブスクのチップ(.subs-chip)と同じ形。 */
@@ -174,14 +174,14 @@
   border-radius: var(--r-pill);
   padding: 0.25rem 0.85rem;
   background: #e9eded;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
   transition: background-color 220ms ease, color 220ms ease;
 }
-.lh-chip:hover { background: #dfe5e5; color: var(--warm-ink); }
-.lh-chip:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+.lh-chip:hover { background: #dfe5e5; color: var(--ink); }
+.lh-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* C-3(第5弾) PC のページ上のタブは、小さく・文字に合わせた幅にする(2026-10-13)。
    PC が横幅いっぱいになって、タブ1つが幅190〜230px・高さ50pxの大きな黒い丸になり、中身より操作の部品の方が
@@ -201,7 +201,7 @@
   gap: 0.15rem;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--warm-line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab {
   position: relative;
@@ -235,22 +235,22 @@
   gap: 0.25rem;
   min-height: 2rem;
   margin-top: 0.35rem;
-  border: 1px solid var(--teal-500);
+  border: 1px solid var(--accent);
   border-radius: var(--r-pill);
   background: transparent;
   padding: 0.2rem 0.8rem;
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: 0.78rem;
   font-weight: 700;
 }
-.lh-add-pill:hover { background: var(--teal-50); }
-.lh-add-pill:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+.lh-add-pill:hover { background: var(--brand-50); }
+.lh-add-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .warm-empty,
 .spatial-page .planning-empty-control--timeline,
 .spatial-page .system-state-control,
 .spatial-page .notes-empty-control__types > div {
   background: transparent !important;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
 }
 
 /* 第5弾 A-3(2026-10-13) 記録0件の月の、黒いカードの中の入力。 */
@@ -285,7 +285,7 @@
   outline: none;
 }
 .lh-inline-entry__amount input::placeholder { color: rgba(255, 255, 255, 0.35); }
-.lh-inline-entry__amount input:focus { border-bottom-color: var(--teal-500); }
+.lh-inline-entry__amount input:focus { border-bottom-color: var(--accent); }
 .lh-inline-entry__cats {
   display: flex;
   flex-wrap: wrap;
@@ -306,7 +306,7 @@
 .lh-inline-entry__cat[aria-pressed="true"] {
   border-color: #fff;
   background: #fff;
-  color: var(--ink-black);
+  color: var(--ink);
 }
 .lh-inline-entry__more { border-style: dashed; color: rgba(255, 255, 255, 0.6); }
 .lh-money__cta:disabled { opacity: 0.4; }
@@ -318,28 +318,28 @@
 .lh-setup__ring { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; }
 .lh-setup__ring-track { fill: none; stroke-width: 4; }
 .lh-setup__ring-bar { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 600ms var(--ease-out-expo); }
-.lh-setup__title { margin: 0; font-size: var(--fs-section); font-weight: 600; color: var(--warm-ink); }
-.lh-setup__sub { margin: 0.1rem 0 0; font-size: var(--fs-caption); color: var(--warm-ink-3); }
-.lh-setup__hide { flex: 0 0 auto; border: 0; background: transparent; padding: 0.3rem 0.1rem; color: var(--warm-ink-3); font-size: var(--fs-caption); font-weight: 600; }
-.lh-setup__hide:hover { color: var(--warm-ink); }
+.lh-setup__title { margin: 0; font-size: var(--fs-section); font-weight: 600; color: var(--ink); }
+.lh-setup__sub { margin: 0.1rem 0 0; font-size: var(--fs-caption); color: var(--ink-2); }
+.lh-setup__hide { flex: 0 0 auto; border: 0; background: transparent; padding: 0.3rem 0.1rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 600; }
+.lh-setup__hide:hover { color: var(--ink); }
 .lh-setup__todo { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
-.lh-setup__row { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.1rem; border: 1px solid var(--warm-line); border-radius: var(--r-control); background: var(--warm-surface); padding: 0.6rem 0.75rem; text-align: left; color: inherit; }
+.lh-setup__row { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.1rem; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); padding: 0.6rem 0.75rem; text-align: left; color: inherit; }
 button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
-.lh-setup__row:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
-.lh-setup__icon { display: grid; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; place-items: center; border-radius: var(--r-control); background: var(--teal-50); color: var(--teal-700); }
+.lh-setup__row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lh-setup__icon { display: grid; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; place-items: center; border-radius: var(--r-control); background: var(--brand-50); color: var(--accent-ink); }
 .lh-setup__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
-.lh-setup__copy strong { font-size: var(--fs-body); font-weight: 700; color: var(--warm-ink); }
-.lh-setup__copy small { font-size: var(--fs-caption); color: var(--warm-ink-3); }
-.lh-setup__cta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.15rem; font-size: var(--fs-caption); font-weight: 700; color: var(--teal-700); white-space: nowrap; }
+.lh-setup__copy strong { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
+.lh-setup__copy small { font-size: var(--fs-caption); color: var(--ink-2); }
+.lh-setup__cta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.15rem; font-size: var(--fs-caption); font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
 .lh-setup__done { margin-top: 0.45rem; }
-.lh-setup__done-toggle { display: inline-flex; align-items: center; gap: 0.45rem; border: 0; background: transparent; padding: 0.4rem 0.1rem; font-size: var(--fs-caption); font-weight: 600; color: var(--warm-ink-3); cursor: pointer; }
-.lh-setup__done-toggle:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; border-radius: 0.5rem; }
-.lh-setup__check { display: grid; flex: 0 0 auto; width: 1.3rem; height: 1.3rem; place-items: center; border: 1.5px solid var(--warm-line-strong); border-radius: 50%; color: #fff; }
-.lh-setup__check.is-done { border-color: var(--teal-500); background: var(--teal-500); }
+.lh-setup__done-toggle { display: inline-flex; align-items: center; gap: 0.45rem; border: 0; background: transparent; padding: 0.4rem 0.1rem; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.lh-setup__done-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0.5rem; }
+.lh-setup__check { display: grid; flex: 0 0 auto; width: 1.3rem; height: 1.3rem; place-items: center; border: 1.5px solid var(--line-strong); border-radius: 50%; color: #fff; }
+.lh-setup__check.is-done { border-color: var(--accent); background: var(--accent); }
 .lh-setup__chevron { transition: transform 240ms var(--ease-out-expo); }
 .lh-setup__done-toggle[aria-expanded="true"] .lh-setup__chevron { transform: rotate(180deg); }
 .lh-setup__done-list { margin: 0; padding: 0 0 0.2rem 1.85rem; list-style: none; }
-.lh-setup__done-row { padding: 0.15rem 0; font-size: var(--fs-caption); font-weight: 600; color: var(--warm-ink-3); text-decoration: line-through; }
+.lh-setup__done-row { padding: 0.15rem 0; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); text-decoration: line-through; }
 @media (min-width: 1024px) {
   .lh-setup__todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.6rem; }
 }

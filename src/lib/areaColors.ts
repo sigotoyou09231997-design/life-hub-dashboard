@@ -27,7 +27,7 @@ import type { CSSProperties } from "react";
  * 元の機能別の値は git の履歴（この行の1つ前）にある。
  */
 /**
- * 2026-11-09: 深い青緑 #1b5e57 へ(src/styles/base/tokens.css の --ref-700 と同じ値。変えるときは両方を直すこと)。
+ * 2026-11-09: 深い青緑 #1b5e57 へ(src/styles/base/tokens.css の --accent と同じ値。変えるときは両方を直すこと)。
  * ここがインラインで #17a199 のままだったので、各画面の中の主役のボタン(bg-accent)だけが前の明るい青緑で残っていた。
  */
 /**

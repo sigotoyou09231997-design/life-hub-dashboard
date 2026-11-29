@@ -6,18 +6,18 @@
 .lh-week__date-head {
   margin: 0;
   padding: 0.75rem 1rem 0.25rem;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-.lh-week__rows { border-top: 1px solid var(--s-sep); }
+.lh-week__rows { border-top: 1px solid var(--line-soft); }
 .lh-week__row,
 .lh-week__rowlink { gap: 0.75rem; }
 .lh-week__time {
   flex: 0 0 2.75rem;
   min-width: 2.75rem;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
 }
 .lh-week__row strong,
 .lh-week__rowlink strong { flex: 0 1 auto; }
@@ -26,8 +26,8 @@
   flex: 0 0 auto;
   padding: 0.05rem 0.45rem;
   border-radius: 999px;
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.6875rem;
 }
 
@@ -42,8 +42,8 @@
 .lh-subs__initial {
   width: 2rem;
   height: 2rem;
-  background: var(--s-fill);
-  color: var(--s-ink);
+  background: var(--fill);
+  color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -63,13 +63,13 @@
   margin-left: auto;
 }
 .lh-subs__amount {
-  color: var(--s-ink);
+  color: var(--ink);
   font-size: var(--fs-body);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.lh-subs__days { color: var(--s-ink-2); font-size: 0.75rem; font-weight: 500; }
-.lh-subs__total { padding: 0.75rem 1rem; border-top-color: var(--s-sep); color: var(--s-ink-2); }
+.lh-subs__days { color: var(--ink-2); font-size: 0.75rem; font-weight: 500; }
+.lh-subs__total { padding: 0.75rem 1rem; border-top-color: var(--line-soft); color: var(--ink-2); }
 
 /* ホーム「今月、あと使える」: 線の下に「使った額」と「残り◯%」(何の線か分かるように)。 */
 .lh-home .lh-money__bar-note {
@@ -77,14 +77,14 @@
   justify-content: space-between;
   gap: 0.75rem;
   margin-top: 0.375rem;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 /* お金管理「使えるお金」: 線の上の小さな見出し(今期に使った額の積み上がり)。 */
 .finance-trend-label {
   margin: 0 0 0.25rem;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
 }
 
@@ -128,24 +128,24 @@
 .trip-day-pick__chip {
   min-height: 2rem;
   padding: 0.25rem 0.75rem;
-  border: 1px solid var(--s-line) !important;
+  border: 1px solid var(--line) !important;
   background: #ffffff !important;
-  color: var(--s-ink-2) !important;
+  color: var(--ink-2) !important;
   font-size: 0.8125rem;
   font-weight: 500;
   box-shadow: none !important;
 }
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
-  border: 1.5px solid var(--s-ink) !important;
+  border: 1.5px solid var(--ink) !important;
   background: #ffffff !important;
   font-weight: 700;
   box-shadow: none !important;
 }
 .trip-route__day small,
 .trip-route__day.is-active small {
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
 }
 /* 横に流せる列は、右端を薄くして続きがあると分かるように。最後まで送った時に最後の日が薄くならないよう、右に余白。 */
 .trip-route__days {
@@ -163,11 +163,11 @@
   padding: 0.25rem 0.7rem;
   border: 0;
   background: #ffffff;
-  color: var(--s-ink);
+  color: var(--ink);
   font-size: 0.75rem;
-  box-shadow: var(--s-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
-.trip-day__head b { background: var(--s-fill); color: var(--s-ink-2); }
+.trip-day__head b { background: var(--fill); color: var(--ink-2); }
 
 /* サブスクの分析: カテゴリの行は1つの箱の中の行(線で区切る)。1行ずつの影のカードにしない。 */
 .subs-legend__group {
@@ -176,7 +176,7 @@
   background: transparent;
   box-shadow: none;
 }
-.subs-legend__group + .subs-legend__group { border-top: 1px solid var(--s-sep); }
+.subs-legend__group + .subs-legend__group { border-top: 1px solid var(--line-soft); }
 
 /* 予定の一覧: 会議の「参加」ボタンがある行は、ボタンを名前の下の行へ回す(右に置くと名前と時刻が細い列に押し込まれて
    「サイバーコム／一次面接…」のように折れていた)。ゴミ箱は1行目の右のまま。 */

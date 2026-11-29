@@ -13,7 +13,7 @@ html {
      spacing and controls together rather than leaving 11px labels next to 16px
      ones. 一度17pxまで上げたが、スマホでタスクが1.5件・明細が3行しか入らない
      ほど密度が落ちたため16pxに戻した。読みやすさは字の大きさではなく、面の
-     コントラスト(--hub-surface)と3段のインクで担保する。 */
+     コントラスト(--surface)と3段のインクで担保する。 */
   font-size: 16px;
 }
 

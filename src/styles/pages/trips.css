@@ -22,7 +22,7 @@
 }
 
 /* --- セクションの見出し --------------------------------------------------
-   写真の上に直接置くので、インクは白側 (--hub-on-photo)。件数はチップにして
+   写真の上に直接置くので、インクは白側 (--ink)。件数はチップにして
    見出しと同じ行に置く(HOMEのカード見出しと同じ作法)。 */
 /* 見出しは写真の上に直接置くので、明るい所に来ると白文字が消える。背景の写真は
    ページの上下で明るさが変わる(下ほど白い)ため、白文字＋影では足りない。
@@ -42,7 +42,7 @@
 }
 
 .trips-head h2 {
-  color: var(--hub-on-photo);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 1.18rem;
   font-weight: 600;
@@ -59,7 +59,7 @@
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.2);
-  color: var(--hub-on-photo);
+  color: var(--ink);
   font-size: 0.86rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -77,9 +77,9 @@
   justify-content: flex-end;
   padding: 1.35rem;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: var(--hub-r-xl);
+  border-radius: var(--r-card);
   background: #3d5063;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   color: #fff;
   text-decoration: none;
 }
@@ -91,7 +91,7 @@
   background-size: cover;
   background-repeat: no-repeat;
   transform: scale(1.04);
-  transition: transform 900ms var(--hub-ease);
+  transition: transform 900ms var(--ease-standard);
 }
 
 .trip-lead__veil {
@@ -139,7 +139,7 @@
 /* 出発までの残り日数は、旅行中は「日目」に変わる。どちらもこのチップ1つで表す。 */
 .trip-lead__countdown {
   background: rgba(255, 255, 255, 0.94);
-  color: var(--hub-navy);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -224,7 +224,7 @@
   padding: 1.05rem;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: #44576b;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   color: #fff;
   text-decoration: none;
 }
@@ -236,7 +236,7 @@
   background-size: cover;
   background-repeat: no-repeat;
   transform: scale(1.03);
-  transition: transform 900ms var(--hub-ease);
+  transition: transform 900ms var(--ease-standard);
 }
 
 .trip-plan__veil {
@@ -257,7 +257,7 @@
   padding: 0.28rem 0.66rem;
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.94);
-  color: var(--hub-navy);
+  color: var(--ink);
   font-size: 0.84rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -296,10 +296,10 @@
    落として行で積む。面はHOMEのカードと同じ白ガラス1枚で包む。 */
 .trip-archive {
   overflow: hidden;
-  border-radius: var(--hub-r-lg);
-  background: var(--hub-surface);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 .trip-archive__row {
@@ -308,22 +308,22 @@
   gap: 0.85rem;
   grid-template-columns: 4.4rem minmax(0, 1fr) auto;
   padding: 0.7rem 0.85rem;
-  color: var(--hub-ink);
+  color: var(--ink);
   text-decoration: none;
   transition: background-color 200ms ease;
 }
 
 .trip-archive__row + .trip-archive__row {
-  border-top: 1px solid var(--hub-hairline);
+  border-top: 1px solid var(--line);
 }
 
 .trip-archive__row:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 .trip-archive__thumb {
   height: 3.3rem;
-  border-radius: var(--hub-r-sm);
+  border-radius: var(--r-control);
   background-position: center 52%;
   background-size: cover;
   background-repeat: no-repeat;
@@ -350,7 +350,7 @@
   align-items: center;
   gap: 0.15rem 0.6rem;
   margin-top: 0.12rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.88rem;
 }
 
@@ -421,8 +421,8 @@
 }
 
 .trip-shared-chip--inline {
-  border: 1px solid var(--warm-line, rgba(0, 0, 0, 0.12));
-  color: var(--warm-ink-2, #3d4448);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+  color: var(--ink-2, #3d4448);
 }
 
 .trip-archive__remove {
@@ -431,14 +431,14 @@
   height: 2.1rem;
   place-items: center;
   border-radius: var(--r-pill);
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   transition: background-color 200ms ease, color 200ms ease;
 }
 
 .trip-archive__remove:hover,
 .trip-archive__remove:focus-visible {
   background: rgba(197, 63, 85, 0.12);
-  color: var(--hub-red);
+  color: var(--tone-gmail);
 }
 
 .trip-lead:focus-visible,
@@ -446,7 +446,7 @@
 .trip-archive__row:focus-visible,
 .trip-remove:focus-visible,
 .trip-archive__remove:focus-visible {
-  outline: 3px solid var(--hub-blue);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -513,8 +513,8 @@
   justify-content: center;
   gap: 0.45rem;
   padding: 0.7rem 1rem;
-  border-radius: var(--hub-r-sm);
-  color: var(--accent, var(--hub-blue));
+  border-radius: var(--r-control);
+  color: var(--accent, var(--accent));
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
@@ -549,17 +549,17 @@
   min-height: 2.6rem;
   padding: 0.35rem 0.5rem;
   border: 1px solid transparent;
-  border-radius: var(--hub-r-sm);
+  border-radius: var(--r-control);
   color: rgba(13, 27, 49, 0.62);
   text-align: left;
-  transition: background-color 0.18s var(--hub-ease), color 0.18s var(--hub-ease);
+  transition: background-color 0.18s var(--ease-standard), color 0.18s var(--ease-standard);
 }
 
 .trip-leg-mode.is-active {
-  border-color: var(--hub-hairline);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
-  color: var(--accent, var(--hub-blue));
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  color: var(--accent, var(--accent));
 }
 
 .trip-leg-mode__icon {
@@ -568,7 +568,7 @@
   height: 1.55rem;
   place-items: center;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 .trip-leg-mode.is-active .trip-leg-mode__icon {
@@ -596,7 +596,7 @@
 }
 
 .trip-leg-mode.is-active .trip-leg-mode__figures b {
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
 }
 
 .trip-leg-mode__figures small {
@@ -615,7 +615,7 @@ a.trip-leg-mode--link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
   font-size: 0.78rem;
 }
 
@@ -655,14 +655,14 @@ a.trip-leg-mode--link {
   gap: 0.2rem;
   margin: 0.1rem 0 -0.45rem -0.15rem;
   padding: 0 0.15rem;
-  border-radius: var(--hub-r-sm);
-  color: var(--accent, var(--hub-blue));
+  border-radius: var(--r-control);
+  color: var(--accent, var(--accent));
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .trip-memo-note__toggle:focus-visible {
-  outline: 2px solid var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 1px;
 }
 
@@ -682,12 +682,12 @@ a.trip-leg-mode--link {
   flex-direction: column;
   gap: 0.55rem;
   padding: 0.8rem 0.9rem 0.85rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 /* 予定が無い日は控えめに。並んだ時に「予定のある日」が先に目に入るようにする。 */
@@ -712,8 +712,8 @@ a.trip-leg-mode--link {
   align-items: center;
   justify-content: center;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink);
+  background: var(--fill);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -726,7 +726,7 @@ a.trip-leg-mode--link {
   font-family: inherit;
   letter-spacing: inherit;
   overflow: hidden;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -734,7 +734,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-day__head h2 span {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-weight: 400;
 }
 
@@ -754,15 +754,15 @@ a.trip-leg-mode--link {
   min-height: 2rem;
   margin-left: 2.2rem;
   padding: 0.3rem 0.55rem;
-  border-radius: var(--hub-r-sm);
-  color: var(--accent, var(--hub-blue));
+  border-radius: var(--r-control);
+  color: var(--accent, var(--accent));
   font-size: 0.8rem;
   font-weight: 600;
-  transition: background-color 0.18s var(--hub-ease);
+  transition: background-color 0.18s var(--ease-standard);
 }
 
 .trip-day__add:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 /* --- 日程タブ: 1日の中の時間軸 -----------------------------------------------
@@ -783,17 +783,17 @@ a.trip-leg-mode--link {
 }
 
 .trip-timeline__item {
-  --tl-tone: var(--hub-ink-3);
+  --tl-tone: var(--ink-2);
   position: relative;
   display: grid;
   grid-template-columns: var(--tl-time) var(--tl-rail) minmax(0, 1fr);
   column-gap: var(--tl-gap);
 }
 
-.trip-timeline__item--sightseeing { --tl-tone: var(--hub-blue); }
-.trip-timeline__item--meal { --tl-tone: var(--hub-amber); }
-.trip-timeline__item--lodging { --tl-tone: var(--hub-green); }
-.trip-timeline__item--transport { --tl-tone: var(--hub-ink-2); }
+.trip-timeline__item--sightseeing { --tl-tone: var(--accent); }
+.trip-timeline__item--meal { --tl-tone: var(--tone-notes); }
+.trip-timeline__item--lodging { --tl-tone: var(--tone-task); }
+.trip-timeline__item--transport { --tl-tone: var(--ink-2); }
 
 /* 縦の線。最初の点から最後の点までをつなぎ、その先へは伸ばさない。 */
 .trip-timeline__item::before {
@@ -805,8 +805,8 @@ a.trip-leg-mode--link {
   width: 2px;
   border-radius: var(--r-pill);
   transform: translateX(-50%);
-  background: var(--hub-hairline);
-  background: color-mix(in srgb, var(--hub-ink-3) 42%, transparent);
+  background: var(--line);
+  background: color-mix(in srgb, var(--ink-2) 42%, transparent);
 }
 
 /* 項目の継ぎ目で、線が1pxだけ途切れて見えないよう、次の項目へ少し重ねる。 */
@@ -825,17 +825,17 @@ a.trip-leg-mode--link {
   height: 1.7rem;
   place-items: center;
   transform: translate(-50%, -50%);
-  background: color-mix(in srgb, var(--tl-tone) 14%, var(--hub-surface));
+  background: color-mix(in srgb, var(--tl-tone) 14%, var(--surface));
   color: var(--tl-tone);
   /* 面と同じ色の縁で、線が印の裏に透けないようにする。 */
-  box-shadow: 0 0 0 3px var(--hub-surface);
+  box-shadow: 0 0 0 3px var(--surface);
 }
 
 .trip-timeline__time {
   grid-column: 1;
   /* 数字の1行目の中心を、点の高さに合わせる。 */
   padding-top: calc(var(--tl-dot-y) - 0.6rem);
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -847,7 +847,7 @@ a.trip-leg-mode--link {
 .trip-timeline__time small {
   display: block;
   margin-top: 0.1rem;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.7rem;
   font-weight: 400;
   line-height: 1.1;
@@ -864,10 +864,10 @@ a.trip-leg-mode--link {
 /* 動かしている行。持ち上げて、どれを掴んでいるか分かるようにする(持ち物の並べ替えと同じ見せ方)。 */
 .trip-timeline__item.is-dragging {
   z-index: 2;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-surface);
+  border-radius: var(--r-control);
+  background: var(--surface);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--hub-blue) 40%, transparent), var(--shadow-float);
+    0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent), var(--shadow-float);
   transform: scale(1.02);
 }
 
@@ -878,7 +878,7 @@ a.trip-leg-mode--link {
 /* 並べ替えの案内。「並べ替え」を押している間だけ、時間軸のすぐ上に1行出す。 */
 .trip-day__hint {
   margin: 0.1rem 0 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   line-height: 1.5;
 }
@@ -895,34 +895,34 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.35rem;
   padding: 0.3rem 0.8rem;
-  border: 1px solid var(--hub-hairline);
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: var(--hub-surface);
-  color: var(--hub-ink);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
   transition:
-    background-color 0.18s var(--hub-ease),
-    color 0.18s var(--hub-ease),
-    border-color 0.18s var(--hub-ease);
+    background-color 0.18s var(--ease-standard),
+    color 0.18s var(--ease-standard),
+    border-color 0.18s var(--ease-standard);
 }
 
 .trip-day__sort:hover {
-  border-color: var(--warm-line-strong, var(--hub-hairline));
-  background: var(--hub-inset);
+  border-color: var(--line-strong, var(--line));
+  background: var(--fill);
 }
 
 /* 並べ替えている間は黒(選んでいる所だけ黒く塗る決まり。日にちのチップと同じ)。 */
 .trip-day__sort.is-active {
-  border-color: var(--ink-black, transparent);
-  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  border-color: var(--ink, transparent);
+  background: var(--ink, var(--accent, var(--accent)));
   color: #fff;
 }
 
 .trip-day__sort:focus-visible,
 .trip-timeline__grip:focus-visible {
-  outline: 2px solid var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 2px;
 }
 
@@ -953,26 +953,26 @@ a.trip-leg-mode--link {
   align-self: start;
   /* 題名の1行目の高さ(点の高さ)に、つまみの真ん中を合わせる。 */
   margin-top: calc(var(--tl-dot-y) - 1.375rem);
-  border-radius: var(--hub-r-sm);
-  color: var(--hub-ink-2);
+  border-radius: var(--r-control);
+  color: var(--ink-2);
   cursor: grab;
   /* 押したまま動かす間、画面がスクロールしないように(並べ替えの指の動きを端末に取られない)。 */
   touch-action: none;
 }
 
 .trip-timeline__grip:hover {
-  background: var(--hub-inset);
-  color: var(--hub-ink);
+  background: var(--fill);
+  color: var(--ink);
 }
 
 .trip-timeline__item.is-dragging .trip-timeline__grip {
   cursor: grabbing;
-  color: var(--hub-ink);
+  color: var(--ink);
 }
 
 /* 「終日」「時刻なし」は時刻ではないので、一段小さく淡くする。 */
 .trip-timeline__time.is-plain {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -983,17 +983,17 @@ a.trip-leg-mode--link {
   min-width: 0;
   margin: 0.15rem 0;
   padding: 0.55rem 0.4rem 0.6rem 0.6rem;
-  border-radius: var(--hub-r-sm);
-  transition: background-color 0.18s var(--hub-ease);
+  border-radius: var(--r-control);
+  transition: background-color 0.18s var(--ease-standard);
 }
 
 .trip-timeline__body:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 .trip-timeline__title {
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.3rem;
@@ -1001,19 +1001,19 @@ a.trip-leg-mode--link {
 
 /* 第6弾 D-4(2026-10-16): 「起床」「準備」のような生活の区切り(src/lib/scheduleRhythm.ts)は一段小さく・薄く。 */
 .trip-timeline__item--quiet .trip-timeline__title {
-  color: var(--warm-ink-3, var(--hub-ink-3));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-body, 0.875rem);
   font-weight: 400;
 }
 .trip-timeline__item--quiet .trip-timeline__icon {
-  background: var(--hub-surface);
-  box-shadow: 0 0 0 3px var(--hub-surface), inset 0 0 0 1px var(--warm-line-strong, var(--hub-hairline));
-  color: var(--hub-ink-3);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--surface), inset 0 0 0 1px var(--line-strong, var(--line));
+  color: var(--ink-2);
 }
 
 /* 第6弾 D-1(2026-10-17): 続けて並ぶ移動の「つなぎ」。時間軸は点線、右に小さな札(src/lib/scheduleConnectors.ts)。 */
 .trip-timeline__item--connector::before {
-  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--hub-ink-3) 55%, transparent) 0 4px, transparent 4px 9px);
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--ink-2) 55%, transparent) 0 4px, transparent 4px 9px);
 }
 .trip-timeline__body--connector { padding: 0.3rem 0.4rem 0.35rem 0.6rem; }
 .trip-timeline__body--connector:hover { background: transparent; }
@@ -1021,21 +1021,21 @@ a.trip-leg-mode--link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid var(--warm-line-strong, var(--hub-hairline));
+  border: 1px solid var(--line-strong, var(--line));
   border-radius: var(--r-pill);
-  background: var(--warm-surface, var(--hub-surface));
+  background: var(--surface, var(--surface));
   padding: 0.3rem 0.7rem 0.3rem 0.55rem;
-  color: var(--warm-ink-2, var(--hub-ink-2));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-caption, 0.75rem);
   font-weight: 600;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   text-align: left;
 }
-.trip-connector:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; }
-.trip-connector__icons { display: inline-flex; gap: 0.1rem; color: var(--hub-ink-3); }
+.trip-connector:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; }
+.trip-connector__icons { display: inline-flex; gap: 0.1rem; color: var(--ink-2); }
 .trip-connector__time { font-variant-numeric: tabular-nums; }
-.trip-connector small { font-size: 0.7rem; font-weight: 500; color: var(--warm-ink-3, var(--hub-ink-3)); }
-.trip-connector__chevron { color: var(--hub-ink-3); transition: transform 240ms var(--ease-out-expo, ease); }
+.trip-connector small { font-size: 0.7rem; font-weight: 500; color: var(--ink-2, var(--ink-2)); }
+.trip-connector__chevron { color: var(--ink-2); transition: transform 240ms var(--ease-out-expo, ease); }
 .trip-connector[aria-expanded="true"] .trip-connector__chevron { transform: rotate(180deg); }
 /* 開いた中の移動の行は、札の下に続くので、少し詰める。 */
 .trip-timeline__item--connector.is-open + .trip-timeline__item--transport .trip-timeline__body { margin-top: 0; }
@@ -1047,7 +1047,7 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.15rem 0.6rem;
   margin-top: 0.15rem;
-  color: var(--warm-ink-3, var(--hub-ink-3));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-caption, 0.75rem);
   font-weight: 500;
 }
@@ -1060,7 +1060,7 @@ a.trip-leg-mode--link {
   text-align: left;
 }
 .trip-timeline__meta .trip-timeline__place:active { text-decoration: underline; }
-.trip-timeline__meta .trip-timeline__place:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; border-radius: 4px; }
+.trip-timeline__meta .trip-timeline__place:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; border-radius: 4px; }
 
 /* 予定の詳細(ScheduleDetailLines): 地図・電話・サイトは 28px のアイコンのボタン、文は「詳細」で開く。青緑は押せるものだけ。 */
 .sched-detail__actions {
@@ -1075,11 +1075,11 @@ a.trip-leg-mode--link {
   width: 1.75rem;
   height: 1.75rem;
   place-items: center;
-  border: 1px solid var(--warm-line, var(--hub-hairline));
+  border: 1px solid var(--line, var(--line));
   border-radius: var(--r-tag);
-  background: var(--warm-surface, var(--hub-surface));
-  color: var(--teal-700, var(--hub-blue));
-  box-shadow: var(--shadow-rest);
+  background: var(--surface, var(--surface));
+  color: var(--accent-ink, var(--accent));
+  box-shadow: var(--shadow-card);
 }
 .sched-detail__btn:active { transform: translateY(1px); }
 /* 仕上げ B-1(2026-10-17): PC(マウス)では、地図・電話・サイトのボタンはその行に乗せた時とキーボードで中に入った時だけ見せる。
@@ -1099,7 +1099,7 @@ a.trip-leg-mode--link {
 @media (prefers-reduced-motion: reduce) {
   .trip-timeline__body .sched-detail__btn { transition: none; }
 }
-.sched-detail__btn:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; }
+.sched-detail__btn:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; }
 .sched-detail__more {
   display: inline-flex;
   align-items: center;
@@ -1107,7 +1107,7 @@ a.trip-leg-mode--link {
   border: 0;
   background: transparent;
   padding: 0.2rem 0.2rem;
-  color: var(--teal-700, var(--hub-blue));
+  color: var(--accent-ink, var(--accent));
   font-size: var(--fs-caption, 0.75rem);
   font-weight: 700;
 }
@@ -1118,7 +1118,7 @@ a.trip-leg-mode--link {
   flex-direction: column;
   gap: 0.15rem;
   margin-top: 0.35rem;
-  color: var(--warm-ink-3, var(--hub-ink-3));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-caption, 0.75rem);
 }
 .sched-detail__line { display: inline-flex; min-width: 0; align-items: center; gap: 0.3rem; }
@@ -1131,19 +1131,19 @@ a.trip-leg-mode--link {
   flex: 0 0 auto;
   align-items: center;
   gap: 0.25rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .trip-day__weather-max {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .trip-day__weather-min {
-  color: var(--hub-ink-3, var(--hub-ink-2));
+  color: var(--ink-2, var(--ink-2));
 }
 
 /* 降水確率は30%以上の日にだけ出る(TripDayWeather.tsx)。出ている時点で
@@ -1151,8 +1151,8 @@ a.trip-leg-mode--link {
 .trip-day__weather-rain {
   padding: 0.05rem 0.3rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-blue);
+  background: var(--fill);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -1164,7 +1164,7 @@ a.trip-leg-mode--link {
   gap: 0.15rem 0.5rem;
   margin: 0 0 0.1rem;
   padding: 0 0.2rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.72rem;
 }
 
@@ -1178,26 +1178,26 @@ a.trip-leg-mode--link {
   flex-direction: column;
   gap: 0.55rem;
   padding: 0.85rem 0.9rem 0.95rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 /* 検索に一致した場所を、鎖の中で見つけやすくする(絞り込みはしない — 経路の
    順番と抜けている区間の意味が崩れるため)。 */
 /* 日程の場所を押して来た時に、着いた場所を少しのあいだ光らせる(時間で見る)。 */
 .trip-rtime__stop.is-focus .trip-rtime__body {
-  border-radius: var(--hub-r-sm);
-  outline: 2px solid var(--accent, var(--hub-blue));
+  border-radius: var(--r-control);
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 4px;
 }
 
 .trip-route-card--match {
-  border-color: var(--accent, var(--hub-blue));
-  outline: 2px solid var(--accent, var(--hub-blue));
+  border-color: var(--accent, var(--accent));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 1px;
 }
 
@@ -1213,7 +1213,7 @@ a.trip-leg-mode--link {
   min-width: 0;
   margin: 0;
   overflow: hidden;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -1230,16 +1230,16 @@ a.trip-leg-mode--link {
   width: 1.65rem;
   height: 1.65rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink);
+  background: var(--fill);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transition: background-color 0.18s var(--hub-ease), color 0.18s var(--hub-ease);
+  transition: background-color 0.18s var(--ease-standard), color 0.18s var(--ease-standard);
 }
 
 .trip-route-card__index.is-visited {
-  background: var(--hub-green);
+  background: var(--tone-task);
   color: #fff;
 }
 
@@ -1258,7 +1258,7 @@ a.trip-leg-mode--link {
   height: 1.85rem;
   border-radius: var(--r-pill);
   color: rgba(13, 27, 49, 0.42);
-  transition: color 0.18s var(--hub-ease), background-color 0.18s var(--hub-ease);
+  transition: color 0.18s var(--ease-standard), background-color 0.18s var(--ease-standard);
 }
 
 .trip-route-card__tools button:disabled {
@@ -1267,20 +1267,20 @@ a.trip-leg-mode--link {
 
 .trip-route-card__tools .trip-route-card__remove:not(:disabled):active {
   background: rgba(197, 63, 85, 0.1);
-  color: var(--hub-red);
+  color: var(--tone-gmail);
 }
 
 .trip-route-card__map {
   overflow: hidden;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 /* 1日の経路を1枚で見る地図(TripDayRoute)。シートの中なので、場所の札が読める高さを取る。 */
 .trip-day-route__map {
   overflow: hidden;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-day-route__map iframe {
@@ -1353,8 +1353,8 @@ a.trip-leg-mode--link {
 
 .trip-route-card__station-map {
   overflow: hidden;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-card__station-map iframe {
@@ -1381,7 +1381,7 @@ a.trip-leg-mode--link {
 
 .trip-route-card__index.is-here {
   background: var(--accent-light, rgba(47, 90, 224, 0.12));
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
 }
 
 /* 位置情報が取れない時の案内。以前は地図の枠と同じ高さ(14〜17rem)の空の箱に文字が
@@ -1390,8 +1390,8 @@ a.trip-leg-mode--link {
 .trip-route-card__state {
   margin: 0;
   padding: 0.65rem 0.85rem;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
   color: rgba(13, 27, 49, 0.62);
   font-size: 0.85rem;
   line-height: 1.6;
@@ -1447,15 +1447,15 @@ a.trip-leg-mode--link {
   width: 1.85rem;
   height: 1.85rem;
   border-radius: var(--r-pill);
-  border: 1px solid var(--hub-edge);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
-  color: var(--accent, var(--hub-blue));
+  border: 1px solid var(--surface-edge);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+  color: var(--accent, var(--accent));
   transition:
-    transform 240ms var(--hub-ease),
-    background-color 200ms var(--hub-ease),
-    color 200ms var(--hub-ease),
-    box-shadow 240ms var(--hub-ease);
+    transform 240ms var(--ease-standard),
+    background-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard),
+    box-shadow 240ms var(--ease-standard);
 }
 
 .trip-route-arrow small {
@@ -1463,31 +1463,31 @@ a.trip-leg-mode--link {
   z-index: 1;
   padding: 0.2rem 0.5rem;
   border-radius: var(--r-pill);
-  border: 1px solid var(--hub-edge);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
+  border: 1px solid var(--surface-edge);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition: color 200ms var(--hub-ease), background-color 200ms var(--hub-ease);
+  transition: color 200ms var(--ease-standard), background-color 200ms var(--ease-standard);
 }
 
 /* 開いているとき: 色を持たせて、矢印を反転させる(もう一度押すと閉じる)。 */
 .trip-route-arrow[aria-expanded="true"] .trip-route-arrow__mark {
-  background: var(--accent, var(--hub-blue));
+  background: var(--accent, var(--accent));
   color: #fff;
   transform: rotate(180deg);
   box-shadow: var(--shadow-float);
 }
 
 .trip-route-arrow[aria-expanded="true"] small {
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
 }
 
 @media (hover: hover) and (pointer: fine) {
   .trip-route-arrow:hover .trip-route-arrow__mark {
     transform: translateY(2px);
-    box-shadow: var(--hub-shadow-inset), var(--shadow-float);
+    box-shadow: var(--shadow-inset), var(--shadow-float);
   }
 
   .trip-route-arrow[aria-expanded="true"]:hover .trip-route-arrow__mark {
@@ -1500,7 +1500,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-route-arrow:focus-visible .trip-route-arrow__mark {
-  outline: 2px solid var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 3px;
 }
 
@@ -1517,12 +1517,12 @@ a.trip-leg-mode--link {
   width: 100%;
   margin-bottom: 0.35rem;
   padding: 0.7rem 0.75rem 0.75rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.72);
-  box-shadow: var(--hub-shadow-inset);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  box-shadow: var(--shadow-inset);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 .trip-route-leg__title {
@@ -1534,8 +1534,8 @@ a.trip-leg-mode--link {
 
 .trip-route-leg__map {
   overflow: hidden;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-leg__map iframe {
@@ -1550,7 +1550,7 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.3rem;
   margin-top: 0.55rem;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
@@ -1570,9 +1570,9 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.3rem;
   padding: 0.3rem 0.6rem;
-  border: 1px solid var(--hub-hairline);
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: var(--hub-surface);
+  background: var(--surface);
   color: rgba(13, 27, 49, 0.58);
   font-size: 0.78rem;
   font-weight: 600;
@@ -1581,8 +1581,8 @@ a.trip-leg-mode--link {
 
 /* 選んでいる方だけ黒く塗る(日にちのチップと同じ決まり。以前は薄い青緑の面に青緑の字)。 */
 .trip-leg-via__pick.is-active {
-  border-color: var(--ink-black, transparent);
-  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  border-color: var(--ink, transparent);
+  background: var(--ink, var(--accent, var(--accent)));
   color: #fff;
 }
 
@@ -1612,7 +1612,7 @@ a.trip-leg-mode--link {
   flex: none;
   place-items: center;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
+  background: var(--fill);
   color: rgba(13, 27, 49, 0.55);
   font-size: 0.72rem;
 }
@@ -1626,8 +1626,8 @@ a.trip-leg-mode--link {
   margin-bottom: 0.4rem;
   padding: 0.4rem 0.55rem;
   border: 0;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
   color: rgba(13, 27, 49, 0.7);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1674,15 +1674,15 @@ a.trip-leg-mode--link {
   border-radius: var(--r-pill);
   white-space: nowrap;
   transition:
-    background-color 0.18s var(--hub-ease),
-    color 0.18s var(--hub-ease);
+    background-color 0.18s var(--ease-standard),
+    color 0.18s var(--ease-standard);
 }
 
 .trip-route__day small {
   padding: 0.05rem 0.4rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-3);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1695,13 +1695,13 @@ a.trip-leg-mode--link {
   gap: 0.6rem;
   padding: 1.4rem 1rem;
   border: 1px dashed rgba(13, 27, 49, 0.24);
-  border-radius: var(--hub-r-md);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.55);
 }
 
 .trip-route__day-empty p {
   margin: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.88rem;
 }
 
@@ -1712,8 +1712,8 @@ a.trip-leg-mode--link {
   gap: 0.35rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--accent, var(--hub-blue));
+  background: var(--fill);
+  color: var(--accent, var(--accent));
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -1728,8 +1728,8 @@ a.trip-leg-mode--link {
   margin-bottom: 0.9rem;
   padding: 0.9rem 0.95rem;
   border: 1px solid rgba(13, 27, 49, 0.1);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
+  border-radius: var(--r-control);
+  background: var(--surface);
 }
 
 /* 見出し全体が、開け閉めのボタン(2026-10-15)。見出し(h3)の中にボタンを置く形で、ボタンの既定の見た目は消して、
@@ -1751,8 +1751,8 @@ a.trip-leg-mode--link {
   min-width: 1.35rem;
   padding: 0.05rem 0.4rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.75rem;
   text-align: center;
 }
@@ -1773,18 +1773,18 @@ a.trip-leg-mode--link {
 }
 
 .trip-route-picks__toggle:focus-visible {
-  outline: 2px solid var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 2px;
-  border-radius: var(--hub-r-sm, 8px);
+  border-radius: var(--r-control, 8px);
 }
 
 .trip-route-picks__icon {
   display: inline-flex;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent, var(--accent));
 }
 
 .trip-route-picks__title {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -1793,8 +1793,8 @@ a.trip-leg-mode--link {
   min-width: 1.35rem;
   padding: 0.05rem 0.4rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.75rem;
   text-align: center;
 }
@@ -1802,7 +1802,7 @@ a.trip-leg-mode--link {
 .trip-route-picks__chevron {
   margin-left: auto;
   flex-shrink: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   transition: transform 0.18s ease;
 }
 
@@ -1829,7 +1829,7 @@ a.trip-leg-mode--link {
 
 .trip-route-picks__lead {
   margin: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -1849,8 +1849,8 @@ a.trip-leg-mode--link {
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.55rem 0.65rem;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-picks__body {
@@ -1860,7 +1860,7 @@ a.trip-leg-mode--link {
 .trip-route-picks__name {
   margin: 0;
   overflow: hidden;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.9rem;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -1871,7 +1871,7 @@ a.trip-leg-mode--link {
   display: block;
   margin-top: 0.1rem;
   overflow: hidden;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1885,7 +1885,7 @@ a.trip-leg-mode--link {
   gap: 0.25rem;
   padding: 0.35rem 0.8rem;
   border-radius: var(--r-pill);
-  background: var(--accent, var(--hub-blue));
+  background: var(--accent, var(--accent));
   color: #fff;
   font-size: 0.83rem;
   font-weight: 600;
@@ -1900,7 +1900,7 @@ a.trip-leg-mode--link {
   flex-shrink: 0;
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: var(--accent, var(--hub-blue));
+  accent-color: var(--accent, var(--accent));
 }
 
 .trip-route-picks__actions {
@@ -1910,7 +1910,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-route-picks__all--primary {
-  background: var(--accent, var(--hub-blue));
+  background: var(--accent, var(--accent));
   color: #fff;
 }
 
@@ -1922,9 +1922,9 @@ a.trip-leg-mode--link {
   margin-bottom: 0.9rem;
   padding: 0.65rem 0.85rem;
   border: 1px solid rgba(13, 27, 49, 0.1);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
-  color: var(--hub-ink);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -1934,7 +1934,7 @@ a.trip-leg-mode--link {
 .trip-route-link small {
   display: block;
   margin-top: 0.1rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.76rem;
   font-weight: 400;
   line-height: 1.45;
@@ -1948,13 +1948,13 @@ a.trip-leg-mode--link {
   margin-bottom: 0.9rem;
   padding: 0.75rem 0.85rem;
   border: 1px solid rgba(13, 27, 49, 0.1);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-reflect p {
   margin: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -1964,7 +1964,7 @@ a.trip-leg-mode--link {
   min-height: 2.1rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--r-pill);
-  background: var(--accent, var(--hub-blue));
+  background: var(--accent, var(--accent));
   color: #fff;
   font-size: 0.83rem;
   font-weight: 600;
@@ -1978,8 +1978,8 @@ a.trip-leg-mode--link {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.55rem 0.65rem;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-show__toggle {
@@ -1988,14 +1988,14 @@ a.trip-leg-mode--link {
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.88rem;
   font-weight: 600;
   text-align: left;
 }
 
 .trip-route-show__toggle small {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 500;
 }
@@ -2014,7 +2014,7 @@ a.trip-leg-mode--link {
   min-height: 2.4rem;
   align-items: center;
   gap: 0.6rem;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.88rem;
 }
 
@@ -2022,7 +2022,7 @@ a.trip-leg-mode--link {
   flex-shrink: 0;
   width: 1.15rem;
   height: 1.15rem;
-  accent-color: var(--accent, var(--hub-blue));
+  accent-color: var(--accent, var(--accent));
 }
 
 .trip-route-picks__all {
@@ -2030,8 +2030,8 @@ a.trip-leg-mode--link {
   min-height: 2.1rem;
   padding: 0.35rem 0.9rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--accent, var(--hub-blue));
+  background: var(--fill);
+  color: var(--accent, var(--accent));
   font-size: 0.83rem;
   font-weight: 600;
 }
@@ -2055,9 +2055,9 @@ a.trip-leg-mode--link {
   margin-top: 0.75rem;
   padding: 0.95rem 1rem;
   border: 1px dashed rgba(13, 27, 49, 0.24);
-  border-radius: var(--hub-r-md);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.55);
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.92rem;
   font-weight: 600;
 }
@@ -2078,12 +2078,12 @@ a.trip-leg-mode--link {
   flex-direction: column;
   gap: 1rem;
   padding: 1.15rem 1rem 1.25rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 .trip-route-start__lead {
@@ -2097,13 +2097,13 @@ a.trip-leg-mode--link {
   width: 2.6rem;
   height: 2.6rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--accent, var(--hub-blue));
+  background: var(--fill);
+  color: var(--accent, var(--accent));
 }
 
 .trip-route-start__lead h2 {
   margin: 0.6rem 0 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.08rem;
   font-weight: 700;
 }
@@ -2132,9 +2132,9 @@ a.trip-leg-mode--link {
   justify-content: center;
   overflow: hidden;
   height: 10rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .trip-route-preview iframe {
@@ -2261,27 +2261,27 @@ a.trip-leg-mode--link {
 
 .shared-trip {
   min-height: 100vh;
-  background: var(--warm-ground);
+  background: var(--surface);
   padding-bottom: 3rem;
 }
 
 .shared-trip__hero {
   padding: 2.5rem 1.25rem 1.75rem;
-  background: var(--warm-ground-2);
-  border-bottom: 1px solid var(--warm-line);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .shared-trip__eyebrow {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 .shared-trip__hero h1 {
   margin-top: 0.35rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .shared-trip__meta {
@@ -2290,7 +2290,7 @@ a.trip-leg-mode--link {
   gap: 0.25rem 0.75rem;
   margin-top: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
 }
 
 .shared-trip__body {
@@ -2307,12 +2307,12 @@ a.trip-leg-mode--link {
   margin-bottom: 0.6rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .shared-trip__empty {
   font-size: 0.8125rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* 読み込み中・共有終了・通信できない、の3つの知らせ。 */
@@ -2320,7 +2320,7 @@ a.trip-leg-mode--link {
   padding: 3rem 1.25rem;
   text-align: center;
   font-size: 0.875rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 .shared-trip__notice-card {
@@ -2333,14 +2333,14 @@ a.trip-leg-mode--link {
 .shared-trip__notice-card h1 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .shared-trip__notice-card p {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
   line-height: 1.7;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
 }
 
 .shared-trip__footer {
@@ -2348,7 +2348,7 @@ a.trip-leg-mode--link {
   margin: 2.5rem auto 0;
   padding: 0 1.25rem;
   font-size: 0.75rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* --- 時間で見る -------------------------------------------------------------
@@ -2366,7 +2366,7 @@ a.trip-leg-mode--link {
 
 .trip-route__time-note {
   margin: 0;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.74rem;
   line-height: 1.55;
 }
@@ -2390,7 +2390,7 @@ a.trip-leg-mode--link {
   left: calc(var(--rtime-time-w) + var(--rtime-gap) + var(--rtime-dot-w) / 2 - 1px);
   width: 2px;
   border-radius: var(--r-pill);
-  background: var(--hub-hairline);
+  background: var(--line);
   content: "";
 }
 
@@ -2410,20 +2410,20 @@ a.trip-leg-mode--link {
 }
 
 .trip-rtime__time b {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .trip-rtime__time.is-none b {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
   font-weight: 400;
 }
 
 .trip-rtime__time small {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
 }
 
@@ -2434,29 +2434,29 @@ a.trip-leg-mode--link {
   height: var(--rtime-dot-w);
   margin-top: 0.95rem;
   border-radius: var(--r-pill);
-  background: var(--accent, var(--hub-blue));
+  background: var(--accent, var(--accent));
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
 }
 
 .trip-rtime__dot.is-visited {
-  background: var(--hub-ink-3);
+  background: var(--ink-2);
 }
 
 .trip-rtime__body {
   min-width: 0;
   padding: 0.6rem 0.8rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
-  box-shadow: var(--hub-shadow-inset);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-inset);
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
 }
 
 .trip-rtime__body h3 {
   margin: 0;
   overflow: hidden;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -2470,13 +2470,13 @@ a.trip-leg-mode--link {
 }
 
 .trip-rtime__title {
-  color: var(--hub-ink);
+  color: var(--ink);
 }
 
 .trip-rtime__address,
 .trip-rtime__memo {
   overflow: hidden;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2484,7 +2484,7 @@ a.trip-leg-mode--link {
 /* 第32弾: メモを先に・濃く、住所は控えめに。よく見るのはメモで、住所は地図ボタンで足りる
    (@techno_bibi「普段見ないURLや住所より、よく使うメモやボタンを目立たせる」)。 */
 .trip-rtime__memo {
-  color: var(--hub-ink);
+  color: var(--ink);
   white-space: normal;
 }
 
@@ -2499,8 +2499,8 @@ a.trip-leg-mode--link {
   margin-top: 0.15rem;
   padding: 0.2rem 0.7rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--accent, var(--hub-blue));
+  background: var(--fill);
+  color: var(--accent, var(--accent));
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -2514,7 +2514,7 @@ a.trip-leg-mode--link {
   min-height: 2rem;
   margin: 0;
   padding: 0.35rem 0.2rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.76rem;
   line-height: 1.4;
 }
@@ -2525,7 +2525,7 @@ a.trip-leg-mode--link {
 
 .trip-rtime__move.is-tight p,
 .trip-rtime__move strong {
-  color: var(--hub-amber);
+  color: var(--tone-notes);
 }
 
 .trip-rtime__move strong {
@@ -2712,9 +2712,9 @@ a.trip-leg-mode--link {
 .trip-day-panel {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
 }
 
 .trip-day-panel__block {
@@ -2725,18 +2725,18 @@ a.trip-leg-mode--link {
 }
 
 .trip-day-panel__block + .trip-day-panel__block {
-  border-top: 1px solid var(--hub-hairline);
+  border-top: 1px solid var(--line);
 }
 
 .trip-day-panel__day {
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.02rem;
   font-weight: 700;
 }
 
 .trip-day-panel__day span {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-weight: 400;
 }
 
@@ -2746,20 +2746,20 @@ a.trip-leg-mode--link {
   justify-content: space-between;
   gap: 0.5rem;
   margin: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .trip-day-panel__heading b {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.15rem;
   font-variant-numeric: tabular-nums;
 }
 
 .trip-day-panel__muted {
   margin: 0;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.8rem;
   line-height: 1.55;
 }
@@ -2779,25 +2779,25 @@ a.trip-leg-mode--link {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.45rem 0.4rem;
-  border-radius: var(--hub-r-sm);
-  color: var(--hub-ink);
+  border-radius: var(--r-control);
+  color: var(--ink);
   font-size: 0.85rem;
   text-align: left;
-  transition: background-color 0.18s var(--hub-ease);
+  transition: background-color 0.18s var(--ease-standard);
 }
 
 .trip-day-panel__expenses button:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 .trip-day-panel__expenses button:focus-visible,
 .trip-day-panel__link:focus-visible {
-  outline: 2px solid var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--accent));
   outline-offset: 1px;
 }
 
 .trip-day-panel__expenses li + li {
-  border-top: 1px solid var(--hub-hairline);
+  border-top: 1px solid var(--line);
 }
 
 .trip-day-panel__expense-name {
@@ -2807,7 +2807,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-day-panel__expense-name small {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
 }
 
@@ -2819,7 +2819,7 @@ a.trip-leg-mode--link {
 
 .trip-day-panel__more {
   padding: 0.4rem;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.78rem;
 }
 
@@ -2830,7 +2830,7 @@ a.trip-leg-mode--link {
   justify-content: space-between;
   gap: 0.4rem 0.75rem;
   padding-top: 0.2rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.78rem;
 }
 
@@ -2839,7 +2839,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-day-panel__foot b {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2849,14 +2849,14 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.15rem;
   padding: 0 0.35rem;
-  border-radius: var(--hub-r-sm);
-  color: var(--teal-700, var(--accent, var(--hub-blue)));
+  border-radius: var(--r-control);
+  color: var(--accent-ink, var(--accent, var(--accent)));
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .trip-day-panel__link:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 /* 右の欄の天気(TripDayWeatherCard)。見出しの横の小さな天気を、言葉と降水確率まで広げたもの。 */
@@ -2868,7 +2868,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-day-forecast__icon {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
 }
 
 .trip-day-forecast__main {
@@ -2878,25 +2878,25 @@ a.trip-leg-mode--link {
 }
 
 .trip-day-forecast__main strong {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
 }
 
 .trip-day-forecast__main span {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 
 .trip-day-forecast__main b {
-  color: var(--hub-ink);
+  color: var(--ink);
 }
 
 .trip-day-forecast__rain {
   padding: 0.15rem 0.5rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -2904,12 +2904,12 @@ a.trip-leg-mode--link {
 
 /* 傘を持つか迷う確率(30%以上)の時だけ、色を1段強くする(見出しの天気と同じ決まり)。 */
 .trip-day-forecast__rain.is-high {
-  color: var(--hub-blue);
+  color: var(--accent);
 }
 
 .trip-day-forecast__place {
   grid-column: 1 / -1;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.72rem;
 }
 
@@ -2919,7 +2919,7 @@ a.trip-leg-mode--link {
 
 .trip-day-forecast__note {
   margin: 0;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.8rem;
   line-height: 1.55;
 }
@@ -2938,8 +2938,8 @@ a.trip-leg-mode--link {
   align-items: center;
   gap: 0.85rem;
   padding: 0.95rem 1rem;
-  border-radius: var(--hub-r-lg);
-  color: var(--hub-ink);
+  border-radius: var(--r-card);
+  color: var(--ink);
   text-align: left;
   transition:
     border-color 0.2s ease,
@@ -2952,7 +2952,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-new:focus-visible {
-  outline: 3px solid var(--hub-blue);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -2979,14 +2979,14 @@ a.trip-leg-mode--link {
 }
 
 .trip-new__copy small {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
 .trip-new__go {
   flex: 0 0 auto;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 /* これから行く旅行が無い時は、一覧の先頭に立つ。少し大きくして、ここから始めると分かるように。 */
@@ -3025,7 +3025,7 @@ a.trip-leg-mode--link {
     justify-content: center;
     gap: 0.9rem;
     padding: 1.6rem 1.4rem;
-    background: linear-gradient(180deg, var(--teal-50, var(--hub-inset)) 0%, var(--hub-surface) 78%);
+    background: linear-gradient(180deg, var(--brand-50, var(--fill)) 0%, var(--surface) 78%);
     text-align: center;
   }
 
@@ -3068,7 +3068,7 @@ a.trip-leg-mode--link {
   }
 
   .trips-board__past .trip-archive__row:nth-child(even) {
-    border-left: 1px solid var(--hub-hairline);
+    border-left: 1px solid var(--line);
   }
 }
 
@@ -3084,7 +3084,7 @@ a.trip-leg-mode--link {
 .trip-reflect__lead,
 .trip-reflect__empty {
   margin: 0;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -3092,21 +3092,21 @@ a.trip-leg-mode--link {
 .trip-reflect__day {
   padding: 0.85rem 0.95rem;
   border: 1px solid rgba(13, 27, 49, 0.1);
-  border-radius: var(--hub-r-md);
-  background: var(--hub-surface);
+  border-radius: var(--r-control);
+  background: var(--surface);
 }
 
 .trip-reflect__day h3 {
   display: flex;
   align-items: center;
   margin: 0 0 0.45rem;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 700;
 }
 
 .trip-reflect__day h3 span {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.82rem;
   font-weight: 500;
 }
@@ -3116,8 +3116,8 @@ a.trip-leg-mode--link {
   margin-left: 0.35rem;
   padding: 0.05rem 0.4rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.75rem;
   text-align: center;
 }
@@ -3152,7 +3152,7 @@ a.trip-leg-mode--link {
 .trip-reflect__body p {
   margin: 0;
   overflow: hidden;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.92rem;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -3162,7 +3162,7 @@ a.trip-leg-mode--link {
 .trip-reflect__body small {
   display: block;
   margin-top: 0.1rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.75rem;
   line-height: 1.4;
 }
@@ -3180,27 +3180,27 @@ a.trip-leg-mode--link {
   min-height: 2.25rem;
   padding: 0.3rem 0.85rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.83rem;
   font-weight: 600;
 }
 
 /* 選んだ方だけ黒(日にちのチップ・Tabs と同じ、選んでいる所だけ黒の決まり)。 */
 .trip-reflect__btn[aria-pressed="true"] {
-  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  background: var(--ink, var(--accent, var(--accent)));
   color: #fff;
 }
 
 .trip-reflect__day li[data-state="none"] .trip-reflect__body p {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
 }
 
 /* 仕上げ B-2(2026-10-18): 右の欄(と経路の下)の案内は、補足の灰色・12px にそろえる。 */
 .trip-day-route__note {
   margin: 0;
   padding: 0 0.25rem;
-  color: var(--warm-ink-3, var(--hub-ink-3));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-caption, 0.75rem);
   line-height: 1.5;
 }
@@ -3209,11 +3209,11 @@ a.trip-leg-mode--link {
 .trip-day-route__cta {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--warm-line-strong, var(--hub-hairline));
+  border: 1px solid var(--line-strong, var(--line));
   border-radius: var(--r-pill);
-  background: var(--warm-surface, var(--hub-surface));
+  background: var(--surface, var(--surface));
   padding: 0.3rem 0.75rem;
-  color: var(--teal-700, var(--hub-blue));
+  color: var(--accent-ink, var(--accent));
   font-size: var(--fs-caption, 0.75rem);
   font-weight: 700;
 }
@@ -3221,7 +3221,7 @@ a.trip-leg-mode--link {
   border: 0;
   background: transparent;
   padding: 0.3rem 0.2rem;
-  color: var(--warm-ink-3, var(--hub-ink-3));
+  color: var(--ink-2, var(--ink-2));
   font-size: var(--fs-caption, 0.75rem);
   font-weight: 600;
 }
@@ -3242,10 +3242,10 @@ a.trip-leg-mode--link {
 .trip-detail-hero.is-compact .trip-detail-hero__bar { position: static; order: 2; flex: 0 0 auto; margin: 0; padding: 0; }
 .trip-detail-hero.is-compact .trip-detail-hero__bar > a { order: -1; }
 .trip-detail-hero.is-compact .trip-detail-hero__content { display: flex; flex: 1 1 auto; min-width: 0; align-items: baseline; gap: 0.6rem; padding: 0; }
-.trip-detail-hero.is-compact .trip-detail-hero__content > span { order: 3; flex: 0 0 auto; color: var(--teal-700); font-family: var(--font-num); font-size: var(--fs-body); font-weight: 700; }
-.trip-detail-hero.is-compact .trip-detail-hero__title { margin: 0; overflow: hidden; color: var(--warm-ink); font-size: var(--fs-section); text-overflow: ellipsis; white-space: nowrap; text-shadow: none; }
-.trip-detail-hero.is-compact .trip-detail-hero__content p { margin: 0; overflow: hidden; color: var(--warm-ink-3); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
-.trip-detail-hero.is-compact .trip-hero-button { background: var(--warm-surface-soft); color: var(--warm-ink-2); backdrop-filter: none; }
+.trip-detail-hero.is-compact .trip-detail-hero__content > span { order: 3; flex: 0 0 auto; color: var(--accent-ink); font-family: var(--font-num); font-size: var(--fs-body); font-weight: 700; }
+.trip-detail-hero.is-compact .trip-detail-hero__title { margin: 0; overflow: hidden; color: var(--ink); font-size: var(--fs-section); text-overflow: ellipsis; white-space: nowrap; text-shadow: none; }
+.trip-detail-hero.is-compact .trip-detail-hero__content p { margin: 0; overflow: hidden; color: var(--ink-2); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
+.trip-detail-hero.is-compact .trip-hero-button { background: var(--fill); color: var(--ink-2); backdrop-filter: none; }
 @media (max-width: 1023px) {
   .trip-detail-hero.is-compact .trip-detail-hero__content { flex-wrap: wrap; row-gap: 0.1rem; }
 }
@@ -3264,7 +3264,7 @@ a.trip-leg-mode--link {
   border-radius: var(--r-tag);
   background: transparent;
   padding: 0.3rem 0.4rem;
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: var(--fs-caption);
   font-weight: 700;
   box-shadow: none;
@@ -3277,14 +3277,14 @@ a.trip-leg-mode--link {
   .trip-expense-list { max-width: 45rem; }
 }
 .trip-expense-budget-unset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
-.trip-expense-budget-unset__lead { margin: 0; color: var(--warm-ink-2); font-size: var(--fs-body); max-width: 40em; }
-.trip-expense-budget-unset__facts { display: flex; gap: 1rem; margin: 0; color: var(--warm-ink-3); font-size: var(--fs-caption); }
-.trip-expense-budget-unset__facts b { margin-left: 0.25rem; color: var(--warm-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.trip-expense-budget-unset__lead { margin: 0; color: var(--ink-2); font-size: var(--fs-body); max-width: 40em; }
+.trip-expense-budget-unset__facts { display: flex; gap: 1rem; margin: 0; color: var(--ink-2); font-size: var(--fs-caption); }
+.trip-expense-budget-unset__facts b { margin-left: 0.25rem; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* 第8弾 3本目 旅行 T-3(2026-10-18): 持ち物は PC で2列(1280px 以上は3列)の格子。見出しに「準備済み/全部」。つまみは乗せた時だけ濃く。 */
 .trip-packing-groups { display: flex; flex-direction: column; gap: 1rem; }
 .trip-packing-group { min-width: 0; }
-.trip-packing-group__count { margin-left: 0.4rem; color: var(--warm-ink-3); font-size: var(--fs-caption); font-weight: 600; font-variant-numeric: tabular-nums; }
+.trip-packing-group__count { margin-left: 0.4rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (min-width: 1024px) {
   .trip-packing-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; align-items: start; }
 }
@@ -3293,7 +3293,7 @@ a.trip-leg-mode--link {
 }
 @media (hover: hover) and (pointer: fine) {
   .trip-packing-grip { opacity: 0.45; transition: opacity 160ms ease, color 160ms ease; }
-  .glass-row:hover .trip-packing-grip { opacity: 1; color: var(--warm-ink-2); }
+  .glass-row:hover .trip-packing-grip { opacity: 1; color: var(--ink-2); }
 }
 
 /* 第36弾: 前の日程と時間が重なっている時の一言(@FaizalSukaimi「旅程の時間チェック」)。押す所ではないので、色と小さな文字だけ。 */

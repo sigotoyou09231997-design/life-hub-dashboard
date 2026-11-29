@@ -9,8 +9,8 @@
 .trips-page,
 .trip-detail-page,
 .review-page {
-  --page-tone: var(--s-accent);
-  --page-tint: var(--s-fill);
+  --page-tone: var(--accent);
+  --page-tint: var(--fill);
 }
 
 /* ---------------------------------------------------------------------------
@@ -25,25 +25,25 @@ body,
 .app-shell::before,
 .app-shell::after { background: none; }
 body {
-  font-family: var(--s-font);
-  color: var(--s-ink);
+  font-family: var(--font-sans);
+  color: var(--ink);
   font-feature-settings: "palt";
 }
-::selection { background: #dcebe8; color: var(--s-ink); }
+::selection { background: #dcebe8; color: var(--ink); }
 
 .app-shell .text-slate-400,
-.app-shell .text-slate-400:not(:where(.app-header--home *)) { color: var(--s-ink-2); }
+.app-shell .text-slate-400:not(:where(.app-header--home *)) { color: var(--ink-2); }
 .app-shell .text-slate-500,
 .app-shell .text-slate-500:not(:where(.app-header--home *)),
 .app-shell .text-slate-600,
-.app-shell .text-slate-600:not(:where(.app-header--home *)) { color: var(--s-ink-2); }
+.app-shell .text-slate-600:not(:where(.app-header--home *)) { color: var(--ink-2); }
 .app-shell .text-slate-700,
 .app-shell .text-slate-700:not(:where(.app-header--home *)),
 .app-shell .text-slate-800,
 .app-shell .text-slate-800:not(:where(.app-header--home *)),
 .app-shell .text-slate-900,
 .app-shell .text-slate-900:not(:where(.app-header--home *)),
-.app-shell .text-navy { color: var(--s-ink); }
+.app-shell .text-navy { color: var(--ink); }
 
 /* 明朝をやめる(ページの見出し・ホームの日付・Gmail の見出し・AIの最新情報)。 */
 .app-shell .spatial-page-header__title,
@@ -54,5 +54,5 @@ body {
 :root .subs-total__amount,
 :root .finance-control-center > .finance-balance-module .num,
 :root .num {
-  font-family: var(--s-font);
+  font-family: var(--font-sans);
 }

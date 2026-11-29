@@ -2,7 +2,7 @@
    触りたくなる操作感と見た目の仕上げ（2026-10-12、UI/UX 調査メモ 第4弾）
 
    A-1 押すと沈んで、ばねで戻る … 動きは src/lib/pressFeedback.ts。ここは押している間の影だけ。
-   B-4 影は2段 …………………… 値は base/tokens.css の --shadow-rest / --shadow-float / --shadow-press
+   B-4 影は2段 …………………… 値は base/tokens.css の --shadow-card / --shadow-float / --shadow-press
    B-5 アイコンの線をそろえる … このファイル
    B-2 太さ・B-3 角丸の値は look/palette/（--r-*）と tailwind.config.js にある。
 

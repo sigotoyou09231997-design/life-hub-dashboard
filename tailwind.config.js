@@ -11,7 +11,7 @@ export default {
           DEFAULT: "var(--color-accent)",
           light: "var(--color-accent-light)",
         },
-        navy: "var(--color-navy)",
+        navy: "var(--ink)",
         // 意味を持つ3色。暖色・写真ベースの新デザインの機能別の色
         // （src/styles/base/tokens.css の --tone-task / --tone-gmail）と同じ濃さに
         // 揃えてある。元は Tailwind 既定の蛍光寄りの3色で、生成りの地に置くと
@@ -50,12 +50,12 @@ export default {
         "3xl": "var(--r-card)",
         full: "var(--r-pill)",
       },
-      // 影は2段（B-4）: 置いてある物＝--shadow-rest、浮いている物（お知らせ・上の帯）＝--shadow-float。
+      // 影は2段（B-4）: 置いてある物＝--shadow-card、浮いている物（お知らせ・上の帯）＝--shadow-float。
       // 無印の `shadow` は Tailwind のまま。使っているのはスイッチのつまみだけで、小さな丸には
       // 細く締まった影が要る（CSS の .switch__knob も同じ理由で2段に入れていない）。
       boxShadow: {
-        sm: "var(--shadow-rest)",
-        md: "var(--shadow-rest)",
+        sm: "var(--shadow-card)",
+        md: "var(--shadow-card)",
         lg: "var(--shadow-float)",
         xl: "var(--shadow-float)",
         "2xl": "var(--shadow-float)",

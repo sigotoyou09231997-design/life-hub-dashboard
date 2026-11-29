@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--warm-line);
+  border-top: 1px solid var(--line);
 }
 .paypay-result__row {
   display: grid;
@@ -14,22 +14,22 @@
   gap: 0.6rem;
   align-items: baseline;
   padding: 0.45rem 0;
-  border-bottom: 1px solid var(--warm-line);
+  border-bottom: 1px solid var(--line);
 }
 .paypay-result__date {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-family: var(--font-num);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 .paypay-result__store {
   overflow: hidden;
-  color: var(--ink-black);
+  color: var(--ink);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .paypay-result__amount {
-  color: var(--ink-black);
+  color: var(--ink);
   font-family: var(--font-num);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -41,7 +41,7 @@
    ========================================================================= */
 .slip-preview__title {
   margin: 0;
-  color: var(--ink-black);
+  color: var(--ink);
   font-size: var(--fs-section);
   font-weight: 600;
 }
@@ -50,9 +50,9 @@
   gap: 0.3rem;
   margin: 0;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--warm-line);
+  border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--warm-surface);
+  background: var(--surface);
 }
 .slip-preview__table > div {
   display: flex;
@@ -60,10 +60,10 @@
   justify-content: space-between;
   gap: 0.75rem;
 }
-.slip-preview__table dt { color: var(--warm-ink-2); font-size: var(--fs-body); }
+.slip-preview__table dt { color: var(--ink-2); font-size: var(--fs-body); }
 .slip-preview__table dd {
   margin: 0;
-  color: var(--ink-black);
+  color: var(--ink);
   font-family: var(--font-num);
   font-size: var(--fs-body);
   font-variant-numeric: tabular-nums;
@@ -71,13 +71,13 @@
 .slip-preview__table .is-total {
   margin-top: 0.2rem;
   padding-top: 0.45rem;
-  border-top: 1px solid var(--warm-line);
+  border-top: 1px solid var(--line);
 }
-.slip-preview__table .is-total dt { color: var(--ink-black); font-weight: 600; }
+.slip-preview__table .is-total dt { color: var(--ink); font-weight: 600; }
 .slip-preview__table .is-total dd { font-size: 1.15rem; font-weight: 700; }
 .slip-preview__caption {
   margin: 0 0 0.35rem;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
   font-weight: 600;
 }
@@ -91,8 +91,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.35rem 0;
-  border-bottom: 1px solid var(--warm-line);
-  color: var(--warm-ink);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   font-size: var(--fs-body);
 }
 .slip-preview__list li span:last-child {
@@ -101,7 +101,7 @@
 }
 .slip-preview__note {
   margin: 0;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
   line-height: 1.7;
 }
@@ -118,11 +118,11 @@
   gap: 0.6rem;
   margin-top: 1rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--warm-line);
+  border-top: 1px solid var(--line);
 }
 .salary-slip-cta p {
   margin: 0;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
   line-height: 1.6;
 }
@@ -132,14 +132,14 @@
   justify-content: center;
   gap: 0.4rem;
   min-height: 2.75rem;
-  border: 1px solid var(--teal-500);
+  border: 1px solid var(--accent);
   border-radius: 999px;
   background: #fff;
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: var(--fs-body);
   font-weight: 600;
 }
-.salary-slip-cta__btn:active { background: var(--teal-50); }
+.salary-slip-cta__btn:active { background: var(--brand-50); }
 
 /* スマホ: お金管理の一番下のボタン(給与を追加・明細から取込 など)が、右下の「＋」と下のメニューに隠れないよう、下に余白を足す。 */
 @media (max-width: 1023px) {

@@ -12,7 +12,7 @@
 
 .spatial-sheet .sheet-body,
 .glass-modal .sheet-body {
-  background: var(--warm-ground-2);
+  background: var(--surface);
 }
 
 /* 後ろを落とす幕。青黒（rgba(10,24,46,·)）でも焦茶（rgba(46,36,24,·)）でも、
@@ -21,8 +21,8 @@
 .form-panel,
 .choice-grid__option,
 .shopping-total {
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .field-shell,
@@ -31,7 +31,7 @@
 }
 
 .field-shell:hover:not(:disabled) {
-  border-color: var(--warm-line-strong);
+  border-color: var(--line-strong);
 }
 
 .field-shell:focus,
@@ -52,7 +52,7 @@
 }
 
 .segmented__option[aria-pressed="true"] {
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
 }
 
 .segmented.segmented--separate {
@@ -60,11 +60,11 @@
 }
 
 .segmented--separate .segmented__option {
-  border-color: var(--warm-line);
+  border-color: var(--line);
 }
 
 .segmented--separate .segmented__option[aria-pressed="true"] {
-  border-color: var(--hub-blue);
+  border-color: var(--accent);
   background: #fff;
 }
 
@@ -73,19 +73,19 @@
 }
 
 .form-actions {
-  border-top: 1px solid var(--warm-line);
-  background: var(--warm-ground-2);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 .sheet-grip span,
 .switch {
-  background: var(--warm-line-strong);
+  background: var(--line-strong);
 }
 
 .sheet-close:hover {
-  background: var(--warm-surface-sunk);
+  background: var(--fill-strong);
 }
 
 .switch__knob {
@@ -93,7 +93,7 @@
 }
 
 .choice-grid__icon {
-  background: var(--page-tint, var(--warm-surface-sunk));
+  background: var(--page-tint, var(--fill-strong));
   color: var(--color-accent);
 }
 

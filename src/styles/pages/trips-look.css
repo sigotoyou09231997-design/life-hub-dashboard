@@ -7,9 +7,9 @@
    ------------------------------------------------------------------------ */
 
 .spatial-page .trip-detail-hero {
-  border-radius: var(--warm-r-xl);
-  border: 1px solid var(--warm-line);
-  box-shadow: var(--shadow-rest);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
 }
 
 .spatial-page .trip-detail-hero__photo {
@@ -41,15 +41,15 @@
 }
 
 .spatial-page .trips-head h2 {
-  color: var(--warm-ink);
+  color: var(--ink);
   font-weight: 700;
   text-shadow: none;
 }
 
 .spatial-page .trips-head span {
-  border-color: var(--warm-line);
-  background: var(--warm-surface-sunk);
-  color: var(--warm-ink-2);
+  border-color: var(--line);
+  background: var(--fill-strong);
+  color: var(--ink-2);
   text-shadow: none;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .spatial-page .destination-empty-control__visual {
-  border-color: var(--warm-line-strong);
+  border-color: var(--line-strong);
 }
 
 .spatial-page .destination-empty-control__visual::before,

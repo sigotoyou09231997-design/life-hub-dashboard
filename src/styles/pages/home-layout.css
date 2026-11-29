@@ -21,7 +21,7 @@
   flex-direction: column;
   gap: var(--warm-gap);
   padding: 0.5rem var(--warm-pad) 1.5rem;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 /* 出現アニメーション（useHubMotion が [data-reveal] に is-revealed を付ける）。
@@ -42,17 +42,17 @@
 .warm-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-xl);
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   padding: 1.05rem 1.1rem;
   min-width: 0;
 }
 
 a.warm-card {
   color: inherit;
-  transition: transform 240ms var(--hub-ease, ease), box-shadow 240ms ease;
+  transition: transform 240ms var(--ease-standard, ease), box-shadow 240ms ease;
 }
 
 .warm-card__head {
@@ -67,7 +67,7 @@ a.warm-card {
   font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .warm-card__go {
@@ -110,9 +110,9 @@ a.warm-card {
   flex-direction: column;
   justify-content: flex-end;
   min-height: 11rem;
-  border: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-xl);
-  box-shadow: var(--shadow-rest);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
   padding: 1.1rem;
   color: #ffffff;
 }
@@ -186,7 +186,7 @@ a.warm-card {
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .warm-list__copy small {
@@ -196,13 +196,13 @@ a.warm-card {
   font-size: 0.7rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 .warm-list__row.is-past { opacity: 0.5; }
 
 .warm-list__row.is-done .warm-list__copy strong {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   text-decoration: line-through;
 }
 
@@ -215,16 +215,16 @@ a.warm-card {
   font-size: 1.72rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
-.warm-amount small { font-size: 0.52em; font-weight: 700; color: var(--warm-ink-2); }
+.warm-amount small { font-size: 0.52em; font-weight: 700; color: var(--ink-2); }
 .warm-amount.is-negative { color: var(--tone-gmail); }
 
 .warm-amount__note {
   margin: 0.3rem 0 0;
   font-size: 0.73rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* 何も無いときの見せ方 */
@@ -232,8 +232,8 @@ a.warm-card {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  border-radius: var(--warm-r-md);
-  background: var(--warm-surface-sunk);
+  border-radius: var(--r-control);
+  background: var(--fill-strong);
   padding: 0.75rem 0.85rem;
   min-width: 0;
 }
@@ -245,21 +245,21 @@ a.warm-card {
   height: 2.1rem;
   place-items: center;
   border-radius: 50%;
-  background: var(--warm-surface);
-  color: var(--warm-ink-3);
+  background: var(--surface);
+  color: var(--ink-2);
 }
 
 .warm-empty strong {
   display: block;
   font-size: 0.79rem;
   font-weight: 600;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .warm-empty p {
   margin: 0.1rem 0 0;
   font-size: 0.7rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* 使われなくなった機能のお知らせ（2026-09-13）。お知らせがある月だけ出る1枚。
@@ -271,14 +271,14 @@ a.warm-card {
   height: 1.8rem;
   place-items: center;
   border-radius: 50%;
-  background: var(--warm-surface-sunk);
-  color: var(--warm-ink-2);
+  background: var(--fill-strong);
+  color: var(--ink-2);
 }
 
 .warm-usage__more {
   margin: 0.55rem 0 0;
   font-size: 0.7rem;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 .warm-usage__actions {
@@ -293,18 +293,18 @@ a.warm-card {
   align-items: center;
   gap: 0.25rem;
   min-height: 2.25rem;
-  border: 1px solid var(--warm-line);
+  border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: var(--warm-surface);
+  background: var(--surface);
   padding: 0.4rem 0.9rem;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
 }
 
 .warm-usage__button.is-primary {
-  background: var(--warm-surface-sunk);
-  color: var(--warm-ink);
+  background: var(--fill-strong);
+  color: var(--ink);
 }
 
 /* 今日のまとめ（2026-09-16）。ホームのいちばん上で、今日の予定・重要な未読・返信待ちを
@@ -322,7 +322,7 @@ a.warm-card {
   flex-direction: column;
   gap: 0.12rem;
   min-width: 0;
-  border-radius: var(--warm-r-lg, 0.85rem);
+  border-radius: var(--r-card, 0.85rem);
   padding: 0.6rem 0.7rem 0.65rem;
   color: inherit;
 }

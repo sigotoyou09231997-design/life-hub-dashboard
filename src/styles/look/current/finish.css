@@ -26,7 +26,7 @@ p { text-wrap: pretty; }
 
 /* PC の検索欄: 枠も影も消していたので、キーボードで来た時に印が無かった。 */
 .app-header__search-field:focus-visible {
-  outline: 2px solid var(--s-accent) !important;
+  outline: 2px solid var(--accent) !important;
   outline-offset: 2px;
 }
 
@@ -45,16 +45,16 @@ p { text-wrap: pretty; }
 }
 /* 行と行の間: 隙間ではなく線。 */
 .planning-timeline-content > .space-y-2 > .glass-row + .glass-row,
-.spatial-page .space-y-2 > .glass-row.spatial-control + .glass-row.spatial-control { margin-top: 0; box-shadow: inset 0 1px 0 var(--s-sep); }
-.swipe-row + .swipe-row > .swipe-row__surface > :is(.glass-row, .mail-row) { box-shadow: inset 0 1px 0 var(--s-sep); }
+.spatial-page .space-y-2 > .glass-row.spatial-control + .glass-row.spatial-control { margin-top: 0; box-shadow: inset 0 1px 0 var(--line-soft); }
+.swipe-row + .swipe-row > .swipe-row__surface > :is(.glass-row, .mail-row) { box-shadow: inset 0 1px 0 var(--line-soft); }
 .swipe-row + .swipe-row { margin-top: 0; }
 /* 今日のタスク: 行は1つずつ包まれている(完了の時にたたむため)。包みの間の隙間を線に。 */
 .planning-task-list > .space-y-2 > * + * { margin-top: 0 !important; }
-.planning-task-list > .space-y-2 > * + * .swipe-row__surface > .glass-row { box-shadow: inset 0 1px 0 var(--s-sep); }
+.planning-task-list > .space-y-2 > * + * .swipe-row__surface > .glass-row { box-shadow: inset 0 1px 0 var(--line-soft); }
 /* Gmail: 行を並べる列の隙間(8px)を無くし、線で区切る。 */
 .mail-inbox > div:has(> .swipe-row) { gap: 0; }
 /* 開いているメール(PC の2列)だけは、薄い灰の面で「いま右に出ている行」と分かるように。 */
-.app-shell .spatial-page .mail-row.glass-row.is-selected { background: var(--s-fill) !important; }
+.app-shell .spatial-page .mail-row.glass-row.is-selected { background: var(--fill) !important; }
 @media (hover: hover) and (pointer: fine) {
   .app-shell .spatial-page .mail-row.glass-row:not(.is-selected):hover,
   .app-shell .swipe-row__surface > .glass-row.is-pressable:not(.note-widget):hover { background: #fafbfb !important; }
@@ -63,7 +63,7 @@ p { text-wrap: pretty; }
 /* Gmail の PC の上の操作(自動下書き・今すぐ同期・設定): 薄い灰の面だったのを、ほかの副ボタンと同じ白＋柔らかい影に。 */
 .app-shell .mail-page-header .glass-row:not(.note-widget) {
   background: #ffffff !important;
-  box-shadow: var(--s-soft-shadow);
+  box-shadow: var(--shadow-soft);
 }
 
 /* 空の表示の主ボタン(旅行の「旅行を追加」・メモの「メモを書く」)だけ青緑で塗られていた。
@@ -71,9 +71,9 @@ p { text-wrap: pretty; }
 .app-shell .destination-empty-control__action button,
 .app-shell .notes-empty-control__action button {
   border: 0 !important;
-  background: var(--s-ink) !important;
+  background: var(--ink) !important;
   color: #ffffff !important;
-  box-shadow: var(--s-btn-shadow) !important;
+  box-shadow: var(--shadow-button) !important;
 }
 
 /* ------------------------------------------------------------------------
@@ -83,7 +83,7 @@ p { text-wrap: pretty; }
 .account-footer-tagline {
   margin: 1.75rem 0 0;
   padding-inline: 1.25rem;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
   font-weight: 500;
   letter-spacing: 0.02em;

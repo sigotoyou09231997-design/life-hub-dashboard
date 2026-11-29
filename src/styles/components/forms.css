@@ -23,10 +23,10 @@
 /* --- パネル --------------------------------------------------------------- */
 .form-panel {
   overflow: hidden;
-  border: 1px solid var(--hub-edge);
-  border-radius: var(--hub-r-md);
+  border: 1px solid var(--surface-edge);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
 }
 
 .form-panel__caption {
@@ -34,18 +34,18 @@
   align-items: center;
   gap: 0.4rem;
   margin: 0 0 0.45rem 0.7rem;
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .form-panel__caption svg {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 .form-panel__body > * + * {
-  border-top: 1px solid var(--hub-hairline);
+  border-top: 1px solid var(--line);
 }
 
 /* --- 1項目 ---------------------------------------------------------------- */
@@ -68,7 +68,7 @@
 }
 
 .field__label {
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -78,8 +78,8 @@
 .field__optional {
   padding: 0.06rem 0.42rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset-2);
-  color: var(--hub-ink-3);
+  background: var(--fill-strong);
+  color: var(--ink-2);
   font-size: 0.76rem;
   font-style: normal;
   font-weight: 700;
@@ -92,8 +92,8 @@
   line-height: 1.45;
 }
 
-.field__hint { color: var(--hub-ink-3); }
-.field__error { color: var(--hub-red); font-weight: 600; }
+.field__hint { color: var(--ink-2); }
+.field__error { color: var(--tone-gmail); font-weight: 600; }
 
 /* --- 入力そのもの --------------------------------------------------------
    白い面の上の白い入力欄は輪郭が消える。地に対して「へこんでいる」ほうに寄せ、
@@ -105,11 +105,11 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0.62rem 0.8rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
   background: rgba(240, 244, 250, 0.9);
   box-shadow: inset 0 1px 2px rgba(10, 24, 46, 0.055);
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.02rem;
   text-align: left;
   transition:
@@ -121,7 +121,7 @@
 .field-shell::placeholder,
 .field-shell input::placeholder,
 .field-shell textarea::placeholder {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 /* iOSのSafariは <input type="time"> を「自前の幅を持つ部品」として描き、width の
@@ -171,12 +171,12 @@ textarea.field-shell {
 }
 
 .field-shell--button.is-empty {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 .field-shell--button svg {
   flex: 0 0 auto;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 .field-shell--button.is-open {
@@ -193,7 +193,7 @@ textarea.field-shell {
 }
 
 .field-shell--amount > span {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -203,7 +203,7 @@ textarea.field-shell {
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.34rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -224,8 +224,8 @@ textarea.field-shell {
   display: grid;
   gap: 0.3rem;
   padding: 0.28rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-sm);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
   background: rgba(240, 244, 250, 0.9);
   box-shadow: inset 0 1px 2px rgba(10, 24, 46, 0.055);
 }
@@ -241,14 +241,14 @@ textarea.field-shell {
   /* 溝（14px）の内側に約4.5pxの余白で収まるので、一段小さい角（UI/UX 調査メモ 第4弾 B-3）。
      1つずつ分けた形（.segmented--separate）は下で入力欄と同じ 14px に戻す。 */
   border-radius: var(--r-tag);
-  color: var(--hub-ink-2);
+  color: var(--ink-2);
   font-size: 0.96rem;
   font-weight: 600;
   transition:
-    background-color 200ms var(--hub-ease),
-    color 200ms var(--hub-ease),
-    box-shadow 200ms var(--hub-ease),
-    transform 200ms var(--hub-ease);
+    background-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-standard),
+    transform 200ms var(--ease-standard);
 }
 
 /* 絵を上・文字を下に積む形(SegmentedField の stacked)。1つの幅が狭くても、文字を1行のまま収める。 */
@@ -263,9 +263,9 @@ textarea.field-shell {
 }
 
 .segmented__option[aria-pressed="true"] {
-  border-color: var(--hub-edge);
+  border-color: var(--surface-edge);
   background: #fff;
-  color: var(--hub-blue);
+  color: var(--accent);
 }
 
 /* 1つずつ分けたボタン(SegmentedField の separate)。溝を無くし、選んでいない方にも面と縁を持たせる。 */
@@ -278,11 +278,11 @@ textarea.field-shell {
 }
 
 .segmented--separate .segmented__option {
-  border-radius: var(--hub-r-sm);
+  border-radius: var(--r-control);
 }
 
 .segmented__option:focus-visible {
-  outline: 3px solid var(--hub-blue);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -294,10 +294,10 @@ textarea.field-shell {
 .date-popover {
   overflow: hidden;
   margin-top: 0.5rem;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-md);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
   background: #fff;
-  animation: field-expand 260ms var(--hub-ease-out);
+  animation: field-expand 260ms var(--ease-decelerate);
 }
 
 .date-popover__inner {
@@ -310,14 +310,14 @@ textarea.field-shell {
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.5rem 0.7rem 0.65rem;
-  border-top: 1px solid var(--hub-hairline);
+  border-top: 1px solid var(--line);
 }
 
 .date-popover__today {
   padding: 0.34rem 0.7rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset-2);
-  color: var(--hub-ink-2);
+  background: var(--fill-strong);
+  color: var(--ink-2);
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -325,7 +325,7 @@ textarea.field-shell {
 .date-popover__done {
   padding: 0.34rem 0.9rem;
   border-radius: var(--r-pill);
-  background: var(--hub-blue);
+  background: var(--accent);
   color: #fff;
   font-size: 0.88rem;
   font-weight: 700;
@@ -376,7 +376,7 @@ textarea.field-shell {
 .range-field__arrow {
   display: grid;
   place-items: center;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
 }
 
 .range-field__summary {
@@ -386,8 +386,8 @@ textarea.field-shell {
   margin-top: 0.45rem;
   padding: 0.24rem 0.6rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset-2);
-  color: var(--hub-ink-2);
+  background: var(--fill-strong);
+  color: var(--ink-2);
   font-size: 0.86rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -414,7 +414,7 @@ textarea.field-shell {
 .time-quick__label {
   flex: none;
   width: 2.3rem;
-  color: var(--warm-ink-3, #9aa2a6);
+  color: var(--ink-2, #9aa2a6);
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -423,24 +423,24 @@ textarea.field-shell {
   min-width: 3.7rem;
   min-height: 2.25rem;
   padding: 0.3rem 0.8rem;
-  border: 1px solid var(--warm-line-strong, rgba(18, 28, 30, 0.13));
+  border: 1px solid var(--line-strong, rgba(18, 28, 30, 0.13));
   border-radius: var(--r-pill);
-  background: var(--warm-surface, #fff);
-  color: var(--warm-ink, #141618);
+  background: var(--surface, #fff);
+  color: var(--ink, #141618);
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition:
-    background-color 200ms var(--hub-ease),
-    border-color 200ms var(--hub-ease),
-    color 200ms var(--hub-ease),
-    transform 200ms var(--hub-ease);
+    background-color 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard),
+    color 200ms var(--ease-standard),
+    transform 200ms var(--ease-standard);
 }
 
 /* 選んでいる物は黒く塗る(2026-10-12、UI/UX 調査メモ 第2弾 S-3 で全体を1つの見せ方にそろえた)。 */
 .time-quick__chip[aria-pressed="true"] {
-  border-color: var(--ink-black, #121416);
-  background: var(--ink-black, #121416);
+  border-color: var(--ink, #121416);
+  background: var(--ink, #121416);
   color: #fff;
   font-weight: 700;
 }
@@ -452,7 +452,7 @@ textarea.field-shell {
 }
 
 .time-quick__chip:focus-visible {
-  outline: 3px solid var(--teal-500, #1b5e57);
+  outline: 3px solid var(--accent, #1b5e57);
   outline-offset: 2px;
 }
 
@@ -473,24 +473,24 @@ textarea.field-shell {
   padding: 0.35rem 0.9rem;
   border: 1px solid rgba(27, 94, 87, 0.3);
   border-radius: var(--r-pill);
-  background: var(--teal-50, #ebf8f6);
-  color: var(--teal-700, #0f736e);
+  background: var(--brand-50, #ebf8f6);
+  color: var(--accent-ink, #0f736e);
   font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: left;
-  animation: field-expand 260ms var(--hub-ease-out);
+  animation: field-expand 260ms var(--ease-decelerate);
   transition:
-    background-color 200ms var(--hub-ease),
-    transform 200ms var(--hub-ease);
+    background-color 200ms var(--ease-standard),
+    transform 200ms var(--ease-standard);
 }
 
 .title-when__chip svg { flex: none; }
 
-.title-when__chip:hover { background: var(--teal-100, #d4f0ed); }
+.title-when__chip:hover { background: var(--brand-100, #d4f0ed); }
 
 .title-when__chip:focus-visible {
-  outline: 3px solid var(--teal-500, #1b5e57);
+  outline: 3px solid var(--accent, #1b5e57);
   outline-offset: 2px;
 }
 
@@ -536,7 +536,7 @@ textarea.field-shell {
 
 .sheet-head h2 {
   min-width: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: 1.32rem;
   font-weight: 600;
@@ -550,13 +550,13 @@ textarea.field-shell {
   flex: 0 0 auto;
   place-items: center;
   border-radius: var(--r-pill);
-  background: var(--hub-inset-2);
-  color: var(--hub-ink-2);
-  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--hub-ease);
+  background: var(--fill-strong);
+  color: var(--ink-2);
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--ease-standard);
 }
 
-.sheet-close:hover { color: var(--hub-ink); }
-.sheet-close:focus-visible { outline: 3px solid var(--hub-blue); outline-offset: 2px; }
+.sheet-close:hover { color: var(--ink); }
+.sheet-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .sheet-body {
   display: flex;
@@ -615,8 +615,8 @@ textarea.field-shell {
 
 @media (min-width: 1024px) {
   .sheet-panel {
-    border-radius: var(--hub-r-xl);
-    animation: sheet-zoom 320ms var(--hub-ease-out) !important;
+    border-radius: var(--r-card);
+    animation: sheet-zoom 320ms var(--ease-decelerate) !important;
   }
 }
 
@@ -671,8 +671,8 @@ textarea.field-shell {
   transition: background-color 200ms ease;
 }
 
-.switch-row:hover { background: var(--hub-inset); }
-.switch-row:focus-visible { outline: 3px solid var(--hub-blue); outline-offset: -3px; }
+.switch-row:hover { background: var(--fill); }
+.switch-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
 .switch-row__copy {
   display: block;
@@ -694,7 +694,7 @@ textarea.field-shell {
   border-radius: var(--r-pill);
   background: rgba(23, 46, 78, 0.16);
   box-shadow: inset 0 1px 2px rgba(10, 24, 46, 0.12);
-  transition: background-color 240ms var(--hub-ease);
+  transition: background-color 240ms var(--ease-standard);
 }
 
 .switch__knob {
@@ -705,11 +705,11 @@ textarea.field-shell {
   height: 1.44rem;
   border-radius: var(--r-pill);
   background: #fff;
-  transition: transform 240ms var(--hub-ease);
+  transition: transform 240ms var(--ease-standard);
 }
 
 [aria-checked="true"] .switch {
-  background: var(--hub-blue);
+  background: var(--accent);
 }
 
 [aria-checked="true"] .switch__knob {
@@ -734,27 +734,27 @@ textarea.field-shell {
   align-items: center;
   gap: 0.28rem;
   padding: 1.15rem 0.7rem 1.05rem;
-  border: 1px solid var(--hub-edge);
-  border-radius: var(--hub-r-md);
+  border: 1px solid var(--surface-edge);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
-  color: var(--hub-ink);
-  transition: transform 220ms var(--hub-ease), box-shadow 220ms var(--hub-ease);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
+  color: var(--ink);
+  transition: transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard);
 }
 
-.choice-grid__option:hover { box-shadow: var(--hub-shadow-inset), var(--shadow-float); }
-.choice-grid__option:focus-visible { outline: 3px solid var(--hub-blue); outline-offset: 2px; }
+.choice-grid__option:hover { box-shadow: var(--shadow-inset), var(--shadow-float); }
+.choice-grid__option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .choice-grid__icon {
   display: grid;
   width: 2.9rem;
   height: 2.9rem;
   place-items: center;
-  border-radius: var(--hub-r-sm);
+  border-radius: var(--r-control);
 }
 
 .choice-grid__option strong { margin-top: 0.35rem; font-size: 1.06rem; font-weight: 700; }
-.choice-grid__option small { color: var(--hub-ink-3); font-size: 0.85rem; }
+.choice-grid__option small { color: var(--ink-2); font-size: 0.85rem; }
 
 /* --- 買い物リストの合計 --------------------------------------------------- */
 .shopping-total {
@@ -762,15 +762,15 @@ textarea.field-shell {
   gap: 0.7rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0.8rem 1rem;
-  border: 1px solid var(--hub-edge);
-  border-radius: var(--hub-r-md);
+  border: 1px solid var(--surface-edge);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
+  box-shadow: var(--shadow-inset), var(--shadow-card);
 }
 
 .shopping-total small {
   display: block;
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -778,13 +778,13 @@ textarea.field-shell {
 .shopping-total strong {
   display: block;
   margin-top: 0.1rem;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.shopping-total strong.is-done { color: var(--hub-green); }
+.shopping-total strong.is-done { color: var(--tone-task); }
 
 .choice-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .choice-grid--three .choice-grid__option { padding-inline: 0.4rem; }
@@ -800,7 +800,7 @@ textarea.field-shell {
 }
 
 .place-reminder__coords {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
@@ -827,25 +827,25 @@ textarea.field-shell {
   align-items: flex-start;
   gap: 0.1rem;
   padding: 0.5rem 0.7rem;
-  border: 1px solid var(--hub-edge);
-  border-radius: var(--hub-r-sm);
+  border: 1px solid var(--surface-edge);
+  border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.7);
   text-align: left;
-  transition: background-color 0.18s var(--hub-ease);
+  transition: background-color 0.18s var(--ease-standard);
 }
 
 .place-reminder__results button:hover {
-  background: var(--hub-inset);
+  background: var(--fill);
 }
 
 .place-reminder__results strong {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .place-reminder__results span {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.75rem;
 }
 
@@ -855,8 +855,8 @@ textarea.field-shell {
   font-size: 0.78rem;
 }
 
-.place-reminder__empty { color: var(--hub-ink-3); }
-.place-reminder__error { color: var(--hub-red, #dc2626); }
+.place-reminder__empty { color: var(--ink-2); }
+.place-reminder__error { color: var(--tone-gmail, #dc2626); }
 
 /* --- 旅行の費用: 現地通貨から円へ直した結果 -------------------------------
    合計と予算に入るのは円の方なので、いくらになるかを保存前に見せておく。 */
@@ -867,20 +867,20 @@ textarea.field-shell {
   gap: 0.2rem 0.5rem;
   margin: 0;
   padding: 0.6rem 0.8rem;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  border-radius: var(--r-control);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.82rem;
 }
 
 .trip-expense-form__converted strong {
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.05rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .trip-expense-form__converted span {
-  color: var(--hub-ink-3);
+  color: var(--ink-2);
   font-size: 0.75rem;
 }

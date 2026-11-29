@@ -9,7 +9,7 @@
 .lh-today { display: flex; flex-direction: column; padding-top: 0.25rem; }
 .lh-today__hello {
   margin: 0;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: var(--fs-body);
   font-weight: 500;
 }
@@ -28,7 +28,7 @@
   border: 0;
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.22), transparent 60%),
-    linear-gradient(155deg, var(--ref-700) 0%, var(--ref-800) 55%, var(--ref-900) 100%);
+    linear-gradient(155deg, var(--accent) 0%, var(--accent-ink) 55%, var(--accent-ink) 100%);
   box-shadow: 0 14px 34px rgba(15, 59, 54, 0.22);
   padding: 1.4rem 1.35rem 1.25rem;
 }
@@ -54,13 +54,13 @@
 .lh-section__head { margin-bottom: 0.15rem; }
 .lh-section__title,
 .app-shell .lh-section__title {
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: var(--fs-section);
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 .lh-section__head .warm-card__go {
-  color: var(--ref-700);
+  color: var(--accent);
   font-size: var(--fs-caption);
   font-weight: 700;
 }
@@ -72,13 +72,13 @@
 .lh-finance .lh-group,
 .lh-finance .lh-savings {
   border-color: transparent;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
 }
 .lh-row + .lh-row::before { background: rgba(15, 59, 54, 0.05); }
 .lh-row__icon { border-radius: 12px; }
-.lh-tone--neutral { background: var(--ref-50); color: var(--ref-700); }
+.lh-tone--neutral { background: var(--brand-50); color: var(--accent); }
 .lh-home .lh-row__copy strong { font-weight: 700; }
-.lh-row__icon--initial { background: var(--ref-50); color: var(--ref-700); font-weight: 700; }
+.lh-row__icon--initial { background: var(--brand-50); color: var(--accent); font-weight: 700; }
 
 /* 7日の帯: 今日だけ深い青緑で塗る（参考の日付チップ）。 */
 .lh-home .lh-week__day.is-today {
@@ -87,23 +87,23 @@
 .lh-home .lh-week__day.is-today small { color: rgba(255, 255, 255, 0.9); }
 .lh-home .lh-week__day.is-today em { color: #fff; }
 @media (hover: hover) and (pointer: fine) {
-  .lh-home .lh-week__day.is-today:hover { background: var(--ref-800); }
+  .lh-home .lh-week__day.is-today:hover { background: var(--accent-ink); }
 }
 
 /* 「＋予定」は塗り（主）、「＋タスク」は線だけ（副）。 */
 .lh-home .lh-add-pill.is-primary {
-  border-color: var(--ref-700);
-  background: var(--ref-700);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
-.lh-home .lh-add-pill.is-primary:hover { background: var(--ref-800); }
+.lh-home .lh-add-pill.is-primary:hover { background: var(--accent-ink); }
 
 /* 旅行の写真カード: 下だけ暗くして文字を写真の上に（参考の Deep Blue Highs）。 */
 .lh-home .warm-trip { border-radius: var(--r-card); box-shadow: 0 12px 30px rgba(15, 40, 38, 0.16); }
 
 /* Gmail 未接続: 点線の箱をやめ、アイコンの台＋文の1行に。 */
 .lh-home .warm-empty { border: 0; background: transparent; padding: 0.4rem 0.2rem; }
-.lh-home .warm-empty__icon { border-radius: 12px; background: var(--ref-50); color: var(--ref-700); }
+.lh-home .warm-empty__icon { border-radius: 12px; background: var(--brand-50); color: var(--accent); }
 
 /* ---------------------------------------------------------------------------
    お金管理: 「使えるお金」もホームと同じ深い青緑の面に（第2弾・一貫性）
@@ -113,7 +113,7 @@
   border: 0;
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.22), transparent 60%),
-    linear-gradient(155deg, var(--ref-700) 0%, var(--ref-800) 55%, var(--ref-900) 100%);
+    linear-gradient(155deg, var(--accent) 0%, var(--accent-ink) 55%, var(--accent-ink) 100%);
   box-shadow: 0 14px 34px rgba(15, 59, 54, 0.22);
 }
 .finance-control-center > .finance-balance-module::after { display: none; }
@@ -126,12 +126,12 @@
    全画面: 右下の「＋」と、下のナビ
    ------------------------------------------------------------------------ */
 #page-fab-root > button {
-  background: var(--ref-700) !important;
+  background: var(--accent) !important;
 }
 /* 選んでいる所の後ろを滑る札を、深い青緑の塗りに。中のアイコンと名前は白。 */
 .glass-nav nav::before {
   border-radius: 18px;
-  background: var(--ref-700);
+  background: var(--accent);
   box-shadow: 0 6px 14px rgba(27, 94, 87, 0.3);
 }
 .glass-nav nav :is(a, button).is-active svg,
@@ -142,8 +142,8 @@
    ------------------------------------------------------------------------ */
 .spatial-page .spatial-tabs button[aria-selected="true"],
 .spatial-tabs .spatial-tabs__tab.is-selected {
-  border-color: var(--ref-700);
-  background: var(--ref-700);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -157,7 +157,7 @@
 .task-meta > span {
   padding: 0;
   background: transparent;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: var(--fs-caption);
   font-weight: 500;
 }
@@ -210,13 +210,13 @@
   .sidebar-brand { padding-left: 0.95rem; }
 }
 .sidebar-link--active {
-  background: var(--ref-50);
-  color: var(--ref-800);
+  background: var(--brand-50);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .sidebar-link--active .sidebar-link__indicator { display: none; }
-.app-header__add { background: var(--ref-700); }
-.app-header__add:hover { background: var(--ref-800); }
+.app-header__add { background: var(--accent); }
+.app-header__add:hover { background: var(--accent-ink); }
 
 /* ---------------------------------------------------------------------------
    何もない時の表示（第7弾。参考 @Abmankendrick「Which One Looks Better? — Empty State」の A）
@@ -227,15 +227,15 @@
   box-sizing: content-box;
   padding: 1.1rem;
   border-radius: 50%;
-  background: var(--ref-50);
+  background: var(--brand-50);
 }
 .lh-empty.empty-state.spatial-empty > .empty-state-icon,
 .lh-empty .empty-state-icon {
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--ref-50);
-  color: var(--ref-700);
+  background: var(--brand-50);
+  color: var(--accent);
   box-shadow: none;
 }
 .lh-empty.empty-state.spatial-empty > .empty-state-icon svg,
@@ -288,8 +288,8 @@
    ------------------------------------------------------------------------ */
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"] {
-  border-color: var(--ref-700) !important;
-  background: var(--ref-700) !important;
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
   color: #fff !important;
 }
 .segmented__check { flex-shrink: 0; }
@@ -322,7 +322,7 @@
 .app-shell .spatial-page-header__title,
 .app-shell .mail-page-title,
 .lh-home .lh-today__date {
-  font-family: var(--font-mincho);
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -338,7 +338,7 @@
    影を、輪郭が溶けるように（第17弾。参考 @rrr_craft「デザインができる人は自然にやっているUIのコツ4選」の④シャドウ
    — 「輪郭が溶けるような薄さ・ぼかしの大きさに → 野暮ったい印象から上品な影に」）。
    深い青緑の大きな面と右下の「＋」の影は、濃く広がって重たく見えていた。影の広がりを内側へ縮め(負の値)、
-   ぼかしを大きく、真下にだけ落とす。置いてある物(--shadow-rest)は、前から十分薄いのでそのまま。
+   ぼかしを大きく、真下にだけ落とす。置いてある物(--shadow-card)は、前から十分薄いのでそのまま。
    ------------------------------------------------------------------------ */
 .lh-home > .lh-money,
 .finance-control-center > .finance-balance-module {
@@ -356,7 +356,7 @@
 .spatial-calendar__cell.is-today > :first-child,
 .week-view__day-head.is-today .week-view__date,
 .subs-calendar__cell.is-today .subs-calendar__day {
-  background: var(--ref-700);
+  background: var(--accent);
   color: #fff;
 }
 .spatial-page .spatial-calendar__cell.is-selected,
@@ -371,10 +371,10 @@
      どちらも濃く見分けにくかった → 同じ色みの濃・中・淡の3段に（下の凡例の点も同じクラスなので揃う）
    - サブスクの頭文字の丸(U-NEXT の黒など)はサービスの色なので触らない。
    ------------------------------------------------------------------------ */
-.lh-chip[aria-pressed="true"] { border-color: var(--ref-700); background: var(--ref-700); color: #fff; }
+.lh-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
 /* 固定費の「毎月の固定費」のカードの左の太い線(黒)と、選んでいる札(黒)も深い青緑に。 */
-.fx-total { border-left-color: var(--ref-700); }
-.fx-kind[aria-pressed="true"] { border-color: var(--ref-700); background: var(--ref-700); }
+.fx-total { border-left-color: var(--accent); }
+.fx-kind[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); }
 
 /* ---------------------------------------------------------------------------
    読み込み中の下書き（第21回。参考 @bzagrodzki「Your users deserve a loading state」。PageSkeleton.tsx）
@@ -559,8 +559,8 @@ body {
 /* 第59弾: サブスクのカテゴリ(動画・音楽…)のチップは、選ぶと黒に塗られていた。同じ画面のタブ(サブスク・給与)も、
    メモの絞り込みのチップも、選んだものは深い青緑なので、ここだけ黒が浮いていた。深い青緑にそろえる。 */
 .subs-chip[aria-pressed="true"] {
-  border-color: var(--ref-700);
-  background: var(--ref-700);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -571,8 +571,8 @@ body {
 .person-filter .person-chip--all.is-on,
 .calendar-mode__btn.is-on,
 .fx-kind[aria-pressed="true"] {
-  border-color: var(--ref-700);
-  background: var(--ref-700);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -629,7 +629,7 @@ body {
    「次はどこへ」「旅の計画を立てましょう」がほとんど読めなかった(下の暗い帯にだけ文字が乗っていた)。
    写真が無い時は、深い青緑の面にして、白い文字がはっきり読めるようにする。写真のあるカードは変えない。 */
 .warm-trip__photo:not([style]) {
-  background: linear-gradient(160deg, var(--ref-700) 0%, #0f3b36 100%);
+  background: linear-gradient(160deg, var(--accent) 0%, #0f3b36 100%);
 }
 
 /* 第66弾: 第65弾(タスク)の続き。メモのカードと旅行の日程の名前も、スペースの無い長い英数字だと右端で欠けて

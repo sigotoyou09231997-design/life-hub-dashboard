@@ -19,6 +19,6 @@
   left: 0;
   width: 3px;
   border-radius: var(--r-pill);
-  background: var(--page-tone, var(--warm-ink-3));
+  background: var(--page-tone, var(--ink-2));
   opacity: 0.65;
 }

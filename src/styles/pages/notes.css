@@ -30,7 +30,7 @@
 }
 
 .spatial-page .note-widget__progress > span {
-  background: var(--warm-surface-sunk);
+  background: var(--fill-strong);
 }
 
 .spatial-page .note-widget__progress i {
@@ -39,7 +39,7 @@
 
 .spatial-page .note-widget__progress small,
 .spatial-page .note-widget__shopping small {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* 買い物リストの「あと 2 品」。「あと」と数字の間を少し空ける。 */
@@ -51,7 +51,7 @@
 /* チェックリスト・買い物リストの、まだ済んでいない項目(3つまで・PC 幅だけ)。 */
 .spatial-page .note-widget__preview {
   margin-top: 0.6rem;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.8125rem;
   line-height: 1.6;
 }
@@ -77,7 +77,7 @@
 }
 
 .spatial-page .note-widget__preview .note-widget__preview-more {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 .spatial-page .note-widget__preview .note-widget__preview-more::before {
@@ -86,4 +86,4 @@
 
 /* .spatial-page .notes-toolbar の角丸を「丸いボタン(--r-pill)」にしていたのをやめた(2026-10-13、本人「角丸にしすぎて、
    ボタンが飛び出たりしてる」)。検索欄と絞り込みのボタンが入った高さ約110pxの箱が半円の角になり、中身が角からはみ出していた。
-   ほかのカードと同じ角丸(上の .spatial-page .notes-toolbar のまとまりの --warm-r-lg)に戻す。 */
+   ほかのカードと同じ角丸(上の .spatial-page .notes-toolbar のまとまりの --r-card)に戻す。 */

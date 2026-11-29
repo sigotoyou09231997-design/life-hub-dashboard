@@ -36,9 +36,9 @@
   transform: translate3d(0, 0, 0) scale(1);
   filter: blur(0);
   transition:
-    opacity 620ms var(--hub-ease-out),
-    transform 620ms var(--hub-ease-out),
-    filter 620ms var(--hub-ease-out);
+    opacity 620ms var(--ease-decelerate),
+    transform 620ms var(--ease-decelerate),
+    filter 620ms var(--ease-decelerate);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,7 +68,7 @@
 .task-progress > div,
 .note-widget__progress i {
   transform-origin: left center;
-  animation: hub-grow-x 760ms var(--hub-ease-out) both;
+  animation: hub-grow-x 760ms var(--ease-decelerate) both;
 }
 
 /* --- チェックの手応え ------------------------------------------------------
@@ -79,7 +79,7 @@
 }
 
 [data-checked="true"] {
-  animation: check-ring 520ms var(--hub-ease-out);
+  animation: check-ring 520ms var(--ease-decelerate);
 }
 
 /* --- 行に触れる ------------------------------------------------------------
@@ -89,14 +89,14 @@
   .spatial-module .glass-row,
   .mail-row,
   .planning-list-module .glass-row {
-    transition: background-color 200ms ease, padding-left 200ms var(--hub-ease);
+    transition: background-color 200ms ease, padding-left 200ms var(--ease-standard);
   }
 
   .glass-card .glass-row:hover,
   .spatial-module .glass-row:hover,
   .mail-row:hover,
   .planning-list-module .glass-row:hover {
-    background-color: var(--hub-inset-2);
+    background-color: var(--fill-strong);
     padding-left: calc(var(--row-pad, 0.75rem) + 0.25rem);
   }
 }

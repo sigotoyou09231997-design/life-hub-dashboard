@@ -98,7 +98,7 @@
 .app-shell .lh-section__title,
 .app-shell .lh-home .warm-brief .warm-card__title {
   margin: 0;
-  color: var(--warm-ink);
+  color: var(--ink);
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -122,7 +122,7 @@
   gap: 0.8rem;
   min-height: 3.6rem;
   padding: 0.6rem 1rem;
-  color: var(--warm-ink);
+  color: var(--ink);
   transition: background-color 200ms ease;
 }
 /* 区切り線はアイコンの右から引く（参考と同じ、iOS の一覧の作法） */
@@ -138,9 +138,9 @@
 .lh-row + .lh-row--foot::before { left: 1rem; }
 @media (hover: hover) and (pointer: fine) {
   a.lh-row:hover,
-  .lh-row:has(> a.lh-row__copy:hover) { background: var(--warm-surface-soft); }
+  .lh-row:has(> a.lh-row__copy:hover) { background: var(--fill); }
 }
-a.lh-row:active { background: var(--warm-surface-sunk); }
+a.lh-row:active { background: var(--fill-strong); }
 
 .lh-row__icon {
   display: grid;
@@ -169,7 +169,7 @@ a.lh-row:active { background: var(--warm-surface-sunk); }
 }
 .lh-row__copy small {
   overflow: hidden;
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   font-size: 0.74rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -182,13 +182,13 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 
 .lh-row.is-past { opacity: 0.5; }
 .lh-row.is-done .lh-row__copy strong {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
   text-decoration: line-through;
 }
 
 .lh-row--foot { min-height: 3rem; }
 .lh-row--foot .lh-row__copy strong {
-  color: var(--teal-700);
+  color: var(--accent-ink);
   font-size: 0.84rem;
 }
 
@@ -223,9 +223,9 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   border-radius: var(--r-card);
   padding: 0.85rem 0.9rem 0.9rem;
   /* 第6弾 D-6(2026-10-16): 薄い青緑の面をやめ、白＋細い線に。青緑はアイコンの丸だけ。 */
-  border: 1px solid var(--warm-line);
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .lh-home .warm-brief__label {
   display: flex;
@@ -239,7 +239,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   height: 2.1rem;
   padding: 0.5rem;
   border-radius: 50%;
-  background: var(--teal-500);
+  background: var(--accent);
   color: #fff;
   box-shadow: 0 6px 14px rgba(27, 94, 87, 0.3);
 }
@@ -380,10 +380,10 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 
 .lh-row--bar { align-items: flex-start; padding-block: 0.8rem; }
 .lh-row--bar .lh-row__copy { gap: 0.4rem; }
-.lh-row--bar .lh-row__label { color: var(--warm-ink); font-size: 0.86rem; font-weight: 700; }
-.lh-row--bar .task-progress { background: var(--warm-surface-sunk); }
+.lh-row--bar .lh-row__label { color: var(--ink); font-size: 0.86rem; font-weight: 700; }
+.lh-row--bar .task-progress { background: var(--fill-strong); }
 .lh-row__icon--initial.is-income {
-  background: var(--teal-500);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -395,8 +395,8 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 .lh-group__divider {
   margin: 0.3rem 0 0;
   padding: 0.75rem 1rem 0.1rem;
-  border-top: 1px solid var(--warm-line);
-  color: var(--warm-ink-3);
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
   font-size: 0.7rem;
   font-weight: 600;
 }
@@ -413,7 +413,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   border: 1px solid rgba(27, 94, 87, 0.18) !important;
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.16), transparent 60%),
-    linear-gradient(160deg, #ffffff, var(--teal-50));
+    linear-gradient(160deg, #ffffff, var(--brand-50));
 }
 .lh-savings__kicker {
   margin: 0;

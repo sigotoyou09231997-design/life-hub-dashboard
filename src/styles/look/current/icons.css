@@ -40,12 +40,12 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 }
 
 /* 色: ふだんは補足の灰。薄すぎた灰(ゴミ箱の #CBD5E1・行末の › の #9AA4A2)も、押せる印として読める濃さに。 */
-.app-shell .text-slate-300 { color: var(--s-ink-2); }
+.app-shell .text-slate-300 { color: var(--ink-2); }
 .lh-row__chev,
 .action-row__chev,
 .lh-row svg.lucide-chevron-right,
-.glass-row svg.lucide-chevron-right { color: var(--s-ink-2); }
-.action-row__icon { color: var(--s-ink-2); }
+.glass-row svg.lucide-chevron-right { color: var(--ink-2); }
+.action-row__icon { color: var(--ink-2); }
 
 /* アイコンを入れる箱: 丸・36px・薄い灰・中は 18px の灰 */
 .lh-row__icon,
@@ -71,12 +71,12 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   box-shadow: none;
 }
 .lh-subs__initial,
-.lh-row__icon--initial { color: var(--s-ink); }
+.lh-row__icon--initial { color: var(--ink); }
 /* 灰色のタイルの上(すべての機能)では、丸を白にして見分けられるように。 */
 .glass-row .icon-box { background: #ffffff !important; }
 :is(.lh-row__icon, .warm-empty__icon, .mail-connect-visual__icon, .system-section__identity > span, .trip-new__icon, .cmd-row__icon, .choice-grid__icon, .lh-setup__icon, .icon-box) svg.lucide {
@@ -88,14 +88,14 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 .lh-row__icon.lh-tone--danger { color: #b42318; }
 /* 検索パレットで選んでいる行の丸は黒(青緑で塗らない)。 */
 @media (hover: hover) and (pointer: fine) {
-  .cmd-row.is-active .cmd-row__icon { background: var(--s-ink) !important; color: #ffffff !important; }
+  .cmd-row.is-active .cmd-row__icon { background: var(--ink) !important; color: #ffffff !important; }
 }
 
 /* 飾りのアイコンに付いていた青緑(メモのピン・ふりかえりの印・浮いたお金の豚・ルートの「日程に入っている場所」の印)は灰に。
    リンク・ボタンの中のアイコンは、その文字と同じ色のまま(親が a / button の物は除く)。 */
 :not(a):not(button) > svg.lucide.text-accent,
 .subs-saved__note svg,
-.trip-route-picks__icon { color: var(--s-ink-2); }
+.trip-route-picks__icon { color: var(--ink-2); }
 
 /* サブスクのカレンダーの前の月・次の月: ほかのアイコンのボタンと同じ丸・36px・薄い灰 */
 .subs-calendar__nav {
@@ -103,8 +103,8 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
   height: 2.25rem;
   border: 0;
   border-radius: 50%;
-  background: var(--s-fill);
-  color: var(--s-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   box-shadow: none;
 }
 

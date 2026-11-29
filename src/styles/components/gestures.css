@@ -8,7 +8,7 @@
 
    指の位置（行のずれ・引っ張りの量）は JS が style の変数（--swipe-x・--pull など）へ直接書く。
    ここでは、その変数の受け皿と、段階ごとの見た目だけを書く。
-   色は白＋青緑＋黒（base/tokens.css）の中から: 完了＝青緑、明日へ＝黒、削除＝赤（--hub-red ＝ danger と同じ値）。
+   色は白＋青緑＋黒（base/tokens.css）の中から: 完了＝青緑、明日へ＝黒、削除＝赤（--tone-gmail ＝ danger と同じ値）。
    ========================================================================= */
 
 /* ---------------------------------------------------------------------------
@@ -65,9 +65,9 @@
 }
 .swipe-row__under--right { left: 0; justify-content: flex-start; }
 .swipe-row__under--left { right: 0; justify-content: flex-end; }
-.swipe-row__under--complete { background: var(--teal-600, #128a84); }
+.swipe-row__under--complete { background: var(--accent, #128a84); }
 .swipe-row__under--later { background: var(--ink-black-2, #1d2124); }
-.swipe-row__under--danger { background: var(--hub-red, #dc6355); }
+.swipe-row__under--danger { background: var(--tone-gmail, #dc6355); }
 
 /* 「離せば決まる」所を越えたら、色を濃くしてアイコンを少し大きくする。 */
 .swipe-row[data-swipe-armed] .swipe-row__under { opacity: 1; }
@@ -146,8 +146,8 @@
   height: 2.5rem;
   margin-left: -1.25rem;
   border-radius: 999px;
-  background: var(--warm-surface, #fff);
-  color: var(--warm-ink-3, #9aa2a6);
+  background: var(--surface, #fff);
+  color: var(--ink-2, #9aa2a6);
   box-shadow: 0 1px 2px rgba(16, 32, 34, 0.06), 0 8px 20px rgba(16, 32, 34, 0.12);
   opacity: var(--pull-progress, 0);
   transform: translate3d(0, calc(var(--pull, 0px) - 2.75rem), 0);
@@ -160,7 +160,7 @@
 }
 .pull-indicator svg { transition: transform 200ms ease-out; }
 .pull-indicator[data-phase="armed"],
-.pull-indicator[data-phase="refreshing"] { color: var(--teal-600, #128a84); }
+.pull-indicator[data-phase="refreshing"] { color: var(--accent, #128a84); }
 /* 「離せば同期する」所を越えたら、矢印が上を向く。 */
 .pull-indicator[data-phase="armed"] svg { transform: rotate(180deg); }
 .pull-indicator[data-phase="refreshing"] svg { animation: pull-spin 800ms linear infinite; }

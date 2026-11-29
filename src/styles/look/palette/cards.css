@@ -7,11 +7,11 @@
    ------------------------------------------------------------------------ */
 .warm-card,
 .glass-card {
-  border-color: var(--warm-line);
+  border-color: var(--line);
   border-radius: var(--r-card) !important;
   background:
     radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(27, 94, 87, 0.07), transparent 42%),
-    var(--warm-surface);
+    var(--surface);
   transition:
     transform 420ms var(--ease-out-expo),
     box-shadow 420ms var(--ease-out-expo),
@@ -28,15 +28,15 @@
 /* foundation/ の `.app-shell h2 { font-weight: 600 }`（見出しの土台）に勝つよう .app-shell を付ける。
    参考の見出しは太いゴシック。 */
 .app-shell .warm-card__title { font-weight: 700; letter-spacing: 0.01em; }
-.warm-card__go { color: var(--teal-600); font-weight: 700; }
+.warm-card__go { color: var(--accent); font-weight: 700; }
 .warm-card__go svg { transition: transform 300ms var(--spring); }
 .warm-card__go:hover svg { transform: translateX(3px); }
 .warm-card__badge {
-  background: var(--teal-50);
-  color: var(--teal-700);
+  background: var(--brand-50);
+  color: var(--accent-ink);
   font-weight: 700;
 }
-.warm-card__foot { color: var(--teal-700); font-weight: 700; }
+.warm-card__foot { color: var(--accent-ink); font-weight: 700; }
 .warm-card__foot svg { transition: transform 300ms var(--spring); }
 .warm-card__foot:hover svg,
 a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
@@ -46,7 +46,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    ------------------------------------------------------------------------ */
 .warm-brief__item {
   border: 1px solid rgba(27, 94, 87, 0.16);
-  background: linear-gradient(135deg, var(--teal-50), #f5fbfa 70%);
+  background: linear-gradient(135deg, var(--brand-50), #f5fbfa 70%);
   transition: transform 360ms var(--spring), box-shadow 300ms ease, border-color 300ms ease;
 }
 .warm-brief__item:hover {
@@ -54,13 +54,13 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   box-shadow: var(--shadow-float);
   transform: translateY(-2px);
 }
-.warm-brief__label { color: var(--teal-700); font-weight: 700; }
+.warm-brief__label { color: var(--accent-ink); font-weight: 700; }
 .warm-brief__count {
-  color: var(--teal-600);
+  color: var(--accent);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.warm-brief__count small { color: var(--teal-600); }
+.warm-brief__count small { color: var(--accent); }
 .warm-brief__note { color: rgba(15, 115, 110, 0.72); }
 .warm-brief__item.is-alert {
   border-color: rgba(220, 99, 85, 0.2);
@@ -84,7 +84,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
     /* 右上の青緑の光は 2026-10-18(「寂しくないホーム」2-1)に少し強めた(.28/46% → .34/58%)。 */
     radial-gradient(520px circle at var(--mx, 85%) var(--my, 10%), rgba(27, 94, 87, 0.34), transparent 58%),
     radial-gradient(380px circle at 110% 120%, rgba(27, 94, 87, 0.18), transparent 55%),
-    linear-gradient(160deg, #1d2226 0%, var(--ink-black) 62%);
+    linear-gradient(160deg, #1d2226 0%, var(--ink) 62%);
   color: #f4f7f7;
 }
 
@@ -135,7 +135,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 
 /* お金管理の「使えるお金」。中は Tailwind の文字色クラスなので、カードの中だけ白へ。 */
 .finance-control-center > .finance-balance-module {
-  --color-accent: var(--teal-400);
+  --color-accent: var(--accent);
 }
 .finance-control-center > .finance-balance-module .tabular-nums { font-weight: 700; letter-spacing: -0.035em; }
 .finance-control-center > .finance-balance-module .app-button {

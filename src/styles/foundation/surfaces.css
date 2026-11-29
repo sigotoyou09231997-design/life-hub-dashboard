@@ -23,7 +23,7 @@
 .finance-summary-module,
 .finance-metric-module,
 .trip-memo-note {
-  border-radius: var(--hub-r-card) !important;
+  border-radius: var(--r-card) !important;
 }
 
 /* カードの見出し。HOMEの .hub-tile__name と同じ大きさに揃える。 */
@@ -38,8 +38,8 @@
   flex: 0 0 auto;
   padding: 0.24rem 0.6rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
-  color: var(--hub-ink-2);
+  background: var(--fill);
+  color: var(--ink-2);
   font-size: 0.8rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;

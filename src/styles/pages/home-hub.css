@@ -8,7 +8,7 @@
   max-width: 1500px;
   margin: 0 auto;
   padding: 0.25rem 1rem 1.5rem;
-  color: var(--hub-ink);
+  color: var(--ink);
 }
 
 /* Scroll reveal */
@@ -17,9 +17,9 @@
   transform: translate3d(0, 28px, 0) scale(0.98);
   filter: blur(7px);
   transition:
-    opacity 640ms var(--hub-ease-out),
-    transform 640ms var(--hub-ease-out),
-    filter 640ms var(--hub-ease-out);
+    opacity 640ms var(--ease-decelerate),
+    transform 640ms var(--ease-decelerate),
+    filter 640ms var(--ease-decelerate);
 }
 
 [data-reveal].is-revealed {
@@ -30,8 +30,8 @@
 
 .hub-tap {
   transition:
-    transform 260ms var(--hub-ease),
-    box-shadow 260ms var(--hub-ease),
+    transform 260ms var(--ease-standard),
+    box-shadow 260ms var(--ease-standard),
     border-color 220ms ease;
 }
 
@@ -50,7 +50,7 @@
 }
 
 @keyframes hub-ring-in {
-  from { background: conic-gradient(var(--hub-blue) 0deg, var(--hub-inset-2) 0); }
+  from { background: conic-gradient(var(--accent) 0deg, var(--fill-strong) 0); }
 }
 
 @keyframes hub-pop {
@@ -65,7 +65,7 @@
 @media (hover: hover) and (pointer: fine) {
   .hub-tap:hover {
     transform: translateY(-5px);
-    box-shadow: var(--hub-shadow-inset), var(--shadow-float);
+    box-shadow: var(--shadow-inset), var(--shadow-float);
   }
 
   /* 押した時は持ち上がりだけ戻す。縮むのは pressFeedback.ts（UI/UX 調査メモ 第4弾 A-1）。 */

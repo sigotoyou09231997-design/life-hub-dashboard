@@ -184,14 +184,14 @@ input[type="range"] { accent-color: var(--brand-700); }
 .lh-home > .lh-money .warm-amount:not(.is-negative),
 .lh-home > .lh-money .warm-amount:not(.is-negative) small,
 .finance-balance-module p.num.text-navy { color: var(--brand-700); }
-.lh-home > .lh-money.is-unset .warm-amount { color: var(--s-ink) !important; }
+.lh-home > .lh-money.is-unset .warm-amount { color: var(--ink) !important; }
 
 /* ---------------------------------------------------------------------------
    8. キーボードで来た時の印: 青緑 700 の 2px 線(白地 5.31:1・薄い灰の上 4.85:1。3:1 の目安を超える)
    ------------------------------------------------------------------------ */
-/* 各部品の印は var(--s-accent) / var(--teal-500) / var(--hub-blue) を使っていて、どれも 700 に読み替わる。
+/* 各部品の印は var(--accent) / var(--accent) / var(--accent) を使っていて、どれも 700 に読み替わる。
    色を直に書いていた AI の記事のカードだけ、ここで合わせる。 */
 .ai-news-card:focus-visible { outline-color: var(--brand-700); }
 
-/* デモの帯の「デモ」の札(白い字 5.31:1)。「デモを終える」の枠と字は components/demo-banner.css が --ref-700(= 700)で塗る。 */
+/* デモの帯の「デモ」の札(白い字 5.31:1)。「デモを終える」の枠と字は components/demo-banner.css が --accent(= 700)で塗る。 */
 .app-shell .demo-banner__label { background: var(--brand-700); }

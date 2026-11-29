@@ -5,7 +5,7 @@
   min-width: 0;
   overflow: hidden;
   border-radius: var(--r-card);
-  background: var(--warm-surface);
+  background: var(--surface);
 }
 
 .soccer__hero {
@@ -32,7 +32,7 @@
   width: 38px;
   height: 38px;
   margin-left: -0.5rem;
-  border: 2px solid var(--ink-black);
+  border: 2px solid var(--ink);
   border-radius: 999px;
   background: #fff;
 }
@@ -48,7 +48,7 @@
   display: grid;
   gap: 1.35rem;
   padding: 1.15rem 1.2rem 1.25rem;
-  background: var(--warm-surface);
+  background: var(--surface);
 }
 .soccer__section {
   grid-template-columns: minmax(0, 1fr);
@@ -57,14 +57,14 @@
 }
 .soccer__heading {
   margin: 0;
-  color: var(--ink-black);
+  color: var(--ink);
   font-size: 0.95rem;
   font-weight: 600;
 }
 .soccer__empty,
 .soccer__note {
   margin: 0;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.78rem;
   line-height: 1.6;
 }
@@ -75,7 +75,7 @@
 }
 .soccer__group-name {
   margin: 0;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -100,8 +100,8 @@
 .soccer-crest--blank {
   display: inline-grid;
   place-items: center;
-  background: var(--teal-100);
-  color: var(--teal-700);
+  background: var(--brand-100);
+  color: var(--accent-ink);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -111,18 +111,18 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 2.75rem;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   padding: 0.3rem 0.65rem 0.3rem 0.45rem;
   background: #fff;
-  color: var(--ink-black);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 500;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   transition: transform 120ms ease, border-color 120ms ease;
 }
 .soccer__chip svg:last-child {
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
 }
 .soccer__chip:active {
   transform: scale(0.97);
@@ -151,13 +151,13 @@
   gap: 0.6rem;
   width: 100%;
   min-height: 3.5rem;
-  border: 1px solid var(--warm-line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: 16px;
   padding: 0.55rem 0.7rem;
   background: #fff;
-  color: var(--ink-black);
+  color: var(--ink);
   text-align: left;
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .soccer__tile:active {
@@ -171,8 +171,8 @@
   overflow-wrap: anywhere;
 }
 .soccer__tile.is-picked {
-  border-color: var(--teal-500);
-  background: var(--teal-50);
+  border-color: var(--accent);
+  background: var(--brand-50);
 }
 .soccer__tile.is-picked .soccer__tile-name {
   font-weight: 600;
@@ -182,13 +182,13 @@
   margin-left: auto;
   border-radius: 999px;
   padding: 2px;
-  background: var(--teal-500);
+  background: var(--accent);
   color: #fff;
 }
 .soccer__tile--skeleton {
   min-height: 3.5rem;
   border-color: transparent;
-  background: linear-gradient(90deg, var(--warm-surface-sunk), var(--warm-surface-soft), var(--warm-surface-sunk));
+  background: linear-gradient(90deg, var(--fill-strong), var(--fill), var(--fill-strong));
   background-size: 200% 100%;
   box-shadow: none;
   animation: soccer-shimmer 1.4s linear infinite;
@@ -209,7 +209,7 @@
   gap: 0.6rem;
   border-radius: 16px;
   padding: 0.9rem 1rem;
-  background: var(--warm-surface-soft);
+  background: var(--fill);
   font-size: 0.85rem;
 }
 .soccer__notice p {
@@ -246,11 +246,11 @@
 .soccer-vs__blank {
   display: inline-grid;
   place-items: center;
-  background: var(--teal-50);
+  background: var(--brand-50);
 }
 .soccer-vs__v {
   flex: none;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-size: 0.72em;
   font-style: normal;
   font-weight: 600;
@@ -268,7 +268,7 @@
   justify-content: center;
   padding-block: 0.12rem;
   border-left: 0;
-  background: color-mix(in srgb, var(--teal-500) 9%, #fff);
+  background: color-mix(in srgb, var(--accent) 9%, #fff);
 }
 .spatial-calendar__chip.is-soccer .soccer-vs__v {
   font-size: 8px;
@@ -276,9 +276,9 @@
 
 /* 週表示の帯: 「紋章 リバプール vs 紋章 アーセナル」を1行で。 */
 .week-view__bar.is-soccer {
-  border-left-color: var(--teal-500);
-  background: color-mix(in srgb, var(--teal-500) 10%, #fff);
-  color: var(--ink-black);
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  color: var(--ink);
 }
 .week-view__bar-text {
   display: block;
@@ -293,9 +293,9 @@
 
 /* 週表示の時刻の枠: 1行目に題名、2行目に時刻。 */
 .week-view__event.is-soccer {
-  border-left-color: var(--teal-500);
-  background: color-mix(in srgb, var(--teal-500) 10%, #fff);
-  color: var(--ink-black);
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  color: var(--ink);
 }
 .week-view__event.is-soccer strong {
   display: block;
@@ -306,15 +306,15 @@
 
 /* 予定の一覧: 左端に青緑の線を引く。 */
 .event-row--soccer {
-  border-left: 3px solid var(--teal-500);
-  background: linear-gradient(100deg, color-mix(in srgb, var(--teal-500) 8%, #fff), #fff 55%);
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 8%, #fff), #fff 55%);
 }
 .soccer-unext {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
   padding: 0.05rem 0.5rem;
-  background: var(--ink-black);
+  background: var(--ink);
   color: #fff;
   font-size: 0.6875rem;
   font-weight: 700;

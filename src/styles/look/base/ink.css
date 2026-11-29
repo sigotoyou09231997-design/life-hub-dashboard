@@ -2,9 +2,9 @@
    6. 見出し・小物のインク
 
    各画面のモジュールには青いインク（#213550 / #1c314d 系）が直書きされている。
-   面が生成りになった今は青が浮くので、暖色の3段（--warm-ink / -2 / -3）へ寄せる。
+   面が生成りになった今は青が浮くので、暖色の3段（--ink / -2 / -3）へ寄せる。
    「小見出しの英字ラベル」はどれも大文字・字間広めの同じ書き方なので、
-   まとめて --warm-ink-3 に落として脇役に戻す。
+   まとめて --ink-2 に落として脇役に戻す。
    ------------------------------------------------------------------------ */
 
 .spatial-page .planning-module-heading p,
@@ -24,7 +24,7 @@
 .spatial-page .system-state-control strong,
 .spatial-page .profile-state-row strong,
 .spatial-page .planning-secondary-module > p {
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 
 .spatial-page .planning-module-heading span,
@@ -56,7 +56,7 @@
 .spatial-page .profile-state-row span,
 .spatial-page .system-state-control small,
 .spatial-page .profile-module__header > svg {
-  color: var(--warm-ink-3);
+  color: var(--ink-2);
 }
 
 /* 丸いアイコンの下敷きは、その画面の色のごく薄い面に。 */
@@ -65,10 +65,10 @@
 .spatial-page .system-section__identity > span,
 .spatial-page .profile-placeholder-avatar,
 .spatial-page .destination-empty-control__visual > span {
-  border-radius: var(--warm-r-md);
-  background: var(--page-tint, var(--warm-surface-sunk));
+  border-radius: var(--r-control);
+  background: var(--page-tint, var(--fill-strong));
   box-shadow: none;
-  color: var(--page-tone, var(--warm-ink-2));
+  color: var(--page-tone, var(--ink-2));
 }
 
 .spatial-page .profile-placeholder-avatar,
@@ -81,9 +81,9 @@
 .spatial-page .profile-module__actions,
 .spatial-page .notes-empty-control__action,
 .spatial-page .planning-empty-footer {
-  border-top-color: var(--warm-line);
+  border-top-color: var(--line);
 }
 
 .spatial-page .spatial-calendar__weekdays {
-  border-color: var(--warm-line);
+  border-color: var(--line);
 }

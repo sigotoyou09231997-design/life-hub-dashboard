@@ -41,7 +41,7 @@
 
 .diary-entry__date {
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -52,7 +52,7 @@
   gap: 0.25rem;
   padding: 0.2rem 0.55rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
+  background: var(--fill);
   color: rgba(13, 27, 49, 0.62);
   font-size: 0.78rem;
   font-weight: 600;
@@ -72,12 +72,12 @@
   height: 1.9rem;
   border-radius: var(--r-pill);
   color: rgba(13, 27, 49, 0.42);
-  transition: color 0.18s var(--hub-ease), background-color 0.18s var(--hub-ease);
+  transition: color 0.18s var(--ease-standard), background-color 0.18s var(--ease-standard);
 }
 
 .diary-entry__tools .diary-entry__remove:active {
   background: rgba(197, 63, 85, 0.1);
-  color: var(--hub-red);
+  color: var(--tone-gmail);
 }
 
 .diary-entry__body {
@@ -102,12 +102,12 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent);
 }
 
 .diary-onthisday__head h2 {
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -134,8 +134,8 @@
   gap: 0.3rem;
   width: 100%;
   padding: 0.6rem 0.7rem;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
   text-align: left;
 }
 
@@ -181,8 +181,8 @@
 
 .diary-entry__map {
   overflow: hidden;
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .diary-entry__map iframe {
@@ -196,7 +196,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent);
   font-size: 0.83rem;
   font-weight: 600;
   text-decoration: none;
@@ -205,9 +205,9 @@
 /* --- 書くときの地図 -------------------------------------------------------- */
 .diary-form__map {
   overflow: hidden;
-  border: 1px solid var(--hub-hairline);
-  border-radius: var(--hub-r-sm);
-  background: var(--hub-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--fill);
 }
 
 .diary-form__map iframe {
@@ -264,7 +264,7 @@
 
 .changelog-date h2 {
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -290,7 +290,7 @@
 .changelog-entry__area {
   padding: 0.12rem 0.5rem;
   border-radius: var(--r-pill);
-  background: var(--hub-inset);
+  background: var(--fill);
   color: rgba(13, 27, 49, 0.6);
   font-size: 0.72rem;
   font-weight: 700;
@@ -301,14 +301,14 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0;
-  color: var(--hub-ink);
+  color: var(--ink);
   font-size: 0.96rem;
   font-weight: 700;
 }
 
 .changelog-entry__title svg {
   flex: none;
-  color: var(--accent, var(--hub-blue));
+  color: var(--accent);
 }
 
 .changelog-entry__body {

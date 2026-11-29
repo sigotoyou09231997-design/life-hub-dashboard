@@ -8,9 +8,9 @@
 .lh-money__cta,
 .lh-empty .app-button.bg-accent {
   border: 0;
-  background: var(--s-ink);
+  background: var(--ink);
   color: #ffffff;
-  box-shadow: var(--s-btn-shadow);
+  box-shadow: var(--shadow-button);
 }
 @media (hover: hover) and (pointer: fine) { .app-button.bg-accent:hover:not(:disabled) { background: #2a3032 !important; } }
 
@@ -21,10 +21,10 @@
 .profile-module__actions .app-button:not(.bg-accent) {
   border: 0;
   background: #ffffff;
-  color: var(--s-ink);
-  box-shadow: var(--s-soft-shadow);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
 }
-.app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger) svg { color: var(--s-ink); }
+.app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger) svg { color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .app-button:not(.bg-accent):not(.bg-transparent):hover:not(:disabled) { background: #fafbfb !important; } }
 
 /* 文字だけのボタン */
@@ -32,16 +32,16 @@
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--s-ink-2);
+  color: var(--ink-2);
 }
-@media (hover: hover) and (pointer: fine) { .app-button.bg-transparent:hover:not(:disabled) { background: var(--s-fill) !important; } }
+@media (hover: hover) and (pointer: fine) { .app-button.bg-transparent:hover:not(:disabled) { background: var(--fill) !important; } }
 
 /* 削除などの赤いボタン: 白地に赤い字(面は塗らない) */
 .app-button.text-danger {
   border: 0 !important;
   background: #ffffff !important;
   color: #b42318 !important;
-  box-shadow: var(--s-soft-shadow) !important;
+  box-shadow: var(--shadow-soft) !important;
 }
 
 .app-button,

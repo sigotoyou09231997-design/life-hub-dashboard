@@ -29,7 +29,7 @@
 
   .glass-row [aria-label="削除"]:hover,
   .note-widget [aria-label="削除"]:hover {
-    color: var(--hub-red);
+    color: var(--tone-gmail);
     background: rgba(197, 63, 85, 0.09);
   }
 }

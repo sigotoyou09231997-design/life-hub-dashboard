@@ -6,7 +6,7 @@
   border: 1px solid transparent;
   border-radius: var(--r-pill);
   background: #e9eded;
-  color: var(--warm-ink-2);
+  color: var(--ink-2);
   font-weight: 700;
   transition:
     transform 380ms var(--spring),
@@ -17,11 +17,11 @@
 .spatial-page .spatial-tabs button:hover,
 .spatial-tabs .spatial-tabs__tab:hover {
   background: #dfe5e5;
-  color: var(--warm-ink);
+  color: var(--ink);
 }
 .spatial-page .spatial-tabs button[aria-selected="true"],
 .spatial-tabs .spatial-tabs__tab.is-selected {
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
   animation: teal-chip-pop 460ms var(--spring);
 }
 
@@ -36,7 +36,7 @@
 .app-button.bg-accent {
   border-color: transparent;
   background: var(--color-accent);
-  box-shadow: var(--shadow-rest);
+  box-shadow: var(--shadow-card);
 }
 .app-button.bg-accent:hover { background: color-mix(in srgb, var(--color-accent) 88%, #000); }
 
@@ -57,14 +57,14 @@
   transition: background-color 220ms ease, transform 300ms var(--spring);
 }
 @media (hover: hover) and (pointer: fine) {
-  a.warm-list__row:hover { background: var(--warm-surface-soft); transform: translateX(2px); }
+  a.warm-list__row:hover { background: var(--fill); transform: translateX(2px); }
 }
 
 /* 進捗のバーは青緑のグラデーションに、伸びたあと一度だけ光が走る。 */
 .task-progress > div.bg-accent,
 .task-progress > div.bg-success {
-  background-image: linear-gradient(90deg, var(--teal-500), var(--teal-400));
-  background-color: var(--teal-500);
+  background-image: linear-gradient(90deg, var(--accent), var(--accent));
+  background-color: var(--accent);
   position: relative;
   overflow: hidden;
 }
@@ -84,7 +84,7 @@
 /* カレンダーの今日は、参考と同じ黒い丸。 */
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child {
-  background: var(--ink-black);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -99,8 +99,8 @@
 .spatial-page-header__title::before {
   width: 0.5rem;
   height: 0.5rem;
-  background: var(--teal-500);
-  box-shadow: 0 0 0 4px var(--teal-50);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--brand-50);
 }
 
 .sidebar-brand__mark {
@@ -114,7 +114,7 @@
   bottom: 22%;
   width: 3px;
   border-radius: var(--r-pill);
-  background: var(--teal-500);
+  background: var(--accent);
   box-shadow: none;
   opacity: 1;
   animation: teal-indicator-in 420ms var(--spring) both;
