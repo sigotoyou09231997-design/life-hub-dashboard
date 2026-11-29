@@ -18,13 +18,13 @@
 
 ## スクリーンショット
 
-すべて `/demo` の見本データで撮影しています。
+すべて `/demo` の見本データで撮影しています。画像は `node scripts/readme-shots.mjs` で、撮影から端末の枠・影の合成まで作り直せます。
 
 | ホーム | 予定・タスク | お金管理 | サブスク |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/phone-home.webp" width="200" alt="ホーム"> | <img src="docs/screenshots/phone-schedule.webp" width="200" alt="予定・タスク"> | <img src="docs/screenshots/phone-money.webp" width="200" alt="お金管理のサマリー"> | <img src="docs/screenshots/phone-subscriptions.webp" width="200" alt="サブスク一覧"> |
+| <img src="docs/screenshots/phone-home.webp" width="220" alt="ホーム"> | <img src="docs/screenshots/phone-schedule.webp" width="220" alt="予定・タスク"> | <img src="docs/screenshots/phone-money.webp" width="220" alt="お金管理のサマリー"> | <img src="docs/screenshots/phone-subscriptions.webp" width="220" alt="サブスク一覧"> |
 | **メモ・リスト** | **旅行の日程** | **ふりかえり** | |
-| <img src="docs/screenshots/phone-notes.webp" width="200" alt="メモ・リスト"> | <img src="docs/screenshots/phone-trip.webp" width="200" alt="旅行の詳細"> | <img src="docs/screenshots/phone-review.webp" width="200" alt="週ごとのふりかえり"> | |
+| <img src="docs/screenshots/phone-notes.webp" width="220" alt="メモ・リスト"> | <img src="docs/screenshots/phone-trip.webp" width="220" alt="旅行の詳細"> | <img src="docs/screenshots/phone-review.webp" width="220" alt="週ごとのふりかえり"> | |
 
 <details>
 <summary>PC 幅（1440px）の画面</summary>
