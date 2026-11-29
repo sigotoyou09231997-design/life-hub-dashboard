@@ -90,6 +90,8 @@ export function EventList({ events, onEdit, onDelete, emptyMessage = "予定は�
                   <span className="flex basis-full flex-wrap items-center gap-x-2.5 gap-y-1">
                     {soccer ? (
                       <>
+                        {/* 延期・中止などは、大会名より先に赤い札で出す(2026-11-30)。 */}
+                        {soccer.status && <Badge tone="danger">{soccer.status}</Badge>}
                         {soccer.competition && <Badge tone="accent">{soccer.competition}</Badge>}
                         {soccer.unext && <span className="soccer-unext">U-NEXT</span>}
                       </>

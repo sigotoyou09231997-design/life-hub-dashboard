@@ -10,6 +10,7 @@ import type { CalendarEvent } from "../types";
 
 export const SOCCER_TITLE_PREFIX = "⚽ ";
 const MARKER_RE = /ESPN#(\d+)(?: \((\d+)-(\d+)\))?/;
+const STATUS_RE = /^状況: ([^(\n]+)/m;
 
 export interface SoccerMatchInfo {
   espnId: string;
@@ -24,6 +25,8 @@ export interface SoccerMatchInfo {
   competition?: string;
   /** U-NEXT で配信している試合か(メモに書いてある)。 */
   unext: boolean;
+  /** 予定どおりでない時の状況(延期・中止・中断など)。メモの「状況: 延期(…)」の行から読む。 */
+  status?: string;
 }
 
 /** チームの紋章(ESPN の画像)。元は500pxで1枚36KBほどあり、小さく出すだけなので、ESPN の画像サーバーで64pxに縮めたものを読む(5KBほど)。 */
@@ -36,7 +39,11 @@ export function parseSoccerMatch(event: Pick<CalendarEvent, "memo" | "title">): 
   const marker = MARKER_RE.exec(memo);
   if (!marker) return null;
   const first = memo.split("\n")[0]?.trim();
-  const competition = first && !first.startsWith("配信:") && !first.startsWith("日本時間") && !first.startsWith("キックオフ") ? first : undefined;
+  const competition =
+    first && !first.startsWith("配信:") && !first.startsWith("日本時間") && !first.startsWith("キックオフ") && !first.startsWith("状況:")
+      ? first
+      : undefined;
+  const status = STATUS_RE.exec(memo)?.[1]?.trim();
   const title = event.title.startsWith(SOCCER_TITLE_PREFIX) ? event.title.slice(SOCCER_TITLE_PREFIX.length) : event.title;
   const versus = title.indexOf(" vs ");
   return {
@@ -47,5 +54,6 @@ export function parseSoccerMatch(event: Pick<CalendarEvent, "memo" | "title">): 
     ...(versus >= 0 ? { awayName: title.slice(versus + 4) } : {}),
     ...(competition ? { competition } : {}),
     unext: memo.includes("U-NEXT"),
+    ...(status ? { status } : {}),
   };
 }

@@ -26,10 +26,12 @@ const TEAMS_KEY = "lifeHubSoccerTeams:v1";
 const SYNCED_AT_KEY = "lifeHubSoccerSyncedAt:v1";
 const SYNC_VERSION_KEY = "lifeHubSoccerSyncVersion:v1";
 /** 取り込む予定の中身(題名・メモの書き方)を変えたら上げる。上げると、6時間待たずに、次に開いた時に全部書き直す。
- * 1=英語名、2=日本語名・U-NEXT配信の記載、3=メモの印に紋章用のチームidを足した、4=今日の試合が消えた件の直し(終わった直近の試合も取る)。 */
-export const SOCCER_SYNC_VERSION = "4";
-/** 画面を開いた時の自動取得を見送る間隔。日程はそう頻繁には変わらない。 */
-export const SOCCER_AUTO_SYNC_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+ * 1=英語名、2=日本語名・U-NEXT配信の記載、3=メモの印に紋章用のチームidを足した、4=今日の試合が消えた件の直し(終わった直近の試合も取る)、
+ * 5=延期・中止などの状況をメモに書く(2026-11-30)。 */
+export const SOCCER_SYNC_VERSION = "5";
+/** 画面を開いた時の自動取得を見送る間隔。2026-11-30 に6時間から2時間へ縮めた(本人「延期とか急な予定の変更にも対応して」)。
+ * 日程の窓口は Vercel の手前で15分は使い回すので、問い合わせが増えても ESPN と関数の呼び出しはそれほど増えない。 */
+export const SOCCER_AUTO_SYNC_COOLDOWN_MS = 2 * 60 * 60 * 1000;
 const MARKER_RE = /ESPN#(\d+)/;
 
 export interface SoccerTeam {
@@ -164,6 +166,7 @@ export interface EspnFixture {
   seasonType?: { name?: string };
   competitions?: {
     timeValid?: boolean;
+    status?: { type?: { name?: string } };
     venue?: { fullName?: string; address?: { city?: string; country?: string } };
     competitors?: { homeAway?: string; id?: string; team?: { id?: string; displayName?: string } }[];
   }[];
@@ -189,6 +192,21 @@ export function isTargetCompetition(seasonName: string | undefined): boolean {
   const name = seasonName ?? "";
   if (/UEFA (Champions|Europa|Conference) League/i.test(name)) return true;
   return !/cup|copa|coupe|coppa|pokal|taça|shield|supercopa|supercoppa|trophy|friendly|親善/i.test(name);
+}
+
+/** ESPN の試合の状況のうち、予定どおりではないもの。予定には、この言葉と説明をメモの2行目に書く。
+ * 予定どおり・試合中・終了は書かない(STATUS_SCHEDULED / IN_PROGRESS / FULL_TIME など)。 */
+const STATUS_LABELS: Record<string, { label: string; note: string }> = {
+  STATUS_POSTPONED: { label: "延期", note: "新しい日時が決まると、この予定も自動で動きます" },
+  STATUS_CANCELED: { label: "中止", note: "この試合は行われません" },
+  STATUS_ABANDONED: { label: "打ち切り", note: "試合が途中で打ち切られました" },
+  STATUS_SUSPENDED: { label: "中断", note: "試合が中断されています" },
+  STATUS_DELAYED: { label: "開始遅延", note: "キックオフが遅れています" },
+};
+
+/** 試合の状況(ESPN の STATUS_…)を、予定に書く言葉にする。予定どおりなら null。 */
+export function soccerStatusLabel(statusName: string | undefined): { label: string; note: string } | null {
+  return (statusName && STATUS_LABELS[statusName]) || null;
 }
 
 const JST_FORMAT = new Intl.DateTimeFormat("en-CA", {
@@ -238,8 +256,11 @@ export function fixtureToEventFields(fixture: EspnFixture): Omit<CalendarEvent, 
   // 「Regular Season」は、リーグ戦だと言っているだけなので書かない。
   const stage = /^regular season$/i.test(stageRaw) ? "" : stageRaw;
   const season = stripYear(fixture.season?.displayName ?? "");
+  const status = soccerStatusLabel(competition?.status?.type?.name);
   const memo = [
     [competitionNameJa(season), stage && !season.toLowerCase().includes(stage.toLowerCase()) && !stage.toLowerCase().includes(season.toLowerCase()) ? competitionNameJa(stage) : ""].filter(Boolean).join(" "),
+    // 1行目は大会名のまま(画面が大会名として読む)。延期・中止などは2行目に「状況: 延期(…)」で書く(src/lib/soccerMatch.ts が読む)。
+    status ? `状況: ${status.label}(${status.note})` : "",
     isUnextFullCoverage(fixture.season?.displayName) ? "配信: U-NEXT(サッカーパック)でライブ配信" : "",
     timeKnown ? "" : "キックオフ時刻は未定です",
     "日本時間・ESPN の日程から自動で入れた予定です",

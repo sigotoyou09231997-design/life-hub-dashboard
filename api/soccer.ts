@@ -27,6 +27,8 @@ interface RawFixture {
   seasonType?: { name?: string };
   competitions?: {
     timeValid?: boolean;
+    /** 試合の状況。STATUS_SCHEDULED(予定どおり)・STATUS_POSTPONED(延期)・STATUS_CANCELED(中止)など。 */
+    status?: { type?: { name?: string } };
     venue?: { fullName?: string; address?: { city?: string } };
     competitors?: { homeAway?: string; id?: string; team?: { id?: string; displayName?: string } }[];
   }[];
@@ -46,6 +48,8 @@ export function trimFixtures(body: unknown): { events: RawFixture[] } {
         competitions: [
           {
             timeValid: c?.timeValid,
+            // 延期・中止を予定に書くため、状況の名前だけ残す(予定どおりの試合でも付く)。
+            ...(c?.status?.type?.name ? { status: { type: { name: c.status.type.name } } } : {}),
             venue: { fullName: c?.venue?.fullName, address: { city: c?.venue?.address?.city } },
             competitors: (c?.competitors ?? []).map((t) => ({
               homeAway: t.homeAway,
