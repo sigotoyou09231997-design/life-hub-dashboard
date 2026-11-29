@@ -1,0 +1,129 @@
+/* ---------------------------------------------------------------------------
+   2. 枠組み: 上の帯・PC の左のメニュー・ページの見出し
+   ------------------------------------------------------------------------ */
+.glass-header,
+.app-header,
+.glass-header:not(.app-header--home),
+.app-header:not(.app-header--home),
+.app-header--home {
+  border-bottom: 0;
+  background: #ffffff;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-header::before,
+.app-header::after { display: none; }
+.app-header__mobile-brand {
+  color: var(--s-ink) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.app-header :is(button, a):not(.app-header__add):not(.app-header__search-field) { color: var(--s-ink); }
+.app-header .bg-accent { background: var(--s-accent); }
+
+/* PC の検索欄と「＋追加」 */
+.app-header__search-field {
+  border: 0;
+  background: var(--s-fill);
+  box-shadow: none;
+  color: var(--s-ink-2);
+}
+.app-header__search-field-key {
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink-2);
+  box-shadow: var(--s-soft-shadow);
+}
+.app-header__add,
+.app-header__add:hover {
+  border: 0 !important;
+  background: var(--s-ink) !important;
+  color: #ffffff !important;
+  box-shadow: var(--s-btn-shadow) !important;
+}
+
+/* PC の左のメニュー: 白・枠なし。選んでいる所は薄い灰の丸い面＋黒の太字。 */
+.desktop-sidebar {
+  border-right: 0;
+  background: #ffffff;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.sidebar-brand { color: var(--s-ink); }
+.sidebar-brand__mark {
+  border: 0;
+  background: var(--s-ink);
+  color: #ffffff;
+  box-shadow: none;
+}
+.sidebar-brand__name { color: var(--s-ink); letter-spacing: 0.04em; }
+.sidebar-nav__divider { background: var(--s-sep); }
+.sidebar-link {
+  border-radius: 12px;
+  color: var(--s-ink-2);
+  font-weight: 500;
+  background: transparent;
+}
+.sidebar-link svg { color: var(--s-ink-2); }
+.sidebar-link:hover { background: var(--s-fill) !important; color: var(--s-ink) !important; }
+.sidebar-link:hover svg { color: var(--s-ink) !important; }
+.sidebar-link--active,
+.sidebar-link--active:hover {
+  font-weight: 700;
+  box-shadow: none !important;
+}
+.sidebar-link__indicator { display: none; }
+.sidebar-account {
+  border: 0;
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+}
+
+/* ページの見出し 28/700。補足は 13 の灰。 */
+.app-shell .spatial-page-header__title,
+.spatial-page-header__title,
+.spatial-page-header h1,
+.app-shell .mail-page-title {
+  color: var(--s-ink);
+  font-size: var(--fs-page) !important;
+  font-weight: 700;
+  letter-spacing: 0.01em !important;
+  line-height: 1.25;
+}
+.spatial-page-header p { color: var(--s-ink-2); font-size: var(--fs-caption); }
+.spatial-page-header,
+.mail-page-header {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.app-shell .spatial-page-header a[aria-label="戻る"],
+.app-shell .spatial-page-header button[aria-label="戻る"] {
+  border: 0;
+  box-shadow: none;
+  color: var(--s-ink);
+}
+
+/* 区切りの見出し 17/700(ホーム・お金管理・旅行…)。 */
+.lh-section__title,
+.app-shell .lh-section__title,
+.app-shell .warm-card__title {
+  color: var(--s-ink);
+  font-size: var(--fs-section);
+  font-weight: 700;
+}
+.lh-section__note { color: var(--s-ink-2); font-size: var(--fs-caption); }
+.lh-section__icon { display: none; }
+
+/* 「すべて見る」などのリンクは青緑の文字だけ(矢印なし)。 */
+.warm-card__go,
+.lh-section__head .warm-card__go {
+  color: var(--s-accent);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.warm-card__go svg { display: none; }

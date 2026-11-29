@@ -1,0 +1,3305 @@
+/* ==========================================================================
+   旅行一覧 (/trips) — HOMEと同じ Liquid Glass の語彙で組み直した骨格
+   (2026-08)
+
+   作り直す前は「旅行中 / 計画中 / 完了済み」を同じ幅の3列に並べていた。3列に
+   割ると1枚が小さくなり、写真が主役になれない。さらに旅行中が1件しか無いと
+   その列だけが空のまま縦に伸びて、画面の3分の1が意味の無い余白になっていた。
+
+   代わりに「今の1つ」を最優先する骨格にする:
+     .trip-lead        いま行っている(無ければ次に行く)旅行1件。全幅の大きな写真。
+     .trip-plan-grid   これから行く旅行。2列の中カード。
+     .trip-archive     終わった旅行。写真は小さなサムネにして行で積む。
+
+   面・角丸・影・インクは pages/home-hub.css の --hub-* をそのまま使う。この画面のために
+   新しい色や角丸を足さないこと。
+   ========================================================================== */
+
+.trips-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* --- セクションの見出し --------------------------------------------------
+   写真の上に直接置くので、インクは白側 (--hub-on-photo)。件数はチップにして
+   見出しと同じ行に置く(HOMEのカード見出しと同じ作法)。 */
+/* 見出しは写真の上に直接置くので、明るい所に来ると白文字が消える。背景の写真は
+   ページの上下で明るさが変わる(下ほど白い)ため、白文字＋影では足りない。
+   見出しと件数をひとまとまりの暗い面に載せて、どこに来ても同じ読みやすさにする。 */
+.trips-head {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.85rem 0.34rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-pill);
+  background: rgba(9, 19, 33, 0.46);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.trips-head h2 {
+  color: var(--hub-on-photo);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.34);
+}
+
+.trips-head span {
+  display: inline-grid;
+  min-width: 1.6rem;
+  height: 1.5rem;
+  place-items: center;
+  padding-inline: 0.42rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--hub-on-photo);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* --- 1. いま/次の旅行 ---------------------------------------------------- */
+.trip-lead {
+  position: relative;
+  display: flex;
+  min-height: 20rem;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--hub-r-xl);
+  background: #3d5063;
+  box-shadow: var(--shadow-rest);
+  color: #fff;
+  text-decoration: none;
+}
+
+.trip-lead__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+  transition: transform 900ms var(--hub-ease);
+}
+
+.trip-lead__veil {
+  position: absolute;
+  inset: 0;
+  /* 第6弾 D-5(2026-10-16): 写真全体にかかる暗さを外し、文字の下だけ暗くする。読みやすさは text-shadow と組で。
+     次の旅行のカードは題名が中ほど(上から約45%)にあるので、小さなカード(45%〜)より少し上の 28% から暗くし始める。 */
+  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 0%, rgba(8, 16, 28, 0) 28%, rgba(8, 16, 28, 0.5) 55%, rgba(8, 16, 28, 0.85) 100%);
+}
+
+/* 中身を写真とベールの上に出す。削除ボタンだけは除く — このセレクタは
+   .trip-remove より詳細度が高いので、含めると position:absolute を打ち消して
+   ボタンが本文の流れに落ち、「次の旅行」バッジの上に重なって出てしまう。 */
+.trip-lead > *:not(.trip-lead__photo):not(.trip-lead__veil):not(.trip-remove):not(.trip-shared-chip) {
+  position: relative;
+  z-index: 1;
+}
+
+.trip-lead__top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trip-lead__kicker,
+.trip-lead__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--r-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 白い文字を半透明の白に乗せると、明るい写真の上で消える(過去に同じ形で
+   「文字が見にくい」と言われている)。キッカーは必ず暗い面を敷く。 */
+.trip-lead__kicker {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(9, 19, 33, 0.52);
+}
+
+/* 出発までの残り日数は、旅行中は「日目」に変わる。どちらもこのチップ1つで表す。 */
+.trip-lead__countdown {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--hub-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-lead__name {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.18;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.42);
+  /* 旅行詳細の表紙(.trip-detail-hero__title)と同じく、言葉の切れ目で折って行の長さをそろえる。
+     PCで「…スケジュー／ル」と1文字だけ次の行に落ちていた(UI/UX 調査メモ 第3弾 N-4)。 */
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+.trip-lead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.85rem;
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.98rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.trip-lead__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+/* 中身の3つ(予定・費用・持ち物)。旅行カードが「絵だけ」で終わらないように、
+   カードの中で実データを名乗らせる。数字は必ず全部出す(万で丸めない)。 */
+.trip-lead__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.trip-lead__stat {
+  min-width: 0;
+}
+
+.trip-lead__stat small {
+  display: block;
+}
+
+.trip-lead__stat strong {
+  display: block;
+  margin-top: 0.14rem;
+  overflow: hidden;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 予算は金額と同じ行に置かない。スマホの3列だと「¥61,400…」で切れる。 */
+.trip-lead__stat b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+/* --- 2. これから行く旅行 -------------------------------------------------- */
+.trip-plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.trip-plan {
+  position: relative;
+  display: flex;
+  min-height: 12.5rem;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: #44576b;
+  box-shadow: var(--shadow-rest);
+  color: #fff;
+  text-decoration: none;
+}
+
+.trip-plan__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  transition: transform 900ms var(--hub-ease);
+}
+
+.trip-plan__veil {
+  position: absolute;
+  inset: 0;
+  /* 第6弾 D-5(2026-10-16): 一覧のカードと同じく、下 45% だけ暗くする。 */
+  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 0%, rgba(8, 16, 28, 0) 45%, rgba(8, 16, 28, 0.55) 75%, rgba(8, 16, 28, 0.85) 100%);
+}
+
+/* .trip-lead 側と同じ理由で、削除ボタンは除く。 */
+.trip-plan > *:not(.trip-plan__photo):not(.trip-plan__veil):not(.trip-remove):not(.trip-shared-chip) {
+  position: relative;
+  z-index: 1;
+}
+
+.trip-plan__countdown {
+  align-self: flex-start;
+  padding: 0.28rem 0.66rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--hub-navy);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.trip-plan__name {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.22;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+}
+
+.trip-plan__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  margin: 0.34rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+
+.trip-plan__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+/* --- 3. 終わった旅行 ------------------------------------------------------
+   アーカイブなので、これから行く旅行と同じ大きさを与えない。写真はサムネに
+   落として行で積む。面はHOMEのカードと同じ白ガラス1枚で包む。 */
+.trip-archive {
+  overflow: hidden;
+  border-radius: var(--hub-r-lg);
+  background: var(--hub-surface);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+.trip-archive__row {
+  display: grid;
+  align-items: center;
+  gap: 0.85rem;
+  grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+  padding: 0.7rem 0.85rem;
+  color: var(--hub-ink);
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.trip-archive__row + .trip-archive__row {
+  border-top: 1px solid var(--hub-hairline);
+}
+
+.trip-archive__row:hover {
+  background: var(--hub-inset);
+}
+
+.trip-archive__thumb {
+  height: 3.3rem;
+  border-radius: var(--hub-r-sm);
+  background-position: center 52%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  filter: saturate(0.62) contrast(0.94);
+}
+
+.trip-archive__copy {
+  min-width: 0;
+}
+
+.trip-archive__copy strong {
+  display: block;
+  overflow: hidden;
+  font-size: 1.04rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-archive__copy small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.12rem;
+  color: var(--hub-ink-2);
+  font-size: 0.88rem;
+}
+
+.trip-archive__copy small span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  min-width: 0;
+}
+
+/* --- 削除 ----------------------------------------------------------------
+   カード全体がリンクなので、削除だけは中で前面に浮かせる。普段は引っ込んで
+   いて、カードに触れたときだけ出てくる(写真の情報量を削らないため)。 */
+.trip-remove {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border-radius: var(--r-pill);
+  opacity: 0;
+  transition: opacity 220ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.trip-remove:hover,
+.trip-remove:focus-visible {
+  background: rgba(197, 63, 85, 0.9);
+  color: #fff;
+}
+
+.trip-lead:hover .trip-remove,
+.trip-plan:hover .trip-remove,
+.trip-remove:focus-visible {
+  opacity: 1;
+}
+
+/* 触れて確かめられない端末では隠しておく意味が無いので、常時見せる。 */
+@media (hover: none) {
+  .trip-remove { opacity: 1; }
+}
+
+/* --- 共有された旅行の印 ---------------------------------------------------
+   招かれて一緒に編集している旅行には、削除ボタンの代わりに(同じ場所に)出す。
+   消せない旅行なので触れない印にして、常に見せる。 */
+.trip-shared-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.trip-shared-chip--overlay {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(12, 22, 38, 0.52);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.trip-shared-chip--inline {
+  border: 1px solid var(--warm-line, rgba(0, 0, 0, 0.12));
+  color: var(--warm-ink-2, #3d4448);
+}
+
+.trip-archive__remove {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border-radius: var(--r-pill);
+  color: var(--hub-ink-3);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.trip-archive__remove:hover,
+.trip-archive__remove:focus-visible {
+  background: rgba(197, 63, 85, 0.12);
+  color: var(--hub-red);
+}
+
+.trip-lead:focus-visible,
+.trip-plan:focus-visible,
+.trip-archive__row:focus-visible,
+.trip-remove:focus-visible,
+.trip-archive__remove:focus-visible {
+  outline: 3px solid var(--hub-blue);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   画面幅
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+  .trip-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .trips-board { gap: 1.4rem; }
+  .trip-lead { min-height: 24rem; padding: 1.7rem; }
+  .trip-plan { min-height: 14rem; }
+  .trips-head h2 { font-size: 1.3rem; }
+}
+
+/* PCでも2列で止める。以前は1440px以上で3列にしていたが、1件あたりの写真が
+   小さくなるうえ、旅行が2件しか無いと3列目だけが空いて列が揃わない。広い画面
+   では列を増やさず、2列のまま1枚を大きく見せる。 */
+
+@media (max-width: 400px) {
+  /* 行き先と「3泊4日」を1行目、日付を2行目に。以前は日付が長くて「3泊4日」だけが
+     3行目にぽつんと落ちていた(2026-11-10)。 */
+  .trip-lead__meta > span { white-space: nowrap; }
+  .trip-lead__meta > .trip-lead__dates { order: 3; flex-basis: 100%; }
+  .trip-lead__meta > .trip-lead__nights { order: 2; }
+  .trip-lead { min-height: 17.5rem; padding: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-lead__photo,
+  .trip-plan__photo {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   旅行先ルート (/trips/:id?tab=route) — 「地図 → 矢印 → 地図」の鎖
+   (2026-08)
+
+   1枚の地図に全部のピンを落とす形は、キー無しの埋め込みでは作れないうえ、
+   作れてもどのピンがどの場所かは読めない。場所ごとに地図を立てて回る順に
+   矢印でつなぐ形にすると、キー無しのまま「どこを・どの順に」が絵で分かる。
+
+   スマホもPCも縦に積む(矢印は下向き、並べ替えは上下)。幅はどちらも画面いっぱい。
+   以前はPCだけ横に流していたが、2026-10-04に縦に統一した(幅を絞って真ん中に置く案も
+   出したが、横幅いっぱいがいいとの指示で外した)。面・角丸・影は pages/home-hub.css の --hub-* を
+   そのまま使う。
+   ========================================================================== */
+
+.trip-route {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* 全地点をまとめてGoogleマップへ渡す入り口。鎖の上に置いて、
+   「1件ずつ見る」の前に「全部まとめて見る」を選べるようにする。 */
+.trip-route__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--hub-r-sm);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 移動手段の切り替えと「Googleマップで開く」を1行に。狭いときは縦に折る。 */
+.trip-route__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* --- 区間ごとの移動手段(徒歩・公共交通機関・車) ---------------------------
+   Googleマップと同じく3つを並べて見比べられるようにする。押すとその手段の地図に
+   切り替わる。所要時間と金額はGoogleのAPIキーを設定している時だけ入り、無い時は
+   行の右側が空のまま(選び替えとしてはそのまま使える)。 */
+.trip-leg-modes {
+  margin-bottom: 0.55rem;
+}
+
+.trip-leg-modes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.trip-leg-mode {
+  display: grid;
+  align-items: center;
+  gap: 0.55rem;
+  grid-template-columns: 1.55rem minmax(0, 1fr) auto;
+  min-height: 2.6rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--hub-r-sm);
+  color: rgba(13, 27, 49, 0.62);
+  text-align: left;
+  transition: background-color 0.18s var(--hub-ease), color 0.18s var(--hub-ease);
+}
+
+.trip-leg-mode.is-active {
+  border-color: var(--hub-hairline);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  color: var(--accent, var(--hub-blue));
+}
+
+.trip-leg-mode__icon {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+}
+
+.trip-leg-mode.is-active .trip-leg-mode__icon {
+  background: rgba(79, 111, 255, 0.12);
+}
+
+.trip-leg-mode__label {
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.trip-leg-mode__figures {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.trip-leg-mode__figures b {
+  color: rgba(13, 27, 49, 0.82);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-leg-mode.is-active .trip-leg-mode__figures b {
+  color: var(--accent, var(--hub-blue));
+}
+
+.trip-leg-mode__figures small {
+  color: rgba(13, 27, 49, 0.5);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 飛行機の行だけは地図の切り替えではなく、Googleフライトへの外部リンク。
+   押した先が別のサービスだと分かるよう、文字色と外部リンクの印で区別する。 */
+a.trip-leg-mode--link {
+  text-decoration: none;
+}
+
+.trip-leg-mode--link .trip-leg-mode__figures b {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.78rem;
+}
+
+.trip-leg-modes__note {
+  margin: 0.35rem 0 0;
+  color: rgba(13, 27, 49, 0.45);
+  font-size: 0.6875rem;
+}
+
+.trip-route__chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-route__node {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* 仕上げ B-3(2026-10-18、第6弾 D-11 / 第7弾 F-2): メモのカードは日程の列と同じ幅にする(foundation/ の max-width: 800px を外す)。
+   そのかわり本文だけは1行を約40字(40em)で止める — 1行が80字を超えると読み返しが増えるため。 */
+.trip-detail-page .trip-memo-note { max-width: none; }
+.trip-memo-note__text { max-width: 40em; }
+
+/* --- 日程タブ: 旅行のメモの「続きを読む」(TripMemoNote) ------------------------
+   メモは3行で畳む。押せる所だと分かるよう青緑の字にし、指で押しやすい高さを持たせる。 */
+.trip-memo-note__toggle {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.2rem;
+  margin: 0.1rem 0 -0.45rem -0.15rem;
+  padding: 0 0.15rem;
+  border-radius: var(--hub-r-sm);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.trip-memo-note__toggle:focus-visible {
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 1px;
+}
+
+/* --- 場所1件のカード ------------------------------------------------------ */
+/* --- 日程タブ: 1日=1枚のカード ------------------------------------------
+   以前は日付も「予定はまだありません」も背景の写真の上に文字だけで置いていたため、
+   明るい写真の日はほとんど読めなかった。ルートや費用と同じく面の上に載せる。
+   予定が無い日は1行の「予定を追加」に畳んで、空の日ほど場所を取らないようにする。 */
+.trip-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.trip-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem 0.85rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+/* 予定が無い日は控えめに。並んだ時に「予定のある日」が先に目に入るようにする。 */
+.trip-day--empty {
+  gap: 0.4rem;
+  padding-bottom: 0.7rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.trip-day__head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.trip-day__index {
+  display: flex;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-day__head h2 {
+  min-width: 0;
+  margin: 0;
+  /* h3 から h2 にした時(2026-11-30)に、見出しの土台(foundation/ の .app-shell h2)の書体と字間が乗らないように。 */
+  font-family: inherit;
+  letter-spacing: inherit;
+  overflow: hidden;
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-day__head h2 span {
+  color: var(--hub-ink-2);
+  font-weight: 400;
+}
+
+.trip-day__head b {
+  flex: 0 0 auto;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.trip-day__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  min-height: 2rem;
+  margin-left: 2.2rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--hub-r-sm);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.18s var(--hub-ease);
+}
+
+.trip-day__add:hover {
+  background: var(--hub-inset);
+}
+
+/* --- 日程タブ: 1日の中の時間軸 -----------------------------------------------
+   左に時刻を縦に揃え、線と点で上から下へつなぐ。灰色の箱を並べて時刻を中に小さく
+   入れていた頃は、題名の長さで時刻の位置がずれ、1日の流れを目で追いにくかった。
+   印の色と絵は種類(観光・食事・移動・宿泊)。2026-10-16 に点から角丸の四角＋アイコンにし、
+   種類のバッジはやめた(読み上げには種類の名前を残す)。 */
+.trip-timeline {
+  --tl-time: 3.1rem;
+  --tl-rail: 1.8rem;
+  --tl-gap: 0.35rem;
+  /* 点の中心の高さ。題名の1行目の中心(body の余白 + 行の高さの半分)に合わせる。 */
+  --tl-dot-y: 1.3rem;
+  --tl-x: calc(var(--tl-time) + var(--tl-gap) + var(--tl-rail) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-timeline__item {
+  --tl-tone: var(--hub-ink-3);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tl-time) var(--tl-rail) minmax(0, 1fr);
+  column-gap: var(--tl-gap);
+}
+
+.trip-timeline__item--sightseeing { --tl-tone: var(--hub-blue); }
+.trip-timeline__item--meal { --tl-tone: var(--hub-amber); }
+.trip-timeline__item--lodging { --tl-tone: var(--hub-green); }
+.trip-timeline__item--transport { --tl-tone: var(--hub-ink-2); }
+
+/* 縦の線。最初の点から最後の点までをつなぎ、その先へは伸ばさない。 */
+.trip-timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tl-x);
+  width: 2px;
+  border-radius: var(--r-pill);
+  transform: translateX(-50%);
+  background: var(--hub-hairline);
+  background: color-mix(in srgb, var(--hub-ink-3) 42%, transparent);
+}
+
+/* 項目の継ぎ目で、線が1pxだけ途切れて見えないよう、次の項目へ少し重ねる。 */
+.trip-timeline__item:not(:last-child)::before { bottom: -1px; }
+.trip-timeline__item:first-child::before { top: var(--tl-dot-y); }
+.trip-timeline__item:last-child::before { bottom: calc(100% - var(--tl-dot-y)); }
+.trip-timeline__item:only-child::before { display: none; }
+
+/* 第6弾 D-2(2026-10-16): 点の代わりに、角丸の四角に種類のアイコン。面は種類の色を薄くしたもの、絵はその濃い色。 */
+.trip-timeline__icon {
+  position: absolute;
+  top: var(--tl-dot-y);
+  left: var(--tl-x);
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  background: color-mix(in srgb, var(--tl-tone) 14%, var(--hub-surface));
+  color: var(--tl-tone);
+  /* 面と同じ色の縁で、線が印の裏に透けないようにする。 */
+  box-shadow: 0 0 0 3px var(--hub-surface);
+}
+
+.trip-timeline__time {
+  grid-column: 1;
+  /* 数字の1行目の中心を、点の高さに合わせる。 */
+  padding-top: calc(var(--tl-dot-y) - 0.6rem);
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.trip-timeline__time small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--hub-ink-3);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* 長押しで並べ替えられる行(TripScheduleList、src/hooks/useLongPressReorder.ts)。
+   長押しで文字の選択や端末のメニューが出ると、指の動きを取られて並べ替えが始まらない。 */
+.trip-timeline__item[data-reorder-row] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 動かしている行。持ち上げて、どれを掴んでいるか分かるようにする(持ち物の並べ替えと同じ見せ方)。 */
+.trip-timeline__item.is-dragging {
+  z-index: 2;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-surface);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--hub-blue) 40%, transparent), var(--shadow-float);
+  transform: scale(1.02);
+}
+
+.trip-timeline__item.is-dragging .trip-timeline__body:hover {
+  background: transparent;
+}
+
+/* 並べ替えの案内。「並べ替え」を押している間だけ、時間軸のすぐ上に1行出す。 */
+.trip-day__hint {
+  margin: 0.1rem 0 0;
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* --- 日程タブ: 並べ替え(2026-10-12) -----------------------------------------
+   行ごとの「↑」「↓」を消したら、並べ替えられること自体が見えなくなった。日の見出しの横に
+   「並べ替え」のボタンを置き、押した時だけ各行の右に「つまみ」を出す(TripScheduleList)。
+   スマホは見出しの1行に入りきらない(日付・天気・件数で埋まる)ので、見出しの下の行の右端に置く。
+   横に余裕のある幅では、見出しと同じ行の右端へ上げる。 */
+
+.trip-day__sort {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--r-pill);
+  background: var(--hub-surface);
+  color: var(--hub-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s var(--hub-ease),
+    color 0.18s var(--hub-ease),
+    border-color 0.18s var(--hub-ease);
+}
+
+.trip-day__sort:hover {
+  border-color: var(--warm-line-strong, var(--hub-hairline));
+  background: var(--hub-inset);
+}
+
+/* 並べ替えている間は黒(選んでいる所だけ黒く塗る決まり。日にちのチップと同じ)。 */
+.trip-day__sort.is-active {
+  border-color: var(--ink-black, transparent);
+  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  color: #fff;
+}
+
+.trip-day__sort:focus-visible,
+.trip-timeline__grip:focus-visible {
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .trip-day:has(> .trip-day__tools) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  .trip-day:has(> .trip-day__tools) > :not(.trip-day__head):not(.trip-day__tools) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* つまみを出している間は、行の右に1列足す。つまみは指で押しやすい大きさ(44px角)を取る。 */
+.trip-timeline.is-sorting .trip-timeline__item {
+  grid-template-columns: var(--tl-time) var(--tl-rail) minmax(0, 1fr) 2.75rem;
+}
+
+.trip-timeline__grip {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  /* 題名の1行目の高さ(点の高さ)に、つまみの真ん中を合わせる。 */
+  margin-top: calc(var(--tl-dot-y) - 1.375rem);
+  border-radius: var(--hub-r-sm);
+  color: var(--hub-ink-2);
+  cursor: grab;
+  /* 押したまま動かす間、画面がスクロールしないように(並べ替えの指の動きを端末に取られない)。 */
+  touch-action: none;
+}
+
+.trip-timeline__grip:hover {
+  background: var(--hub-inset);
+  color: var(--hub-ink);
+}
+
+.trip-timeline__item.is-dragging .trip-timeline__grip {
+  cursor: grabbing;
+  color: var(--hub-ink);
+}
+
+/* 「終日」「時刻なし」は時刻ではないので、一段小さく淡くする。 */
+.trip-timeline__time.is-plain {
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.trip-timeline__body {
+  position: relative;
+  grid-column: 3;
+  min-width: 0;
+  margin: 0.15rem 0;
+  padding: 0.55rem 0.4rem 0.6rem 0.6rem;
+  border-radius: var(--hub-r-sm);
+  transition: background-color 0.18s var(--hub-ease);
+}
+
+.trip-timeline__body:hover {
+  background: var(--hub-inset);
+}
+
+.trip-timeline__title {
+  margin: 0;
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3rem;
+}
+
+/* 第6弾 D-4(2026-10-16): 「起床」「準備」のような生活の区切り(src/lib/scheduleRhythm.ts)は一段小さく・薄く。 */
+.trip-timeline__item--quiet .trip-timeline__title {
+  color: var(--warm-ink-3, var(--hub-ink-3));
+  font-size: var(--fs-body, 0.875rem);
+  font-weight: 400;
+}
+.trip-timeline__item--quiet .trip-timeline__icon {
+  background: var(--hub-surface);
+  box-shadow: 0 0 0 3px var(--hub-surface), inset 0 0 0 1px var(--warm-line-strong, var(--hub-hairline));
+  color: var(--hub-ink-3);
+}
+
+/* 第6弾 D-1(2026-10-17): 続けて並ぶ移動の「つなぎ」。時間軸は点線、右に小さな札(src/lib/scheduleConnectors.ts)。 */
+.trip-timeline__item--connector::before {
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--hub-ink-3) 55%, transparent) 0 4px, transparent 4px 9px);
+}
+.trip-timeline__body--connector { padding: 0.3rem 0.4rem 0.35rem 0.6rem; }
+.trip-timeline__body--connector:hover { background: transparent; }
+.trip-connector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--warm-line-strong, var(--hub-hairline));
+  border-radius: var(--r-pill);
+  background: var(--warm-surface, var(--hub-surface));
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  color: var(--warm-ink-2, var(--hub-ink-2));
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 600;
+  box-shadow: var(--shadow-rest);
+  text-align: left;
+}
+.trip-connector:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; }
+.trip-connector__icons { display: inline-flex; gap: 0.1rem; color: var(--hub-ink-3); }
+.trip-connector__time { font-variant-numeric: tabular-nums; }
+.trip-connector small { font-size: 0.7rem; font-weight: 500; color: var(--warm-ink-3, var(--hub-ink-3)); }
+.trip-connector__chevron { color: var(--hub-ink-3); transition: transform 240ms var(--ease-out-expo, ease); }
+.trip-connector[aria-expanded="true"] .trip-connector__chevron { transform: rotate(180deg); }
+/* 開いた中の移動の行は、札の下に続くので、少し詰める。 */
+.trip-timeline__item--connector.is-open + .trip-timeline__item--transport .trip-timeline__body { margin-top: 0; }
+
+/* 第6弾 D-3(2026-10-16): 2行目は灰色の補足(場所・移動手段・金額・払った人)。場所は押せるが、色は補足のまま(下線で応える)。 */
+.trip-timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.15rem;
+  color: var(--warm-ink-3, var(--hub-ink-3));
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 500;
+}
+.trip-timeline__meta .trip-timeline__place {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.2rem;
+  color: inherit;
+  text-align: left;
+}
+.trip-timeline__meta .trip-timeline__place:active { text-decoration: underline; }
+.trip-timeline__meta .trip-timeline__place:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; border-radius: 4px; }
+
+/* 予定の詳細(ScheduleDetailLines): 地図・電話・サイトは 28px のアイコンのボタン、文は「詳細」で開く。青緑は押せるものだけ。 */
+.sched-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.sched-detail__btn {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--warm-line, var(--hub-hairline));
+  border-radius: var(--r-tag);
+  background: var(--warm-surface, var(--hub-surface));
+  color: var(--teal-700, var(--hub-blue));
+  box-shadow: var(--shadow-rest);
+}
+.sched-detail__btn:active { transform: translateY(1px); }
+/* 仕上げ B-1(2026-10-17): PC(マウス)では、地図・電話・サイトのボタンはその行に乗せた時とキーボードで中に入った時だけ見せる。
+   1日20件だと同じ並びの繰り返しが目立つため。場所は空けたまま(opacity)なので行の高さは変わらず、Tab で順に入れる。
+   「詳細」は常に見せる。並べ替えている間は常に出す。スマホ・タブレット(タッチ)は今までどおり常に見せる。 */
+@media (hover: hover) and (pointer: fine) {
+  .trip-timeline__body .sched-detail__btn {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+  .trip-timeline__body:hover .sched-detail__btn,
+  .trip-timeline__body:focus-within .sched-detail__btn,
+  .trip-timeline.is-sorting .sched-detail__btn {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-timeline__body .sched-detail__btn { transition: none; }
+}
+.sched-detail__btn:focus-visible { outline: 2px solid var(--teal-500, var(--hub-blue)); outline-offset: 2px; }
+.sched-detail__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem 0.2rem;
+  color: var(--teal-700, var(--hub-blue));
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 700;
+}
+.sched-detail__chevron { transition: transform 240ms var(--ease-out-expo, ease); }
+.sched-detail__more[aria-expanded="true"] .sched-detail__chevron { transform: rotate(180deg); }
+.sched-detail__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.35rem;
+  color: var(--warm-ink-3, var(--hub-ink-3));
+  font-size: var(--fs-caption, 0.75rem);
+}
+.sched-detail__line { display: inline-flex; min-width: 0; align-items: center; gap: 0.3rem; }
+.sched-detail__line > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* --- 日程タブ: その日の天気(Open-Meteo) --------------------------------------
+   見出しの1行に収める。日程そのものより目立つと、何を見る画面か分からなくなる。 */
+.trip-day__weather {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trip-day__weather-max {
+  color: var(--hub-ink);
+  font-weight: 700;
+}
+
+.trip-day__weather-min {
+  color: var(--hub-ink-3, var(--hub-ink-2));
+}
+
+/* 降水確率は30%以上の日にだけ出る(TripDayWeather.tsx)。出ている時点で
+   「傘が要るかも」の合図なので、色を1段強くする。 */
+.trip-day__weather-rain {
+  padding: 0.05rem 0.3rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-blue);
+  font-weight: 700;
+}
+
+/* どこの予報を出しているかの断り書き。行き先は自由文なので、こちらが読み替えた
+   地名を見せて、違う土地だったら気づけるようにしておく。 */
+.trip-weather-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.5rem;
+  margin: 0 0 0.1rem;
+  padding: 0 0.2rem;
+  color: var(--hub-ink-2);
+  font-size: 0.72rem;
+}
+
+.trip-weather-note span + span::before {
+  content: "·";
+  margin-right: 0.5rem;
+}
+
+.trip-route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+/* 検索に一致した場所を、鎖の中で見つけやすくする(絞り込みはしない — 経路の
+   順番と抜けている区間の意味が崩れるため)。 */
+/* 日程の場所を押して来た時に、着いた場所を少しのあいだ光らせる(時間で見る)。 */
+.trip-rtime__stop.is-focus .trip-rtime__body {
+  border-radius: var(--hub-r-sm);
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 4px;
+}
+
+.trip-route-card--match {
+  border-color: var(--accent, var(--hub-blue));
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 1px;
+}
+
+.trip-route-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.trip-route-card__head h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--hub-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 回る順の番号。押すと「行った」に変わる — チェック欄を別に置くと、
+   小さなカードの中に押せるものが増えすぎる。 */
+.trip-route-card__index {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.18s var(--hub-ease), color 0.18s var(--hub-ease);
+}
+
+.trip-route-card__index.is-visited {
+  background: var(--hub-green);
+  color: #fff;
+}
+
+.trip-route-card__tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.trip-route-card__tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--r-pill);
+  color: rgba(13, 27, 49, 0.42);
+  transition: color 0.18s var(--hub-ease), background-color 0.18s var(--hub-ease);
+}
+
+.trip-route-card__tools button:disabled {
+  opacity: 0.28;
+}
+
+.trip-route-card__tools .trip-route-card__remove:not(:disabled):active {
+  background: rgba(197, 63, 85, 0.1);
+  color: var(--hub-red);
+}
+
+.trip-route-card__map {
+  overflow: hidden;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+/* 1日の経路を1枚で見る地図(TripDayRoute)。シートの中なので、場所の札が読める高さを取る。 */
+.trip-day-route__map {
+  overflow: hidden;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-day-route__map iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+/* PCの右の欄にそのまま出す地図。欄が画面の高さに収まるよう、シートの中より低くする。 */
+
+.trip-route-card__map iframe {
+  display: block;
+  width: 100%;
+  /* 地図の中の文字(駅名・路線名)が読める高さ。低くすると縮尺だけ寄って、
+     結局どこなのか分からない絵になる。 */
+  height: 14rem;
+  border: 0;
+}
+
+.trip-route-card__info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.trip-route-card__address {
+  margin: 0;
+  color: rgba(13, 27, 49, 0.62);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* 「最寄り駅 長谷駅から徒歩7分(600m)」の行と、押した時に開く駅からの道の地図。
+   地図は開いた時だけ読み込む(場所の数だけ先に並べると重い)。 */
+.trip-route-card__station {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.trip-route-card__station-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trip-route-card__station-toggle svg:last-child {
+  transition: transform 180ms ease-out;
+}
+
+.trip-route-card__station-toggle svg.is-open {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-route-card__station-toggle svg:last-child {
+    transition: none;
+  }
+}
+
+.trip-route-card__station-map {
+  overflow: hidden;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-route-card__station-map iframe {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  border: 0;
+}
+
+.trip-route-card__memo {
+  margin: 0;
+  color: rgba(13, 27, 49, 0.52);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* --- 鎖の先頭の「現在地」カード --------------------------------------------
+   ボタンを押させず、開いた時点で現在地から最初の目的地までを出す。見た目は
+   場所のカードと同じにして、鎖の1枚として同じ縦の列に並ぶようにする。 */
+.trip-route-card--here {
+  border-style: dashed;
+}
+
+.trip-route-card__index.is-here {
+  background: var(--accent-light, rgba(47, 90, 224, 0.12));
+  color: var(--accent, var(--hub-blue));
+}
+
+/* 位置情報が取れない時の案内。以前は地図の枠と同じ高さ(14〜17rem)の空の箱に文字が
+   1行だけ浮いていて、PCでは最初に目に入るのが何も無い灰色の面になっていた。
+   空の箱は引き伸ばさず、文字なりの高さにする。 */
+.trip-route-card__state {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+  color: rgba(13, 27, 49, 0.62);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* 経路はもう地図に出ているので、この矢印は向きを示すだけ(押せない)。 */
+.trip-route-arrow--static {
+  opacity: 0.75;
+}
+
+/* --- カードとカードをつなぐ矢印 ------------------------------------------
+   ただの飾りにせず、その区間だけの経路への入り口にする。丸の中に矢印を置くだけ
+   だと、カードとカードの間に小さな点が浮いているようにしか見えず、鎖として
+   つながって読めなかった。点線を1本通してカードを実際につなぎ、その線の上に
+   ピルを載せる。開いているときはピルが色を持ち、矢印が反転して閉じ方を示す。 */
+.trip-route-arrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  align-self: stretch;
+  padding: 0.75rem 0;
+  border: 0;
+  background: none;
+  color: rgba(13, 27, 49, 0.5);
+  font: inherit;
+  text-decoration: none;
+}
+
+/* カードからカードへ通す点線。ピルはこの上に載る。 */
+.trip-route-arrow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(13, 27, 49, 0.22) 0 3px,
+    transparent 3px 8px
+  );
+}
+
+.trip-route-arrow__mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hub-edge);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
+  color: var(--accent, var(--hub-blue));
+  transition:
+    transform 240ms var(--hub-ease),
+    background-color 200ms var(--hub-ease),
+    color 200ms var(--hub-ease),
+    box-shadow 240ms var(--hub-ease);
+}
+
+.trip-route-arrow small {
+  position: relative;
+  z-index: 1;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--hub-edge);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: color 200ms var(--hub-ease), background-color 200ms var(--hub-ease);
+}
+
+/* 開いているとき: 色を持たせて、矢印を反転させる(もう一度押すと閉じる)。 */
+.trip-route-arrow[aria-expanded="true"] .trip-route-arrow__mark {
+  background: var(--accent, var(--hub-blue));
+  color: #fff;
+  transform: rotate(180deg);
+  box-shadow: var(--shadow-float);
+}
+
+.trip-route-arrow[aria-expanded="true"] small {
+  color: var(--accent, var(--hub-blue));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-route-arrow:hover .trip-route-arrow__mark {
+    transform: translateY(2px);
+    box-shadow: var(--hub-shadow-inset), var(--shadow-float);
+  }
+
+  .trip-route-arrow[aria-expanded="true"]:hover .trip-route-arrow__mark {
+    transform: rotate(180deg) translateY(2px);
+  }
+}
+
+.trip-route-arrow:focus-visible {
+  outline: none;
+}
+
+.trip-route-arrow:focus-visible .trip-route-arrow__mark {
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 3px;
+}
+
+/* --- 区間(カードとカードの間) --------------------------------------------
+   矢印を押すとその区間の経路地図が開く。乗換の文字はキー無しの埋め込みには
+   含まれないので、そこまで要るときのために本体を開くリンクを下に置く。 */
+.trip-route-leg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trip-route-leg__panel {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.7rem 0.75rem 0.75rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: var(--hub-shadow-inset);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+.trip-route-leg__title {
+  margin: 0 0 0.5rem;
+  color: rgba(13, 27, 49, 0.66);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.trip-route-leg__map {
+  overflow: hidden;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-route-leg__map iframe {
+  display: block;
+  width: 100%;
+  height: 14rem;
+  border: 0;
+}
+
+.trip-route-leg__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* --- 駅を経由する区間 ------------------------------------------------------
+   電車で行く区間は「出発地 → 駅」と「駅 → 行き先(徒歩)」の2段に分ける。
+   どの駅で降りて、そこから何分歩くのかが、地図を開かなくても読めるようにする。 */
+.trip-leg-via {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.trip-leg-via__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--r-pill);
+  background: var(--hub-surface);
+  color: rgba(13, 27, 49, 0.58);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 選んでいる方だけ黒く塗る(日にちのチップと同じ決まり。以前は薄い青緑の面に青緑の字)。 */
+.trip-leg-via__pick.is-active {
+  border-color: var(--ink-black, transparent);
+  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  color: #fff;
+}
+
+.trip-leg-via__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-leg-via__step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  color: rgba(13, 27, 49, 0.66);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.trip-leg-via__step span {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: rgba(13, 27, 49, 0.55);
+  font-size: 0.72rem;
+}
+
+.trip-leg-via__walk {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+  color: rgba(13, 27, 49, 0.7);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trip-leg-via__walk svg {
+  flex: none;
+  transition: transform 180ms ease-out;
+}
+
+.trip-leg-via__walk svg.is-open {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-leg-via__walk svg {
+    transition: none;
+  }
+}
+
+/* --- 日にちの切り替え ------------------------------------------------------
+   長い旅行ほど列が伸びる。その日に回るぶんだけに絞れると、横に送る回数が減る。
+   日付を決めていない場所は「日付なし」に集まるので、決めないままでも使える。 */
+.trip-route__days {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.4rem;
+  padding-bottom: 0.2rem;
+  scrollbar-width: none;
+}
+
+.trip-route__days::-webkit-scrollbar {
+  display: none;
+}
+
+.trip-route__day,
+.trip-day-pick__chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  transition:
+    background-color 0.18s var(--hub-ease),
+    color 0.18s var(--hub-ease);
+}
+
+.trip-route__day small {
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* その日に1件も入っていないとき。空の列を出すより、足す入り口を置く。 */
+.trip-route__day-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.4rem 1rem;
+  border: 1px dashed rgba(13, 27, 49, 0.24);
+  border-radius: var(--hub-r-md);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.trip-route__day-empty p {
+  margin: 0;
+  color: var(--hub-ink-2);
+  font-size: 0.88rem;
+}
+
+.trip-route__day-empty button {
+  display: inline-flex;
+  min-height: 2.2rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* --- 日程から起こすルートの候補 --------------------------------------------
+   日程に予定があるのにルートが空、という食い違いを画面の中で埋める場所
+   (2026-08-27の指摘)。鎖の上に置いて、押せばそのまま下の並びに入る。 */
+.trip-route-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid rgba(13, 27, 49, 0.1);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+}
+
+/* 見出し全体が、開け閉めのボタン(2026-10-15)。見出し(h3)の中にボタンを置く形で、ボタンの既定の見た目は消して、
+   これまでの見出しのまま、右端に矢印だけ足す。 */
+.trip-route-picks__head {
+  margin: 0;
+  font: inherit;
+}
+
+/* ほかの日の分しか無い時の見出し(押せない。開け閉めする中身が無い)。 */
+.trip-route-picks__head--static {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+}
+
+.trip-route-picks__head--static b {
+  min-width: 1.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.trip-route-picks__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trip-route-picks__toggle:focus-visible {
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 2px;
+  border-radius: var(--hub-r-sm, 8px);
+}
+
+.trip-route-picks__icon {
+  display: inline-flex;
+  color: var(--accent, var(--hub-blue));
+}
+
+.trip-route-picks__title {
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.trip-route-picks__toggle b {
+  min-width: 1.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.trip-route-picks__chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--hub-ink-2);
+  transition: transform 0.18s ease;
+}
+
+.trip-route-picks.is-folded .trip-route-picks__chevron {
+  transform: rotate(-90deg);
+}
+
+/* 中身(説明・一覧・ボタン)。畳んでいる間は hidden で消える。 */
+.trip-route-picks__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.trip-route-picks__content[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-route-picks__chevron {
+    transition: none;
+  }
+}
+
+.trip-route-picks__lead {
+  margin: 0;
+  color: var(--hub-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.trip-route-picks__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-route-picks__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-route-picks__body {
+  min-width: 0;
+}
+
+.trip-route-picks__name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hub-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-route-picks__body small {
+  display: block;
+  margin-top: 0.1rem;
+  overflow: hidden;
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-route-picks__list button {
+  display: inline-flex;
+  min-height: 2.1rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--accent, var(--hub-blue));
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* チェックを付けて選ぶ(候補が2つ以上ある時)。本文を広げて、チェックは左、「入れる」は右に寄せる。 */
+.trip-route-picks__list li .trip-route-picks__body {
+  flex: 1 1 auto;
+}
+
+.trip-route-picks__check {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent, var(--hub-blue));
+}
+
+.trip-route-picks__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trip-route-picks__all--primary {
+  background: var(--accent, var(--hub-blue));
+  color: #fff;
+}
+
+/* 日程との連動の入り切り(ルートのタブの上、2026-10-14)。 */
+.trip-route-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(13, 27, 49, 0.1);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+  color: var(--hub-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.trip-route-link input { margin-top: 0.2rem; }
+
+.trip-route-link small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--hub-ink-2);
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* 日程に住所が入っているのに、ルートの場所が名前のままの時の知らせ(2026-10-14)。 */
+.trip-route-reflect {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(13, 27, 49, 0.1);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-inset);
+}
+
+.trip-route-reflect p {
+  margin: 0;
+  color: var(--hub-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.trip-route-reflect button {
+  align-self: flex-start;
+  min-height: 2.1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--r-pill);
+  background: var(--accent, var(--hub-blue));
+  color: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.trip-route-reflect button:disabled { opacity: 0.6; }
+
+/* 地図に出す場所を選ぶ(外した場所はルートに残る)。畳んでいる間は1行。 */
+.trip-route-show {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-route-show__toggle {
+  display: flex;
+  min-height: 2.1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  color: var(--hub-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.trip-route-show__toggle small {
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.trip-route-show__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-route-show__list label {
+  display: flex;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--hub-ink);
+  font-size: 0.88rem;
+}
+
+.trip-route-show__list input {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent, var(--hub-blue));
+}
+
+.trip-route-picks__all {
+  align-self: flex-start;
+  min-height: 2.1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* --- 入力欄の「何日目に回るか」 -------------------------------------------
+   見出しと余白は Field(src/components/ui/Field.tsx)に任せる。ここは選択肢の
+   並べ方だけを決める。 */
+.trip-day-pick__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* --- 末尾の追加タイル ----------------------------------------------------- */
+.trip-route-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.95rem 1rem;
+  border: 1px dashed rgba(13, 27, 49, 0.24);
+  border-radius: var(--hub-r-md);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--hub-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.trip-route-add span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-pill);
+}
+
+/* --- 1件も無いときの書き出し --------------------------------------------
+   「まだありません」と言って追加ボタンを置くだけだと、シートを開くまで何を
+   聞かれるのか分からない。この画面でやることは1件目を入れることしか無いので、
+   入力欄をそのまま置いて、住所を打てば地図が出るところまで見せてしまう。 */
+.trip-route-start {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem 1rem 1.25rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+.trip-route-start__lead {
+  text-align: center;
+}
+
+.trip-route-start__lead span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--accent, var(--hub-blue));
+}
+
+.trip-route-start__lead h2 {
+  margin: 0.6rem 0 0;
+  color: var(--hub-ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.trip-route-start__lead p {
+  margin: 0.35rem auto 0;
+  max-width: 30rem;
+  color: rgba(13, 27, 49, 0.58);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 1024px) {
+  .trip-route-start {
+    align-self: center;
+    width: min(100%, 36rem);
+    padding: 1.6rem 1.7rem 1.7rem;
+  }
+}
+
+/* --- 追加/編集フォームの即時プレビュー ------------------------------------
+   住所を打つと出る地図。シートの中なので幅は常に1枚ぶん。 */
+.trip-route-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 10rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+}
+
+.trip-route-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.trip-route-preview p {
+  margin: 0;
+  padding: 0 1rem;
+  color: rgba(13, 27, 49, 0.45);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* --- PCの縦並び -------------------------------------------------------------
+   カード → 矢印 → カードを縦に積むのも、幅が画面いっぱいなのもスマホと同じ。
+   ただし横が広いので、1枚の中は2列にする: 左に名前・住所・最寄り駅・メモ、右に地図。
+   画面いっぱいの横長の地図の上に小さな文字が1行だけ載る形は、どの場所の話なのか
+   読みにくかった(2026-10-04の指摘)。経路を開いた時も同じ作りで、左に移動手段、
+   右に地図を置く。 */
+@media (min-width: 1024px) {
+  .trip-route-card--place {
+    display: grid;
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "info map";
+    align-items: start;
+    gap: 0.8rem 1.3rem;
+    padding: 1rem 1.15rem 1.2rem;
+  }
+
+  .trip-route-card--place > .trip-route-card__head {
+    grid-area: head;
+  }
+
+  .trip-route-card--place > .trip-route-card__info {
+    grid-area: info;
+  }
+
+  .trip-route-card--place > .trip-route-card__map {
+    grid-area: map;
+  }
+
+  .trip-route-card--place .trip-route-card__head h3 {
+    font-size: 1.2rem;
+  }
+
+  .trip-route-card--place .trip-route-card__address {
+    color: rgba(13, 27, 49, 0.76);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .trip-route-card--place .trip-route-card__station-toggle {
+    font-size: 0.9rem;
+  }
+
+  .trip-route-card--place .trip-route-card__memo {
+    font-size: 0.9rem;
+  }
+
+  /* 現在地のカードと、経路のパネル: 左に移動手段とリンク、右に地図。
+     地図は3行ぶんまたがせ、余った高さは最後の(空の)行に逃がして、左の行が間延びしない。 */
+  .trip-route-card--here,
+  .trip-route-leg__panel {
+    display: grid;
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    gap: 0.6rem 1.3rem;
+  }
+
+  :is(.trip-route-card--here, .trip-route-leg__panel) > :is(
+      .trip-route-card__head,
+      .trip-route-leg__title,
+      .trip-route-card__state,
+      .trip-leg-via,
+      .trip-leg-via__steps
+    ) {
+    grid-column: 1 / -1;
+  }
+
+  :is(.trip-route-card--here, .trip-route-leg__panel) > .trip-leg-modes {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  :is(.trip-route-card--here, .trip-route-leg__panel) > :is(.trip-route-card__map, .trip-route-leg__map) {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+  }
+
+  :is(.trip-route-card--here, .trip-route-leg__panel) > .trip-route-leg__open {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .trip-route-card__map iframe,
+  .trip-route-leg__map iframe {
+    height: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-route-card__index,
+  .trip-route-card__tools button,
+  .trip-route-arrow__mark,
+  .trip-route-arrow small {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   共有リンクで開く閲覧専用ページ (/share/trip/:token) — 2026-09-05
+
+   アプリ本体ではなく「渡された1枚のしおり」なので、ヘッダー・サイドバー・
+   タブ・追加ボタンをどれも持たない。地と面は look/base/ の --warm-* を
+   そのまま使い、この画面のために新しい色を足さない。
+   ========================================================================== */
+
+.shared-trip {
+  min-height: 100vh;
+  background: var(--warm-ground);
+  padding-bottom: 3rem;
+}
+
+.shared-trip__hero {
+  padding: 2.5rem 1.25rem 1.75rem;
+  background: var(--warm-ground-2);
+  border-bottom: 1px solid var(--warm-line);
+}
+
+.shared-trip__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--warm-ink-3);
+}
+
+.shared-trip__hero h1 {
+  margin-top: 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--warm-ink);
+}
+
+.shared-trip__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--warm-ink-2);
+}
+
+.shared-trip__body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0;
+}
+
+.shared-trip__section + .shared-trip__section {
+  margin-top: 1.75rem;
+}
+
+.shared-trip__section > h2 {
+  margin-bottom: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--warm-ink);
+}
+
+.shared-trip__empty {
+  font-size: 0.8125rem;
+  color: var(--warm-ink-3);
+}
+
+/* 読み込み中・共有終了・通信できない、の3つの知らせ。 */
+.shared-trip__notice {
+  padding: 3rem 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--warm-ink-3);
+}
+
+.shared-trip__notice-card {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+.shared-trip__notice-card h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--warm-ink);
+}
+
+.shared-trip__notice-card p {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--warm-ink-2);
+}
+
+.shared-trip__footer {
+  max-width: 46rem;
+  margin: 2.5rem auto 0;
+  padding: 0 1.25rem;
+  font-size: 0.75rem;
+  color: var(--warm-ink-3);
+}
+
+/* --- 時間で見る -------------------------------------------------------------
+   「ルートを時間単位で見たい」(2026-10-07)。左に時刻、右に場所、あいだに移動時間。
+   時刻は日程から借りたもの。縦の線は並び全体に1本だけ引き、点をその上に載せる。 */
+.trip-route__time {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.trip-route__time .trip-route-add {
+  margin-top: 0;
+}
+
+.trip-route__time-note {
+  margin: 0;
+  color: var(--hub-ink-3);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.trip-rtime {
+  --rtime-time-w: 3.7rem;
+  --rtime-dot-w: 0.9rem;
+  --rtime-gap: 0.55rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-rtime::before {
+  position: absolute;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  left: calc(var(--rtime-time-w) + var(--rtime-gap) + var(--rtime-dot-w) / 2 - 1px);
+  width: 2px;
+  border-radius: var(--r-pill);
+  background: var(--hub-hairline);
+  content: "";
+}
+
+.trip-rtime__stop,
+.trip-rtime__move {
+  display: grid;
+  grid-template-columns: var(--rtime-time-w) var(--rtime-dot-w) minmax(0, 1fr);
+  column-gap: var(--rtime-gap);
+}
+
+.trip-rtime__time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-rtime__time b {
+  color: var(--hub-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.trip-rtime__time.is-none b {
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.trip-rtime__time small {
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+}
+
+.trip-rtime__dot {
+  position: relative;
+  z-index: 1;
+  width: var(--rtime-dot-w);
+  height: var(--rtime-dot-w);
+  margin-top: 0.95rem;
+  border-radius: var(--r-pill);
+  background: var(--accent, var(--hub-blue));
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+.trip-rtime__dot.is-visited {
+  background: var(--hub-ink-3);
+}
+
+.trip-rtime__body {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+  box-shadow: var(--hub-shadow-inset);
+  backdrop-filter: var(--hub-blur);
+  -webkit-backdrop-filter: var(--hub-blur);
+}
+
+.trip-rtime__body h3 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-rtime__body p {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.trip-rtime__title {
+  color: var(--hub-ink);
+}
+
+.trip-rtime__address,
+.trip-rtime__memo {
+  overflow: hidden;
+  color: var(--hub-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 第32弾: メモを先に・濃く、住所は控えめに。よく見るのはメモで、住所は地図ボタンで足りる
+   (@techno_bibi「普段見ないURLや住所より、よく使うメモやボタンを目立たせる」)。 */
+.trip-rtime__memo {
+  color: var(--hub-ink);
+  white-space: normal;
+}
+
+.trip-rtime__address {
+  font-size: 0.78rem;
+}
+
+/* 元になった日程を開く(「時間で見る」の各場所の下)。 */
+.trip-rtime__source {
+  align-self: flex-start;
+  min-height: 1.9rem;
+  margin-top: 0.15rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--accent, var(--hub-blue));
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.trip-rtime__move p {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 3;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.35rem 0.2rem;
+  color: var(--hub-ink-2);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.trip-rtime__move:not(:has(p)) {
+  min-height: 0.9rem;
+}
+
+.trip-rtime__move.is-tight p,
+.trip-rtime__move strong {
+  color: var(--hub-amber);
+}
+
+.trip-rtime__move strong {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   旅行の詳細: 表紙(2026-10-12)
+
+   旅行の名前は表紙の写真の上に1回だけ出す。それまではページの見出し(旅行の名前)と、表紙の中
+   (行き先)に2回書いていて、スマホではタブまでに画面の半分近くを使っていた。戻る・共有・編集・削除は
+   表紙の上の端へ。写真の上でも読めるよう、ボタンには暗いすりガラスの丸を敷き、膜(veil)は
+   上の端と下(文字の所)を濃くする。
+
+   表紙の土台は foundation/ / look/base/ にあり、look/base/ はこのファイルより後に読まれる。
+   同じ強さでは負けるので、.trip-detail-page を前に付けて1段強くしてある。
+   ========================================================================== */
+.trip-detail-page .trip-detail-hero {
+  display: flex;
+  min-height: 14rem;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.trip-detail-page .trip-detail-hero .trip-detail-hero__veil {
+  /* 第6弾 D-5(2026-10-16): 左側と全体にかかっていた暗さを外し、下 45% だけ暗くする。
+     いちばん上の薄い帯は、写真の上に乗る戻る・共有のボタンのために残す(22% で消える)。 */
+  background:
+    linear-gradient(180deg, rgba(14, 18, 24, 0.3) 0%, rgba(14, 18, 24, 0) 22%),
+    linear-gradient(180deg, rgba(8, 16, 28, 0) 0%, rgba(8, 16, 28, 0) 45%, rgba(8, 16, 28, 0.55) 75%, rgba(8, 16, 28, 0.85) 100%);
+}
+
+.trip-detail-hero__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.8rem 0.8rem 0;
+}
+
+/* 共有・編集・削除は1つずつ別の丸にする(1つの溝に詰めない)。 */
+.trip-detail-hero__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.trip-hero-button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--r-pill);
+  background: rgba(12, 18, 26, 0.46);
+  color: #fff;
+  transition: background-color 0.2s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.trip-hero-button:hover {
+  background: rgba(12, 18, 26, 0.66);
+}
+
+.trip-hero-button--danger:hover,
+.trip-hero-button--danger:active {
+  background: rgba(197, 63, 85, 0.9);
+}
+
+.trip-hero-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.trip-detail-page .trip-detail-hero .trip-detail-hero__content {
+  flex: 1;
+  min-height: 0;
+  max-width: 46rem;
+  padding: 0.6rem 1.4rem 1.35rem;
+}
+
+/* 状態(計画中・旅行中・完了)は、名前の上の小さな札にする。 */
+.trip-detail-page .trip-detail-hero .trip-detail-hero__content > span {
+  align-self: flex-start;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 長い名前(「四国・小豆島旅行 最終統合スケジュール」)は2行に折る。auto-phrase は日本語を
+   文節の切れ目で折る(対応していないブラウザでは、ふつうの折り返しになるだけ)。balance は
+   1行目だけ長く2行目に1語だけ、という折れ方を避ける。 */
+.trip-detail-page .trip-detail-hero__title {
+  margin: 0.45rem 0 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.28;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  text-wrap: balance;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+.trip-detail-page .trip-detail-hero .trip-detail-hero__content p {
+  margin-top: 0.4rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 639px) {
+  .trip-detail-page .trip-detail-hero {
+    min-height: 11rem;
+    margin-top: 0.75rem;
+  }
+
+  .trip-detail-hero__bar {
+    padding: 0.6rem 0.6rem 0;
+  }
+
+  .trip-detail-page .trip-detail-hero .trip-detail-hero__content {
+    padding: 0.5rem 1rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   旅行の詳細: 日程タブのPCの2列(2026-10-12)
+
+   PCでも日程は1列で、文字は画面の左半分に収まり、右半分が空いていた。左に見ている1日の日程、
+   右にその日の天気・地図・費用(TripDayPanel)を置く。右の欄はスクロールしても付いてくる。
+   スマホは1列のまま(右の欄は出さない。TripDetailPage が useIsDesktop で出し分ける)。
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .trip-schedule-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 23rem);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .trip-schedule-layout__main {
+    min-width: 0;
+  }
+
+  /* 下は、画面右下の「修正」「＋」(どちらも画面に固定)に欄の端が隠れない所で止める。
+     入りきらない時は、費用の行だけを欄の中でスクロールさせる(見出しと「旅行全体」「費用を見る」は残す)。
+     それでも入らない低い画面では、欄ごとスクロールする。 */
+  .trip-day-panel {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100dvh - 14.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .trip-day-panel__block {
+    flex: 0 0 auto;
+  }
+
+  .trip-day-panel__block--spend {
+    flex: 0 1 auto;
+    min-height: 9.5rem;
+  }
+
+  .trip-day-panel__block--spend .trip-day-panel__expenses {
+    min-height: 0;
+    flex: 0 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* 天気の断り書き(どこの予報か・何日先まで出るか)は、右の欄の天気が持つので、左には出さない。 */
+  .trip-schedule-layout .trip-weather-note {
+    display: none;
+  }
+}
+
+.trip-day-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--hub-hairline);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+}
+
+.trip-day-panel__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.95rem 1rem 1rem;
+}
+
+.trip-day-panel__block + .trip-day-panel__block {
+  border-top: 1px solid var(--hub-hairline);
+}
+
+.trip-day-panel__day {
+  margin: 0;
+  color: var(--hub-ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.trip-day-panel__day span {
+  color: var(--hub-ink-2);
+  font-weight: 400;
+}
+
+.trip-day-panel__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--hub-ink-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.trip-day-panel__heading b {
+  color: var(--hub-ink);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-day-panel__muted {
+  margin: 0;
+  color: var(--hub-ink-3);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.trip-day-panel__expenses {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-day-panel__expenses button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.4rem;
+  border-radius: var(--hub-r-sm);
+  color: var(--hub-ink);
+  font-size: 0.85rem;
+  text-align: left;
+  transition: background-color 0.18s var(--hub-ease);
+}
+
+.trip-day-panel__expenses button:hover {
+  background: var(--hub-inset);
+}
+
+.trip-day-panel__expenses button:focus-visible,
+.trip-day-panel__link:focus-visible {
+  outline: 2px solid var(--accent, var(--hub-blue));
+  outline-offset: 1px;
+}
+
+.trip-day-panel__expenses li + li {
+  border-top: 1px solid var(--hub-hairline);
+}
+
+.trip-day-panel__expense-name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.trip-day-panel__expense-name small {
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+}
+
+.trip-day-panel__expense-amount {
+  flex: 0 0 auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-day-panel__more {
+  padding: 0.4rem;
+  color: var(--hub-ink-3);
+  font-size: 0.78rem;
+}
+
+.trip-day-panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.2rem;
+  color: var(--hub-ink-2);
+  font-size: 0.78rem;
+}
+
+.trip-day-panel__foot p {
+  margin: 0;
+}
+
+.trip-day-panel__foot b {
+  color: var(--hub-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-day-panel__link {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0 0.35rem;
+  border-radius: var(--hub-r-sm);
+  color: var(--teal-700, var(--accent, var(--hub-blue)));
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.trip-day-panel__link:hover {
+  background: var(--hub-inset);
+}
+
+/* 右の欄の天気(TripDayWeatherCard)。見出しの横の小さな天気を、言葉と降水確率まで広げたもの。 */
+.trip-day-forecast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+}
+
+.trip-day-forecast__icon {
+  color: var(--hub-ink-2);
+}
+
+.trip-day-forecast__main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.trip-day-forecast__main strong {
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+}
+
+.trip-day-forecast__main span {
+  color: var(--hub-ink-2);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-day-forecast__main b {
+  color: var(--hub-ink);
+}
+
+.trip-day-forecast__rain {
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 傘を持つか迷う確率(30%以上)の時だけ、色を1段強くする(見出しの天気と同じ決まり)。 */
+.trip-day-forecast__rain.is-high {
+  color: var(--hub-blue);
+}
+
+.trip-day-forecast__place {
+  grid-column: 1 / -1;
+  color: var(--hub-ink-3);
+  font-size: 0.72rem;
+}
+
+.trip-day-forecast__wide {
+  grid-column: 1 / -1;
+}
+
+.trip-day-forecast__note {
+  margin: 0;
+  color: var(--hub-ink-3);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   旅行一覧: 「新しい旅行」と、PCの並べ方(2026-10-12)
+
+   一覧が大きな旅行カード1枚と、その下の余白だけになっていた。右下の「＋」とは別に、一覧の中にも
+   「新しい旅行」を置き、終わった旅行は「過去の旅行」として小さな行で積む(TripsPage)。
+   PCでは先頭の旅行の右に「新しい旅行」を同じ高さのタイルで並べ、その下に「これから行く」、
+   さらに下に「過去の旅行」を、どちらも横幅いっぱいで置く。
+   ========================================================================== */
+.trip-new {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--hub-r-lg);
+  color: var(--hub-ink);
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.trip-new:hover {
+  border-color: rgba(27, 94, 87, 0.32);
+}
+
+.trip-new:focus-visible {
+  outline: 3px solid var(--hub-blue);
+  outline-offset: 3px;
+}
+
+.trip-new__icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--r-pill);
+}
+
+.trip-new__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.trip-new__copy strong {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.trip-new__copy small {
+  color: var(--hub-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.trip-new__go {
+  flex: 0 0 auto;
+  color: var(--hub-ink-3);
+}
+
+/* これから行く旅行が無い時は、一覧の先頭に立つ。少し大きくして、ここから始めると分かるように。 */
+.trip-new--first {
+  padding: 1.25rem 1.2rem;
+}
+
+.trip-new--first .trip-new__icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.trip-new--first .trip-new__copy strong {
+  font-size: 1.15rem;
+}
+
+@media (min-width: 1024px) {
+  .trips-board--lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    align-items: start;
+  }
+
+  .trips-board--lead > .trip-lead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* 先頭の旅行と同じ高さのタイル。中身は縦に積んで真ん中に寄せる。白一色だと大きな空き箱に見えるので、
+     上から薄い青緑を敷いて「ここから足す」所だと分かるようにする。 */
+  .trips-board--lead > .trip-new {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.6rem 1.4rem;
+    background: linear-gradient(180deg, var(--teal-50, var(--hub-inset)) 0%, var(--hub-surface) 78%);
+    text-align: center;
+  }
+
+  .trips-board--lead > .trip-new .trip-new__icon {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .trips-board--lead > .trip-new .trip-new__copy {
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .trips-board--lead > .trip-new .trip-new__copy strong {
+    font-size: 1.2rem;
+  }
+
+  .trips-board--lead > .trip-new .trip-new__go {
+    display: none;
+  }
+
+  .trips-board--lead > .trips-board__section {
+    grid-column: 1 / -1;
+  }
+
+  /* 過去の旅行は横幅いっぱいを2列の行で使う。右の細い列に積むと、日付が2行に折れて読みにくかった。
+     1件だけの時は1列(面の右半分が空いたままにならないように)。 */
+  .trips-board__past .trip-archive {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trips-board__past .trip-archive:has(> .trip-archive__row:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trips-board__past .trip-archive__row:nth-child(2) {
+    border-top: 0;
+  }
+
+  .trips-board__past .trip-archive__row:nth-child(even) {
+    border-left: 1px solid var(--hub-hairline);
+  }
+}
+
+/* --- 日程の予定ごとに「ルートに入れる／入れない」を選ぶ一覧 --------------------
+   (2026-10-15、要望「日程の予定にルートに反映するかしないか選択するタブ作って」。src/components/trips/TripRouteReflect.tsx)
+   日にちごとに1枚のカード。1つの予定に2つのボタンを、隙間を空けて並べる(Tabs と同じ、1つずつ独立した丸ボタン)。 */
+.trip-reflect {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.trip-reflect__lead,
+.trip-reflect__empty {
+  margin: 0;
+  color: var(--hub-ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.trip-reflect__day {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(13, 27, 49, 0.1);
+  border-radius: var(--hub-r-md);
+  background: var(--hub-surface);
+}
+
+.trip-reflect__day h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.45rem;
+  color: var(--hub-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.trip-reflect__day h3 span {
+  color: var(--hub-ink-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.trip-reflect__day h3 b {
+  min-width: 1.35rem;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.trip-reflect__day ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip-reflect__day li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(13, 27, 49, 0.07);
+}
+
+.trip-reflect__day li:first-child {
+  border-top: 0;
+}
+
+.trip-reflect__body {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+.trip-reflect__body p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--hub-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-reflect__body small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--hub-ink-2);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.trip-reflect__choice {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.4rem;
+}
+
+.trip-reflect__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+/* 選んだ方だけ黒(日にちのチップ・Tabs と同じ、選んでいる所だけ黒の決まり)。 */
+.trip-reflect__btn[aria-pressed="true"] {
+  background: var(--ink-black, var(--accent, var(--hub-blue)));
+  color: #fff;
+}
+
+.trip-reflect__day li[data-state="none"] .trip-reflect__body p {
+  color: var(--hub-ink-2);
+}
+
+/* 仕上げ B-2(2026-10-18): 右の欄(と経路の下)の案内は、補足の灰色・12px にそろえる。 */
+.trip-day-route__note {
+  margin: 0;
+  padding: 0 0.25rem;
+  color: var(--warm-ink-3, var(--hub-ink-3));
+  font-size: var(--fs-caption, 0.75rem);
+  line-height: 1.5;
+}
+.trip-day-route__home-note { display: flex; flex-direction: column; gap: 0.35rem; }
+.trip-day-route__home-actions { display: flex; align-items: center; gap: 0.75rem; padding: 0 0.25rem; }
+.trip-day-route__cta {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--warm-line-strong, var(--hub-hairline));
+  border-radius: var(--r-pill);
+  background: var(--warm-surface, var(--hub-surface));
+  padding: 0.3rem 0.75rem;
+  color: var(--teal-700, var(--hub-blue));
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 700;
+}
+.trip-day-route__later {
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0.2rem;
+  color: var(--warm-ink-3, var(--hub-ink-3));
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 600;
+}
+
+/* 第8弾 3本目 旅行 T-5(2026-10-18): 日程以外のタブでは表紙を細い1行に畳む(戻る・題名・日付・あと◯日)。写真は日程タブだけ。 */
+.trip-detail-page .trip-detail-hero.is-compact {
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--r-card);
+}
+.trip-detail-hero.is-compact .trip-detail-hero__photo,
+.trip-detail-hero.is-compact .trip-detail-hero__veil,
+.trip-detail-hero.is-compact .trip-detail-hero__credit { display: none; }
+.trip-detail-hero.is-compact .trip-detail-hero__bar { position: static; order: 2; flex: 0 0 auto; margin: 0; padding: 0; }
+.trip-detail-hero.is-compact .trip-detail-hero__bar > a { order: -1; }
+.trip-detail-hero.is-compact .trip-detail-hero__content { display: flex; flex: 1 1 auto; min-width: 0; align-items: baseline; gap: 0.6rem; padding: 0; }
+.trip-detail-hero.is-compact .trip-detail-hero__content > span { order: 3; flex: 0 0 auto; color: var(--teal-700); font-family: var(--font-num); font-size: var(--fs-body); font-weight: 700; }
+.trip-detail-hero.is-compact .trip-detail-hero__title { margin: 0; overflow: hidden; color: var(--warm-ink); font-size: var(--fs-section); text-overflow: ellipsis; white-space: nowrap; text-shadow: none; }
+.trip-detail-hero.is-compact .trip-detail-hero__content p { margin: 0; overflow: hidden; color: var(--warm-ink-3); font-size: var(--fs-caption); text-overflow: ellipsis; white-space: nowrap; }
+.trip-detail-hero.is-compact .trip-hero-button { background: var(--warm-surface-soft); color: var(--warm-ink-2); backdrop-filter: none; }
+@media (max-width: 1023px) {
+  .trip-detail-hero.is-compact .trip-detail-hero__content { flex-wrap: wrap; row-gap: 0.1rem; }
+}
+
+/* 畳んだ表紙は PC では題名・日付・あと◯日を1行に(縦積みの指定より後ろに置いて勝たせる)。 */
+.trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 0.75rem; row-gap: 0.1rem; }
+.trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__title { order: 1; }
+.trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content p { order: 2; flex: 1 1 auto; }
+.trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content > span { order: 3; }
+
+/* 第8弾 3本目 旅行 T-1(2026-10-18): 行ごとの「入れる」は文字のリンク。まとめて入れるボタンは一覧の上に。 */
+.trip-route-picks__list li .trip-route-picks__add,
+.trip-route-picks__list .trip-route-picks__add {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--r-tag);
+  background: transparent;
+  padding: 0.3rem 0.4rem;
+  color: var(--teal-700);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  box-shadow: none;
+}
+.trip-route-picks__list .trip-route-picks__add:hover { text-decoration: underline; background: transparent; }
+.trip-route-picks__actions--top { margin: 0 0 0.6rem; }
+
+/* 第8弾 3本目 旅行 T-2(2026-10-18): 費用の一覧は 720px で止める(名前と金額が離れすぎない)。予算が未設定なら1行。 */
+@media (min-width: 1024px) {
+  .trip-expense-list { max-width: 45rem; }
+}
+.trip-expense-budget-unset { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.trip-expense-budget-unset__lead { margin: 0; color: var(--warm-ink-2); font-size: var(--fs-body); max-width: 40em; }
+.trip-expense-budget-unset__facts { display: flex; gap: 1rem; margin: 0; color: var(--warm-ink-3); font-size: var(--fs-caption); }
+.trip-expense-budget-unset__facts b { margin-left: 0.25rem; color: var(--warm-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 第8弾 3本目 旅行 T-3(2026-10-18): 持ち物は PC で2列(1280px 以上は3列)の格子。見出しに「準備済み/全部」。つまみは乗せた時だけ濃く。 */
+.trip-packing-groups { display: flex; flex-direction: column; gap: 1rem; }
+.trip-packing-group { min-width: 0; }
+.trip-packing-group__count { margin-left: 0.4rem; color: var(--warm-ink-3); font-size: var(--fs-caption); font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .trip-packing-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; align-items: start; }
+}
+@media (min-width: 1280px) {
+  .trip-packing-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .trip-packing-grip { opacity: 0.45; transition: opacity 160ms ease, color 160ms ease; }
+  .glass-row:hover .trip-packing-grip { opacity: 1; color: var(--warm-ink-2); }
+}
+
+/* 第36弾: 前の日程と時間が重なっている時の一言(@FaizalSukaimi「旅程の時間チェック」)。押す所ではないので、色と小さな文字だけ。 */
+.trip-timeline__clash {
+  margin-top: 0.1rem;
+  color: var(--color-warning, #b45309);
+  font-size: var(--fs-caption, 0.75rem);
+  font-weight: 600;
+}

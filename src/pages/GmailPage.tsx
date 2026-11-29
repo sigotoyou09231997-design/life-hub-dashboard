@@ -346,7 +346,7 @@ export default function GmailPage() {
           // 読み出し中(accounts が未定)は何も出さない。「未接続」を一瞬出すと、つながっている人にも誤って見える。
           // 未接続のときはこのカード1枚しか出ず、下に背景写真だけの帯が
           // 画面の6割ほど残っていた(1440x900で534px)。空状態を画面の残りの高さまで
-          // 伸ばす共通クラス(index.css)で、他の画面と同じ扱いにする。タブが無い
+          // 伸ばす共通クラス(foundation/)で、他の画面と同じ扱いにする。タブが無い
           // ページなので --plain の方を使う(旅行計画の一覧と同じ)。
           <Card className="mail-connection-module is-empty-fill-self is-empty-fill--plain relative mx-auto mt-4 flex w-full max-w-5xl flex-col justify-center overflow-visible p-0 lg:mt-7">
             <div className="mail-connect-control">
@@ -412,7 +412,7 @@ export default function GmailPage() {
 
             {selectedAccount && (
               // PC: メールを開いていない間は一覧を幅いっぱいに(1通1行)、開いたら左に一覧・
-              // 右にメールの2列にする(pages-warm.css の .mail-split)。何も開いていない時に
+              // 右にメールの2列にする(look/base/ の .mail-split)。何も開いていない時に
               // 右半分を「選んでください」の空き地にしないのは、一覧を1行で読める幅を残すため。
               // 一覧は開いても閉じても同じ場所に置いたまま(作り直さない) — 絞り込み・検索語・
               // スクロール位置がそのまま残る。

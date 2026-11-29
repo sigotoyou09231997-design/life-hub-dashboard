@@ -380,7 +380,7 @@ export default function TripDetailPage() {
       {/* 旅行の名前は表紙の写真の上に1回だけ出す。2026-10-12 までは、ページの見出し(旅行の名前)と
           表紙の中(行き先)に2回書いていて、スマホではタブまでに画面の半分近くを使っていた。
           戻る・共有・編集・削除は、見出しの行ごと表紙の上の端へ移した(写真の上でも読めるよう、
-          ボタンには暗いすりガラスの丸を敷く。styles/trips.css)。 */}
+          ボタンには暗いすりガラスの丸を敷く。src/styles/pages/trips.css)。 */}
       {/* 日程以外のタブでは、表紙を細い1行(戻る・題名・日付・あと◯日)に畳む(第8弾 T-5)。 */}
       <section className={`trip-detail-hero mx-5 mb-3 lg:mx-8${tab !== "schedule" ? " is-compact" : ""}`} aria-labelledby="trip-detail-title">
         {cover.url ? (

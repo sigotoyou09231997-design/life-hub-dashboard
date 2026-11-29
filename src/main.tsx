@@ -9,35 +9,8 @@ import { currentVersion, markUpdateAvailable, setUpdateApplier, setUpdateChecker
 import { installLifecycleLogging } from "./lib/lifecycleLog";
 import { trackViewportGap } from "./lib/viewport";
 import { installDemoApiGuard, IS_DEMO, IS_DEMO_ENTRY } from "./lib/demoMode";
-// CSS は、この順で読む(後ろほど強い)。2026-11-30 に整理した:
-//   1. tokens.css … 色・文字・角丸・影などの値(デザイントークン)。ここだけで決める
-//   2. index.css と画面ごとの部品(hub / trips / diary / forms / photos)
-//   3. pages-warm.css … 面・文字の土台とホーム以外の画面の形(もとは theme-warm・home-warm・pages-warm の3枚)
-//   4. layout-teal.css … 白＋青緑とホーム・お金管理の並び(もとは theme-teal・layout-teal の2枚)
-//   5. 機能ごとの部品(サブスク・固定費・サッカー・AI ニュース・押した感触・数字・指の操作・元に戻す)
-//   6. theme.css … いまの見た目「静かな白」とロゴの青緑・仕上げ(もとは theme-ref・simple・brand・xref・polish の5枚)
-// 並びを入れ替えると勝ち負けが変わるので、足す時は scripts/visual-diff.mjs で前後の画素を比べる。
-import "./styles/tokens.css";
-import "./index.css";
-import "./styles/hub.css";
-import "./styles/trips.css";
-import "./styles/diary.css";
-import "./styles/forms.css";
-import "./styles/photos.css";
-import "./styles/pages-warm.css";
-import "./styles/event-people.css";
-import "./styles/layout-teal.css";
-import "./styles/subscriptions.css";
-import "./styles/fixed-costs.css";
-import "./styles/soccer.css";
-import "./styles/ai-news.css";
-import "./styles/touch-tokens.css";
-import "./styles/numbers-empty.css";
-import "./styles/gestures.css";
-import "./styles/undo-toast.css";
-import "./styles/theme.css";
-// デモ(/demo)の時だけ出す上の帯(src/components/layout/DemoBanner.tsx)。
-import "./styles/demo.css";
+// CSS は src/styles/main.css の1枚から読む(順番・レイヤー・ファイルの分け方の説明もそこに)。
+import "./styles/main.css";
 
 // A tab left open never re-checks for updates on its own, so it kept serving a
 // stale build until a full reload/reinstall. Polling registration.update()

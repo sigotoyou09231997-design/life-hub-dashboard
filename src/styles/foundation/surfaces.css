@@ -1,0 +1,194 @@
+/* ==========================================================================
+   面と見出しの格(2026-08)
+
+   HOMEのタイルと、他の画面のカードを並べると、動き以前に3つずれていた:
+     角丸  28px  対 20px
+     見出し 1.05rem のミンチョ + アイコンの面  対 .9rem の文字だけ
+     件数  丸いチップ  対 8.8pxの素の数字
+   レイアウトは変えずに、この3つだけHOME側に合わせる。
+   ========================================================================== */
+
+.glass-card,
+.spatial-module,
+.note-widget,
+.notes-toolbar,
+.notes-empty-control,
+.destination-empty-control,
+.planning-timeline-module,
+.planning-task-module,
+.planning-secondary-module,
+.planning-list-module,
+.calendar-workspace__detail,
+.finance-balance-module,
+.finance-summary-module,
+.finance-metric-module,
+.trip-memo-note {
+  border-radius: var(--hub-r-card) !important;
+}
+
+/* カードの見出し。HOMEの .hub-tile__name と同じ大きさに揃える。 */
+.app-shell .planning-module-heading p,
+.app-shell .notes-empty-control__heading h2,
+.app-shell .destination-empty-control__copy h2 {
+  font-size: 1.05rem;
+}
+
+/* 見出しの右に付く件数は、素の数字ではなくHOMEの .hub-tile__badge と同じチップ。 */
+.app-shell .planning-module-heading b {
+  flex: 0 0 auto;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: var(--hub-inset);
+  color: var(--hub-ink-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* Gmailのページ見出しも同じ格に揃える(PCのページタイトルは上の 1024px ブロックが
+   !important で持っているので、そちらを直接上げてある)。 */
+.app-shell .mail-page-header h1 {
+  font-size: 1.4rem;
+}
+
+@media (min-width: 1024px) {
+  .app-shell .mail-page-header h1 { font-size: 1.85rem; }
+
+  /* PCの下限ブロックが .planning-module-heading p を 1.1rem に上げているので、
+     ここで 1.05rem に固定すると逆に縮む。PCではもう一段上に置く。 */
+  .app-shell .planning-module-heading p,
+  .app-shell .notes-empty-control__heading h2,
+  .app-shell .destination-empty-control__copy h2 {
+    font-size: 1.15rem;
+  }
+
+  .app-shell .planning-module-heading b {
+    font-size: 0.86rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --empty-fill: 15rem;
+    --empty-fill-plain: 17rem;
+  }
+}
+
+/* 囲いに付ける場合(.is-empty-fill)と、伸ばしたい面そのものに付ける場合
+   (.is-empty-fill-self)。--plain は後に置いてあるので、どちらと組み合わせても
+   タブぶんの高さを足し戻せる。 */
+.is-empty-fill,
+.is-empty-fill-self { min-height: var(--empty-fill); }
+.is-empty-fill--plain { min-height: var(--empty-fill-plain); }
+
+.is-empty-fill { display: flex; flex-direction: column; }
+
+/* 伸ばすのは最後の要素だけ — メモの一覧のように、上に検索・絞り込みの帯が
+   あるページでも、その帯は元の高さのまま残す。 */
+.is-empty-fill > :last-child { flex: 1; }
+
+/* 予定の「今日」タブの2枚も、メモ・リストと同じ考え方に揃える(2026-08-30)。
+   中身をまとめて縦の中央へ寄せていたので、画面が広いほど案内の上下に大きな
+   空白ができ、カードが間延びして見えていた。
+
+   どちらも、案内が浮いている地ではなく囲い(くぼみ)の方を空いた高さいっぱいに
+   広げ、中身はその上端に置く。空くのは囲いの中 — これから予定・タスクが並ぶ
+   場所になるので、カードが伸びたぶんの空白が「これから使う場所」として読める。
+
+   「予定を追加」の行だけは時間軸の下端(24時)に貼りつける — 6→24 の時間軸は
+   上下の端が意味を持つ面なので、そこが日の終わりになる。タスク側は貼りつけない:
+   画面の右下には丸ボタン(PageFab)が浮いていて、幅1024〜1200あたりだとカードが
+   狭く、下端に置いた「タスクを追加」がそのボタンに隠れてしまうため。 */
+.is-empty-fill .planning-timeline-content { justify-content: stretch; }
+.is-empty-fill .planning-task-list { justify-content: flex-start; }
+
+.is-empty-fill .planning-empty-control {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.is-empty-fill .planning-empty-control--timeline > .planning-empty-footer { margin-top: auto; }
+
+/* メモ・リストの空状態だけは、中身をまとめて中央に落とすと形が崩れる。
+   このカードは「メモ・リスト 0件」という見出しで始まり、下端に区切り線付きの
+   「最初のメモを作成 / 新しいメモ」という操作の行を持つ、上下の端が意味を持つ面。
+   まとめて中央へ寄せると、見出しと内訳(メモ/チェックリスト/買い物リスト)が
+   カードの真ん中より下まで下がり、その上に大きな空白が残っていた(画面が広いほど
+   目立つ)。見出しと内訳は上端に置き、操作の行だけを下端に貼りつける — 空くのは
+   内訳と操作の間、つまりこれからメモが並ぶ場所になる。 */
+.is-empty-fill > .notes-empty-control {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.is-empty-fill > .notes-empty-control > .notes-empty-control__action { margin-top: auto; }
+/* こちらはgrid。既定のstretchのままだと、背が高くなったぶん行が上下に散る。 */
+.destination-empty-control.is-empty-fill-self { align-content: center; }
+
+/* お金管理の給与・固定費・履歴タブ(2026-08-30)。
+   0件のときは、案内ひとつと下の操作ボタンだけで作業面が終わり、その下に背景写真
+   だけの帯が残っていた(1440x900で約400px)。作業面を画面の下まで伸ばし、伸びたぶんは
+   案内の入っている上の区画 —— これから給与・固定費・収支の行が並ぶ場所 —— に渡す。
+   操作ボタンの行は元の高さのまま、作業面の下端に置く(既定の :last-child は打ち消す)。
+   案内そのものは、サマリータブの残高カードと同じく縦の中央に置く。 */
+.finance-ledger-workspace.is-empty-fill > :last-child { flex: 0 0 auto; }
+
+.finance-ledger-workspace.is-empty-fill > :first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.finance-ledger-workspace.is-empty-fill .empty-state {
+  flex: 1;
+  justify-content: center;
+}
+
+/* 日記0件(メモ・リストの「日記」タブ)。カード1枚だけなので、そのカードを下まで
+   伸ばし(既定の :last-child)、中の案内を縦の中央に置く。 */
+.is-empty-fill > .glass-card { display: flex; flex-direction: column; }
+.is-empty-fill > .glass-card > .empty-state { flex: 1; justify-content: center; }
+
+/* メールの一覧を包む面は、ぼかし(backdrop-filter)を使わない(2026-10-13)。数百通を並べると縦に数万pxの面になり、
+   iPhoneではぼかしのかかった巨大な面を描けず、中身ごと消える(「gmailの画面で真っ白」)。背景は無地に近く、
+   ぼかしても見た目はほとんど変わらない。 */
+.mail-inbox-workspace {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* メールの行1本ごとのぼかしも外す(2026-10-13、本人「Gmail だけ画面の切り替わりが遅い」)。50行ぶんのぼかしの層を
+   iPhone は描くのに時間がかかる。行の背景はほぼ不透明で、ぼかしても見た目は変わらない。 */
+.mail-row {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 起動の待ちが終わらない時の知らせ(src/lib/bootStall.ts。2026-11-09「切り替えて戻ると真っ白から動かない」)。
+   1回読み込み直しても止まった時だけ出る。白いままにしないため。 */
+.boot-stall {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.boot-stall__title { margin: 0; color: #141618; font-size: 1rem; font-weight: 700; }
+.boot-stall__note { margin: 0; max-width: 20rem; color: #5d6468; font-size: 0.875rem; line-height: 1.6; }
+.boot-stall__button {
+  margin-top: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1b5e57;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}

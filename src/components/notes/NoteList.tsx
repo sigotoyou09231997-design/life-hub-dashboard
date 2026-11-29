@@ -47,7 +47,7 @@ export function NoteList({ notes, onEdit, onDelete, onAdd }: Props) {
   });
 
   // メモが1件も無いときは案内カード1枚しか出ないので、検索の帯はそのままに、
-  // カードだけ画面の下まで伸ばす(.is-empty-fill、index.css)。
+  // カードだけ画面の下まで伸ばす(.is-empty-fill、foundation/surfaces.css)。
   const noNotesYet = notes.length === 0;
 
   return (

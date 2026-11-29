@@ -1,0 +1,264 @@
+/* ---------------------------------------------------------------------------
+   見せる品質の直し(2026-11-27)
+   ------------------------------------------------------------------------ */
+/* PC では、上の帯に同じ「＋◯◯を追加」があるので、一覧の下の同じボタンは出さない(収支・サブスク・固定費)。
+   前は幅いっぱいの黒いボタンになり、上の帯の黒いボタンと二重になっていた。スマホでは今までどおり出す。 */
+@media (min-width: 1024px) {
+  .app-button.lh-add-end--same-as-header { display: none; }
+  .app-button.lh-add-end:not(.lh-add-end--same-as-header) {
+    align-self: flex-start;
+    width: auto !important;
+    background: #ffffff;
+    color: var(--s-ink);
+    box-shadow: var(--s-soft-shadow);
+  }
+}
+
+/* 旅行一覧(PC)の「次の旅行」: 区切り線と数字の欄が、カードの右端より手前で終わっていた(40rem の上限)。カードの幅いっぱいに。 */
+.trip-lead__stats { max-width: none; }
+
+/* メモの絞り込み: 横に流せる列が、丸いボタンの影を四角く切って、後ろに灰色の帯のように見えていた。影の分だけ内側に余白を取る。 */
+[role="group"][aria-label="種類フィルター"] {
+  margin: -0.375rem -0.5rem -0.625rem;
+  padding: 0.375rem 0.5rem 0.625rem;
+}
+
+/* サブスクの「一覧・カレンダー・分析」: 見出しを外したので、左から並べる。 */
+.subs-views-row { justify-content: flex-start; }
+.subs-views-row .subs-views { flex: 1 1 auto; }
+
+/* ---------------------------------------------------------------------------
+   見せる品質の直し その2(2026-11-27)
+   ------------------------------------------------------------------------ */
+/* 経路の地図(キー無しの Google マップの埋め込み)は、左上に経路の吹き出し(出発地・到着地・その他のオプション)が
+   必ず出て、PC の右の欄では地図の大半を隠していた。埋め込みを上に 7rem 長く取り、その分を枠の外へ出して隠す。
+   地図は経路が収まるように描かれるので、経路は枠の中に残る。 */
+.trip-day-route__map { position: relative; }
+.trip-day-route__map iframe {
+  height: calc(20rem + 7rem);
+  margin-top: -7rem;
+}
+.trip-day-route__map--inline iframe {
+  height: calc(15rem + 7rem);
+}
+
+/* Gmail の絞り込み: 横に流せる列が、選んだ黒いボタンの影を四角く切り、後ろに灰色の四角が見えていた。影の分だけ内側に余白。 */
+.mail-filter-chips {
+  margin: -0.375rem -0.2rem -1.5rem;
+  padding: 0.375rem 0.2rem 1.5rem;
+}
+/* メールの行: 中の押せる所が角の丸みからわずかに出ていた(押した時の面が角ばって見える)。 */
+.mail-row { overflow: clip; }
+/* 琥珀の文字(重要の印・注意の文)は、白地で読める濃さに(#CF9448 は 2.6:1)。 */
+.app-shell .text-warning { color: #b45309; }
+
+/* ホームの「AIの最新情報」: 1枚目が画面の左端にくっついていた。ほかのカードと同じ左の余白から始め、送った時もそこで止まる。 */
+.lh-home .ai-news-row {
+  margin-inline: calc(-1 * var(--lh-pad, 0.75rem)) !important;
+  padding-inline: var(--lh-pad, 0.75rem) !important;
+  scroll-padding-inline: var(--lh-pad, 0.75rem);
+}
+
+/* 文字の太さをそろえる: 大きな金額は 700(ふりかえりの「使った金額」・財布の現金)、区切りの見出しは 17/700、メモの題名は太字。 */
+.review-spend-module .text-4xl,
+.finance-cash-module .tabular-nums { font-weight: 700; }
+.spatial-page .planning-secondary-module > p {
+  color: var(--s-ink) !important;
+  font-size: var(--fs-section) !important;
+  font-weight: 700 !important;
+}
+.note-widget p[title] { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------
+   写真が無い旅行の表紙(src/components/trips/TripCoverArt.tsx。2026-11-27、2026-11-30 に組み直し)
+   白に近い面＋右側に地図の等高線のような細い青緑の線(--brand-500 の線画)。左下に短い青緑の線・地名・あと何日。
+   大きさ・角丸は、それぞれの写真の枠(trip-detail-hero__photo など)のまま。
+   ------------------------------------------------------------------------ */
+.trip-cover-art.trip-cover-art {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid #e6ecea;
+  background-color: #f6f8f7;
+  background-image: url("../../assets/trip-contours.svg"), linear-gradient(115deg, #ffffff 0%, #f6f8f7 55%, #eef4f2 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -6rem center, center;
+  background-size: auto 230%, cover;
+  color: var(--s-ink);
+}
+.trip-cover-art__rule {
+  display: block;
+  width: 1.75rem;
+  height: 3px;
+  margin-bottom: 0.25rem;
+  border-radius: 2px;
+  background: var(--brand-500);
+}
+.trip-cover-art__place {
+  position: relative;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.trip-cover-art__note {
+  position: relative;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #dbe6e3;
+  color: var(--brand-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.trip-plan__photo.trip-cover-art .trip-cover-art__place { font-size: 1.5rem; }
+/* 日程以外のタブで畳んだ表紙には、面も出さない(写真と同じ扱い)。 */
+.trip-detail-hero.is-compact .trip-cover-art { display: none; }
+@media (min-width: 1024px) {
+  .trip-detail-hero__photo.trip-cover-art.trip-cover-art { padding: 1.75rem 2.25rem; background-position: right -2rem center, center; background-size: auto 240%, cover; }
+  .trip-detail-hero__photo.trip-cover-art .trip-cover-art__place { font-size: 3rem; }
+}
+/* 小さな四角(ホームの次の旅行・終わった旅行): 地名だけ。 */
+.trip-cover-art.trip-cover-art--thumb {
+  justify-content: center;
+  align-items: center;
+  padding: 0.375rem;
+  text-align: center;
+  background-position: right -4rem center, center;
+  background-size: auto 280%, cover;
+}
+.trip-cover-art--thumb .trip-cover-art__place {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+}
+@media (min-width: 1024px) {
+  .lh-home .trip-cover-art.trip-cover-art--thumb { justify-content: flex-end; align-items: flex-start; padding: 0.875rem 1rem; text-align: left; }
+  .lh-home .trip-cover-art--thumb .trip-cover-art__place { font-size: 1.5rem; }
+}
+
+/* ロゴの葉を、スマホの上の帯の「LIFE HUB」の前にも小さく置く(PC の左のメニューのロゴと同じ印)。 */
+.app-header__mobile-brand::before {
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+  background: var(--s-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------------------------------------------------------------------------
+   見せる品質 その3(2026-11-27)
+   ------------------------------------------------------------------------ */
+/* ルートの「日程との連動・まとめて入れる」(畳んだ箱)。 */
+.trip-route-more {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+}
+.trip-route-more > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.875rem 1rem;
+  color: var(--s-ink);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.trip-route-more > summary::-webkit-details-marker { display: none; }
+.trip-route-more > summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: auto;
+  border-right: 1.75px solid var(--s-ink-2);
+  border-bottom: 1.75px solid var(--s-ink-2);
+  transform: rotate(45deg);
+  align-self: center;
+}
+.trip-route-more[open] > summary::after { transform: rotate(-135deg); }
+.trip-route-more > summary small { color: var(--s-ink-2); font-size: 0.75rem; font-weight: 400; }
+.trip-route-more__body { display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0.75rem 0.875rem; }
+.trip-route-more__body .trip-route-link,
+.trip-route-more__body .trip-route-picks { box-shadow: none; background: var(--s-fill); }
+
+/* 日にちの札の数字に単位を付ける。日程では予定の件数、ルートでは場所の数(同じ形で意味が違っていた)。 */
+.trip-day-list .trip-route__day small::after { content: "件"; }
+.trip-route .trip-route__days[aria-label="日にちで絞る"] .trip-route__day small::after { content: "か所"; }
+
+/* AIの最新情報: 画像の無い記事は文字だけの小さなカード(上詰め・行の高さに伸ばさない)。 */
+.ai-news-card--text { align-self: start; }
+.ai-news-card--text .ai-news-card__body { padding-top: 0.875rem; }
+
+/* ---------------------------------------------------------------------------
+   見せる品質 その4(2026-11-27)
+   ------------------------------------------------------------------------ */
+/* 空の表示: 題名の前に、ロゴの葉を小さく置く(旅行の表紙・上の帯と同じ印)。形・大きさ・余白は今のまま(引き伸ばさない)。 */
+.lh-empty__title::before,
+.notes-empty-control__heading h2::before,
+.destination-empty-control__copy h2::before,
+.lh-week__empty > p::before,
+.planning-compact-empty strong::before,
+.lh-gmail-clear::before,
+.calendar-compact-empty::before,
+p.subs-empty::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.35em;
+  vertical-align: -0.12em;
+}
+
+/* PC の固定費: 左の2枚(給与からの引き方・毎月の固定費)を上に横並び、一覧はその下に幅いっぱい。
+   前は右の一覧が短いと、左の2枚の横に大きな空きが出ていた。上の2枚は高さをそろえる。 */
+@media (min-width: 1024px) {
+  .fx-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .fx-home > .fx-salary { grid-column: 1; grid-row: 1; }
+  .fx-home > .fx-total { grid-column: 2; grid-row: 1; }
+  .fx-home > .fx-list-col { grid-column: 1 / -1 !important; grid-row: 2; }
+}
+
+/* PC の Gmail: メールが少ない時、一覧のカードが画面の下まで伸びて空いていた。何も開いていない時は中身の高さにし、
+   多い時は画面の高さで止めて中で送る。右にメールを開いている時は、今までどおり右と高さをそろえる。 */
+@media (min-width: 1024px) {
+  .mail-split:not(.is-open) { align-items: start; }
+  .mail-split:not(.is-open) > .mail-inbox-workspace { max-height: 100%; }
+  .mail-split:not(.is-open) .mail-inbox [class*="lg:pb-14"] { padding-bottom: 0.5rem; }
+}
+
+/* PC ホームの「AIの最新情報」: 画像のある記事だけ背が高かった。PC では画像を左の小さな四角にして、3枚の高さをそろえる。 */
+@media (min-width: 1024px) {
+  .lh-section--ainews .ai-news-card { flex-direction: row; align-self: stretch !important; }
+  .lh-section--ainews .ai-news-card__media { width: 6.5rem; flex: 0 0 6.5rem; aspect-ratio: auto; }
+}
+
+/* ルート: 「全地点をGoogleマップで開く」は一覧の下の小さなリンク(右寄せ)。 */
+.trip-route__open-row { display: flex; justify-content: flex-end; margin-top: 0.25rem; }
+.trip-route__open-row .trip-route__open {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--s-accent);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { markRingCelebrated, readRingCelebratedDate, shouldCelebrateRing } from "../lib/taskCelebration";
 import { prefersReducedMotion } from "../lib/reducedMotion";
 
-/** 輪が光っている時間(gestures.css の task-ring-glow と同じ長さ)。 */
+/** 輪が光っている時間(components/gestures.css の task-ring-glow と同じ長さ)。 */
 const CELEBRATE_MS = 1400;
 
 /**

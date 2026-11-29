@@ -1,0 +1,345 @@
+/* ============================================================================
+   UI/UX 調査メモの対応（2026-10-12）
+   ========================================================================= */
+
+/* A-4 給与がまだ無い時の「今月の支出」— 「給与を登録する」と「支出を見る」を並べる */
+.lh-money.is-unset .warm-amount__note { margin: 0.7rem 0 0; font-size: 0.74rem; }
+.lh-money__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.lh-money__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  border-radius: var(--r-pill);
+  padding: 0.35rem 1rem;
+  background: #fff;
+  color: var(--ink-black);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 300ms var(--spring);
+}
+.lh-money.is-unset .warm-card__foot { margin-top: 0; }
+
+/* A-5 使われていない機能 — いちばん下の1行の帯 */
+.warm-usage-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--r-card);
+  padding: 0.65rem 1rem;
+  /* 第6弾 D-6(2026-10-16): 灰色の帯をやめ、白いカード＋細い線の1行に。 */
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--warm-ink-2);
+  font-size: var(--fs-caption);
+}
+.warm-usage-band > svg { flex: 0 0 auto; color: var(--warm-ink-3); }
+.warm-usage-band__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--warm-ink);
+  font-weight: 700;
+}
+.warm-usage-band__dismiss {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--warm-ink-3);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+/* C-6 今日のまとめが全部0件の日は1行 */
+.lh-home .warm-brief.is-clear { gap: 0; }
+.warm-brief__clear {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: var(--r-card);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--warm-line);
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--warm-ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.warm-brief__clear > svg:first-child { flex: 0 0 auto; color: var(--teal-600); }
+.warm-brief__clear > span { min-width: 0; flex: 1; }
+.warm-brief__clear > svg:last-child { flex: 0 0 auto; color: var(--warm-ink-3); }
+
+/* B-4 お金管理・履歴タブ — 「収支を追加」を大きく1つ、残りは「ほかの方法」 */
+.finance-history-actions { display: grid; gap: 0.5rem; }
+.finance-history-actions .app-button { min-height: 3rem; border-radius: var(--r-pill); }
+.finance-history-subview { display: grid; gap: 0.9rem; }
+.finance-history-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 0.2rem 0;
+  color: var(--teal-700);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.finance-more-methods { display: grid; }
+.finance-more-methods__row + .finance-more-methods__row { border-top: 1px solid var(--warm-line); }
+.finance-more-methods__row::before { display: none; }
+
+/* C-2 タブは1段のまま横に流す(ui/Tabs.tsx)。横に流せる箱は、はみ出した影まで四角く
+   切ってしまう(選んだタブの黒い影が、端と下で角張って見えた)。影が収まるだけの余白を
+   内側に取り、同じだけ外へ負の余白で返して、並びの位置は前と変えない。 */
+.spatial-tabs--scroll {
+  margin: -0.5rem -0.75rem -1.6rem;
+  padding: 0.5rem 0.75rem 1.6rem;
+  scrollbar-width: none;
+}
+.spatial-tabs--scroll::-webkit-scrollbar { display: none; }
+/* 入りきらない時は、隠れている側の端を薄くする */
+.spatial-tabs--scroll[data-more-right="true"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.25rem), transparent);
+}
+.spatial-tabs--scroll[data-more-left="true"] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.25rem), transparent);
+}
+.spatial-tabs--scroll[data-more-left="true"][data-more-right="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
+}
+
+/* ============================================================================
+   UI/UX 調査メモ 第2弾の対応（2026-10-12 夜）
+   ========================================================================= */
+
+/* P-1 PC の中身の幅は1つの決まりにする: 中央寄せ・中の面は幅いっぱい。
+   **2026-10-13、本人「PCのときは横幅いっぱいに使いたい」(1200px のままだと、広い画面で左右が大きく空く)。**
+   上限は 1200px から 2400px に広げた(ふつうの PC の画面ではほぼ「いっぱい」。ウルトラワイドで、何千pxも
+   横に伸びきらないための歯止め)。決まりが1つ、という考えは変えていない。
+   前は画面ごとに 900/1040/1240/1280/1480/1620px と寄せ方がばらばらで、ページを移るたびに
+   中身が左右に跳ねていた(サブスクは左寄せで右が空き、サマリーは中央、履歴は狭い左寄せ…)。
+   ページの根っこはどれも .page-transition の直下なので、そこで一度に決める
+   (各ページの max-w-[…] より詳細度が高い)。 */
+@media (min-width: 1024px) {
+  .app-main .page-transition > * {
+    width: 100%;
+    max-width: 2400px;
+    margin-inline: auto;
+  }
+  .spatial-page .finance-ledger-workspace,
+  .spatial-page .notes-empty-control,
+  .spatial-page .destination-empty-control,
+  .spatial-page .profile-control-panel,
+  .subs-home {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+/* S-1 スマホで、右下の「＋」(と、持ち主以外に出る「修正」)が、ページのいちばん下の行に
+   重なって押せなかった(今日タブの「＋タスクを追加」、ホームの「今月は表示しない」)。
+   浮いているボタンがある時だけ、その高さぶん下に余白を足して、最後の行が上に出るようにする。
+   (下のナビの分は foundation/ の .app-main { padding-bottom: 6.5rem })。 */
+@media (max-width: 1023px) {
+  .app-shell:has(#page-fab-root > button) .app-main { padding-bottom: 10.25rem; }
+}
+
+/* ---------------------------------------------------------------------------
+   P-4 / S-3 「選んでいる」の見せ方を1つに: 選んでいる物＝黒く塗る、選んでいない物＝薄い灰色。
+   前はページのタブ＝黒塗り、フォームの選択(.segmented--separate)＝白地に青緑の枠、
+   「時間を決める／終日」(溝の .segmented)＝灰色の溝に白い札、絞り込み＝青緑の枠、と
+   4通りあり、フォームでは選んでいる方が軽く見えてどれを選んだか一瞬迷った。
+   ------------------------------------------------------------------------ */
+.segmented__option[aria-pressed="true"],
+.segmented--separate .segmented__option[aria-pressed="true"] {
+  box-shadow: var(--shadow-rest);
+}
+
+/* 絞り込みのチップ(メモの種類など)。お金管理のサブスクのチップ(.subs-chip)と同じ形。 */
+.lh-chip {
+  flex: 0 0 auto;
+  min-height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  padding: 0.25rem 0.85rem;
+  background: #e9eded;
+  color: var(--warm-ink-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+.lh-chip:hover { background: #dfe5e5; color: var(--warm-ink); }
+.lh-chip:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+
+/* C-3(第5弾) PC のページ上のタブは、小さく・文字に合わせた幅にする(2026-10-13)。
+   PC が横幅いっぱいになって、タブ1つが幅190〜230px・高さ50pxの大きな黒い丸になり、中身より操作の部品の方が
+   目立っていた。PC(1024px〜)だけ、高さ40px・幅は文字に合わせる(伸びない)。スマホは押しやすさ優先で今のまま。 */
+@media (min-width: 1024px) {
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab {
+    min-height: 2.5rem;
+    padding: 0.4rem 1.25rem;
+  }
+}
+
+/* P-4 タブの階層: ページのいちばん上のタブ(.spatial-page-tabs の中)は黒い丸、
+   中身の中のタブ(サブスクの「一覧・カレンダー・分析」、シートの中の切り替えなど)は
+   下線の小さい形にして、どちらが上の階層か分かるようにする。ログイン画面の切り替えは
+   画面の主役なので丸のまま(.tabs-primary)。 */
+.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) {
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--warm-line-strong);
+}
+.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab {
+  position: relative;
+  flex-grow: 0;
+  min-height: 2.6rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.45rem 0.85rem 0.6rem;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  bottom: -1px;
+  left: 0.7rem;
+}
+
+/* 設定のカードは中身の高さに合わせる。共通の .system-section は PC で最低 17rem あり、
+   中身が2〜3行の「更新履歴」などは下が大きく空いていた(UI/UX 調査メモ 第3弾 N-4)。
+   2列に並ぶカードは、グリッドの行の高さで今までどおりそろう。 */
+.settings-page .system-section {
+  min-height: auto;
+}
+/* 「＋予定」「＋タスク」の小さなボタン。青緑の枠の丸(押す所だと分かるように)。 */
+.lh-add-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  margin-top: 0.35rem;
+  border: 1px solid var(--teal-500);
+  border-radius: var(--r-pill);
+  background: transparent;
+  padding: 0.2rem 0.8rem;
+  color: var(--teal-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.lh-add-pill:hover { background: var(--teal-50); }
+.lh-add-pill:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+.warm-empty,
+.spatial-page .planning-empty-control--timeline,
+.spatial-page .system-state-control,
+.spatial-page .notes-empty-control__types > div {
+  background: transparent !important;
+  border: 1px solid var(--warm-line-strong);
+}
+
+/* 第5弾 A-3(2026-10-13) 記録0件の月の、黒いカードの中の入力。 */
+.lh-inline-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.lh-inline-entry__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: #fff;
+  font-weight: 700;
+}
+.lh-inline-entry__amount small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.4rem;
+}
+.lh-inline-entry__amount input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  padding: 0.1rem 0;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  outline: none;
+}
+.lh-inline-entry__amount input::placeholder { color: rgba(255, 255, 255, 0.35); }
+.lh-inline-entry__amount input:focus { border-bottom-color: var(--teal-500); }
+.lh-inline-entry__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.lh-inline-entry__cat,
+.lh-inline-entry__more {
+  min-height: 2.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r-pill);
+  background: transparent;
+  padding: 0.2rem 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.lh-inline-entry__cat[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink-black);
+}
+.lh-inline-entry__more { border-style: dashed; color: rgba(255, 255, 255, 0.6); }
+.lh-money__cta:disabled { opacity: 0.4; }
+
+/* 第5弾 A-4(2026-10-13) 始め方のチェックリスト「LIFE HUB をそろえる」。 */
+/* 第6弾 D-7(2026-10-16): 済んだ項目は「Nつ済み」の1行に畳み、残りは PC では横に並べた小さなカード。 */
+.lh-setup { padding: 0.95rem 1.05rem 0.7rem; }
+.lh-setup__head { display: flex; align-items: center; gap: 0.75rem; }
+.lh-setup__ring { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; }
+.lh-setup__ring-track { fill: none; stroke-width: 4; }
+.lh-setup__ring-bar { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 600ms var(--ease-out-expo); }
+.lh-setup__title { margin: 0; font-size: var(--fs-section); font-weight: 600; color: var(--warm-ink); }
+.lh-setup__sub { margin: 0.1rem 0 0; font-size: var(--fs-caption); color: var(--warm-ink-3); }
+.lh-setup__hide { flex: 0 0 auto; border: 0; background: transparent; padding: 0.3rem 0.1rem; color: var(--warm-ink-3); font-size: var(--fs-caption); font-weight: 600; }
+.lh-setup__hide:hover { color: var(--warm-ink); }
+.lh-setup__todo { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.lh-setup__row { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.1rem; border: 1px solid var(--warm-line); border-radius: var(--r-control); background: var(--warm-surface); padding: 0.6rem 0.75rem; text-align: left; color: inherit; }
+button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
+.lh-setup__row:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; }
+.lh-setup__icon { display: grid; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; place-items: center; border-radius: var(--r-control); background: var(--teal-50); color: var(--teal-700); }
+.lh-setup__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
+.lh-setup__copy strong { font-size: var(--fs-body); font-weight: 700; color: var(--warm-ink); }
+.lh-setup__copy small { font-size: var(--fs-caption); color: var(--warm-ink-3); }
+.lh-setup__cta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.15rem; font-size: var(--fs-caption); font-weight: 700; color: var(--teal-700); white-space: nowrap; }
+.lh-setup__done { margin-top: 0.45rem; }
+.lh-setup__done-toggle { display: inline-flex; align-items: center; gap: 0.45rem; border: 0; background: transparent; padding: 0.4rem 0.1rem; font-size: var(--fs-caption); font-weight: 600; color: var(--warm-ink-3); cursor: pointer; }
+.lh-setup__done-toggle:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 2px; border-radius: 0.5rem; }
+.lh-setup__check { display: grid; flex: 0 0 auto; width: 1.3rem; height: 1.3rem; place-items: center; border: 1.5px solid var(--warm-line-strong); border-radius: 50%; color: #fff; }
+.lh-setup__check.is-done { border-color: var(--teal-500); background: var(--teal-500); }
+.lh-setup__chevron { transition: transform 240ms var(--ease-out-expo); }
+.lh-setup__done-toggle[aria-expanded="true"] .lh-setup__chevron { transform: rotate(180deg); }
+.lh-setup__done-list { margin: 0; padding: 0 0 0.2rem 1.85rem; list-style: none; }
+.lh-setup__done-row { padding: 0.15rem 0; font-size: var(--fs-caption); font-weight: 600; color: var(--warm-ink-3); text-decoration: line-through; }
+@media (min-width: 1024px) {
+  .lh-setup__todo { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.6rem; }
+}

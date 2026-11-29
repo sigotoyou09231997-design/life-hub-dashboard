@@ -89,7 +89,7 @@ export function AppHeader() {
         {/* PC(lg以上)だけの検索欄。入力欄の見た目をしたボタンで、押すと下の虫めがねと同じ
             「まとめて検索」のシートを開く(打つのはシートの中)。スマホでは出さず、虫めがねのまま。
             この並び(.app-header__desk-tools)には、あとで「＋追加」のボタンも横に足す予定 —
-            足す時はこの div の中、検索欄の後ろに置けばよい(並べ方は layout-teal.css の 6b)。 */}
+            足す時はこの div の中、検索欄の後ろに置けばよい(並べ方は look/palette/ の 6b)。 */}
         <div className="app-header__desk-tools">
           <button
             type="button"

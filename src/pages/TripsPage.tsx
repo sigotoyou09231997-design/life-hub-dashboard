@@ -129,7 +129,7 @@ export default function TripsPage() {
             </div>
           </Card>
         ) : (
-          // PCでは、先頭の旅行の右に「新しい旅行」を同じ高さのタイルで並べる(styles/trips.css)。
+          // PCでは、先頭の旅行の右に「新しい旅行」を同じ高さのタイルで並べる(src/styles/pages/trips.css)。
           // 先頭に立てる旅行が無い時は、「次の旅行を計画する」が横幅いっぱいで先頭に立つ。
           <div className={`trips-board${lead ? " trips-board--lead" : ""}`}>
             {lead ? <TripLeadCard trip={lead} onDelete={handleDelete} /> : <TripNewCard first onClick={() => setCreating(true)} />}

@@ -371,7 +371,7 @@ export function GmailInbox({ account, compact = false, selectedMailId = null, ma
   // 絞り込みのチップは1段のまま横に流す(2026-10-12 の見直し S-7。以前は狭い画面で2段に
   // 折り返し、一覧の上を大きく使っていた)。入りきらない時は隠れている側の端を薄くして
   // 「まだ続きがある」と分かるようにする(ページのタブ ui/Tabs.tsx と同じ見せ方。CSS は
-  // pages-warm.css の .mail-filter-chips)。PCで右にメールを開くと一覧が細くなるので、
+  // look/base/ の .mail-filter-chips)。PCで右にメールを開くと一覧が細くなるので、
   // 窓の大きさではなく帯そのものの幅の変化を見る。
   const chipsShown = !showSkeleton && !!emails && emails.length > 0;
   // 並んでいるチップの数(予定候補・支出候補・返信待ちは、該当がある時だけ並ぶ)。
@@ -564,7 +564,7 @@ export function GmailInbox({ account, compact = false, selectedMailId = null, ma
             if (compact) {
               // PC: 1通を1行に詰める(差出人・件名・抜粋・印・時刻)。一覧の幅が狭い時(右にメールを
               // 開いている時)は、差出人と時刻の行・件名と抜粋の行の2段になる — 1段のままだと
-              // 件名が数文字しか見えないため(切り替えは pages-warm.css の @container)。
+              // 件名が数文字しか見えないため(切り替えは look/base/ の @container)。
               // 予定候補などの印は、文字を出すと1行に収まらないので小さな絵にし、中身は
               // 指を乗せた時の説明と読み上げに回す(開けばメール画面の帯に全部出る)。
               return (

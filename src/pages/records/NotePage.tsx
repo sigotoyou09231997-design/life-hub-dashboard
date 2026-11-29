@@ -133,7 +133,7 @@ export default function NotePage() {
             <ListSkeleton />
           ) : (diaryEntries ?? []).length === 0 ? (
             // 日記0件のときはこのカード1枚しか出ず、下に背景写真だけの帯が残る。
-            // カードを画面の下まで伸ばす(.is-empty-fill、index.css)。
+            // カードを画面の下まで伸ばす(.is-empty-fill、foundation/surfaces.css)。
             <div className="is-empty-fill">
               <EmptyState
                 icon={NotebookPen}

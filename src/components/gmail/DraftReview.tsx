@@ -105,7 +105,7 @@ interface SuggestionBannerProps {
  * 2か所で同じ形を別々に書いていたので、崩れも直しも片方だけにならないよう1つにまとめた。 */
 function SuggestionBanner({ icon, children, onDismiss, actionLabel, onAction }: SuggestionBannerProps) {
   return (
-    // mail-suggestion: PCの一覧の右側(細い枠)では、画面が広くても縦に積む(pages-warm.css)。
+    // mail-suggestion: PCの一覧の右側(細い枠)では、画面が広くても縦に積む(look/base/)。
     <div className="mail-suggestion glass-row flex flex-col gap-2 rounded-xl px-4 py-3 sm:flex-row sm:items-center sm:gap-x-3">
       <span className="flex min-w-0 flex-1 items-start gap-2 text-sm text-slate-700">
         {icon}

@@ -1,0 +1,53 @@
+/* ---------------------------------------------------------------------------
+   7. シート・ダイアログ・お知らせ・入力欄
+   ------------------------------------------------------------------------ */
+.spatial-sheet,
+.glass-modal {
+  border: 0;
+  background: #ffffff;
+  background-image: none;
+  box-shadow: var(--s-float-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.spatial-sheet-backdrop {
+  background: rgba(20, 24, 26, 0.32);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* お知らせ(下から出る札)と、上の「アップデート」の帯は、文字と同じ黒。 */
+.undo-toast-region .bg-slate-900,
+.bg-slate-900.text-white { background-color: var(--s-ink) !important; }
+.undo-toast-region .bg-danger { background-color: #b42318 !important; }
+.undo-toast-region > * { border-radius: 14px !important; box-shadow: var(--s-float-shadow) !important; }
+
+/* デモ(/demo)の上の帯: 薄い灰の細い帯(中身のカードと見分ける・影なし)。印は黒、「デモを終える」は白いボタン。
+   2026-11-29: 白い札＋影だとスマホで3行・約100pxを取り、どの画面でも最初の1枚目が下へ押されていた。
+   1行(スマホでは文だけ2行)に収め、高さを約半分にした。 */
+.app-shell .demo-banner {
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 8px 12px 0;
+  padding: 8px 8px 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s-fill);
+  box-shadow: none;
+  color: var(--s-ink);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.app-shell .demo-banner__text { flex: 1 1 auto; color: var(--s-ink-2); text-wrap: pretty; }
+@media (min-width: 1024px) {
+  .app-shell .demo-banner { margin: 12px 16px 0; font-size: 0.8125rem; }
+}
+.app-shell .demo-banner__exit {
+  min-height: 2rem;
+  white-space: nowrap;
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink);
+  box-shadow: var(--s-soft-shadow);
+}
+@media (hover: hover) and (pointer: fine) { .app-shell .demo-banner__exit:hover { background: var(--s-fill); color: var(--s-ink); } }

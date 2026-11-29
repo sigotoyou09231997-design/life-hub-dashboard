@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { amountDelta, tweenAmount, type AmountSnapshot } from "../lib/amountDelta";
 import { IS_DEMO } from "../lib/demoMode";
 
-/** 差額が浮かんで見えている時間。CSS の num-delta-float(numbers-empty.css)と同じ長さ。 */
+/** 差額が浮かんで見えている時間。CSS の num-delta-float(components/numbers-and-empty.css)と同じ長さ。 */
 export const DELTA_FLOAT_MS = 1300;
 /** 浮かんだ差額が合計に「入る」頃に、合計を数え始める。 */
 const COUNT_DELAY_MS = 480;

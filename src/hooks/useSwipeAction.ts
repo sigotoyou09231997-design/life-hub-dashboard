@@ -86,7 +86,7 @@ function isEditingText(target: EventTarget | null): boolean {
  * - 指(touch)だけ。マウスとペンでは何もしない — パソコンは今までどおり行のボタンで操作する。
  *   ボタン・メニューはスワイプがあっても残す(読み上げや、払う操作が苦手な人の通り道)。
  * - 縦か横かは、指が GESTURE_SLOP_PX 動いた時の向きで決める(src/lib/gestures.ts)。縦なら何もせず
- *   画面のスクロールに任せる。行には touch-action: pan-y を付けるので(gestures.css)、縦の動きは
+ *   画面のスクロールに任せる。行には touch-action: pan-y を付けるので(components/gestures.css)、縦の動きは
  *   ブラウザが受け持ち、横の動きだけが pointer の出来事として届く。
  * - 画面の左端 16px から触り始めた指は使わない(iPhone の「戻る」の払いに譲る)。
  * - 払い終えた後に届く「押した」(クリック)は捨てる。払っただけで編集やメールが開かないように。
@@ -139,7 +139,7 @@ export function useSwipeAction({ left, right, disabled = false }: SwipeActionCon
     if (!surface || !el) return;
     surface.style.transition = transition ? `transform ${transition}` : "none";
     surface.style.transform = offset ? `translate3d(${offset}px, 0, 0)` : "";
-    // 下の色の幅(gestures.css の --swipe-x)。行と同じ動きで広がる・縮むよう、同じ transition を付ける。
+    // 下の色の幅(components/gestures.css の --swipe-x)。行と同じ動きで広がる・縮むよう、同じ transition を付ける。
     el.style.setProperty("--swipe-x", `${Math.abs(offset)}px`);
     // "none" にしないのは、CSS 側でほかの transition と並べて書くため(none は単独でしか書けない)。
     el.style.setProperty("--swipe-transition", transition ? `width ${transition}` : "width 0s");

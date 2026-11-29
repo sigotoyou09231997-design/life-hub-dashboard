@@ -1,0 +1,349 @@
+/* ---------------------------------------------------------------------------
+   10. 旅行詳細: 表紙は写真だけ(文字を重ねない)。名前・日付はその下の白地に。
+   ------------------------------------------------------------------------ */
+.trip-detail-page .trip-detail-hero:not(.is-compact) {
+  min-height: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__photo {
+  position: relative;
+  inset: auto;
+  height: 13.75rem;
+  border-radius: var(--r-hero);
+  filter: none;
+}
+.trip-detail-page .trip-detail-hero .trip-detail-hero__veil { display: none; }
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding: 0.75rem;
+}
+.trip-hero-button,
+.trip-detail-hero.is-compact .trip-hero-button {
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink);
+  box-shadow: var(--s-soft-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+@media (hover: hover) and (pointer: fine) { .trip-hero-button:hover { background: #fafbfb !important; } }
+.trip-hero-button--danger { color: #b42318; }
+.trip-hero-button--danger:active { background: #fdecea !important; }
+@media (hover: hover) and (pointer: fine) { .trip-hero-button--danger:hover { background: #fdecea !important; } }
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__content {
+  min-height: 0;
+  max-width: none;
+  padding: 1.125rem 0.25rem 0.25rem;
+  color: var(--s-ink);
+}
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__content > span {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--s-accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__title {
+  margin: 0.25rem 0 0;
+  color: var(--s-ink);
+  font-size: 1.625rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__content p {
+  margin-top: 0.25rem;
+  color: var(--s-ink-2);
+  font-size: var(--fs-caption);
+}
+.trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__credit {
+  position: absolute !important;
+  top: 12.6rem;
+  right: 0.75rem;
+  bottom: auto !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 1024px) {
+  .trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__photo { height: 17.5rem; }
+  .trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__credit { top: 16.35rem; }
+  .trip-detail-page .trip-detail-hero:not(.is-compact) .trip-detail-hero__title { font-size: 2rem; }
+}
+.trip-detail-page .trip-detail-hero.is-compact {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
+   11. 旅行詳細: 「ほかの操作」の一覧
+   ------------------------------------------------------------------------ */
+.action-list { display: flex; flex-direction: column; gap: 0.625rem; }
+.action-list__title {
+  margin: 0;
+  color: var(--s-ink-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.action-list__card {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+}
+.action-row {
+  display: flex;
+  width: 100%;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.875rem 0 1rem;
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink);
+  font-size: var(--fs-body);
+  text-align: left;
+  cursor: pointer;
+}
+.action-row + .action-row { box-shadow: inset 0 1px 0 var(--s-sep); }
+@media (hover: hover) and (pointer: fine) { .action-row:hover { background: #fafbfb; } }
+.action-row:focus-visible { outline: 2px solid var(--s-accent); outline-offset: -2px; }
+.action-row__icon { display: flex; }
+.action-row__label { flex: 1 1 auto; min-width: 0; }
+.action-row__chev { flex-shrink: 0; color: #9aa4a2; }
+
+/* ---------------------------------------------------------------------------
+   12. お金管理: サブスクの「毎月の支払い」・固定費の合計も、白い主役のカードに
+   ------------------------------------------------------------------------ */
+.subs-total {
+  border: 0;
+  border-radius: var(--r-hero);
+  background: #ffffff;
+  background-image: none;
+  box-shadow: var(--s-card-shadow);
+  color: var(--s-ink);
+}
+.subs-total::after,
+.subs-total::before { display: none; }
+.subs-total__label { color: var(--s-ink-2); font-size: var(--fs-caption); font-weight: 400; letter-spacing: 0; }
+.app-shell .subs-total__amount { color: var(--s-ink); font-size: 2.5rem; letter-spacing: -0.01em; }
+.subs-total__amount small { color: var(--s-ink-2); }
+.subs-total__note { color: var(--s-ink-2); font-size: 0.75rem; }
+.subs-total__stats dt { color: var(--s-ink-2); font-size: 0.75rem; }
+.subs-total__stats dd { color: var(--s-ink); font-size: var(--fs-body); letter-spacing: 0; }
+.subs-total__toggle { color: var(--s-accent); font-weight: 500; }
+.subs-total__top li { background: var(--s-fill) !important; color: var(--s-ink); }
+.subs-total__rank { color: var(--s-accent) !important; }
+.subs-total__value small { color: var(--s-ink-2) !important; }
+.subs-total .subs-icon { box-shadow: none; }
+.subs-unit button {
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink);
+  box-shadow: var(--s-soft-shadow);
+  font-weight: 500;
+  animation: none !important;
+}
+.subs-unit button[aria-pressed="true"] {
+  background: var(--s-ink) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: var(--s-btn-shadow) !important;
+}
+.subs-calendar__card,
+.subs-saved,
+div.warm-card.lh-savings.subs-saved {
+  border: 0 !important;
+  box-shadow: var(--s-card-shadow);
+}
+.week-view__day.is-today { background-color: #fafbfb !important; }
+
+/* 固定費: 左の太い線をやめ、ほかの主役と同じ白いカードに。 */
+.fx-total,
+.fx-salary {
+  border: 0;
+  border-left: 0;
+  border-radius: var(--r-card);
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+}
+.fx-total { border-radius: var(--r-hero); }
+.fx-total__stats { border-color: var(--s-sep); }
+.fx-list { border: 0; box-shadow: var(--s-card-shadow); border-radius: var(--r-card); }
+.fx-salary .is-fixed { background: var(--s-accent-ink); }
+.fx-salary .is-subs { background: #5aa197; }
+.fx-salary .is-spent { background: #cfe3df; }
+
+/* 設定の「海外サッカー」: 黒いグラデーションの帯をやめ、白い面に。 */
+.soccer { border: 0; box-shadow: var(--s-card-shadow); }
+.soccer__hero {
+  background: #ffffff;
+  background-image: none;
+  color: var(--s-ink);
+  border-bottom: 1px solid var(--s-sep);
+}
+.soccer__lead { color: var(--s-ink-2); }
+.soccer__notice { border: 0; }
+
+/* ---------------------------------------------------------------------------
+   13. 旅行の一覧: 写真の上に文字を重ねない。写真は上の帯、文字は白地に。
+   ------------------------------------------------------------------------ */
+.trip-lead,
+.trip-plan {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 0.75rem 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--r-hero);
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+  color: var(--s-ink);
+}
+.trip-plan { border-radius: var(--r-card); }
+.trip-lead__photo,
+.trip-plan__photo {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  height: 11rem;
+  margin-bottom: 0.875rem;
+  border-radius: 14px;
+  transform: none;
+}
+.trip-plan__photo { height: 8rem; border-radius: 12px; }
+.trip-lead:hover .trip-lead__photo,
+.trip-plan:hover .trip-plan__photo { transform: none !important; }
+.trip-lead__veil,
+.trip-plan__veil { display: none; }
+.trip-lead > *:not(.trip-lead__photo):not(.trip-lead__veil):not(.trip-remove):not(.trip-shared-chip),
+.trip-plan > *:not(.trip-plan__photo):not(.trip-plan__veil):not(.trip-remove):not(.trip-shared-chip) { padding-inline: 0.25rem; }
+.trip-lead__kicker,
+.trip-lead__countdown,
+.trip-plan__countdown {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.trip-lead__kicker { color: var(--s-ink-2); }
+.trip-lead__kicker svg { display: none; }
+.trip-lead__countdown,
+.trip-plan__countdown { color: var(--s-accent); }
+.trip-plan__countdown { padding-inline: 0.25rem; }
+.trip-lead__name,
+.trip-plan__name {
+  margin-top: 0.25rem;
+  color: var(--s-ink);
+  font-weight: 700 !important;
+  text-shadow: none;
+}
+.trip-lead__name { font-size: 1.5rem; }
+.trip-plan__name { font-size: 1.125rem; }
+.trip-lead__meta,
+.trip-plan__meta {
+  color: var(--s-ink-2);
+  font-size: var(--fs-caption);
+  text-shadow: none;
+}
+.trip-lead__stats {
+  gap: 0;
+  margin-top: 0.875rem;
+  border-top: 1px solid var(--s-sep);
+}
+.trip-lead__stat {
+  padding: 0.75rem 0 0 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.trip-lead__stat:first-child { padding-left: 0; }
+.trip-lead__stat + .trip-lead__stat { border-left: 1px solid var(--s-line); }
+.trip-lead__stat small { color: var(--s-ink-2); font-size: 0.75rem; font-weight: 400; }
+.trip-lead__stat strong { color: var(--s-ink); font-size: var(--fs-body); }
+.trip-lead__stat b { color: var(--s-ink-2); font-size: 0.75rem; font-weight: 400; }
+.trip-remove {
+  top: 1.25rem;
+  right: 1.25rem;
+  border: 0;
+  background: #ffffff;
+  color: var(--s-ink-2);
+  box-shadow: var(--s-soft-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.trip-remove:focus-visible { background: #fdecea !important; color: #b42318 !important; }
+@media (hover: hover) and (pointer: fine) { .trip-remove:hover { background: #fdecea !important; color: #b42318 !important; } }
+.trip-new {
+  border: 0;
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: var(--s-card-shadow);
+}
+.trip-new__icon { background: var(--s-fill); color: var(--s-ink); }
+.trip-archive { border: 0 !important; box-shadow: var(--s-card-shadow) !important; }
+
+/* 旅行詳細の中身: 枠の線をやめて影だけ。 */
+.trip-day,
+.trip-day-panel,
+.trip-day-panel__block,
+.trip-route-picks,
+.trip-rtime__body {
+  border: 0 !important;
+  box-shadow: var(--s-card-shadow);
+  background: #ffffff;
+}
+.trip-day-panel { box-shadow: none; }
+.trip-route-link,
+.trip-route-add {
+  border: 0;
+  border-style: solid;
+  background: #ffffff;
+  box-shadow: var(--s-soft-shadow);
+  color: var(--s-ink);
+}
+.trip-route__open { border: 0; background: #ffffff; box-shadow: var(--s-soft-shadow); }
+
+/* 予定・タスクの「この先1週間」: 種類の色は左の細い線だけ。面は薄い灰1色、タスクの点線の枠もやめる。 */
+.planning-week__item,
+.planning-week__item.is-task {
+  border: 0;
+  border-left: 3px solid var(--chip-color);
+  background: var(--s-fill);
+}
+@media (hover: hover) and (pointer: fine) { .planning-week__item:hover { background: #eceff0 !important; } }
+.planning-week__day { border-color: var(--s-sep) !important; }
+
+/* ふりかえりの開閉の帯・設定の操作の区切り */
+.review-usage-fold__toggle { border: 0; box-shadow: var(--s-card-shadow); background: #ffffff; }
+
+/* 予定・タスクの「今日」の進み具合の輪は、色を青緑1色に(グラフなので塗りのまま)。 */
+.task-progress > div { background-image: none !important; }
+
+/* 読みやすさ(白地で 4.5:1 以上): 「明日」「あと2日」の橙・日曜/祝日の赤・収入などの緑の文字を、同じ色みのまま濃く。 */
+.lh-subs__row.is-soon .lh-subs__days { color: #b45309; }
+.planning-week__date small,
+.planning-week__date.is-sun b,
+.planning-week__date.is-sun span,
+.week-view__day-head.is-sun .week-view__weekday,
+.week-view__day-head.is-sun .week-view__date { color: #c0304f; }
+@media (max-width: 639px) {
+  .spatial-page .calendar-workspace__month .spatial-calendar__weekdays > div:nth-child(7),
+  .spatial-page .calendar-workspace__month .spatial-calendar__days > button:nth-child(7n) > span.text-slate-700 { color: #c0304f; }
+}
+.text-success { color: #1f7a63; }

@@ -1,0 +1,133 @@
+/* ---------------------------------------------------------------------------
+   4. タブ（生成りの溝＋白いつまみ）
+
+   Tabs.tsx は Tailwind のユーティリティ（border-white/45・bg-white/18 など）を
+   直接持っているので、`.spatial-page` を頭に付けて詳細度で上回る。
+   ------------------------------------------------------------------------ */
+
+/* 2026-09-06: 1つの溝に詰めて白いつまみを滑らせる形をやめ、丸ボタンを1つずつ
+   離して並べる（本人「ボタンは、それぞれ分けて表示がいい」）。お金管理のように
+   6個あって2段に折り返すと、溝の中で行が割れて見えたのが理由。 */
+.spatial-page .spatial-tabs {
+  border: none;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.spatial-page .spatial-tabs button {
+  border: 1px solid var(--warm-line);
+  border-radius: var(--r-pill);
+  background: var(--warm-surface-sunk);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--warm-ink-2);
+  font-weight: 600;
+}
+
+.spatial-page .spatial-tabs button:hover {
+  background: var(--warm-surface);
+  color: var(--warm-ink);
+}
+
+.spatial-page .spatial-tabs button[aria-selected="true"] {
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--page-tone, var(--warm-ink));
+  font-weight: 700;
+}
+
+/* とても狭い画面(iPhone SE 幅 = 320px など)だけ、文字を落として折り返しを防ぐ。
+   2026-09-05まではこれを「画面ごとに dense を付ける」でしのいでいたが、そのせいで
+   同じタブ切り替えがお金管理では小さく、メモ・リストでは大きく見えていた。
+   大きさは1種類に統一したので(src/components/ui/Tabs.tsx)、逃がすのは本当に
+   入らない幅の時だけにする。 */
+@media (max-width: 360px) {
+  .spatial-tabs button {
+    font-size: 0.6875rem;
+  }
+}
+
+.spatial-page .glass-card,
+.spatial-page .spatial-module,
+.spatial-page .note-widget,
+.spatial-page .notes-toolbar,
+.spatial-page .notes-empty-control,
+.spatial-page .destination-empty-control,
+.spatial-page .planning-timeline-module,
+.spatial-page .planning-task-module,
+.spatial-page .planning-secondary-module,
+.spatial-page .planning-list-module,
+.spatial-page .calendar-workspace__detail,
+.spatial-page .calendar-workspace__month,
+.spatial-page .finance-balance-module,
+.spatial-page .finance-summary-module,
+.spatial-page .finance-metric-module,
+.spatial-page .finance-breakdown-module,
+.spatial-page .finance-history-module,
+.spatial-page .mail-connection-module,
+.spatial-page .system-section,
+.spatial-page .profile-identity-module,
+.spatial-page .profile-sync-module,
+.spatial-page .profile-gmail-module,
+.spatial-page .trip-memo-note {
+  border-radius: var(--warm-r-lg) !important;
+  border: 1px solid var(--warm-line);
+  background-image: none;
+  background-color: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 中にモジュールを並べる「器」は、地に近い色で一段沈める。中の白いカードと
+   同じ白にすると入れ子の境目が消えて、どこまでが1枚か読めなくなる。 */
+.spatial-page .mail-inbox-workspace,
+.spatial-page .finance-ledger-workspace {
+  border-radius: var(--warm-r-xl) !important;
+  border: 1px solid var(--warm-line);
+  background-image: none;
+  box-shadow: var(--shadow-rest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 面の中の行・くぼみ。 */
+.spatial-page .glass-row:not(.note-widget),
+.spatial-page .spatial-control:not(.note-widget),
+.spatial-page .mail-row,
+.spatial-page .system-state-control,
+.spatial-page .profile-state-row,
+.spatial-page .calendar-compact-empty,
+.spatial-page .mail-connect-visual,
+.spatial-page .notes-empty-control__types > div {
+  border-radius: var(--warm-r-sm) !important;
+  border: 1px solid transparent;
+  background-image: none;
+  background-color: var(--warm-surface-sunk);
+  box-shadow: none;
+}
+
+/* 未読メールだけは、面ではなく「その画面の色の細い印」で示す。行の色を変えると
+   一覧全体がまだらになるので、左の縁だけを塗る。 */
+.spatial-page .mail-row.is-unread {
+  border-left: 3px solid var(--page-tone, var(--warm-ink-3));
+  background-color: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spatial-page .spatial-module.card-interactive:hover,
+  .spatial-page .note-widget:hover {
+    border-color: var(--warm-line-strong);
+    box-shadow: var(--shadow-float);
+    transform: translateY(-2px);
+  }
+
+  .spatial-page .mail-row:hover,
+  .spatial-page .planning-list-module .spatial-control:hover {
+    background-color: var(--warm-surface-soft);
+  }
+}

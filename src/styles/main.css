@@ -1,0 +1,89 @@
+/* LIFE HUB の CSS の入口(src/main.tsx がこの1枚だけを読む)。
+
+   フォルダは役目で分けてある:
+     base/        値(色・文字・角丸・影 = デザイントークン)
+     tailwind.css Tailwind の出力(preflight・ユーティリティ)。tailwind-variants.css は hover: / md: などの状態つきのクラス
+     foundation/  アプリの骨組み: 文書・ナビ・画面ごとの作業面・共通の面・密度・文字の段・動き
+     components/  部品: 入力欄・写真・人の印・検索・押した感触・数字と空の表示・指の操作・元に戻す・デモの帯
+     pages/       画面ごとの形: ホーム・予定・お金・メモ・Gmail・旅行・日記・設定・AI ニュース
+     look/        見た目の層。base(面・文字の土台)→ palette(白＋青緑)→ current(いまの「静かな白」とロゴの青緑)の順に重ねる
+     refinements/ 画面を見直した回ごとの細かい直し(どの役目にもまたがる物)
+
+   並びの決まり: ここに書いた順に読み、同じ強さ(詳細度)なら後ろが勝つ。見た目は前の層の上に後の層を重ねて
+   作ってきたので、この順番そのものが「どれが上書きするか」を決めている。並びを入れ替える・ファイルを足す時は、
+   前後で scripts/visual-diff.mjs(画素)・scripts/style-diff.mjs(計算後のスタイル)・scripts/cascade-audit.mjs
+   (どの宣言が勝つか)を比べて、変わっていないことを確かめる。 */
+
+@import "./base/tokens.css";
+@import "./tailwind.css";
+@import "./foundation/document.css";
+@import "./foundation/navigation.css";
+@import "./foundation/workspaces.css";
+@import "./foundation/materials.css";
+@import "./foundation/density.css";
+@import "./foundation/labels.css";
+@import "./foundation/row-actions.css";
+@import "./foundation/type-scale.css";
+@import "./foundation/motion.css";
+@import "./foundation/accent.css";
+@import "./foundation/empty-states.css";
+@import "./foundation/surfaces.css";
+@import "./tailwind-variants.css";
+@import "./pages/home-hub.css";
+@import "./pages/trips.css";
+@import "./pages/diary.css";
+@import "./components/forms.css";
+@import "./components/photos.css";
+@import "./look/base/surfaces.css";
+@import "./pages/home-layout.css";
+@import "./look/base/page-frame.css";
+@import "./look/base/tabs.css";
+@import "./look/base/ink.css";
+@import "./pages/schedule.css";
+@import "./pages/notes.css";
+@import "./pages/gmail.css";
+@import "./pages/trips-look.css";
+@import "./pages/settings.css";
+@import "./look/base/fab.css";
+@import "./look/base/sheets.css";
+@import "./look/base/responsive.css";
+@import "./components/person-tags.css";
+@import "./look/palette/cards.css";
+@import "./look/palette/controls.css";
+@import "./components/search-palette.css";
+@import "./look/palette/navigation.css";
+@import "./look/palette/shared-parts.css";
+@import "./pages/home-money-layout.css";
+@import "./refinements/review-2026-10.css";
+@import "./pages/home.css";
+@import "./pages/money-import.css";
+@import "./pages/money-subscriptions.css";
+@import "./pages/money-fixed-costs.css";
+@import "./pages/settings-soccer.css";
+@import "./pages/ai-news.css";
+@import "./components/press-and-icons.css";
+@import "./components/numbers-and-empty.css";
+@import "./components/gestures.css";
+@import "./components/undo-toast.css";
+@import "./refinements/reference-ui.css";
+@import "./look/current/page.css";
+@import "./look/current/frame.css";
+@import "./look/current/cards.css";
+@import "./look/current/buttons.css";
+@import "./look/current/tabs.css";
+@import "./look/current/bottom-nav.css";
+@import "./look/current/sheets-and-fields.css";
+@import "./look/current/home.css";
+@import "./look/current/money.css";
+@import "./look/current/trips.css";
+@import "./look/current/empty-states.css";
+@import "./refinements/polish-2026-11.css";
+@import "./look/current/icons.css";
+@import "./refinements/quality-2026-11-27.css";
+@import "./look/current/reduced-motion.css";
+@import "./components/meeting-join.css";
+@import "./look/current/finish.css";
+@import "./look/current/brand-accents.css";
+@import "./look/current/numbers-and-nav.css";
+@import "./refinements/finish-2026-11-29.css";
+@import "./components/demo-banner.css";

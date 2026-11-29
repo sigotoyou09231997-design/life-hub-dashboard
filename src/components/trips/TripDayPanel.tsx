@@ -34,7 +34,7 @@ function yen(n: number): string {
  *
  * 2026-10-12 まで、PCでも日程は1列で、文字は画面の左半分に収まり、右半分が空いていた。
  * その日の経路の地図はボタンを押してシートで開く形だったので、日程と地図を見比べられなかった。
- * 右の欄はスクロールしても付いてくる(styles/trips.css の position: sticky)ので、
+ * 右の欄はスクロールしても付いてくる(src/styles/pages/trips.css の position: sticky)ので、
  * 長い1日を下まで読んでも、地図と天気は横に残る。スマホは今までどおり1列(この欄は出さない)。
  */
 export function TripDayPanel({ date, dayNumber, schedule, weather, expenses, budget, onEditExpense, onShowExpenses }: Props) {

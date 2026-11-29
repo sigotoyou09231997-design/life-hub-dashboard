@@ -43,7 +43,7 @@ export function TodayView({ events, tasks, tripAgenda, onEditEvent, onDeleteEven
   const currentTimePosition = Math.max(0, Math.min(100, (((now.getHours() + now.getMinutes() / 60) - 6) / 18) * 100));
 
   // 予定もタスクも無い日は、2枚のカードだけで画面の半分も埋まらず、下に背景
-  // だけの帯が残っていた。その日は下まで使い切る(.is-empty-fill、index.css)。
+  // だけの帯が残っていた。その日は下まで使い切る(.is-empty-fill、foundation/surfaces.css)。
   const nothingToday =
     todayEvents.length === 0 && dueTodayTasks.length === 0 && todayTripAgenda.length === 0 && overdueTasks.length === 0;
 

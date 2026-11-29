@@ -9,7 +9,7 @@ interface Props {
 /**
  * 旅行一覧の「新しい旅行」の入り口。右下の「＋」だけだと、一覧のカードと並んでいないので
  * 旅行を足す場所だと気づきにくかった(2026-10-12)。カードと同じ面で一覧の中にも置く。
- * PCでは、先頭の大きな旅行カードの右に、同じ高さのタイルとして並ぶ(styles/trips.css)。
+ * PCでは、先頭の大きな旅行カードの右に、同じ高さのタイルとして並ぶ(src/styles/pages/trips.css)。
  */
 export function TripNewCard({ onClick, first = false }: Props) {
   return (

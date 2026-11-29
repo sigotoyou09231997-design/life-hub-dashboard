@@ -57,7 +57,7 @@ export function usePullToRefresh(onRefresh: () => unknown, { disabled = false }:
   function setPhase(next: PullPhase) {
     if (phaseRef.current === next) return;
     phaseRef.current = next;
-    // 目印の段階は描き直しを待たずに書く。離した瞬間の「同期の位置へ戻る」動き(gestures.css の
+    // 目印の段階は描き直しを待たずに書く。離した瞬間の「同期の位置へ戻る」動き(components/gestures.css の
     // transition)は段階で切り替えているので、描き直しが後になると、その一瞬だけ動きなしで跳ぶ。
     if (indicatorRef.current) indicatorRef.current.dataset.phase = next;
     setPhaseState(next);

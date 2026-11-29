@@ -1,0 +1,96 @@
+/* ---------------------------------------------------------------------------
+   17. 仕上げ(2026-11-29): 触った感じ・日本語の組み方・キーボードの印
+   ------------------------------------------------------------------------ */
+/* スマホで押した時: ダブルタップの拡大を待たずにすぐ反応させる。長押しでボタンの文字が選ばれて
+   青く塗られたり、リンクの吹き出しが出たりしないようにする(本文・メモの文字は選べるまま)。 */
+:where(button, a, [role="button"], [role="tab"], summary, label, select) { touch-action: manipulation; }
+:where(button, [role="button"], [role="tab"], .glass-nav nav a, .sidebar-link) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 日本語の組み方。
+   - 行頭に「、」「ょ」などが来ないようにする(strict)。長い英単語・URL は枠の中で折り返す。
+   - 見出し・名前は、文節の切れ目で折り返し(auto-phrase。対応しているブラウザだけ)、行の長さをそろえる(balance)。
+     「電通が「Geminiを使いこなすFDE」ら3000人育成…」のような見出しが、言葉の途中で割れていた。
+   - 段落は最後の行に1〜2文字だけ残さない(pretty)。 */
+body { line-break: strict; overflow-wrap: break-word; }
+:is(h1, h2, h3, h4, [class*="__title"], [class*="__name"]) { word-break: auto-phrase; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ページの見出しの「戻る」: 矢印を画面の端の余白へ寄せ、見出しの文字が本文から大きく右へずれないようにする
+   (前は見出しが本文より約35px右から始まり、浮いて見えた)。押せる大きさ(高さ40px)はそのまま。 */
+/* 予定の「今日」の時間の目盛り(6・12・18・24)は 8px と小さすぎたので、補足と同じ段の下限 11px に。 */
+.spatial-page .planning-time-rail { font-size: 0.6875rem; }
+
+/* PC の検索欄: 枠も影も消していたので、キーボードで来た時に印が無かった。 */
+.app-header__search-field:focus-visible {
+  outline: 2px solid var(--s-accent) !important;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   18. 一覧の行は白のまま線で区切る(2026-11-29・決めごと3のとおりに)
+   予定の「今日」・今日のタスク・Gmail の一覧だけ、行が薄い灰の丸い箱を縦に積んでいた
+   (3. の「灰色の面をやめ」の上書きが灰に塗っていた)。ホームの「今日と、この先」・お金の履歴と同じく、
+   白いカードの中の行は白のまま、1px の線で区切る。押せる・払える(スワイプ)動きは変えない。
+   ------------------------------------------------------------------------ */
+.app-shell .planning-timeline-content > .space-y-2 > .glass-row:not(.note-widget),
+.app-shell .spatial-page .space-y-2 > .glass-row.spatial-control:not(.note-widget),
+.app-shell .swipe-row__surface > .glass-row:not(.note-widget),
+.app-shell .spatial-page .mail-row.glass-row:not(.note-widget) {
+  border-radius: 0 !important;
+  background: #ffffff !important;
+}
+/* 行と行の間: 隙間ではなく線。 */
+.planning-timeline-content > .space-y-2 > .glass-row + .glass-row,
+.spatial-page .space-y-2 > .glass-row.spatial-control + .glass-row.spatial-control { margin-top: 0; box-shadow: inset 0 1px 0 var(--s-sep); }
+.swipe-row + .swipe-row > .swipe-row__surface > :is(.glass-row, .mail-row) { box-shadow: inset 0 1px 0 var(--s-sep); }
+.swipe-row + .swipe-row { margin-top: 0; }
+/* 今日のタスク: 行は1つずつ包まれている(完了の時にたたむため)。包みの間の隙間を線に。 */
+.planning-task-list > .space-y-2 > * + * { margin-top: 0 !important; }
+.planning-task-list > .space-y-2 > * + * .swipe-row__surface > .glass-row { box-shadow: inset 0 1px 0 var(--s-sep); }
+/* Gmail: 行を並べる列の隙間(8px)を無くし、線で区切る。 */
+.mail-inbox > div:has(> .swipe-row) { gap: 0; }
+/* 開いているメール(PC の2列)だけは、薄い灰の面で「いま右に出ている行」と分かるように。 */
+.app-shell .spatial-page .mail-row.glass-row.is-selected { background: var(--s-fill) !important; }
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .spatial-page .mail-row.glass-row:not(.is-selected):hover,
+  .app-shell .swipe-row__surface > .glass-row.is-pressable:not(.note-widget):hover { background: #fafbfb !important; }
+}
+
+/* Gmail の PC の上の操作(自動下書き・今すぐ同期・設定): 薄い灰の面だったのを、ほかの副ボタンと同じ白＋柔らかい影に。 */
+.app-shell .mail-page-header .glass-row:not(.note-widget) {
+  background: #ffffff !important;
+  box-shadow: var(--s-soft-shadow);
+}
+
+/* 空の表示の主ボタン(旅行の「旅行を追加」・メモの「メモを書く」)だけ青緑で塗られていた。
+   決めごと2(主ボタンは黒、青緑はリンク・進み具合・小さな印だけ)に合わせ、お金管理の「収支を追加」と同じ黒に。 */
+.app-shell .destination-empty-control__action button,
+.app-shell .notes-empty-control__action button {
+  border: 0 !important;
+  background: var(--s-ink) !important;
+  color: #ffffff !important;
+  box-shadow: var(--s-btn-shadow) !important;
+}
+
+/* ------------------------------------------------------------------------
+   2026-11-29 本人の判断5つのうち、見た目の3つ。
+   ------------------------------------------------------------------------ */
+/* アカウント画面のタグライン: プロフィールの見出しの下から、画面のいちばん下の静かな1行へ(小さく・補足の灰)。 */
+.account-footer-tagline {
+  margin: 1.75rem 0 0;
+  padding-inline: 1.25rem;
+  color: var(--s-ink-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* 予定の「今日のタスク」: 並ぶタスクが無い時は、中身の高さに縮める(空の表示は引き伸ばさない)。
+   スマホ・タブレットの min-height(foundation/ の 12rem / 13rem)と、文を下端へ寄せる flex-end も外す。 */
+.planning-task-module.is-hugging { min-height: 0 !important; }
+.planning-task-module.is-hugging .planning-task-list { flex: none; justify-content: flex-start; }

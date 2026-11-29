@@ -1,0 +1,35 @@
+/* ==========================================================================
+   行の中の操作アイコン(2026-08)
+
+   一覧のすべての行に、ゴミ箱が常に同じ濃さで並んでいた。取り消せない操作が
+   画面の中で一番反復される要素になっていて、目が滑る原因にもなっていた。
+   ポインタのある環境では、その行にカーソルが乗ったときだけ出す(キーボードの
+   フォーカスでも必ず出す)。タッチ環境では他に消す手段がないので出しっぱなしに
+   するが、内容より前に出ないよう薄いままにする。
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-row [aria-label="削除"],
+  .glass-row [aria-label="サブタスク追加"],
+  .note-widget [aria-label="削除"] {
+    opacity: 0;
+    transition: opacity 180ms ease-out, color 180ms ease-out, background-color 180ms ease-out;
+  }
+
+  .glass-row:hover [aria-label="削除"],
+  .glass-row:hover [aria-label="サブタスク追加"],
+  .glass-row:focus-within [aria-label="削除"],
+  .glass-row:focus-within [aria-label="サブタスク追加"],
+  .note-widget:hover [aria-label="削除"],
+  .note-widget:focus-within [aria-label="削除"],
+  [aria-label="削除"]:focus-visible,
+  [aria-label="サブタスク追加"]:focus-visible {
+    opacity: 1;
+  }
+
+  .glass-row [aria-label="削除"]:hover,
+  .note-widget [aria-label="削除"]:hover {
+    color: var(--hub-red);
+    background: rgba(197, 63, 85, 0.09);
+  }
+}

@@ -1,0 +1,92 @@
+/* ---------------------------------------------------------------------------
+   9. お金管理
+   ------------------------------------------------------------------------ */
+.finance-control-center > .finance-balance-module,
+.finance-balance-module {
+  border: 0 !important;
+  border-radius: var(--r-hero) !important;
+  background: #ffffff;
+  background-image: none;
+  box-shadow: var(--s-card-shadow);
+  color: var(--s-ink);
+  --color-accent: var(--s-accent);
+}
+.finance-control-center > .finance-balance-module::before,
+.finance-control-center > .finance-balance-module::after { display: none; }
+.finance-control-center > .finance-balance-module :is(.text-navy, .text-slate-800, .text-slate-900) { color: var(--s-ink); }
+.finance-control-center > .finance-balance-module :is(.text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700) { color: var(--s-ink-2); }
+.finance-control-center > .finance-balance-module .text-danger { color: #b42318 !important; }
+.finance-control-center > .finance-balance-module :is(button, a):not(.app-button) { color: var(--s-accent) !important; }
+.finance-control-center > .finance-balance-module .num,
+.finance-control-center > .finance-balance-module p.tabular-nums {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.finance-control-center > .finance-balance-module p.whitespace-nowrap {
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--s-ink-2);
+}
+.finance-control-center > .finance-balance-module .border-t { border-color: var(--s-sep); }
+.lh-finance__stats {
+  border-color: var(--s-sep);
+}
+.lh-finance__stats > div { border-color: var(--s-sep); background: none; }
+.lh-finance__stats dt { color: var(--s-ink-2); font-weight: 400; letter-spacing: 0; }
+.lh-finance__stats dd { color: var(--s-ink); font-weight: 700; }
+
+/* 「今期のまとめ」は2列のタイルをやめ、1つの箱に行を並べる(小さなカードを細かく積まない)。 */
+.lh-finance .finance-summary-module.lh-group {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 1rem;
+  border-radius: var(--r-card) !important;
+  background: #ffffff;
+  box-shadow: var(--s-card-shadow);
+}
+.lh-finance .finance-summary-module > .lh-row--plain {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lh-finance .finance-summary-module > .lh-row--plain + .lh-row--plain { border-top: 1px solid var(--s-sep); }
+.lh-finance .finance-summary-module .lh-row__label {
+  color: var(--s-ink);
+  font-size: var(--fs-body);
+  font-weight: 400;
+}
+.lh-finance .finance-summary-module .lh-row__value {
+  color: var(--s-ink);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.lh-savings__kicker { color: var(--s-ink-2); font-weight: 400; }
+.lh-savings__amount { color: var(--s-ink); }
+
+/* 「使えるお金」の推移は線だけ(下の面のグラデーションは塗らない)。 */
+.finance-balance-module svg polygon { display: none; }
+/* 線を引く動き(stroke-dasharray)は、太さを画面に合わせる指定(non-scaling-stroke)と組むと Chrome で線が途切れる。
+   前は下の面の色で隠れていた。線だけにしたので、動きは付けずに1本の線で描く。 */
+.finance-balance-module svg .chart-line {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+/* 進み具合の線は青緑(よい時の緑も、同じ青緑にそろえる)。 */
+
+.task-progress {
+  height: 4px;
+  border-radius: 2px;
+}
+.task-progress > div { border-radius: 2px; }
+.task-progress > div::after { display: none; }

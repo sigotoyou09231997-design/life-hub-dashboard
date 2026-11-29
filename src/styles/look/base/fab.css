@@ -1,0 +1,28 @@
+/* ---------------------------------------------------------------------------
+   12. 追加ボタン（FAB）と主ボタン
+
+   影は地に対して色を足さないよう、ほぼ無彩色の黒で落とす。
+   ------------------------------------------------------------------------ */
+
+.app-shell #page-fab-root > button {
+  box-shadow: var(--shadow-float);
+}
+
+/* 追加ボタンは PageFab が #page-fab-root（ページの外）へ出しているので、
+   ページの根っこに置いた AREA_ACCENT_STYLE の --color-accent が届かない。
+   旅行では青、メモでは橙、と画面ごとにばらばらになっていたので、いま開いて
+   いる画面を :has() で見て、その画面の色をボタン側へ渡し直す。
+   （置き場を動かすとページ切り替えでボタンが滑る問題が戻るため、
+   PageFab.tsx の作りはそのままにしてCSSだけで揃える。） */
+.app-shell:has(.planning-page) #page-fab-root > button { background: var(--tone-schedule); }
+.app-shell:has(.finance-page) #page-fab-root > button { background: var(--tone-money); }
+.app-shell:has(.notes-page) #page-fab-root > button { background: var(--tone-notes); }
+.app-shell:has(.mail-page) #page-fab-root > button { background: var(--tone-gmail); }
+.app-shell:has(.trips-page) #page-fab-root > button,
+.app-shell:has(.trip-detail-page) #page-fab-root > button { background: var(--tone-trip); }
+
+.spatial-page .notes-empty-control__action button,
+.spatial-page .destination-empty-control__action button {
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-rest);
+}

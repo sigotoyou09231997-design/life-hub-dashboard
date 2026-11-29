@@ -1,0 +1,28 @@
+/* ==========================================================================
+   空の状態(2026-08)
+
+   グレーの一行ではなく、HOMEの .hub-empty と同じ「アイコンの面 + 主文 + 副文」に
+   する。中身が無い画面ほど、そのアプリの出来として見られる。
+   ========================================================================== */
+
+.empty-state.spatial-empty {
+  padding-block: 1.65rem;
+}
+
+.empty-state.spatial-empty > .empty-state-icon {
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: var(--hub-r-sm);
+  background: var(--hub-inset);
+  color: var(--hub-blue);
+  box-shadow: none;
+}
+
+.empty-state.spatial-empty p:first-of-type {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.empty-state.spatial-empty p + p {
+  color: var(--hub-ink-2);
+}
