@@ -34,7 +34,7 @@ type Status = "input" | "reading" | "ready" | "error";
  * 案内の文章・チラシ・予約画面のスクショ・手書きのメモなどから、予定をまとめて起こす。
  *
  * 読み取りは旅行の日程(TripPlanScanForm)・Gmailの取り込みと同じサーバー関数
- * (netlify/functions/extractTripPlan.ts)。あちらの指示はもともと面接・受診・締切など
+ * (api/extractTripPlan.ts)。あちらの指示はもともと面接・受診・締切など
  * 旅行以外の予定も拾うように書いてあるので、予定用に別の関数は作らない — 同じ判断を
  * 2か所に分けると片方だけ良くなってしまうため。
  *

@@ -1,6 +1,6 @@
 /**
  * 行きたい場所ごとの「いちばん近い駅から徒歩何分か」を取りに行く側。
- * 実際にGoogleへ問い合わせるのはサーバー側(netlify/functions/nearestStation.ts) —
+ * 実際にGoogleへ問い合わせるのはサーバー側(api/nearestStation.ts) —
  * APIキーをブラウザに置かないため。
  *
  * キーが未設定(または Places API を有効にしていない)なら configured:false が返る。

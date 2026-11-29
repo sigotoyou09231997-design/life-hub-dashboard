@@ -3,15 +3,12 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 // 確かめ方は場所の提案と同じ。api/ どうしの読み込みは .js を付ける(付けないと Vercel で落ちる)。
 import { verifySession } from "./suggestPlaces.js";
 
-/** Vercel向けの入り口。このリポジトリはNetlifyとVercelの両方に配信されており、
- * サーバー関数は netlify/functions/ と api/ に別々に置く決まり(extractTripPlan・
- * generateDraft・tokenExchangeも同じ)。
+/** レシート・固定費の写真を読み取るサーバー関数(Vercel)。
  *
- * 判断のロジックは netlify/functions/extractReceipt.ts と同じものを写してある。
- * netlify側から読み込む形にすると Vercel のバンドルに含まれず
- * FUNCTION_INVOCATION_FAILED で落ちるため(extractTripPlan.tsの2026-08-25の教訓)。
- * 片方だけ直して食い違わないよう、netlify/__tests__/extractReceipt.test.tsで
- * 両者が同じ結果を返すことを突き合わせている。 */
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * api/ の外(src/ など)から読み込む形にすると Vercel のバンドルに含まれず
+ * FUNCTION_INVOCATION_FAILED で落ちるため(extractTripPlan.tsの2026-08-25の教訓)、
+ * カテゴリなどの選択肢はここに写してある。テストは api/__tests__/extractReceipt.test.ts。 */
 
 const ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages";
 const MODEL = "claude-sonnet-5";
@@ -106,7 +103,7 @@ export function parseReceiptResponse(text: string): ExtractedReceipt | null {
 // 固定費の写真(請求書・料金のお知らせ・契約書)の読み取り(2026-10-20、本人「固定費も写真で追加したい」)。
 // 体の { kind: "fixedCost" } で切り替える。関数を1つ増やすと Vercel の関数の数の上限に近づくので、同じ入り口に足した。
 
-/** src/lib/fixedCosts.ts の FIXED_EXPENSE_CATEGORIES と同じ(netlify/__tests__/extractReceipt.test.ts で突き合わせる)。 */
+/** src/lib/fixedCosts.ts の FIXED_EXPENSE_CATEGORIES と同じ(api/__tests__/extractReceipt.test.ts で突き合わせる)。 */
 export const FIXED_COST_CATEGORIES = ["家賃", "水道光熱費", "通信費", "保険", "ローン", "税金・年金", "教育", "カード", "その他の固定費"];
 
 export interface ExtractedFixedCost {

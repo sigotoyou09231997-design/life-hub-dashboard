@@ -12,10 +12,8 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
  * 中身の検証をここでするのは、GPT が返してくる値の形が揺れるため(「2026-9-3」「9:00」)。
  * 金額は受け付けない: 読み取りは金額を旅行の費用に積むので、GPT の見積もりが費用に入ってしまう。
  *
- * 反対側のフォルダ(api/ ↔ netlify/functions/)の同名ファイルと、中核の部分は完全に同一
- * (scripts/gen-netlify-functions.mjs が api/ から netlify/functions/ を作り直す)。
- * api/ から netlify/functions/ を import すると Vercel で落ちるので、二重に書いている
- * (netlify/__tests__/receiveTripPlan.test.ts が、同じ入力で同じ結果になることを確かめる)。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/receiveTripPlan.test.ts。
  */
 
 /** 1回に受け取る件数の上限。Supabase の関数側(200)と揃える。 */
@@ -265,7 +263,6 @@ export async function deliverTripPlan(payload: unknown): Promise<ReceiveReply> {
   return interpretRpcResult(rpcStatus, rpcData, plan);
 }
 
-// @vercel-handler
 function jsonResponse(res: VercelResponse, statusCode: number, body: unknown) {
   res.status(statusCode).json(body);
 }

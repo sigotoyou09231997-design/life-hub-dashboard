@@ -7,7 +7,7 @@ import {
   parseModelOutput,
   cleanSenderName,
   stripKnownGreetingAndClosing,
-} from "../functions/generateDraft";
+} from "../generateDraft";
 
 describe("parseModelOutput", () => {
   it("splits the [ポイント]/[本文] sections and strips bullet markers", () => {

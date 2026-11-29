@@ -26,7 +26,7 @@ export function tripCoverImage(seed: string): string {
 }
 
 /* ---------------------------------------------------------------------------
-   その土地の写真（サーバー関数 netlify/functions/tripCover.ts）
+   その土地の写真（サーバー関数 api/tripCover.ts）
 
    旅行のタイトルと行き先をサーバーへ渡すと、AIがそこから地名を読み取り
    （例:「神奈川旅行」→「鎌倉」）、Google Places のその場所の写真を1枚返す。

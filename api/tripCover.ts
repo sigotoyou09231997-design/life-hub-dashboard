@@ -12,9 +12,8 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
  * 画像を直接ブラウザに取りに行かせず、ここで中継しているのは Google Maps のAPIキーを
  * ブラウザに出さないため(routeInfo.ts と同じ理由)。
  *
- * 判断のロジックは netlify/functions/tripCover.ts と同じものを写してある。
- * 片方だけ直して食い違わないよう、netlify/__tests__/tripCover.test.ts で両者が同じ
- * 結果を返すことを突き合わせている。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/tripCover.test.ts。
  */
 
 const ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages";

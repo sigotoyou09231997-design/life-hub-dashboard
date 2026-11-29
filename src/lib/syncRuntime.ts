@@ -30,8 +30,8 @@ function loadSyncModule(): Promise<SyncModule> {
         module.registerSyncedTable(db.tripExpenseCurrencies, "trip_expense_currencies");
         module.registerSyncedTable(db.transactionProjectTags, "transaction_project_tags");
         // 2026-09-05、本人が supabase/sql/024 を本番で流したという連絡を受けて登録した。
-        // これで、アプリを開いていない日でも使いすぎ予測を Web Push で送れる
-        // (netlify/functions/checkBudgetAndNotify.ts から上限が見えるようになるため)。
+        // これで、アプリを開いていない日でも使いすぎ予測を Web Push で送れるようになった
+        // (以前の Netlify の定期通知 checkBudgetAndNotify から上限が見えるようになるため。2026-10-21 に終了)。
         module.registerSyncedTable(db.categoryBudgets, "category_budgets");
         // 2026-10-16、本人が supabase/sql/025・026・032 を本番で流した(表ができたのを公開鍵で確かめた)あとに登録した。
         // 025: メールから作った予定と元のメールのつながり(どの端末でも「元のメールを開く」が出る)。

@@ -11,8 +11,7 @@
 #      作業の履歴は main への統合でそのまま入るので、失われない
 #   4. 手元の main を進める
 #   5. Vercel が公開するのを待つ(/version.json)。「Git information retrieval failed」で落ちていたら、1回だけ作り直す
-#   6. Netlify の状態を見る
-#   7. --done なら要望を対応済みに(**Vercel で新しい版を確かめた時だけ**。確かめられなければ「対応中」のまま)、--shots ならスクショを裏で撮り直す、最後に作業場所を片付ける(--keep で残す)
+#   6. --done なら要望を対応済みに(**Vercel で新しい版を確かめた時だけ**。確かめられなければ「対応中」のまま)、--shots ならスクショを裏で撮り直す、最後に作業場所を片付ける(--keep で残す)
 set -euo pipefail
 
 MSG="${1:?何を直したか(統合のメッセージ)を渡してください}"
@@ -52,12 +51,11 @@ MAIN_DIR="$(cd "$(dirname "$(git rev-parse --git-common-dir)")" && pwd)"
 # shellcheck source=scripts/ship-lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/ship-lib.sh"
 SITE_URL="${SHIP_SITE_URL:-https://life-hub-dashboard.vercel.app}"
-NETLIFY_SITE_ID="${SHIP_NETLIFY_SITE_ID:-cda189e4-fff5-470b-afbb-42664f5507fb}"
 COAUTHOR="${SHIP_COAUTHOR:-Claude Sonnet 5.5 <noreply@anthropic.com>}"
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "コミットされていない変更があります。先にコミットしてください"
 
-step "1/6 公開の main と手元の main を見比べる"
+step "1/5 公開の main と手元の main を見比べる"
 REMOTE_MAIN="$(git ls-remote origin refs/heads/main 2>/dev/null | cut -f1)"
 [ -n "$REMOTE_MAIN" ] || die "公開の main を読めませんでした(通信を確かめてください)"
 [ "$(git rev-parse main)" = "$REMOTE_MAIN" ] || die "手元の main が公開の main と違います(手元 $(git rev-parse --short main) / 公開 ${REMOTE_MAIN:0:7})。手元の main を進めてから"
@@ -75,7 +73,7 @@ if [ -n "$CHANGELOG_FILE" ]; then
 Co-Authored-By: $COAUTHOR"
 fi
 
-step "2/6 型チェックと全テストを同時に走らせる"
+step "2/5 型チェックと全テストを同時に走らせる"
 # 同じ内容(同じ木)の確認が、もう済んでいるか・走っている最中なら、それを使う(scripts/preflight.sh。2026-10-14)。
 # 実画面の確認と重ねて、先に走らせておけるので、ここで待たなくて済む。内容が変わっていれば、いつもどおり走らせる。
 TREE="$(git rev-parse 'HEAD^{tree}')"
@@ -86,7 +84,7 @@ else
 fi
 [ "$DRY" -eq 0 ] || { echo "(--dry-run) 型チェックとテストが通ったので、ここで止めます。main には入れていません"; exit 0; }
 
-step "3/6 main へ統合してプッシュ"
+step "3/5 main へ統合してプッシュ"
 if [ "$PUSH_BRANCH" -eq 1 ]; then git push -q origin "$BRANCH" 2>&1 | grep -v '^remote:' || true; fi
 git checkout -q --detach main
 git merge -q --no-ff "$BRANCH" -m "Merge branch '$BRANCH': $MSG
@@ -95,10 +93,10 @@ Co-Authored-By: $COAUTHOR"
 SHA="$(git rev-parse HEAD)"
 git push origin HEAD:main 2>&1 | tail -1
 E_PUSHED=$(date +%s)
-step "4/6 手元の main を進める"
+step "4/5 手元の main を進める"
 git -C "$MAIN_DIR" merge -q --ff-only "$SHA" || die "手元の main を進められませんでした(公開はされています: ${SHA:0:7})"
 
-step "5/6 Vercel が公開するのを待つ"
+step "5/5 Vercel が公開するのを待つ"
 LIVE=0; REDEPLOYED=0; NEXT_CHECK=$((SECONDS + 75)); DEADLINE=$((SECONDS + 1200))
 while [ "$SECONDS" -lt "$DEADLINE" ]; do
   V="$(curl -fsS "$SITE_URL/version.json?t=$RANDOM" 2>/dev/null || true)"
@@ -117,12 +115,6 @@ while [ "$SECONDS" -lt "$DEADLINE" ]; do
 done
 E_LIVE=$(date +%s)
 [ "$LIVE" -eq 1 ] && echo "✓ Vercel に出ました: ${SHA:0:7}" || echo "✗ Vercel がまだ ${SHA:0:7} になっていません(20分待ちました)。Vercel の画面を見てください"
-
-step "6/6 Netlify は使っていない"
-# 2026-10-21 に Netlify の LIFE HUB のサイトを消した(本人「画面外の通知はもういらない」)。
-# Netlify は画面外の通知(定期実行)のためだけに残していたので、もう出す先が無い。
-NETLIFY="使っていない"
-echo "Netlify: 使っていない(2026-10-21 にサイトを消した)"
 
 finish_feedback "$LIVE" "$DONE_ID" "$MAIN_DIR"
 if [ "$SHOTS" -eq 1 ] && [ -x "$MAIN_DIR/../scripts/lifehub-shots.sh" ]; then
@@ -153,5 +145,5 @@ if [ "$DRY" -eq 0 ]; then
   # 8列目は内容の大きさ(修正の見積もりの材料。scripts/estimate-fix.mjs)。付けなければ空。
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "${SHA:0:7}" "${W0:--}" "$A" "$B" "$TOTAL" "$MSG" "$SIZE" >> "$MAIN_DIR/.fix-times.log" || true
 fi
-echo "完了: ${SHA:0:7}  Vercel=$([ "$LIVE" -eq 1 ] && echo 公開済み || echo 未確認)  Netlify=$NETLIFY  所要 $((SECONDS - START))秒"
+echo "完了: ${SHA:0:7}  Vercel=$([ "$LIVE" -eq 1 ] && echo 公開済み || echo 未確認)  所要 $((SECONDS - START))秒"
 [ "$LIVE" -eq 1 ]

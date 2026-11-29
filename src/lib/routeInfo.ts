@@ -1,6 +1,6 @@
 /**
  * 区間ごとの「徒歩・公共交通機関・車それぞれ何分・いくら」を取りに行く側。
- * 実際にGoogleへ問い合わせるのはサーバー側(netlify/functions/routeInfo.ts) —
+ * 実際にGoogleへ問い合わせるのはサーバー側(api/routeInfo.ts) —
  * APIキーをブラウザに置かないため。
  *
  * キーが未設定なら configured:false が返る。その時この機能は「無い」ものとして

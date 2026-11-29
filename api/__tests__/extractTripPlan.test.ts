@@ -7,18 +7,8 @@ import {
   parseTripPlanResponse,
   pickResponseText,
   readImages,
-} from "../functions/extractTripPlan";
-import {
-  SYSTEM_PROMPT as VERCEL_SYSTEM_PROMPT,
-  buildContent as vercelBuildContent,
-  buildTripPlanResult as vercelBuildTripPlanResult,
-  buildUserMessage as vercelBuildUserMessage,
-  hasNoSource as vercelHasNoSource,
-  parseTripPlanResponse as vercelParseTripPlanResponse,
-  pickResponseText as vercelPickResponseText,
-  readImages as vercelReadImages,
-} from "../../api/extractTripPlan";
-import { SYSTEM_PROMPT } from "../functions/extractTripPlan";
+  SYSTEM_PROMPT,
+} from "../extractTripPlan";
 
 describe("parseTripPlanResponse", () => {
   it("予約確認から、日付順に並べた日程を取り出す", () => {
@@ -408,78 +398,5 @@ describe("件数の上限", () => {
   it("隣り合う行を1つの移動にまとめず、途中に時刻が出てくるだけの注意書きは予定にしない", () => {
     expect(SYSTEM_PROMPT).toContain("1行を1件にする");
     expect(SYSTEM_PROMPT).toContain("返却期限19:30");
-  });
-});
-
-describe("Netlify版とVercel版のずれ", () => {
-  // 同じ判断を2か所に書いてあるのは、netlify側から読み込む形にすると Vercel の
-  // バンドルに含まれず関数ごと落ちるため。片方だけ直して食い違わないよう突き合わせる。
-  const cases = [
-    JSON.stringify({ items: [{ date: "2026-09-12", startTime: "08:20", title: "羽田→福岡", type: "transport" }] }),
-    JSON.stringify({ items: [{ date: "2026-09-19", title: "のぞみ124号", type: "transport", amount: 12540 }] }),
-    JSON.stringify({
-      items: [{ date: "2026-09-19", startTime: "10:05", endTime: "13:20", title: "のぞみ124号", type: "transport" }],
-    }),
-    JSON.stringify({
-      items: [{ date: "2026-09-19", startTime: "22:00", endTime: "06:30", title: "夜行バス", type: "transport" }],
-    }),
-    JSON.stringify({ items: [{ date: "2026-09-19", title: "のぞみ124号", type: "transport", amount: "12,540円" }] }),
-    JSON.stringify({ items: [{ date: "2026-9-3", startTime: "9:00", title: "一次面接", type: "other" }] }),
-    JSON.stringify({ items: [{ date: "2026-13-01", startTime: "25:00", title: "面接", type: "other" }] }),
-    '```json\n{"items":[{"date":"2026-09-12","title":"移動","type":"flight"}]}\n```',
-    '{"items":[{"date":"9/12","title":"移動"}]}',
-    "読み取れませんでした",
-    '{"items":[{"date":"2026-09-12"',
-  ];
-
-  it("応答の読み取りが、どちらも同じ結果になる", () => {
-    for (const text of cases) {
-      expect(vercelParseTripPlanResponse(text)).toEqual(parseTripPlanResponse(text));
-    }
-  });
-
-  it("画面へ返す形(件数の上限と、切ったことの知らせ)も同じ", () => {
-    const many = JSON.stringify({
-      items: Array.from({ length: 45 }, (_, i) => ({ date: "2026-12-27", startTime: `${String(i % 24).padStart(2, "0")}:00`, title: `予定${i}`, type: "other" })),
-    });
-    for (const text of [...cases, many]) {
-      expect(vercelBuildTripPlanResult(text)).toEqual(buildTripPlanResult(text));
-    }
-  });
-
-  it("応答から本文を取り出すところも同じ", () => {
-    const contents = [
-      [{ type: "text", text: '{"items":[]}' }],
-      [{ type: "thinking" } as unknown as { type: string; text?: string }, { type: "text", text: '{"items":[]}' }],
-      [{ type: "thinking" } as unknown as { type: string; text?: string }],
-      [],
-    ];
-    for (const content of contents) {
-      expect(vercelPickResponseText(content)).toBe(pickResponseText(content));
-    }
-  });
-
-  it("AIへの指示と、渡す内容の組み立ても同じ", () => {
-    expect(VERCEL_SYSTEM_PROMPT).toBe(SYSTEM_PROMPT);
-    const payloads = [
-      { today: "2026-08-25", subject: "予約確認", body: "本文" },
-      { today: "2026-09-01", mailDate: "2026-08-28", from: "株式会社OO", subject: "面接のご案内", body: "明日" },
-    ];
-    for (const payload of payloads) {
-      expect(vercelBuildUserMessage(payload)).toBe(buildUserMessage(payload));
-    }
-  });
-
-  it("写真の受け取りと、渡す中身の組み立ても同じ", () => {
-    const payloads = [
-      { today: "2026-08-25", text: "しおり", images: [{ base64: "AAAA", mediaType: "image/jpeg" }] },
-      { today: "2026-08-25", images: [{ base64: "AAAA", mediaType: "image/heic" }] },
-      { today: "2026-08-25", text: "2日目 10:00 五稜郭", tripStart: "2026-09-12", tripEnd: "2026-09-14" },
-    ];
-    for (const payload of payloads) {
-      expect(vercelReadImages(payload)).toEqual(readImages(payload));
-      expect(vercelBuildContent(payload)).toEqual(buildContent(payload));
-      expect(vercelHasNoSource(payload, 0)).toBe(hasNoSource(payload, 0));
-    }
   });
 });

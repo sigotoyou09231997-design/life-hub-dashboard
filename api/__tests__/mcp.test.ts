@@ -1,7 +1,7 @@
 import { generateKeyPairSync, sign, type KeyObject } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
+import handler, {
   ADD_SCHEDULE_ITEMS,
   CREATE_TRIP,
   GET_TRIP_SCHEDULE,
@@ -14,23 +14,14 @@ import {
   bearerToken,
   handleMcpBody,
   handleMcpMessage,
-  handler as netlifyHandler,
   publicBaseUrl,
   resetJwksCache,
   resourceMetadataUrl,
   resourceUrl,
   stableId,
   verifyAccessToken,
-} from "../functions/mcp";
-import vercelHandler, {
-  TOOLS as VERCEL_TOOLS,
-  handleMcpBody as vercelHandleMcpBody,
-  handleMcpMessage as vercelHandleMcpMessage,
-  resetJwksCache as vercelResetJwksCache,
-} from "../../api/mcp";
-import { handler as netlifyPrmHandler, protectedResourceMetadata as netlifyPrm } from "../functions/oauthProtectedResource";
-import vercelPrmHandler, { protectedResourceMetadata } from "../../api/oauthProtectedResource";
-import { NETLIFY_TAILS, netlifySource } from "../../scripts/gen-netlify-functions.mjs";
+} from "../mcp";
+import prmHandler, { protectedResourceMetadata } from "../oauthProtectedResource";
 
 const SUPA = "https://example.supabase.co";
 const ANON = "anon-key";
@@ -163,7 +154,6 @@ let supa: FakeSupabase;
 
 beforeEach(() => {
   resetJwksCache();
-  vercelResetJwksCache();
   supa = new FakeSupabase(makeSigner());
   supa.install();
 });
@@ -643,56 +633,6 @@ describe("保護されたリソースのメタデータ", () => {
     const catchAll = sources.findIndex((source) => source.startsWith("/((?!"));
     expect(sources.indexOf("/.well-known/oauth-protected-resource/api/mcp")).toBeLessThan(catchAll);
     expect(sources.indexOf("/.well-known/oauth-protected-resource")).toBeLessThan(catchAll);
-    const redirects = readFileSync(new URL("../../public/_redirects", import.meta.url), "utf8");
-    // Netlify も、「何でも index.html へ」(行頭が /* の行)より前に置く。
-    const lines = redirects.split("\n").map((line) => line.trim());
-    const wellKnown = lines.findIndex((line) => line.startsWith("/.well-known/oauth-protected-resource/api/mcp"));
-    const wellKnownBase = lines.findIndex((line) => line.startsWith("/.well-known/oauth-protected-resource "));
-    const everything = lines.findIndex((line) => line.startsWith("/*"));
-    expect(wellKnown).toBeGreaterThanOrEqual(0);
-    expect(wellKnownBase).toBeGreaterThanOrEqual(0);
-    expect(wellKnown).toBeLessThan(everything);
-    expect(wellKnownBase).toBeLessThan(everything);
-  });
-});
-
-// ---------------------------------------------------------------- Netlify版とVercel版
-
-describe("Netlify版とVercel版のずれ", () => {
-  it("同じメッセージから同じ返事を作る(ログイン付きも)", async () => {
-    supa.seedTrip();
-    const ctx = { accessToken: supa.token(), baseUrl: BASE };
-    const messages: unknown[] = [
-      rpc("initialize", { protocolVersion: "2025-03-26" }),
-      rpc("ping"),
-      rpc("tools/list"),
-      rpc("tools/call", { name: LIST_TRIPS, arguments: {} }),
-      rpc("tools/call", { name: GET_TRIP_SCHEDULE, arguments: { tripId: TRIP } }),
-      rpc("tools/call", { name: SEND_TRIP_PLAN, arguments: { code: "" } }),
-      rpc("tools/call", { name: "nope" }),
-      rpc("resources/list"),
-      { jsonrpc: "2.0", method: "notifications/initialized" },
-      null,
-    ];
-    for (const message of messages) {
-      expect(await vercelHandleMcpMessage(message, ctx), JSON.stringify(message)).toEqual(await handleMcpMessage(message, ctx));
-    }
-    const anonymous = { baseUrl: BASE };
-    expect(await vercelHandleMcpMessage(rpc("tools/call", { name: LIST_TRIPS }), anonymous)).toEqual(
-      await handleMcpMessage(rpc("tools/call", { name: LIST_TRIPS }), anonymous),
-    );
-    const batch = [rpc("ping", undefined, 1), rpc("tools/list", undefined, 2)];
-    expect(await vercelHandleMcpBody(batch, ctx)).toEqual(await handleMcpBody(batch, ctx));
-    expect(VERCEL_TOOLS).toEqual(TOOLS);
-    expect(protectedResourceMetadata({ VITE_SUPABASE_URL: SUPA })).toEqual(netlifyPrm({ VITE_SUPABASE_URL: SUPA }));
-  });
-
-  it("Netlify版のファイルが、api/ のファイルから作り直した結果と一致している(手で直すと、ここで落ちる)", () => {
-    for (const name of Object.keys(NETLIFY_TAILS)) {
-      const api = readFileSync(new URL(`../../api/${name}.ts`, import.meta.url), "utf8");
-      const netlify = readFileSync(new URL(`../functions/${name}.ts`, import.meta.url), "utf8");
-      expect(netlify, `netlify/functions/${name}.ts は node scripts/gen-netlify-functions.mjs で作り直す`).toBe(netlifySource(api, name));
-    }
   });
 });
 
@@ -701,7 +641,7 @@ describe("Netlify版とVercel版のずれ", () => {
 describe("受け口(handler)", () => {
   type Reply = { status: number; json?: unknown; headers: Record<string, string> };
 
-  async function callVercel(method: string, body: unknown, headers: Record<string, string> = {}): Promise<Reply> {
+  async function send(method: string, body: unknown, headers: Record<string, string> = {}): Promise<Reply> {
     const reply: Reply = { status: 0, headers: {} };
     const res = {
       setHeader(name: string, value: string) {
@@ -719,80 +659,58 @@ describe("受け口(handler)", () => {
         return res;
       },
     };
-    await vercelHandler({ method, body, headers } as never, res as never);
+    await handler({ method, body, headers } as never, res as never);
     return reply;
   }
 
-  async function callNetlify(method: string, body: unknown, headers: Record<string, string> = {}): Promise<Reply> {
-    const result = (await netlifyHandler(
-      { httpMethod: method, body: typeof body === "string" ? body : JSON.stringify(body), headers } as never,
-      {} as never,
-    )) as { statusCode: number; body?: string; headers?: Record<string, string> };
-    return {
-      status: result.statusCode,
-      json: result.body ? JSON.parse(result.body) : undefined,
-      headers: Object.fromEntries(Object.entries(result.headers ?? {}).map(([k, v]) => [k.toLowerCase(), v])),
-    };
-  }
+  it("initialize には JSON で答える。通知には 202(本文なし)", async () => {
+    const reply = await send("POST", rpc("initialize", { protocolVersion: "2025-06-18" }));
+    expect(reply.status).toBe(200);
+    expect(reply.json).toMatchObject({ jsonrpc: "2.0", id: 1, result: { serverInfo: { name: "life-hub-trip-inbox" } } });
+    const note = await send("POST", { jsonrpc: "2.0", method: "notifications/initialized" });
+    expect(note.status).toBe(202);
+    expect(note.json).toBeUndefined();
+  });
 
-  for (const [name, send] of [["Vercel版", callVercel], ["Netlify版", callNetlify]] as const) {
-    describe(name, () => {
-      it("initialize には JSON で答える。通知には 202(本文なし)", async () => {
-        const reply = await send("POST", rpc("initialize", { protocolVersion: "2025-06-18" }));
-        expect(reply.status).toBe(200);
-        expect(reply.json).toMatchObject({ jsonrpc: "2.0", id: 1, result: { serverInfo: { name: "life-hub-trip-inbox" } } });
-        const note = await send("POST", { jsonrpc: "2.0", method: "notifications/initialized" });
-        expect(note.status).toBe(202);
-        expect(note.json).toBeUndefined();
-      });
+  it("Authorization ヘッダーのトークンで、その人の旅行を読む。ヘッダーが無ければ、ログインを求める", async () => {
+    supa.seedTrip();
+    const request = rpc("tools/call", { name: LIST_TRIPS, arguments: {} });
+    const loggedIn = await send("POST", request, { authorization: `Bearer ${supa.token()}` });
+    expect(loggedIn.status).toBe(200);
+    expect(loggedIn.json).toMatchObject({ result: { isError: false, structuredContent: { trips: [{ name: "四国旅行" }] } } });
 
-      it("Authorization ヘッダーのトークンで、その人の旅行を読む。ヘッダーが無ければ、ログインを求める", async () => {
-        supa.seedTrip();
-        const request = rpc("tools/call", { name: LIST_TRIPS, arguments: {} });
-        const loggedIn = await send("POST", request, { authorization: `Bearer ${supa.token()}` });
-        expect(loggedIn.status).toBe(200);
-        expect(loggedIn.json).toMatchObject({ result: { isError: false, structuredContent: { trips: [{ name: "四国旅行" }] } } });
+    const anonymous = await send("POST", request);
+    expect(anonymous.status).toBe(200);
+    expect(anonymous.json).toMatchObject({ result: { isError: true, _meta: { "mcp/www_authenticate": [expect.stringContaining("resource_metadata=")] } } });
+  });
 
-        const anonymous = await send("POST", request);
-        expect(anonymous.status).toBe(200);
-        expect(anonymous.json).toMatchObject({ result: { isError: true, _meta: { "mcp/www_authenticate": [expect.stringContaining("resource_metadata=")] } } });
-      });
-
-      it("GET などは 405(通知の待ち受けは持たない)。壊れたJSONは 400", async () => {
-        const get = await send("GET", null);
-        expect(get.status).toBe(405);
-        expect(get.headers.allow).toBe("POST");
-        const broken = await send("POST", "{not json");
-        expect(broken.status).toBe(400);
-        expect(broken.json).toMatchObject({ error: { code: -32700 } });
-      });
-    });
-  }
+  it("GET などは 405(通知の待ち受けは持たない)。壊れたJSONは 400", async () => {
+    const get = await send("GET", null);
+    expect(get.status).toBe(405);
+    expect(get.headers.allow).toBe("POST");
+    const broken = await send("POST", "{not json");
+    expect(broken.status).toBe(400);
+    expect(broken.json).toMatchObject({ error: { code: -32700 } });
+  });
 
   it("メタデータの入り口: JSON を返し、GET と HEAD だけ受ける。設定が無ければ 503", async () => {
-    const vercelSend = async (method: string): Promise<Reply> => {
+    const sendMeta = async (method: string): Promise<Reply> => {
       const reply: Reply = { status: 0, headers: {} };
       const res = {
         setHeader: (k: string, v: string) => void (reply.headers[k.toLowerCase()] = v),
         status: (code: number) => ((reply.status = code), res),
         json: (value: unknown) => ((reply.json = value), res),
       };
-      await vercelPrmHandler({ method } as never, res as never);
+      await prmHandler({ method } as never, res as never);
       return reply;
     };
-    const netlifySend = async (method: string): Promise<Reply> => {
-      const result = (await netlifyPrmHandler({ httpMethod: method } as never, {} as never)) as { statusCode: number; body?: string; headers?: Record<string, string> };
-      return { status: result.statusCode, json: result.body ? JSON.parse(result.body) : undefined, headers: result.headers ?? {} };
-    };
-    for (const [name, send] of [["Vercel", vercelSend], ["Netlify", netlifySend]] as const) {
-      const ok = await send("GET");
-      expect(ok.status, name).toBe(200);
-      expect(ok.json, name).toMatchObject({ resource: `${BASE}/api/mcp`, authorization_servers: [`${SUPA}/auth/v1`] });
-      expect((await send("POST")).status, name).toBe(405);
-      vi.stubEnv("VITE_SUPABASE_URL", "");
-      expect((await send("GET")).status, name).toBe(503);
-      vi.stubEnv("VITE_SUPABASE_URL", SUPA);
-    }
+    const ok = await sendMeta("GET");
+    expect(ok.status).toBe(200);
+    expect(ok.json).toMatchObject({ resource: `${BASE}/api/mcp`, authorization_servers: [`${SUPA}/auth/v1`] });
+    expect((await sendMeta("POST")).status).toBe(405);
+    vi.stubEnv("VITE_SUPABASE_URL", "");
+    expect((await sendMeta("GET")).status).toBe(503);
+    vi.stubEnv("VITE_SUPABASE_URL", SUPA);
   });
 });
 
@@ -803,10 +721,10 @@ describe("受け口(handler)", () => {
  * 拡張子の無い相対 import は Node の ESM で読み込めず、Vercel 上で関数ごと落ちる
  * (FUNCTION_INVOCATION_FAILED)。手元のテストや型チェックは通ってしまうので、本番に出して初めて
  * 気付く(2026-10-07 に api/mcp.ts で実際に落ちた)。ここで先に止める。
- * api/ と netlify/functions/ を跨ぐ import も、同じ理由で禁止(二重に書く決まり)。
+ * api/ の外(src/ など)へ出る ../ の import も禁止(関数に含まれず落ちるため。要る決まりは api/ の中に写す)。
  */
 describe("サーバー関数の相対 import", () => {
-  for (const dir of ["api", "netlify/functions"]) {
+  for (const dir of ["api"]) {
     for (const file of readdirSync(new URL(`../../${dir}/`, import.meta.url)).filter((name) => name.endsWith(".ts"))) {
       it(`${dir}/${file}: 相対 import に .js を付け、別のフォルダを跨がない`, () => {
         const source = readFileSync(new URL(`../../${dir}/${file}`, import.meta.url), "utf8");

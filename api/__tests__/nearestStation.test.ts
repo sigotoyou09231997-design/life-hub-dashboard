@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseLatLng, readNearestStation, readPlaceLocation, readWalk } from "../functions/nearestStation";
-import {
-  parseLatLng as vercelParseLatLng,
-  readNearestStation as vercelReadNearestStation,
-  readPlaceLocation as vercelReadPlaceLocation,
-  readWalk as vercelReadWalk,
-} from "../../api/nearestStation";
+import { parseLatLng, readNearestStation, readPlaceLocation, readWalk } from "../nearestStation";
 
 const nearbyResponse = {
   places: [
@@ -70,20 +64,5 @@ describe("parseLatLng", () => {
 
   it("住所や施設名は座標ではない", () => {
     expect(parseLatLng("神奈川県鎌倉市坂ノ下")).toBeUndefined();
-  });
-});
-
-describe("NetlifyとVercelの2つの写しが同じ結果を返す", () => {
-  // 判断のロジックは両方に写してあるので(配信先が2つあるため)、片方だけ直して
-  // 食い違うことが無いようここで突き合わせる。
-  it("同じ入力に同じ結果", () => {
-    expect(vercelReadPlaceLocation({ places: [{ location: { latitude: 35.31, longitude: 139.53 } }] })).toEqual(
-      readPlaceLocation({ places: [{ location: { latitude: 35.31, longitude: 139.53 } }] }),
-    );
-    expect(vercelReadNearestStation(nearbyResponse)).toEqual(readNearestStation(nearbyResponse));
-    expect(vercelReadWalk({ routes: [{ duration: "420s", distanceMeters: 600 }] })).toEqual(
-      readWalk({ routes: [{ duration: "420s", distanceMeters: 600 }] }),
-    );
-    expect(vercelParseLatLng("35.68,139.76")).toEqual(parseLatLng("35.68,139.76"));
   });
 });

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import extractReceipt from "../../api/extractReceipt";
-import extractTripPlan from "../../api/extractTripPlan";
-import generateDraft from "../../api/generateDraft";
+import extractReceipt from "../extractReceipt";
+import extractTripPlan from "../extractTripPlan";
+import generateDraft from "../generateDraft";
 
 /** AI を使う窓口は、ログイン中の人しか使えない(2026-11-26 まで誰でも呼べ、呼ばれるたびに本人の Anthropic 料金が
  * かかっていた)。ログインの証明が無い・偽物なら、AI へ送る前に断ることを、3つの窓口それぞれで確かめる。 */

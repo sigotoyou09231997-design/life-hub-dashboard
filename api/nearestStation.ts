@@ -6,10 +6,8 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
  * Google の Places API (New) と Routes API をサーバー側から呼ぶ — APIキーを
  * ブラウザに出さないため(api/routeInfo.ts と同じ理由)。
  *
- * Vercel向けの入り口。このリポジトリはNetlifyとVercelの両方に配信されており、
- * サーバー関数は netlify/functions/ と api/ に別々に置く決まり。判断のロジックは
- * netlify/functions/nearestStation.ts と同じものを写してある(片方だけ直して
- * 食い違わないよう、netlify/__tests__/nearestStation.test.ts で突き合わせている)。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/nearestStation.test.ts。
  *
  * GOOGLE_MAPS_API_KEY が無い/Places API が有効でない場合は configured:false を
  * 返すだけにする。駅の行が出なくなるだけで、ルート画面そのものは今までどおり動く。

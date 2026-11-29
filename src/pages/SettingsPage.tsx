@@ -221,9 +221,9 @@ export default function SettingsPage() {
       // ignore — we still remove the local account below
     }
     if (session) {
-      // best-effort — stops background push polling for this account; a missed delete
-      // just means checkGmailAndNotify.ts keeps polling with an access token that will
-      // start failing anyway once Google's revoke above takes effect.
+      // best-effort — removes the server-side copy of this account (it fed the former
+      // Netlify checkGmailAndNotify poll, retired 2026-10-21); a missed delete is harmless
+      // because Google's revoke above invalidates the token anyway.
       try {
         const supabase = await getSupabaseDataClient();
         await supabase.from("gmail_server_accounts").delete().eq("user_id", session.user.id).eq("email", account.email);

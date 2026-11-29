@@ -2,7 +2,7 @@
  * 旅行の行き先・日程に合わせた天気予報。Open-Meteo(https://open-meteo.com/)を使う。
  *
  * APIキーが要らず非商用は無料なので、ブラウザから直に引く — 駅(nearestStation.ts)や
- * 地図と違い、鍵を隠すための netlify/functions を挟む必要が無い。Netlifyの環境変数も
+ * 地図と違い、鍵を隠すためのサーバー関数(api/)を挟む必要が無い。Vercelの環境変数も
  * 増やさずに済む。
  *
  * 引けるのは今日から16日先まで(Open-Meteoの上限)。それより先の日は予報そのものが

@@ -146,7 +146,7 @@ export interface FixedCost {
   /** 支払日の何日前に通知するか(0=当日)。未設定なら通知しない。 */
   notifyDaysBefore?: number;
   /** 直近で通知を送った月(YYYY-MM)。毎月の支払日ごとに1回だけ通知するための印で、
-   * netlify/functions/checkRemindersAndNotify.tsがSupabase側で更新する。 */
+   * 以前の Netlify の定期通知(checkRemindersAndNotify、2026-10-21 に終了)がSupabase側で更新していた。 */
   lastNotifiedMonth?: string;
   updatedAt?: number;
   deviceId?: string;
@@ -168,8 +168,8 @@ export type BillingCycle = "monthly" | "yearly";
  * 消した値は undefined ではなく null で持つ。同期(src/lib/sync.ts)は undefined の項目を
  * 送らないので、undefined にすると他の端末に古い値(解約日など)が残ったままになる。
  *
- * 解約したときは FixedCost.active も false にする。サーバーの支払日通知
- * (netlify/functions/checkRemindersAndNotify.ts)や古い版のアプリは active しか
+ * 解約したときは FixedCost.active も false にする。以前のサーバーの支払日通知
+ * (Netlify の checkRemindersAndNotify、2026-10-21 に終了)や古い版のアプリは active しか
  * 見ないので、そちらでも止まって見えるようにするため。
  */
 export interface SubscriptionDetail {

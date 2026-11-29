@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDuration, parseMoney, parseRoutesResponse, toWaypoint } from "../functions/routeInfo";
+import { parseDuration, parseMoney, parseRoutesResponse, toWaypoint } from "../routeInfo";
 
 describe("toWaypoint", () => {
   it("現在地の「緯度,経度」は座標として渡す", () => {

@@ -30,8 +30,8 @@ export async function getPushSubscription(): Promise<PushSubscription | null> {
 
 /** Subscribes this device to Web Push and upserts (1) the subscription itself and
  * (2) every currently-connected Gmail account's refresh token into Supabase, so
- * netlify/functions/checkGmailAndNotify.ts can poll on this user's behalf while the
- * app is closed. Requires an active Supabase-Auth session (same login as PC/スマホ同期,
+ * the former Netlify checkGmailAndNotify poll (retired 2026-10-21 with the Netlify site)
+ * could poll on this user's behalf while the app was closed. Requires an active Supabase-Auth session (same login as PC/スマホ同期,
  * not a new auth system) — the caller is expected to gate on `session` already existing. */
 export async function subscribeToPush(accounts: GmailAccount[], userId: string): Promise<void> {
   if (!isPushConfigured) throw new Error("バックグラウンド通知が設定されていません");
@@ -106,10 +106,10 @@ export async function unsubscribeFromPush(): Promise<void> {
   await subscription.unsubscribe();
 }
 
-/** バックグラウンド通知の種類。checkGmailAndNotify.ts/checkAppUpdate.ts/
- * checkRemindersAndNotify.ts/checkBudgetAndNotify.ts/checkTripBudgetAndNotify.ts/
- * sendMorningBriefing.ts/checkFeedbackAndNotify.tsが、この端末の購読(push_subscriptions.disabled_categories)に
- * 含まれる種類だけ送信を飛ばす。disabled_categories は text[] なので、種類を足しても
+/** バックグラウンド通知の種類。以前の Netlify の定期通知(checkGmailAndNotify/checkAppUpdate/
+ * checkRemindersAndNotify/checkBudgetAndNotify/checkTripBudgetAndNotify/
+ * sendMorningBriefing/checkFeedbackAndNotify。2026-10-21 に終了)が、この端末の購読(push_subscriptions.disabled_categories)に
+ * 含まれる種類だけ送信を飛ばしていた。disabled_categories は text[] なので、種類を足しても
  * SQL は要らない(足した種類は、止めるまで「有効」)。 */
 export const NOTIFICATION_CATEGORIES = [
   { key: "gmail", label: "Gmailの新着" },

@@ -75,8 +75,8 @@ OpenAI の提出手順(developers.openai.com/plugins/deploy/submission)の要件
 
 ## 直す時の注意
 
-- `api/mcp.ts` と `api/oauthProtectedResource.ts` を直したら、`node scripts/gen-netlify-functions.mjs` で Netlify 版を作り直す
-  (手で直すと、`netlify/__tests__/mcp.test.ts` が落ちる)。
+- サーバー関数は `api/` だけ(以前あった Netlify 版 `netlify/functions/` は 2026-11-30 に消した)。
+  `api/mcp.ts` と `api/oauthProtectedResource.ts` のテストは `api/__tests__/mcp.test.ts`。
 - 相対 import には `.js` を付ける(拡張子が無いと、Vercel 上で関数ごと落ちる)。
 - RLS のある表を足したら、その SQL に `oauth clients blocked` の制限も足す(足し忘れは `migrations.test.ts` が止める)。
 - 公開URLは既定で `https://life-hub-dashboard.vercel.app`。独自ドメインにしたら、環境変数 `PUBLIC_BASE_URL` を設定する

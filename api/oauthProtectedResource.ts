@@ -4,15 +4,15 @@ import { publicBaseUrl, resourceUrl } from "./mcp.js";
 /**
  * OAuth の「保護されたリソースのメタデータ」(RFC 9728)。ChatGPT は、この MCP サーバーに
  * どこでログインすればよいかを、ここを読んで知る。
- *   /.well-known/oauth-protected-resource            (vercel.json / public/_redirects で、この関数へ)
+ *   /.well-known/oauth-protected-resource            (vercel.json で、この関数へ)
  *   /.well-known/oauth-protected-resource/api/mcp
  *
  * ログイン(認可サーバー)は Supabase Auth の OAuth 2.1 サーバー。ここは、その場所と、
  * 守っているもの(resource = MCP サーバーの URL)を伝えるだけ。resource は、ChatGPT が接続時に
  * 送ってくる値と一字一句同じでなければならない(api/mcp.ts の resourceUrl と同じ作り)。
  *
- * 反対側のフォルダ(api/ ↔ netlify/functions/)の同名ファイルと、中核の部分は完全に同一
- * (scripts/gen-netlify-functions.mjs が api/ から netlify/functions/ を作り直す)。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/mcp.test.ts。
  */
 
 export function protectedResourceMetadata(env: Record<string, string | undefined> = process.env): Record<string, unknown> | null {
@@ -27,7 +27,6 @@ export function protectedResourceMetadata(env: Record<string, string | undefined
   };
 }
 
-// @vercel-handler
 export default async (req: VercelRequest, res: VercelResponse) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("allow", "GET, HEAD");

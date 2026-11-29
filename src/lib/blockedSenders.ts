@@ -4,8 +4,8 @@ import { getSupabaseDataClient } from "./supabaseData";
 
 /** Mirrors a block/unblock into Supabase's blocked_senders table (keyed on the
  * Supabase-Auth user + the connected Gmail account's own address, not the local
- * per-device gmailAccounts.id) so netlify/functions/checkGmailAndNotify.ts's
- * server-side poll can also skip blocked senders — without this, the local
+ * per-device gmailAccounts.id) so the server-side poll (the former Netlify
+ * checkGmailAndNotify, retired 2026-10-21) could also skip blocked senders — without this, the local
  * db.blockedSenders write only hides mail from this device's inbox UI while the
  * background push notification (which never touches Dexie) still fires.
  *

@@ -9,7 +9,7 @@ import type { DayChip } from "./eventPeople";
 export const FIXED_COST_CHIP_COLOR = "#9a7bb8";
 
 /** その月の支払日。29〜31日が支払日の月は末日に丸める
- * (checkBudgetAndNotify.ts の paydayOfMonth と同じ考え方)。 */
+ * (以前の Netlify の定期通知 checkBudgetAndNotify の paydayOfMonth と同じ考え方)。 */
 export function dueDateInMonth(dueDay: number, monthStart: string): string {
   const date = parseISO(monthStart);
   const lastDay = getDaysInMonth(date);

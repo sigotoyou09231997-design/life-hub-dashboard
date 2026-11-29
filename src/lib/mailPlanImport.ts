@@ -9,7 +9,7 @@ import type {
   TripScheduleType,
 } from "../types";
 
-/** メールから読み取った日程1件。netlify/functions/extractTripPlan.ts の返す形と揃える。 */
+/** メールから読み取った日程1件。api/extractTripPlan.ts の返す形と揃える。 */
 export interface ExtractedTripItem {
   date: string;
   startTime?: string;

@@ -1,6 +1,6 @@
 import { authorizationHeader } from "./apiAuth";
 
-/** レシート画像から支出を読み取る(netlify/functions/extractReceipt.ts, api/extractReceipt.ts)。
+/** レシート画像から支出を読み取る(api/extractReceipt.ts)。
  * Anthropic APIキーをブラウザに出さないためサーバー経由にする点はGmailのAI下書き生成
  * (src/lib/gmail.tsのgenerateDraft)と同じ。 */
 export interface ExtractedReceipt {
