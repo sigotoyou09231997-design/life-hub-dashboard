@@ -56,7 +56,7 @@ export async function pushHiddenFeatures(
   storage: SyncStorage = window.localStorage,
 ): Promise<void> {
   setUnsent(storage, true);
-  let sent = false;
+  let sent: boolean;
   try {
     sent = await remote.write(hidden);
   } catch {

@@ -253,6 +253,8 @@ export function GmailInbox({ account, compact = false, selectedMailId = null, ma
     if (account.reauthRequiredAt) return;
     const mode = autoSyncModeOnOpen(account);
     if (mode) void handleSync(mode);
+    // 開いた時とアカウントが替わった時だけ(同期のたびに account の行が書き換わるので、account 全体を依存にすると繰り返し同期する)。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [account.id, account.reauthRequiredAt]);
 
   // 開きっぱなしのタブ(PC)に戻ってきた時も、同じ判断で確認する(2026-11-21)。開き直さないと、

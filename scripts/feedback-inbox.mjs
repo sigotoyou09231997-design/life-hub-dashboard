@@ -28,7 +28,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function readEnv() {
   const env = {};
-  let text = "";
+  let text;
   try {
     text = readFileSync(join(ROOT, ".env"), "utf8");
   } catch {

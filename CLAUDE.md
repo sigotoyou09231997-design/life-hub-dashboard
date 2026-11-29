@@ -73,8 +73,9 @@ bash scripts/ship.sh "何を直したか" [--done <要望のid>] [--shots]
   2 並列に絞ったのは、複数の作業が同時にテストを走らせて Mac が止まった(2026-10-12、自動投稿まで遅れた)ため — 札を外して
   並列を増やさないこと。
 - 近い時間に届いた小さな修正は、1 回にまとめて出す（見張りも、最初の 1 件から 15 秒は待って、続けて届いた分と一緒に流す）。
-- **todoアプリで `npm install <パッケージ>` をしたら、手入れの playwright が消える**（スクショが止まる）。
-  終わったら `npm install --no-save playwright@1.63.0` で戻す。
+- playwright は 2026-11-30 から package.json の devDependencies に入っている(/demo の axe 検査 `npm run test:a11y` と CI で使う)。
+  前のように `npm install <パッケージ>` で消えることはもう無い。
+- **lint は `npm run lint`(型チェック＋ESLint)**。CI でも ESLint と /demo の axe 検査(違反 0 件でなければ落ちる)を走らせる。
 
 ## 動作確認のしかた
 

@@ -61,7 +61,7 @@ let ownersSnapshot: { raw: string | null; value: ReadonlyMap<string, string> } |
 
 /** 画面用。記録が変わっていない間は同じ Map を返す(React の useSyncExternalStore は、毎回違う値だと再描画を繰り返す)。 */
 export function getSharedOwnersSnapshot(): ReadonlyMap<string, string> {
-  let raw: string | null = null;
+  let raw: string | null;
   try {
     raw = localStorage.getItem(scopedKey(OWNERS_KEY));
   } catch {

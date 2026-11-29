@@ -35,7 +35,7 @@ export function HomeWeekStrip({ days, rows, ready, onAdd }: Props) {
   );
   return (
     <div className="warm-card lh-week">
-      <div className="lh-week__strip" role="list" aria-label="この1週間">
+      <div className="lh-week__strip" role="group" aria-label="この1週間">
         {days.map((day, index) => {
           const total = day.events + day.tasks;
           return (
@@ -43,12 +43,12 @@ export function HomeWeekStrip({ days, rows, ready, onAdd }: Props) {
               key={day.date}
               style={{ "--i": index } as CSSProperties}
               to={`/schedule?view=calendar&date=${day.date}`}
-              role="listitem"
               className={`lh-week__day${day.isToday ? " is-today" : ""}`}
-              aria-label={`${formatShortDate(day.date)}${day.isToday ? " 今日" : ""} 予定${day.events}件 タスク${day.tasks}件`}
             >
+              {/* 名前は見えている「曜日・日」に、読み上げ用の日付と件数を足す(aria-label で置き換えると、見えている字と名前が食い違う。axe)。 */}
               <small>{day.weekday}</small>
               <b>{day.day}</b>
+              <span className="sr-only">{`${formatShortDate(day.date)}${day.isToday ? " 今日" : ""} 予定${day.events}件 タスク${day.tasks}件`}</span>
               <span className="lh-week__dots" aria-hidden="true">
                 {day.events > 0 && <i className="lh-week__dot is-event" />}
                 {day.tasks > 0 && <i className="lh-week__dot is-task" />}

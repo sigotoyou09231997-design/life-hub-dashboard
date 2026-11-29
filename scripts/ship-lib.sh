@@ -30,7 +30,7 @@ finish_feedback() {
 # 同時に走らせるのは1つだけにする — 重なると作業用プロセスが何十個にもなり、Mac 全体が止まった(2026-10-12。vitest.config.ts の説明)。
 # 順番待ちの札は、10分たったら古いものとして捨てる(落ちた実行の札が残っても詰まらないように)。
 run_checks() {
-  local log_dir lock_dir waited=0 tsc_pid test_pid tsc_ok=0 test_ok=0
+  local log_dir lock_dir waited=0 tsc_pid test_pid tsc_ok=0 test_ok=0 lint_ok=0
   CHECK_FAIL=""
   # 試験用: 本物の型チェック・全テストの代わりに、この命令を走らせる(scripts の試験が、重い全テストを走らせずに流れを確かめるため)。
   if [ -n "${SHIP_CHECKS_STUB:-}" ]; then
@@ -46,15 +46,21 @@ run_checks() {
   done
   # shellcheck disable=SC2064
   trap "rmdir '$lock_dir' 2>/dev/null || true" EXIT
-  npx tsc --noEmit >"$log_dir/tsc.log" 2>&1 & tsc_pid=$!
+  # 型チェックの後に ESLint も続けて走らせる(2026-11-30。CI と同じ確認。落ちたら main に入れない)。
+  (npx tsc --noEmit >"$log_dir/tsc.log" 2>&1 || exit 1; npx eslint . >"$log_dir/lint.log" 2>&1 || exit 2) & tsc_pid=$!
   VITEST_MAX_FORKS="${SHIP_TEST_FORKS:-4}" npm test >"$log_dir/test.log" 2>&1 & test_pid=$!
-  wait "$tsc_pid" || tsc_ok=1
+  wait "$tsc_pid" || { [ $? -eq 2 ] && lint_ok=1 || tsc_ok=1; }
   wait "$test_pid" || test_ok=1
   rmdir "$lock_dir" 2>/dev/null || true
   grep -E "^ +(Test Files|Tests) |^ FAIL" "$log_dir/test.log" || true
   if [ "$tsc_ok" -ne 0 ]; then
     head -30 "$log_dir/tsc.log" || true
     CHECK_FAIL="型チェックが落ちました。main には入れていません"
+    return 1
+  fi
+  if [ "$lint_ok" -ne 0 ]; then
+    head -40 "$log_dir/lint.log" || true
+    CHECK_FAIL="ESLint が落ちました。main には入れていません"
     return 1
   fi
   # テストが全部通っても、描き終わった後に起きた未処理のエラー(Errors N errors)で終了コードが 1 になることがある。

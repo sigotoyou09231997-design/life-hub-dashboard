@@ -1,5 +1,6 @@
 import { db } from "../db/schema";
 import { isCalendarSyncReady, syncGoogleCalendar } from "./googleCalendar";
+import { subscribeDexieHook } from "./dexieHook";
 
 /**
  * 予定を足した・変えた・消した数秒後に、Googleカレンダーへの書き出し(src/lib/googleCalendar.ts の第2段)を走らせる。
@@ -55,14 +56,14 @@ export function installCalendarExportWatcher(): void {
   // テストなどで表の作りが差し替えられている時(フックが無い)は、何もしない。
   if (typeof table?.hook !== "function") return;
   installed = true;
-  (table.hook as any)("creating", function (this: { onsuccess?: () => void }) {
+  subscribeDexieHook(table as { hook: unknown }, "creating", function (this: { onsuccess?: () => void }) {
     this.onsuccess = () => scheduleCalendarExport();
   });
-  (table.hook as any)("updating", function (this: { onsuccess?: () => void }) {
+  subscribeDexieHook(table as { hook: unknown }, "updating", function (this: { onsuccess?: () => void }) {
     this.onsuccess = () => scheduleCalendarExport();
     return undefined;
   });
-  (table.hook as any)("deleting", function (this: { onsuccess?: () => void }) {
+  subscribeDexieHook(table as { hook: unknown }, "deleting", function (this: { onsuccess?: () => void }) {
     this.onsuccess = () => scheduleCalendarExport();
   });
 }

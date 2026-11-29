@@ -24,7 +24,7 @@
 // 開発サーバーは、ログイン無しで開けるよう VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY を空にして立てる
 // (scripts/lifehub-shots.sh と同じ)。お手本データは Dexie へ直接入れる。**本物のデータには触らない**。
 import { spawn } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync, readdirSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { chromium } from "playwright";
 import { DEMO_TRIP2_ID, DEMO_TRIP_ID, seed as seedDemo } from "./probeDemoSeed.mjs";
@@ -278,7 +278,7 @@ async function contrastMode(browser) {
       await page.goto(BASE + r, { waitUntil: "networkidle" });
       await page.waitForTimeout(1000);
       const res = await page.evaluate(() => {
-        const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+        const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
         const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
         const bgOf = (el) => { let o = { r: 255, g: 255, b: 255 }; const stack = []; for (let n = el; n; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.backgroundImage !== "none" && /gradient/.test(cs.backgroundImage)) return null; const c = parse(cs.backgroundColor); if (c && c.a > 0) { stack.push(c); if (c.a >= 0.99) break; } } for (const c of stack.reverse()) o = { r: c.r * c.a + o.r * (1 - c.a), g: c.g * c.a + o.g * (1 - c.a), b: c.b * c.a + o.b * (1 - c.a) }; return o; };
         const fails = []; let n = 0; const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const seen = new Set();
@@ -331,7 +331,7 @@ async function cornersMode(browser) {
         const name = (el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : ""}`;
         const visibleBox = (cs) => {
           const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
-          const a = m ? (m[1].split(/[ ,\/]+/).filter(Boolean).map(Number)[3] ?? 1) : 0;
+          const a = m ? (m[1].split(/[ ,/]+/).filter(Boolean).map(Number)[3] ?? 1) : 0;
           return a > 0.08 || (px(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none") || cs.boxShadow !== "none";
         };
         const out = [];

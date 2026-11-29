@@ -136,7 +136,7 @@ export function TaskItem({ task, allTasks, onToggle, onEdit, onDelete, onAddSubt
   return (
     <div ref={outerRef} className={`${indent ? "ml-8" : ""} ${completion === "collapse" ? "task-row--collapsing" : ""}`}>
       <SwipeRow left={swipeLeft} right={swipeRight}>
-      <ListRow className={`task-completion flex items-start gap-3 transition-opacity duration-200 ${task.completed ? "task-completion--done opacity-60" : "opacity-100"}`}>
+      <ListRow className={`task-completion flex items-start gap-3 transition-opacity duration-200 ${task.completed ? "task-completion--done" : ""}`}>
         <button
           onClick={handleToggle}
           aria-label="完了切り替え"
@@ -150,13 +150,12 @@ export function TaskItem({ task, allTasks, onToggle, onEdit, onDelete, onAddSubt
         <button
           type="button"
           onClick={() => onEdit(task)}
-          aria-label={`タスク「${task.title}」を編集`}
           className="block min-w-0 flex-1 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         >
           <p
             title={task.title}
             className={`line-clamp-2 break-words [overflow-wrap:anywhere] text-sm font-medium ${
-              task.completed ? "text-slate-400 line-through" : completion ? "text-slate-400" : "text-slate-900"
+              task.completed ? "text-[#6b7473] line-through" : completion ? "text-slate-400" : "text-slate-900"
             }`}
           >
             {/* 完了にした瞬間だけ、取り消し線を左から引く(2行に折り返していても1行目→2行目と続けて引く。gestures.css)。
@@ -184,7 +183,7 @@ export function TaskItem({ task, allTasks, onToggle, onEdit, onDelete, onAddSubt
           {canPostpone && (
             <button
               onClick={() => onPostpone!(task)}
-              aria-label={`「${task.title}」の期日を明日にする`}
+              aria-label={`「${task.title}」の期日を明日へ`}
               className="flex items-center gap-1 rounded-full border border-slate-200 px-2 py-1 text-xs font-medium text-slate-500 transition-colors active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
               <CalendarArrowDown size={14} />

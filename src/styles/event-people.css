@@ -258,7 +258,7 @@
 
 .spatial-calendar__holiday {
   padding-inline: 0.14rem;
-  color: #d05f52;
+  color: #b8453a;
   font-size: 0.6rem;
   font-weight: 700;
   line-height: 1.3;
@@ -286,7 +286,8 @@
      対して文字 rgb(179,139,220) ＝ 色そのもの）。薄い色の人でも文字が飛ばないよう、
      ほんの少しだけ黒を混ぜてある。 */
   background: color-mix(in srgb, var(--chip-color) 10.5%, #fff);
-  color: color-mix(in srgb, var(--chip-color) 88%, #1f2937);
+  /* 2026-11-30: 88% → 68%。薄い色(固定費の藤色など)だと 3.7:1 しかなく、axe の文字の濃さ(4.5:1)に届かなかった。 */
+  color: color-mix(in srgb, var(--chip-color) 68%, #1f2937);
   font-size: 0.62rem;
   font-weight: 600;
   line-height: 1.4;

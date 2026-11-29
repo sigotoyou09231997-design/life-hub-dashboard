@@ -145,7 +145,7 @@ function deductionBand(boxes: TextBox[]): { top: number; bottom: number } | null
 }
 
 function dateFromText(text: string): string | null {
-  const match = /支給日[^\d]{0,4}(20\d{2})[年/.\-](\d{1,2})[月/.\-](\d{1,2})/.exec(text);
+  const match = /支給日[^\d]{0,4}(20\d{2})[年/.-](\d{1,2})[月/.-](\d{1,2})/.exec(text);
   return match ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}` : null;
 }
 

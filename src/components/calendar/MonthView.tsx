@@ -150,7 +150,7 @@ export function MonthView({
                       : isToday(day)
                         ? "text-accent font-semibold"
                         : holidayName && inMonth
-                          ? "text-red-500 font-semibold"
+                          ? "text-red-600 font-semibold"
                           : inMonth
                             ? "text-slate-700"
                             : "text-slate-300"

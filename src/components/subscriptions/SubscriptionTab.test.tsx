@@ -91,6 +91,22 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+/** 一覧の1行(ボタン)。名前は見えている中身(サービス名・料金・残り日数)から付くので、サービス名の文字で探す。 */
+function rowTitles(): string[] {
+  return [...document.querySelectorAll("button.subs-row")].map((row) => row.querySelector("strong")?.textContent ?? "");
+}
+function findRow(title: string): HTMLButtonElement | null {
+  return ([...document.querySelectorAll("button.subs-row")] as HTMLButtonElement[]).find((row) => row.querySelector("strong")?.textContent === title) ?? null;
+}
+async function findRowAsync(title: string): Promise<HTMLButtonElement> {
+  let row: HTMLButtonElement | null = null;
+  await waitFor(() => {
+    row = findRow(title);
+    expect(row).toBeTruthy();
+  });
+  return row!;
+}
+
 describe("お金管理のサブスクタブ", () => {
   it("合計は請求が続いているものだけ。年払いは月あたりに直し、年額に切り替えられる", async () => {
     renderTab();
@@ -107,22 +123,18 @@ describe("お金管理のサブスクタブ", () => {
 
   it("契約中は次の請求が近い順で、残り日数が出る。無料体験と解約済みは別に並ぶ", async () => {
     renderTab();
-    const rows = await screen.findAllByRole("button", { name: /を開く$/ });
-    expect(rows.map((row) => row.getAttribute("aria-label"))).toEqual([
-      "Spotifyを開く",
-      "Netflixを開く",
-      "Amazonプライムを開く",
-      "U-NEXTを開く",
-    ]);
+    await findRowAsync("Spotify");
+    const rows = [...document.querySelectorAll("button.subs-row")] as HTMLElement[];
+    expect(rowTitles()).toEqual(["Spotify", "Netflix", "Amazonプライム", "U-NEXT"]);
     expect(within(rows[0]).getByText("明日")).toBeTruthy();
     expect(within(rows[1]).getByText("あと8日")).toBeTruthy();
     expect(screen.getByText("無料体験中")).toBeTruthy();
     expect(within(rows[3]).getByText(/無料体験/)).toBeTruthy();
 
     // 解約済みは畳んである。開くと出る。
-    expect(screen.queryByRole("button", { name: "Huluを開く" })).toBeNull();
+    expect(findRow("Hulu")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /解約済み/ }));
-    expect(screen.getByRole("button", { name: "Huluを開く" })).toBeTruthy();
+    expect(findRow("Hulu")).toBeTruthy();
   });
 
   it("人気サービスから選ぶと、名前・料金・払い方が入った状態で追加できる", async () => {
@@ -143,7 +155,7 @@ describe("お金管理のサブスクタブ", () => {
 
   it("編集シートから解約を記録できる", async () => {
     renderTab();
-    fireEvent.click(await screen.findByRole("button", { name: "Netflixを開く" }));
+    fireEvent.click(await findRowAsync("Netflix"));
     fireEvent.click(screen.getByRole("button", { name: /解約する/ }));
     fireEvent.click(screen.getByRole("button", { name: "この日で解約する" }));
     await waitFor(() => expect(mocks.cancelled).toHaveLength(1));
@@ -163,8 +175,8 @@ describe("お金管理のサブスクタブ", () => {
   it("家賃などの固定費は「固定費」のタブに並べ、サブスクのタブ(一覧・分析)には出さない(2026-10-20)", async () => {
     mocks.costs.push(cost("r", { title: "家賃", category: "家賃", amount: 78_000, dueDay: 27 }));
     renderTab();
-    expect(await screen.findByRole("button", { name: "Netflixを開く" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "家賃を開く" })).toBeNull();
+    expect(await findRowAsync("Netflix")).toBeTruthy();
+    expect(findRow("家賃")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: "分析" }));
     expect(screen.queryByRole("button", { name: "家賃なども含める" })).toBeNull();
   });

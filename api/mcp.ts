@@ -323,7 +323,7 @@ export async function verifyAccessToken(token: string | undefined, env: Record<s
   }
   if (!key) return { ok: false, reason: "invalid" };
 
-  let signatureOk = false;
+  let signatureOk: boolean;
   try {
     const publicKey = createPublicKey({ key: key as never, format: "jwk" });
     signatureOk = verifySignature(

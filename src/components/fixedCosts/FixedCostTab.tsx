@@ -53,7 +53,7 @@ function FixedRow({ item, today, onOpen }: { item: SubscriptionItem; today: stri
   const days = next ? daysUntil(next, today) : null;
   return (
     <li>
-      <button type="button" className={`fx-row${item.cost.active ? "" : " is-stopped"}`} onClick={onOpen} aria-label={`${item.cost.title}を開く`}>
+      <button type="button" className={`fx-row${item.cost.active ? "" : " is-stopped"}`} onClick={onOpen}>
         <DayBadge item={item} />
         <span className="fx-row__copy">
           <strong>{item.cost.title}</strong>

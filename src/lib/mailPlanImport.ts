@@ -42,7 +42,7 @@ export function toImportRows(items: ExtractedTripItem[]): TripImportRow[] {
 /** 見出しから空白と記号を落とす。「株式会社Widsley 一次面接」と「株式会社Widsley　面接」を
  * 同じものとして見比べるため。 */
 function titleKey(title: string): string {
-  return title.replace(/[\s\u3000・:：\-−–—【】\[\]()（）]/g, "");
+  return title.replace(/[\s\u3000・:：\-−–—【】[\]()（）]/g, "");
 }
 
 /** 同じ予定が粒度違いで2件返ってくることがあるので、1件にまとめる。

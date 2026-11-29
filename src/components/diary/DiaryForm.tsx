@@ -85,7 +85,6 @@ export function DiaryForm({ initial, tripId, defaultDate, onSaved, onCancel }: P
   const isNew = !initial;
   useEffect(() => {
     if (isNew) locate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
 
   async function handleSubmit(e: React.FormEvent) {

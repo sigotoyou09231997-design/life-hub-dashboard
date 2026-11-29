@@ -155,7 +155,9 @@ export default function TripDetailPage() {
   // db.trips.get() itself resolves to `undefined` for a missing id too, which
   // would otherwise be indistinguishable from the query not having run yet.
   const tripResult = useLiveQuery(async () => ({ trip: await db.trips.get(tripId) }), [tripId]);
-  const schedule = useLiveQuery(() => db.tripSchedule.where("tripId").equals(tripId).toArray(), [tripId]) ?? [];
+  const scheduleRows = useLiveQuery(() => db.tripSchedule.where("tripId").equals(tripId).toArray(), [tripId]);
+  // 読み込み中の空の配列を毎回作り直さない(下の useMemo が毎回計算し直さないように)。
+  const schedule = useMemo(() => scheduleRows ?? [], [scheduleRows]);
   // 予定に貼った写真(端末の中だけ。src/lib/attachments.ts)。予定の id ごとにまとめて一覧へ渡す。
   const schedulePhotos = useLiveQuery(() => db.attachments.where("ownerType").equals("tripSchedule").toArray(), []);
   // 費用・持ち物・ルートは、ゴミ箱を押すと確認なしで消え、5秒間「元に戻す」が出る
@@ -176,19 +178,19 @@ export default function TripDetailPage() {
       "tripPackingItems",
       useLiveQuery(() => db.tripPackingItems.where("tripId").equals(tripId).toArray(), [tripId]),
     ) ?? [];
-  const routePlaces =
-    useWithoutPendingDeletes(
-      "tripRoutePlaces",
-      useLiveQuery(
-        () =>
-          db.tripRoutePlaces
-            .where("tripId")
-            .equals(tripId)
-            .toArray()
-            .then((rows) => rows.sort((a, b) => a.sortOrder - b.sortOrder)),
-        [tripId],
-      ),
-    ) ?? [];
+  const routePlaceRows = useWithoutPendingDeletes(
+    "tripRoutePlaces",
+    useLiveQuery(
+      () =>
+        db.tripRoutePlaces
+          .where("tripId")
+          .equals(tripId)
+          .toArray()
+          .then((rows) => rows.sort((a, b) => a.sortOrder - b.sortOrder)),
+      [tripId],
+    ),
+  );
+  const routePlaces = useMemo(() => routePlaceRows ?? [], [routePlaceRows]);
 
   const documents =
     useLiveQuery(
@@ -217,6 +219,8 @@ export default function TripDetailPage() {
 
   const dayList = useMemo(
     () => (tripResult?.trip ? tripDayList(tripResult.trip.startDate, tripResult.trip.endDate) : []),
+    // 旅行の行が書き換わるたび(名前・メモなど)ではなく、期間が変わった時だけ作り直す。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [tripResult?.trip?.startDate, tripResult?.trip?.endDate],
   );
   const scheduleDefaultDate = dayList.includes(todayStr()) ? todayStr() : (dayList[0] ?? todayStr());

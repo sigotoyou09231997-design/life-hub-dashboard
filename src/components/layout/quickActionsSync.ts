@@ -70,7 +70,7 @@ export async function pushQuickActions(
   storage: SyncStorage = window.localStorage,
 ): Promise<void> {
   setUnsent(storage, true);
-  let sent = false;
+  let sent: boolean;
   try {
     sent = await remote.write(keys);
   } catch {

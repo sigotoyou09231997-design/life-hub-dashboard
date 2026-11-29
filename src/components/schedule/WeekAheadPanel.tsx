@@ -75,7 +75,6 @@ export function WeekAheadPanel({ today, events, tasks, onEditEvent, onEditTask }
                         className="planning-week__item"
                         style={{ "--chip-color": eventChipColor(event, people) } as CSSProperties}
                         onClick={() => onEditEvent(event)}
-                        aria-label={`${event.title}を編集`}
                       >
                         <span className="planning-week__time">{spanTimeText(event, date)}</span>
                         <span className="planning-week__copy">
@@ -91,7 +90,6 @@ export function WeekAheadPanel({ today, events, tasks, onEditEvent, onEditTask }
                         type="button"
                         className="planning-week__item is-task"
                         onClick={() => onEditTask(task)}
-                        aria-label={`タスク「${task.title}」を編集`}
                       >
                         <span className="planning-week__time">
                           <CheckSquare size={12} aria-hidden="true" />
