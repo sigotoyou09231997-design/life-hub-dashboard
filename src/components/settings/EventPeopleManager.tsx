@@ -83,7 +83,7 @@ export function EventPeopleManager() {
   }
 
   return (
-    <Card className="system-section system-section--people">
+    <Card className="system-section system-section--people lg:col-span-2">
       <div className="system-section__header">
         <div className="system-section__identity">
           <span>

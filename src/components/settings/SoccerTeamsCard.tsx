@@ -126,15 +126,14 @@ export function SoccerTeamsCard() {
   return (
     <div className="soccer lg:col-span-2">
       <div className="soccer__hero">
-        <div className="soccer__hero-top">
-          <span className="soccer__kicker">
-            <Trophy size={14} aria-hidden />
-            海外サッカー
-          </span>
-          <span className="soccer__count" aria-label={`${teams.length} チーム`}>
-            <strong>{teams.length}</strong>
-            <small>チーム</small>
-          </span>
+        {/* 見出しは、設定のほかのカード(誰の予定か・カレンダーへ書き出す…)と同じ形に(2026-11-29)。
+            前は小さな灰の「海外サッカー」と大きな「0 チーム」で、ここだけ見出しの組み方が違っていた。 */}
+        <div className="system-section__header">
+          <div className="system-section__identity">
+            <span><Trophy size={17} aria-hidden /></span>
+            <div><h2>海外サッカー</h2></div>
+          </div>
+          <div className={`system-status ${teams.length > 0 ? "is-online" : ""}`}><i />{teams.length} チーム</div>
         </div>
         <p className="soccer__lead">
           見たいチームを選ぶと、リーグ戦とCL/ELの日程が日本時間で予定に入ります(カップ戦は入りません)。

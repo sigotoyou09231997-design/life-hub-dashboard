@@ -373,7 +373,7 @@ export default function SettingsPage() {
               </p>
               <div className="system-state-control">
                 <div><span>保存先</span><strong>{session ? "この端末 + 同期" : "この端末"}</strong></div>
-                <small>{session ? "同期可能" : "この端末のみ"}</small>
+                <small>{session ? "ほかの端末と自動で同期" : "ほかの端末とは同期しません"}</small>
               </div>
               <div className="system-section__actions flex gap-3">
                 <Button variant="secondary" className="flex-1" onClick={handleExport}>
@@ -415,7 +415,7 @@ export default function SettingsPage() {
 
             <SoccerTeamsCard />
 
-            <Card className="system-section system-section--calendar">
+            <Card className="system-section system-section--calendar lg:col-span-2">
               <div className="system-section__header">
                 <div className="system-section__identity"><span><CalendarArrowUp size={17} /></span><div><h2>カレンダーへ書き出す</h2></div></div>
                 <div className={`system-status ${(calendarEvents ?? []).length > 0 ? "is-online" : ""}`}><i />{calendarEvents === undefined ? "確認中" : `${calendarEvents.length} 件`}</div>
