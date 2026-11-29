@@ -21,10 +21,6 @@
    - 端末の文字に戻る時の並びは、本文（index.css の body）と同じ系統。:root で書くのは、
      --font-display のような上書きされうる変数に頼らないため。
    ------------------------------------------------------------------------ */
-:root {
-  --font-num: "Manrope", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", "Noto Sans JP", sans-serif;
-}
 
 /* 当てる所。JSX に .num を足すより、すでにある数字のクラスへ当てる方を優先した。
    :root を前に付けて、各画面の font-family（時刻の丸ゴシック・.tabular-nums の inherit）より強くする。 */

@@ -4,10 +4,8 @@
 .soccer {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--warm-line);
   border-radius: var(--r-card);
   background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
 }
 
 .soccer__hero {
@@ -17,47 +15,10 @@
   display: grid;
   gap: 0.7rem;
   padding: 1.1rem 1.2rem 1.15rem;
-  background:
-    radial-gradient(420px circle at 92% 0%, rgba(27, 94, 87, 0.38), transparent 60%),
-    radial-gradient(300px circle at -10% 120%, rgba(27, 94, 87, 0.2), transparent 55%),
-    linear-gradient(160deg, #1d2226 0%, var(--ink-black) 62%);
-  color: #f4f7f7;
-}
-.soccer__hero-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.soccer__kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--teal-400);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-.soccer__count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-}
-.soccer__count strong {
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.soccer__count small {
-  color: rgba(244, 247, 247, 0.7);
-  font-size: 0.8rem;
 }
 .soccer__lead {
   margin: 0;
   max-width: 34rem;
-  color: rgba(244, 247, 247, 0.78);
   line-height: 1.6;
 }
 .soccer__stack {
@@ -246,7 +207,6 @@
 .soccer__notice {
   display: grid;
   gap: 0.6rem;
-  border: 1px solid var(--warm-line-strong);
   border-radius: 16px;
   padding: 0.9rem 1rem;
   background: var(--warm-surface-soft);

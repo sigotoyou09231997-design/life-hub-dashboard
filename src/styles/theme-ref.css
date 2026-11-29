@@ -15,54 +15,22 @@
    ========================================================================= */
 
 :root {
-  --ref-900: #0f3b36;
-  --ref-800: #144a44;
-  --ref-700: #1b5e57;
-  --ref-600: #24726a;
   --ref-500: #2f8a80;
-  --ref-100: #dcebe8;
-  --ref-50: #eef6f4;
 
   /* 今までの青緑の名前を、深い青緑へ読み替える（全画面の選択・ボタンがこの色になる）。 */
-  --teal-700: var(--ref-800);
-  --teal-600: var(--ref-700);
-  --teal-500: var(--ref-700);
-  --teal-400: #7cc2b8;
-  --teal-100: var(--ref-100);
-  --teal-50: var(--ref-50);
-  --color-accent: var(--ref-700);
-  --hub-blue: var(--ref-700);
 
   /* 線は薄く、影で浮かせる。 */
-  --warm-line: rgba(15, 59, 54, 0.06);
-  --shadow-rest: 0 1px 2px rgba(15, 40, 38, 0.04), 0 6px 20px rgba(15, 40, 38, 0.06);
-  --r-card: 20px;
 
   /* 文字の大きさは4段・太さは3段（第9弾。参考 @MichaelFilipiuk「フォントサイズとウェイトを少なく使う。少ない方が多い」
      — 28/20/14/13 と 700/600/400）。前の5段(36/24/16/14/12)のうち、ページ見出しを 24→28、区切りの見出しを 16→20、
      補足を 12→13 に。大きな金額(--fs-display)は数字の主役なので別枠のまま。 */
-  --fs-page: 1.75rem;
-  --fs-section: 1.25rem;
-  --fs-body: 0.875rem;
-  --fs-caption: 0.8125rem;
-}
-
-.planning-page,
-.finance-page,
-.notes-page,
-.mail-page,
-.trips-page,
-.trip-detail-page,
-.review-page {
-  --page-tone: var(--ref-700);
-  --page-tint: rgba(27, 94, 87, 0.08);
 }
 
 /* ---------------------------------------------------------------------------
    ホーム: 見出し（あいさつ → 日付 → 一言）
    ------------------------------------------------------------------------ */
 .lh-home { gap: 1.5rem; }
-.lh-today { display: flex; flex-direction: column; gap: 0.15rem; padding-top: 0.25rem; }
+.lh-today { display: flex; flex-direction: column; padding-top: 0.25rem; }
 .lh-today__hello {
   margin: 0;
   color: var(--warm-ink-3);
@@ -71,16 +39,10 @@
 }
 .lh-home .lh-today__date {
   margin: 0;
-  color: var(--warm-ink);
-  font-size: var(--fs-page);
-  font-weight: 700;
-  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 .lh-home .lh-today__status {
   margin: 0.1rem 0 0;
-  color: var(--warm-ink-2);
-  font-size: var(--fs-body);
 }
 
 /* ---------------------------------------------------------------------------
@@ -95,42 +57,24 @@
   padding: 1.4rem 1.35rem 1.25rem;
 }
 .lh-home > .lh-money::after { display: none; }
-.lh-home > a.lh-money:hover { border-color: transparent; box-shadow: 0 18px 40px rgba(15, 59, 54, 0.28); }
+.lh-home > a.lh-money:hover { border-color: transparent; }
 .lh-home .lh-money__label {
   color: rgba(255, 255, 255, 0.86);
   font-size: var(--fs-caption);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
-.lh-home > .lh-money .warm-amount { font-size: 2.6rem; font-weight: 700; }
-.lh-home .lh-money__pill {
-  border: 0;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.86);
-}
-.lh-home .lh-money__pill b { color: #fff; }
 /* 「支出を見る」は白い札（参考の Explore ボタン）。カード全体のリンクの、目に見える入口。 */
 .lh-home > .lh-money .warm-card__foot {
-  align-self: flex-start;
   margin-top: 1rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--r-pill);
-  background: #fff;
-  color: var(--ref-800);
-  font-size: var(--fs-body);
-  font-weight: 700;
 }
 .lh-home .lh-money__side-label { color: rgba(255, 255, 255, 0.86); }
 .lh-home .lh-money__col i { background: rgba(255, 255, 255, 0.28); opacity: 1; }
 .lh-home .lh-money__col.is-today i { background: #fff; }
-.lh-home .lh-money__bar { background: rgba(255, 255, 255, 0.14); }
-.lh-home .lh-money__bar i { background: #fff; }
-.lh-home .lh-money__leaf { display: none; }
 
 /* ---------------------------------------------------------------------------
    ホーム: 区切りの見出し — アイコンの札をやめ、太い見出し＋右に小さい「すべて見る」
    ------------------------------------------------------------------------ */
-.lh-section__icon { display: none; }
 .lh-section__head { margin-bottom: 0.15rem; }
 .lh-section__title,
 .app-shell .lh-section__title {
@@ -159,39 +103,20 @@
 .lh-tone--neutral { background: var(--ref-50); color: var(--ref-700); }
 .lh-home .lh-row__copy strong { font-weight: 700; }
 .lh-row__icon--initial { background: var(--ref-50); color: var(--ref-700); font-weight: 700; }
-.lh-row__value { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* 気になること: 右の文字は小さな札に（押せる所だと分かるように）。 */
-.lh-home .lh-concern__cta {
-  padding: 0.28rem 0.7rem;
-  border-radius: var(--r-pill);
-  background: var(--ref-50);
-  color: var(--ref-700);
-  font-size: var(--fs-caption);
-  font-weight: 700;
-}
 
 /* 7日の帯: 今日だけ深い青緑で塗る（参考の日付チップ）。 */
 .lh-home .lh-week__day.is-today {
   border-color: transparent;
-  background: var(--ref-700);
-  color: #fff;
-  box-shadow: 0 6px 14px rgba(27, 94, 87, 0.28);
 }
 .lh-home .lh-week__day.is-today small { color: rgba(255, 255, 255, 0.9); }
-.lh-home .lh-week__day.is-today .lh-week__dot { background: #fff; }
 .lh-home .lh-week__day.is-today em { color: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .lh-home .lh-week__day.is-today:hover { background: var(--ref-800); }
 }
 
 /* 「＋予定」は塗り（主）、「＋タスク」は線だけ（副）。 */
-.lh-home .lh-add-pill {
-  border: 1.5px solid var(--ref-100);
-  background: #fff;
-  color: var(--ref-700);
-  font-weight: 700;
-}
 .lh-home .lh-add-pill.is-primary {
   border-color: var(--ref-700);
   background: var(--ref-700);
@@ -221,22 +146,13 @@
 
 /* 貯金目標: 薄い青緑のにじみをやめ、白い面＋大きな数字だけ（強弱は数字の大きさで）。 */
 .spatial-page .lh-finance .lh-savings,
-.lh-finance .lh-savings { border-color: transparent !important; background: #fff !important; }
-.lh-savings__kicker { color: var(--ref-700); }
-.lh-savings__amount { color: var(--ref-800); }
+.lh-finance .lh-savings { border-color: transparent; background: #fff; }
 
 /* ---------------------------------------------------------------------------
    全画面: 右下の「＋」と、下のナビ
    ------------------------------------------------------------------------ */
 #page-fab-root > button {
   background: var(--ref-700) !important;
-  box-shadow: 0 10px 24px rgba(15, 59, 54, 0.32) !important;
-}
-
-.glass-nav {
-  border: 0;
-  border-radius: 26px;
-  box-shadow: 0 10px 32px rgba(15, 40, 38, 0.14);
 }
 /* 選んでいる所の後ろを滑る札を、深い青緑の塗りに。中のアイコンと名前は白。 */
 .glass-nav nav::before {
@@ -244,8 +160,6 @@
   background: var(--ref-700);
   box-shadow: 0 6px 14px rgba(27, 94, 87, 0.3);
 }
-.glass-nav nav :is(a, button) svg { color: #5d6966 !important; }
-.glass-nav nav :is(a, button) span:not(.absolute) { color: #5d6966 !important; }
 .glass-nav nav :is(a, button).is-active svg,
 .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: #fff !important; }
 
@@ -268,12 +182,12 @@
 .task-meta { column-gap: 0.75rem; row-gap: 0.25rem; }
 .task-meta > span {
   padding: 0;
-  background: transparent !important;
-  color: var(--warm-ink-3) !important;
+  background: transparent;
+  color: var(--warm-ink-3);
   font-size: var(--fs-caption);
   font-weight: 500;
 }
-.task-meta > .task-meta__priority.is-high { color: #b42318 !important; font-weight: 700; }
+.task-meta > .task-meta__priority.is-high { color: #b42318; font-weight: 700; }
 .task-meta > .task-meta__priority.is-high::before,
 .task-meta > .task-meta__due.is-overdue::before {
   content: "";
@@ -306,13 +220,6 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.lh-home > .lh-money .warm-amount small {
-  margin-right: 0.08em;
-  font-size: 0.5em;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-  vertical-align: 0.55em;
-}
 
 /* ---------------------------------------------------------------------------
    PC の左のメニューと上の「＋追加」（第6弾。参考 @marcelkargul「サイドバーをクリーンに保つ」）
@@ -322,20 +229,17 @@
    ------------------------------------------------------------------------ */
 @media (min-width: 1024px) {
   .sidebar-nav__group { gap: 0.125rem; }
-  .sidebar-nav__divider { margin: 1.1rem 0.6rem; background: rgba(15, 59, 54, 0.08); }
+  .sidebar-nav__divider { margin: 1.1rem 0.6rem; }
   /* 第34弾: ロゴの左端を、メニューのアイコンの左端(.95rem)にそろえる。
      前はロゴが .5rem、アイコンが .95rem で、縦に並べると左がずれていた
      (@karrisaarinen「左右の位置合わせか中央揃えか、縦のリズムをそろえる」)。 */
   .sidebar-brand { padding-left: 0.95rem; }
 }
-.sidebar-brand__mark { background: var(--ref-700); color: #fff; }
-.sidebar-link { color: var(--warm-ink-2); font-weight: 500; }
 .sidebar-link--active {
   background: var(--ref-50);
   color: var(--ref-800);
   font-weight: 700;
 }
-.sidebar-link--active svg { color: var(--ref-700); }
 .sidebar-link--active .sidebar-link__indicator { display: none; }
 .app-header__add { background: var(--ref-700); }
 .app-header__add:hover { background: var(--ref-800); }
@@ -362,8 +266,8 @@
 }
 .lh-empty.empty-state.spatial-empty > .empty-state-icon svg,
 .lh-empty .empty-state-icon svg { width: 26px; height: 26px; }
-.lh-empty__title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
-.lh-empty__desc { max-width: 22em; margin-inline: auto; color: var(--warm-ink-3); line-height: 1.6; }
+.lh-empty__title { letter-spacing: -0.01em; }
+.lh-empty__desc { max-width: 22em; margin-inline: auto; line-height: 1.6; }
 .lh-empty__action { margin-top: 0.4rem; }
 
 /* ---------------------------------------------------------------------------
@@ -372,13 +276,11 @@
    中の行・箱(.glass-row = ListRow)は 10px にした（前は 14px で、外の 20px と余白の割に丸すぎ、
    角の外側の余白がふくらんで見えていた）。外のカード・ボタン・札の丸みは変えない。
    ------------------------------------------------------------------------ */
-:root { --r-nested: 10px; }
 .glass-row { border-radius: var(--r-nested) !important; }
 
 /* ページの見出しは 28px・700（第9弾）。 */
 .spatial-page-header__title,
 .app-shell .spatial-page-header__title { font-size: var(--fs-page); font-weight: 700; letter-spacing: -0.02em; }
-.lh-empty__title { font-size: 1rem; }
 
 /* ---------------------------------------------------------------------------
    同じお知らせが続けて出た時の「×N」（第10弾。参考 @kamranbekirovyz・@keviduk。toastStore.ts）
@@ -425,37 +327,16 @@
    数が奇数なら、最後の1枚は横いっぱい。
    ------------------------------------------------------------------------ */
 .lh-finance .finance-summary-module.lh-group {
-  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
   align-content: start;
-  padding: 0;
   border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
 }
 .lh-finance .finance-summary-module > .lh-row--plain {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
   gap: 0.3rem;
-  min-height: 4.5rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: var(--r-nested, 10px);
-  background: #fff;
-  box-shadow: var(--shadow-rest);
 }
-.lh-finance .finance-summary-module > .lh-row--plain::before { display: none !important; }
+.lh-finance .finance-summary-module > .lh-row--plain::before { display: none; }
 .lh-finance .finance-summary-module > .lh-row--plain:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.lh-finance .finance-summary-module .lh-row__label {
-  color: var(--warm-ink-3);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-}
 .lh-finance .finance-summary-module .lh-row__value {
-  color: var(--warm-ink);
-  font-size: 1.125rem;
-  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -464,7 +345,6 @@
    本人の好み「日本の暮らし系の雑誌・ブランドサイトの上品さ・温かみ」(2026-09-13)にも沿う）。
    本文・数字・ボタンはそのまま。明朝は端末の字(ヒラギノ明朝・游明朝)なので、読み込む文字は増えない。
    ------------------------------------------------------------------------ */
-:root { --font-mincho: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho, "Noto Serif JP", serif; }
 .app-shell .spatial-page-header__title,
 .app-shell .mail-page-title,
 .lh-home .lh-today__date {
@@ -492,8 +372,6 @@
 }
 .lh-home > a.lh-money:hover { box-shadow: 0 30px 56px -24px rgba(15, 59, 54, 0.6), 0 2px 6px rgba(15, 59, 54, 0.08); }
 #page-fab-root > button { box-shadow: 0 14px 30px -12px rgba(15, 59, 54, 0.6), 0 2px 4px rgba(15, 59, 54, 0.12) !important; }
-.glass-nav { box-shadow: 0 16px 40px -18px rgba(15, 40, 38, 0.35), 0 1px 3px rgba(15, 40, 38, 0.06); }
-.lh-home .lh-week__day.is-today { box-shadow: 0 8px 16px -8px rgba(27, 94, 87, 0.55); }
 
 /* ---------------------------------------------------------------------------
    カレンダーの「今日」も深い青緑に（第19回。一貫性 — 第2弾の @vponamariov「同じ役割の物はどの画面でも同じ見た目に」の続き）
@@ -504,16 +382,13 @@
 .spatial-calendar__cell.is-today > :first-child,
 .week-view__day-head.is-today .week-view__date,
 .subs-calendar__cell.is-today .subs-calendar__day {
-  background: var(--ref-700) !important;
-  color: #fff !important;
+  background: var(--ref-700);
+  color: #fff;
 }
 .spatial-page .spatial-calendar__cell.is-selected,
 .spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected {
-  background: var(--ref-50);
   box-shadow: none;
 }
-.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--ref-700); }
-.week-view__day.is-today { background-color: rgba(27, 94, 87, 0.04); }
 
 /* ---------------------------------------------------------------------------
    黒の取り残し（第20回の点検。全15画面を撮って、黒い面が残っている所を機械で拾った）
@@ -523,16 +398,10 @@
    - サブスクの頭文字の丸(U-NEXT の黒など)はサービスの色なので触らない。
    ------------------------------------------------------------------------ */
 .lh-chip[aria-pressed="true"] { border-color: var(--ref-700); background: var(--ref-700); color: #fff; }
-.trip-route__day.is-active,
-.trip-day-pick__chip.is-active { border-color: var(--ref-700); background: var(--ref-700); }
-.fx-salary .is-fixed { background: var(--ref-800); }
-.fx-salary .is-subs { background: #5aa197; }
-.fx-salary .is-spent { background: var(--ref-100); }
 /* 固定費の「毎月の固定費」のカードの左の太い線(黒)と、選んでいる札(黒)も深い青緑に。 */
 .fx-total { border-left-color: var(--ref-700); }
 .fx-kind[aria-pressed="true"] { border-color: var(--ref-700); background: var(--ref-700); }
 /* チェックボックス・ラジオ・スライダーの色(ブラウザ標準の青が出ていた所)も主役の色に。 */
-input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--ref-700); }
 
 /* ---------------------------------------------------------------------------
    読み込み中の下書き（第21回。参考 @bzagrodzki「Your users deserve a loading state」。PageSkeleton.tsx）
@@ -562,16 +431,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 
 /* 直近7日の支出の見出しに「今日 ¥…」を添える（第23回。参考 @nizamdesign。TopPage.tsx）。 */
 .lh-home .lh-money__side-label { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-.lh-money__today-amt {
-  padding: 0.1rem 0.5rem;
-  border-radius: var(--r-pill);
-  background: #fff;
-  color: var(--ref-800);
-  font-family: var(--font-num);
-  font-size: var(--fs-caption);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
 
 /* Gmail の見出しも、ほかのページと同じ大きさ・明朝に（第25回。GmailPage.tsx の .mail-page-title）。 */
 .app-shell .mail-page-title { font-size: var(--fs-page); }
@@ -601,11 +460,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
   position: absolute;
   inset: -0.25rem;
 }
-
-/* 第37弾: 「今日と、この先」の一覧で、前の行と同じ日付は淡く消す(日付ごとの先頭の行にだけ出す)。
-   文字は残す(読み上げと、列の幅をそろえるため)。見た目だけ透明にする。
-   前は同じ「11/10(火)」が全行に並び、読む前に目が同じ文字を何度も拾っていた。 */
-.lh-week__date.is-repeat { color: transparent; user-select: none; }
 
 /* 第39弾: Gmail が未接続の画面は「接続状態」「Gmail未接続」「● 未接続」と同じことを3回言っていた。
    タイトルの「Gmail未接続」だけ残し、ボタンの横の「● 未接続」は出さない。
@@ -656,9 +510,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
    auto-phrase は1つの文節が1行に収まらない時は今までどおり途中で折る。未対応の端末は今までどおり。 */
 body {
   word-break: auto-phrase;
-}
-p {
-  text-wrap: pretty;
 }
 
 /* 第48弾: サブスクの一覧で、長い名前(「Nintendo Switch Online」)が「Nintendo Swit…」と途中で切れていた。
@@ -756,13 +607,8 @@ p {
    途中で切れて、何日の旅行か読めなかった。日付を、帯の下の全幅の自分の行に出して全部見せる
    (ボタンの列の横だと細く、「(月)」の途中で折れた)。題名と「あと◯日」・ボタンは今までどおり1行目。 */
 @media (max-width: 639px) {
-  .trip-detail-page .trip-detail-hero.is-compact { flex-wrap: wrap; row-gap: 0.15rem; }
   .trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content { display: contents; }
-  .trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__title { order: 1; flex: 1 1 auto; min-width: 0; }
-  .trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content > span { order: 2; }
-  .trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__bar { order: 3; }
   .trip-detail-page .trip-detail-hero.is-compact .trip-detail-hero__content p {
-    order: 4;
     flex: 1 0 100%;
     overflow: visible;
     text-overflow: clip;
@@ -828,7 +674,6 @@ p {
    大きさを決め、文字サイズの設定で膨らみすぎないよう上限をつける。ふだん(100%)の見た目は変わらない。 */
 .app-header__mobile-brand {
   font-size: clamp(11px, 3.6vw, 0.94rem);
-  letter-spacing: 0.04em;
 }
 /* それでも名前が真ん中の枠に収まらない時(文字サイズ150%以上)は、アイコンの下にはみ出さず、枠の中で切る。 */
 .app-header__title { overflow: hidden; }

@@ -24,18 +24,18 @@
 .yen-figure,
 .lh-home > .lh-money .warm-amount {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.025em;
 }
 .yen-figure__mark,
 .lh-home > .lh-money .warm-amount small {
   display: inline-block;
-  margin-right: 0.08em !important;
-  font-size: 0.5em !important;
-  font-weight: 600 !important;
-  letter-spacing: 0 !important;
+  margin-right: 0.08em;
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
   /* 数字の上端(数字の高さのおよそ 0.7 倍)に ¥ の上端をそろえる。 */
-  vertical-align: 0.62em !important;
+  vertical-align: 0.62em;
 }
 .yen-figure__sign,
 .lh-home > .lh-money .warm-amount__sign { margin-right: 0.04em; }
@@ -44,63 +44,63 @@
 .lh-home > .lh-money .warm-amount {
   /* 前は flex の baseline 並びで、¥ を上にそろえられなかった(flex の中では vertical-align が効かない)。
      1行の文字の並びに戻す(折り返しは white-space: nowrap のまま)。 */
-  display: block !important;
-  font-size: clamp(2rem, 10.4vw, 2.625rem) !important;
+  display: block;
+  font-size: clamp(2rem, 10.4vw, 2.625rem);
   line-height: 1.1;
 }
 @media (min-width: 1024px) {
-  .lh-home > .lh-money .warm-amount { font-size: 3rem !important; }
+  .lh-home > .lh-money .warm-amount { font-size: 3rem; }
 }
 
 /* お金管理「使えるお金」: 細い字(500)だと大きな数字が薄く見えるので 700 に。 */
 .finance-control-center > .finance-balance-module p.num.yen-figure {
-  font-weight: 700 !important;
-  letter-spacing: -0.03em !important;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 /* サブスク「月あたりの支払い」・貯金「このままいけば残せる額」も同じ組み方。 */
 .subs-total__amount .yen-figure,
-.lh-savings__amount .yen-figure { letter-spacing: -0.03em !important; }
+.lh-savings__amount .yen-figure { letter-spacing: -0.03em; }
 
 /* ---------------------------------------------------------------------------
    2. 小さな数字のタイル: 白いカードの中に、薄い灰の角丸の面を1つずつ。名前は上・小さな灰、数字は下・太字。
    ------------------------------------------------------------------------ */
 .lh-money__stats--home,
 .lh-finance__stats {
-  gap: 0.5rem !important;
-  row-gap: 0.5rem !important;
-  margin-top: 1.125rem !important;
+  gap: 0.5rem;
+  row-gap: 0.5rem;
+  margin-top: 1.125rem;
 }
 .lh-money__stats--home > div,
 .lh-finance__stats > div {
   min-width: 0;
-  padding: 0.625rem 0.75rem 0.6875rem !important;
-  border: 0 !important;
-  border-radius: 14px !important;
-  background: var(--s-fill) !important;
+  padding: 0.625rem 0.75rem 0.6875rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--s-fill);
 }
 .lh-money__stats--home dt,
 .lh-finance__stats dt {
-  color: var(--s-ink-2) !important;
-  font-size: 0.75rem !important;
-  font-weight: 500 !important;
+  color: var(--s-ink-2);
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.35;
 }
 .lh-money__stats--home dd,
 .lh-finance__stats dd {
-  margin-top: 0.25rem !important;
-  color: var(--s-ink) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
+  margin-top: 0.25rem;
+  color: var(--s-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
-.lh-finance__stats dd { font-size: 1.0625rem !important; }
+.lh-finance__stats dd { font-size: 1.0625rem; }
 @media (min-width: 1024px) {
-  .lh-finance__stats dd { font-size: 1.25rem !important; }
+  .lh-finance__stats dd { font-size: 1.25rem; }
 }
 /* 狭い画面(〜359px)では、3枚並びのタイルの内側の余白を少しだけ詰める(金額が割れないように)。 */
 @media (max-width: 359px) {
-  .lh-money__stats--home > div { padding-inline: 0.5rem !important; }
+  .lh-money__stats--home > div { padding-inline: 0.5rem; }
 }
 /* 単位(「26日」の「日」)は数字より小さく・灰。 */
 .stat-unit {
@@ -110,13 +110,13 @@
   font-weight: 600;
 }
 /* お金管理の4枚は下に線があった(上の「◯日から・使用済み」との区切り)。タイルにしたので線は不要。 */
-.finance-balance-module .lh-finance__stats { border-top: 0 !important; padding-top: 0 !important; }
+.finance-balance-module .lh-finance__stats { border-top: 0; padding-top: 0; }
 
 /* サブスクの「11月中の引き落とし・次の請求・1日あたり」も同じタイルに(ホーム・お金管理とそろえる)。 */
 .subs-total__stats {
-  margin-top: 1.125rem !important;
-  padding-top: 0 !important;
-  border-top: 0 !important;
+  margin-top: 1.125rem;
+  padding-top: 0;
+  border-top: 0;
 }
 .subs-total__stats > div {
   min-width: 0;
@@ -126,9 +126,9 @@
 }
 /* タイルにして内側の余白が増えたので、長い名前(「11月中の引き落とし」)は省略せず折り返す。数字は下にそろえる。 */
 .subs-total__stats > div { display: flex; flex-direction: column; justify-content: space-between; }
-.subs-total__stats dt { overflow: visible !important; white-space: normal !important; line-height: 1.35; font-weight: 500 !important; }
-.subs-total__stats dd { font-weight: 700 !important; font-variant-numeric: tabular-nums; }
-.subs-total__stats .subs-icon { width: 1.25rem !important; height: 1.25rem !important; font-size: 0.6875rem !important; }
+.subs-total__stats dt { overflow: visible; white-space: normal; line-height: 1.35; font-weight: 500; }
+.subs-total__stats dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.subs-total__stats .subs-icon { width: 1.25rem; height: 1.25rem; font-size: 0.6875rem; }
 @media (max-width: 359px) {
   .subs-total__stats > div { padding-inline: 0.5rem; }
 }
@@ -156,13 +156,13 @@
 /* ---------------------------------------------------------------------------
    4. 上の帯の丸い台・「戻る」の丸い台・見出しの字間
    ------------------------------------------------------------------------ */
-.app-header__actions { gap: 0.5rem !important; }
+.app-header__actions { gap: 0.5rem; }
 .app-header__actions > :is(button, a).h-9 {
   /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
-  width: 2.25rem !important;
-  height: 2.25rem !important;
-  background: var(--s-fill) !important;
-  color: var(--s-ink) !important;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--s-fill);
+  color: var(--s-ink);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-header__actions > :is(button, a).h-9:hover { background: #e9edec !important; }
@@ -170,18 +170,18 @@
 .app-header__actions > :is(button, a).h-9:active { background: #e3e8e7 !important; }
 /* 通知の点は、丸い台の右上の縁に乗せる(台の中だと点がアイコンに重なって見えた)。白い縁で台から切り離す。 */
 .app-header__actions > button.h-9 > span.absolute {
-  top: 0.3125rem !important;
-  right: 0.3125rem !important;
+  top: 0.3125rem;
+  right: 0.3125rem;
   box-shadow: 0 0 0 2px var(--s-fill);
 }
 /* ページの見出しの「戻る」: 左に食い込ませていた負の余白をやめ、36px の薄い灰の丸に。 */
 .app-shell .spatial-page-header a[aria-label="戻る"],
 .app-shell .spatial-page-header button[aria-label="戻る"] {
-  width: 2.25rem !important;
-  height: 2.25rem !important;
-  margin-left: 0 !important;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: 0;
   margin-right: 0.25rem;
-  background: var(--s-fill) !important;
+  background: var(--s-fill);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
@@ -196,7 +196,7 @@
 .lh-home .lh-today__date { letter-spacing: -0.02em !important; }
 .lh-section__title,
 .app-shell .lh-section__title,
-.app-shell .warm-card__title { letter-spacing: -0.01em !important; }
+.app-shell .warm-card__title { letter-spacing: -0.01em; }
 
 /* ---------------------------------------------------------------------------
    5. お金管理の履歴: 行の頭にカテゴリの絵(丸 36px・薄い灰)。収入は薄い青緑の台に青緑の絵。

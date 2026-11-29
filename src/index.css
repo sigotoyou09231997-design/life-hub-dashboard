@@ -4,16 +4,6 @@
 
 :root {
   color-scheme: light;
-  --color-accent: #4f6fff;
-  --color-accent-light: rgba(232, 241, 255, 0.82);
-  --color-navy: #13213d;
-  --glass-navigation: rgba(226, 239, 249, 0.52);
-  --glass-content: rgba(244, 250, 255, 0.245);
-  --glass-content-strong: rgba(244, 250, 255, 0.31);
-  --glass-floating: rgba(244, 250, 255, 0.68);
-  --glass-row: rgba(249, 252, 255, 0.32);
-  --glass-line: rgba(255, 255, 255, 0.38);
-  --shadow-panel: 0 16px 40px rgba(35, 58, 88, 0.075);
 }
 
 html,
@@ -29,7 +19,6 @@ html {
      ほど密度が落ちたため16pxに戻した。読みやすさは字の大きさではなく、面の
      コントラスト(--hub-surface)と3段のインクで担保する。 */
   font-size: 16px;
-  background: #dbe9f4;
 }
 
 body {
@@ -37,7 +26,6 @@ body {
   min-width: 320px;
   margin: 0;
   background: transparent;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -71,70 +59,7 @@ a {
   inset: 0;
   z-index: -3;
   overflow: hidden;
-  background: linear-gradient(145deg, #dcecf7, #f4e9e0);
   pointer-events: none;
-}
-
-.ambient-background__image,
-.ambient-background__wash,
-.ambient-background__light,
-.ambient-background__grain {
-  position: absolute;
-  inset: -2.5%;
-}
-
-.ambient-background__image {
-  background-repeat: no-repeat;
-  background-size: cover;
-  filter: saturate(0.9) brightness(1.02) contrast(0.98);
-  animation: background-crossfade 1.8s ease both, background-drift 48s ease-in-out infinite alternate;
-  will-change: opacity, transform;
-}
-
-.ambient-background__image--outgoing {
-  animation: none;
-  transform: scale(1.045);
-}
-
-.ambient-background__wash {
-  inset: 0;
-  background:
-    linear-gradient(112deg, rgba(226, 239, 251, 0.1), rgba(255, 250, 245, 0.05)),
-    linear-gradient(to bottom, rgba(236, 246, 255, 0.025), rgba(211, 229, 243, 0.08));
-  transition: background 500ms ease;
-}
-
-.ambient-background--schedule .ambient-background__wash,
-.ambient-background--notes .ambient-background__wash {
-  background: rgba(229, 240, 250, 0.18);
-}
-
-.ambient-background--finance .ambient-background__wash {
-  background: rgba(235, 244, 251, 0.3);
-}
-
-.ambient-background--gmail .ambient-background__wash {
-  background:
-    radial-gradient(circle at 70% 35%, rgba(255, 255, 255, 0.24), transparent 26%),
-    rgba(229, 240, 250, 0.2);
-}
-
-.ambient-background--night .ambient-background__wash {
-  background: rgba(226, 235, 250, 0.22);
-}
-
-.ambient-background__light {
-  inset: 0;
-  background:
-    radial-gradient(circle at 78% 8%, rgba(255, 255, 255, 0.34), transparent 27%),
-    radial-gradient(circle at 20% 100%, rgba(195, 226, 249, 0.22), transparent 34%);
-  mix-blend-mode: screen;
-}
-
-.ambient-background__grain {
-  inset: 0;
-  opacity: 0.16;
-  background-image: linear-gradient(115deg, rgba(255,255,255,.08) 0%, transparent 25%, rgba(255,255,255,.06) 48%, transparent 70%);
 }
 
 .app-viewport {
@@ -158,7 +83,6 @@ a {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(219, 235, 248, 0.06), transparent 32%);
 }
 
 .app-workspace {
@@ -166,16 +90,8 @@ a {
   min-height: inherit;
 }
 
-.app-main {
-  padding-bottom: 7.25rem;
-}
-
 /* A restrained contrast lift for content over photography. Keep the existing
    primary/secondary/muted hierarchy and leave every glass/background layer as-is. */
-.app-shell .text-slate-400 { color: rgb(140 154 175); }
-.app-shell .text-slate-500 { color: rgb(94 109 131); }
-.app-shell .text-slate-600 { color: rgb(67 81 101); }
-.app-shell .text-slate-700 { color: rgb(48 61 81); }
 
 .desktop-sidebar {
   display: none;
@@ -204,11 +120,6 @@ a {
 .app-header__actions { justify-content: flex-end; }
 .app-header__title { min-width: 0; }
 .app-header__mobile-brand {
-  display: block;
-  color: var(--color-navy);
-  font-size: 0.94rem;
-  font-weight: 700;
-  letter-spacing: 0.055em;
   white-space: nowrap;
 }
 
@@ -217,11 +128,6 @@ a {
   flex: 0 0 13rem;
   flex-direction: column;
   padding: 1.5rem 0.9rem 1rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-  background: linear-gradient(180deg, rgba(224, 239, 250, 0.52), rgba(213, 230, 244, 0.38));
-  box-shadow: var(--shadow-rest), inset -1px 0 rgba(255,255,255,.18);
-  backdrop-filter: blur(28px) saturate(130%);
-  -webkit-backdrop-filter: blur(28px) saturate(130%);
 }
 
 .sidebar-brand {
@@ -230,7 +136,6 @@ a {
   gap: 0.75rem;
   min-height: 3rem;
   padding: 0 0.65rem 1.25rem;
-  color: #1a2d4b;
 }
 
 .sidebar-brand__mark {
@@ -238,21 +143,16 @@ a {
   width: 2.15rem;
   height: 2.15rem;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.72);
-  background: rgba(247, 252, 255, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.68);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
 
-.sidebar-brand__name,
-.sidebar-brand__tagline { display: block; }
-.sidebar-brand__name { font-size: 0.86rem; font-weight: 700; letter-spacing: .045em; }
-.sidebar-brand__tagline { margin-top: .12rem; font-size: .52rem; font-weight: 600; letter-spacing: .13em; color: rgba(38, 59, 87, .52); }
+.sidebar-brand__name { display: block; }
+.sidebar-brand__name { font-size: 0.86rem; font-weight: 700; }
 .sidebar-nav { display: flex; min-height: 0; flex: 1; flex-direction: column; }
 .sidebar-nav__group { display: grid; gap: .2rem; }
-.sidebar-nav__divider { height: 1px; margin: .85rem .75rem; background: rgba(255,255,255,.43); }
+.sidebar-nav__divider { height: 1px; margin: .85rem .75rem; }
 
 .sidebar-link {
   position: relative;
@@ -261,25 +161,16 @@ a {
   gap: .72rem;
   min-height: 2.8rem;
   padding: .65rem .72rem .65rem .88rem;
-  color: rgba(39, 60, 86, .73);
   font-size: .78rem;
-  font-weight: 600;
   letter-spacing: .01em;
-  transition: color 200ms ease-out, background 200ms ease-out;
 }
 
 .sidebar-link svg,
 .sidebar-link > span:last-child {
   transition: color 200ms ease-out, transform 200ms ease-out;
 }
-.sidebar-link:hover { color: #203958; background: rgba(255,255,255,.1); }
-.sidebar-link:hover svg { color: #31558b; transform: translateX(1.5px); }
+.sidebar-link:hover svg { transform: translateX(1.5px); }
 .sidebar-link:hover > span:last-child { transform: translateX(.5px); }
-.sidebar-link--active {
-  color: #274b91;
-  background: linear-gradient(90deg, rgba(247,252,255,.16), rgba(231,241,255,.025));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-}
 .sidebar-link__indicator {
   position: absolute;
   left: 0;
@@ -294,25 +185,17 @@ a {
   transition: background 220ms ease-out, box-shadow 220ms ease-out, opacity 220ms ease-out, transform 220ms ease-out;
 }
 .sidebar-link:hover .sidebar-link__indicator { background: rgba(106,128,255,.72); opacity: .58; transform: scaleY(.82); }
-.sidebar-link--active .sidebar-link__indicator { background: #6a80ff; box-shadow: 0 0 12px rgba(83, 104, 255, .6); opacity: 1; transform: scaleY(1); }
+.sidebar-link--active .sidebar-link__indicator { transform: scaleY(1); }
 
 .sidebar-account {
   display: flex;
   align-items: center;
-  gap: .65rem;
   margin-top: 1rem;
-  padding: .8rem .72rem;
-  border-top: 1px solid rgba(255,255,255,.44);
 }
 .sidebar-account__avatar {
   display: grid;
-  width: 2rem;
-  height: 2rem;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.68);
   border-radius: 50%;
-  background: rgba(244,249,255,.32);
-  color: #405b7d;
 }
 
 /* fill-mode(both/forwards)を付けない — .page-transitionにopacity/transform/filterの他の
@@ -352,78 +235,7 @@ a {
 .task-completion--done > a { animation: task-text-settle 180ms ease-out 70ms both; }
 
 @layer utilities {
-  .glass-border { border: 1px solid var(--glass-line); }
-  .glass-highlight { box-shadow: inset 0 1px 0 rgba(255,255,255,.78); }
-  .glass-shadow { box-shadow: var(--shadow-rest); }
   .glass-shell { border-radius: 0 !important; }
-
-  .glass-header {
-    background: linear-gradient(115deg, rgba(241, 249, 255, 0.28), rgba(224, 238, 249, 0.16));
-    border-bottom: 1px solid rgba(255,255,255,.2);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
-    backdrop-filter: blur(18px) saturate(125%);
-    -webkit-backdrop-filter: blur(18px) saturate(125%);
-  }
-
-  .glass-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--glass-line);
-    border-radius: var(--r-card) !important;
-    background: linear-gradient(135deg, rgba(255,255,255,.14), transparent 42%), var(--glass-content);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.48), var(--shadow-rest);
-    backdrop-filter: blur(16px) saturate(122%);
-    -webkit-backdrop-filter: blur(16px) saturate(122%);
-  }
-
-  .glass-card--strong {
-    background: linear-gradient(135deg, rgba(255,255,255,.16), transparent 44%), var(--glass-content-strong);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.52), var(--shadow-rest);
-  }
-
-  .glass-card--reflect::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(112deg, transparent 12%, rgba(255,255,255,.18) 34%, transparent 56%);
-    opacity: .35;
-    transform: translateX(-42%);
-    transition: transform 500ms ease, opacity 300ms ease;
-  }
-
-  .glass-card--reflect > * { position: relative; z-index: 1; }
-
-  .glass-row {
-    border: 1px solid rgba(255,255,255,.3);
-    border-radius: var(--r-control) !important;
-    background: var(--glass-row);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.42), var(--shadow-rest);
-  }
-
-  .glass-modal {
-    border: 1px solid rgba(255,255,255,.72);
-    border-radius: var(--r-card) !important;
-    background: var(--glass-floating);
-    box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255,255,255,.8);
-    backdrop-filter: blur(36px) saturate(140%);
-    -webkit-backdrop-filter: blur(36px) saturate(140%);
-  }
-
-  .glass-nav {
-    border: 1px solid rgba(255,255,255,.27);
-    background: rgba(226, 239, 249, .43);
-    box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255,255,255,.4);
-    backdrop-filter: blur(32px) saturate(132%);
-    -webkit-backdrop-filter: blur(32px) saturate(132%);
-  }
-
-  .glass-smoked {
-    background: linear-gradient(to top, rgba(27, 45, 69, .72), rgba(35, 58, 85, .12) 72%, transparent);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-  }
 
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -484,7 +296,7 @@ a {
   .app-header__mobile-left,
   .app-header__mobile-brand { display: none; }
   .app-header__actions { grid-column: 2; }
-  .app-main { min-height: 0; flex: 1; overflow-y: auto; padding-bottom: 0; }
+  .app-main { min-height: 0; flex: 1; overflow-y: auto; }
   .app-main--fixed { overflow: hidden; }
   .app-main--fixed > .page-transition { height: 100%; }
   .page-transition { min-height: 100%; }
@@ -505,11 +317,8 @@ a {
   .app-button:hover { filter: brightness(1.025) drop-shadow(0 4px 7px rgba(35,58,88,.07)); }
   .card-interactive:hover {
     transform: translateY(-3px);
-    border-color: rgba(255,255,255,.5);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.56), var(--shadow-float);
   }
   .card-interactive:active { transform: translateY(0); }
-  .glass-card--reflect:hover::after { opacity: .48; transform: translateX(20%); }
 }
 
 @media (min-width: 1280px) {
@@ -517,16 +326,7 @@ a {
 }
 
 @media (max-width: 639px) {
-  .glass-card { border-color: rgba(255,255,255,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.34), var(--shadow-rest); }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .app-shell::before { background: rgba(226, 238, 248, .92); }
-  .glass-header { background: rgba(236, 245, 252, .96); }
-  .glass-card { background: rgba(245, 250, 254, .95); }
-  .glass-row { background: rgba(248, 252, 255, .95); }
-  .glass-modal { background: rgba(245, 250, 254, .98); }
-  .glass-nav { background: rgba(239, 248, 254, .96); }
+  .glass-card { border-color: rgba(255,255,255,.25); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -536,7 +336,6 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .ambient-background__image { transform: none !important; }
   .empty-state > :first-child,
   .empty-state > :nth-child(2),
   .empty-state > .app-button {
@@ -552,8 +351,8 @@ a {
 
 body .text-\[10px\] { font-size: .74rem; }
 body .text-\[11px\] { font-size: .8rem; }
-body .text-xs { font-size: .84rem; line-height: 1.5; }
-body .text-sm { font-size: .95rem; line-height: 1.55; }
+body .text-xs { font-size: .84rem; }
+body .text-sm { font-size: .95rem; }
 body .text-base { font-size: 1.05rem; }
 
 ::-webkit-scrollbar { width: 0; height: 0; }
@@ -561,19 +360,8 @@ body .text-base { font-size: 1.05rem; }
 
 /* HOME sits directly on photography, so it darkens the top of the ambient wash
    and floats a transparent header over it — the only route that does either. */
-.ambient-background--home .ambient-background__wash {
-  background: linear-gradient(
-    180deg,
-    rgba(10, 22, 40, .56) 0%,
-    rgba(10, 22, 40, .3) 22%,
-    rgba(10, 22, 40, .08) 42%,
-    rgba(226, 239, 249, .1) 62%
-  );
-}
 
 .app-header--home {
-  border-bottom-color: transparent;
-  background: transparent;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -583,10 +371,8 @@ body .text-base { font-size: 1.05rem; }
 .app-header--home [aria-label="ホーム"],
 .app-header--home [aria-label="通知"],
 .app-header--home [aria-label="設定"] {
-  color: rgba(255, 255, 255, .92);
   /* 白い文字が明るい空の写真に溶けるので、輪郭用の短い影と、面を持ち上げる
      ための広い影を重ねる(1枚だけだと明るい背景でほとんど効かない)。 */
-  filter: drop-shadow(0 1px 2px rgba(8, 18, 34, .55)) drop-shadow(0 2px 12px rgba(8, 18, 34, .42));
 }
 
 /* ここには以前、HOMEが全画面の写真を背負っていた頃の
@@ -611,10 +397,6 @@ body .text-base { font-size: 1.05rem; }
     padding: 1.15rem .8rem 1rem;
     border: 1px solid rgba(255,255,255,.5);
     border-radius: var(--r-card);
-    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(246,250,254,.84));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), var(--shadow-rest);
-    backdrop-filter: blur(26px) saturate(150%);
-    -webkit-backdrop-filter: blur(26px) saturate(150%);
   }
   .app-workspace { margin-left: 16.75rem; }
 
@@ -622,49 +404,25 @@ body .text-base { font-size: 1.05rem; }
   .sidebar-brand__mark {
     width: 2.6rem;
     height: 2.6rem;
-    border-radius: var(--r-control);
-    background: #101e35;
-    border-color: transparent;
-    box-shadow: none;
-    color: #fff;
     font-size: .88rem;
   }
-  .sidebar-brand__name { font-size: 1.02rem; font-weight: 700; letter-spacing: .04em; color: #0d1b31; }
-
-  .sidebar-nav__group { gap: .2rem; }
-  .sidebar-nav__divider { margin: .9rem .6rem; background: rgba(23,46,78,.1); }
+  .sidebar-brand__name { font-size: 1.02rem; font-weight: 700; }
 
   .sidebar-link {
     min-height: 3.05rem;
     gap: .85rem;
     padding: .7rem .8rem .7rem .95rem;
-    border-radius: var(--r-control);
-    color: #45596f;
     font-size: .97rem;
-    font-weight: 600;
   }
   .sidebar-link svg { width: 1.35rem; height: 1.35rem; }
-  .sidebar-link:hover { color: #0d1b31; background: rgba(18,40,72,.05); }
-  .sidebar-link--active {
-    color: #1f47c4;
-    background: rgba(47,90,224,.1);
-    box-shadow: none;
-  }
-  .sidebar-link--active svg { color: #2f5ae0; }
   .sidebar-link__indicator { top: .7rem; bottom: .7rem; left: -.3rem; width: 3px; border-radius: var(--r-pill); }
 
   .sidebar-account {
-    gap: .8rem;
     margin-top: .5rem;
-    padding: .95rem .6rem .2rem;
     border-top-color: rgba(23,46,78,.1);
   }
   .sidebar-account__avatar {
-    width: 2.5rem;
-    height: 2.5rem;
     border-color: transparent;
-    background: rgba(18,40,72,.06);
-    color: #45596f;
   }
 
   .app-header--home .app-header__title { visibility: hidden; }
@@ -676,17 +434,6 @@ body .text-base { font-size: 1.05rem; }
 /* Final rollout — shared Spatial Personal OS language. Page-specific
    workspaces below intentionally reuse material tokens without copying HOME's
    bento layout. */
-:root {
-  --spatial-workspace: rgba(214, 229, 241, .1);
-  --spatial-module-blue: rgba(211, 228, 241, .38);
-  --spatial-module-slate: rgba(218, 230, 240, .34);
-  --spatial-module-warm: rgba(230, 232, 232, .32);
-  --spatial-control: rgba(240, 247, 252, .2);
-  --spatial-edge: rgba(255, 255, 255, .43);
-  --spatial-shadow: 0 18px 50px rgba(29, 48, 72, .105);
-  --spatial-ink: #15263f;
-  --spatial-muted: rgba(44, 62, 85, .66);
-}
 
 .spatial-page { position: relative; width: 100%; }
 .spatial-page-header { position: relative; z-index: 2; }
@@ -709,14 +456,9 @@ body .text-base { font-size: 1.05rem; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.38), var(--shadow-rest);
 }
 /* タブは1つずつ独立したボタン(2026-09-06)。入れ物側には面を持たせない */
-.spatial-tabs { background: none; box-shadow: none; }
-.spatial-tabs__tab { border-color: rgba(255,255,255,.38); border-radius: var(--r-pill); background: rgba(218,232,243,.27); box-shadow: inset 0 1px 0 rgba(255,255,255,.38), var(--shadow-rest); backdrop-filter: blur(18px) saturate(125%); -webkit-backdrop-filter: blur(18px) saturate(125%); }
-.spatial-tabs__tab.is-selected { border-color: rgba(255,255,255,.43); background: linear-gradient(145deg, rgba(247,251,254,.45), rgba(219,233,244,.31)); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), var(--shadow-rest); }
+.spatial-tabs__tab { backdrop-filter: blur(18px) saturate(125%); -webkit-backdrop-filter: blur(18px) saturate(125%); }
 .spatial-empty { min-height: 0; padding-block: 1.15rem; }
-.spatial-sheet-backdrop { background: rgba(29,45,66,.2); backdrop-filter: blur(3px); }
 .spatial-sheet { border-color: rgba(255,255,255,.52); background: linear-gradient(145deg, rgba(228,239,247,.78), rgba(204,222,237,.67)); box-shadow: var(--shadow-float), inset 0 1px 0 rgba(255,255,255,.68); }
-
-.spatial-page .app-button { border-radius: var(--r-control); }
 .spatial-page .glass-row { backdrop-filter: blur(15px) saturate(122%); -webkit-backdrop-filter: blur(15px) saturate(122%); }
 /* fill-modeはbackwardsのみ(forwards/bothは付けない) — 理由は.page-transitionのコメントを
    参照。backwardsはanimation-delay(下の:nth-child群)の待機中だけopacity:0を保持するためで、
@@ -739,7 +481,7 @@ body .text-base { font-size: 1.05rem; }
 .planning-module-heading p { margin: .18rem 0 0; color: #213550; font-size: .9rem; font-weight: 700; }
 .planning-module-heading b { color: rgba(41,59,83,.5); font-size: .55rem; letter-spacing: .08em; }
 .planning-timeline-detail { display: grid; min-height: 10.5rem; flex: 1; grid-template-columns: 3rem minmax(0,1fr); gap: .75rem; margin-top: .75rem; }
-.planning-time-rail { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-block: .2rem; color: rgba(43,61,84,.46); font-size: .5rem; font-variant-numeric: tabular-nums; }
+.planning-time-rail { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-block: .2rem; font-variant-numeric: tabular-nums; }
 .planning-time-rail::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 1.55rem; width: 1px; background: linear-gradient(rgba(72,95,124,.1), rgba(72,95,124,.38), rgba(72,95,124,.1)); }
 .planning-time-rail i { position: absolute; left: 1.3rem; width: .52rem; height: .52rem; border: 2px solid rgba(225,237,247,.9); border-radius: 50%; background: #5878df; box-shadow: 0 0 0 3px rgba(78,107,219,.12), 0 0 9px rgba(74,104,214,.4); transform: translateY(-50%); }
 /* 面(background)は持たせない — 中に入る予定の行(.glass-row)自体がくぼみを持つため、
@@ -750,7 +492,7 @@ body .text-base { font-size: 1.05rem; }
 .planning-compact-empty { display: flex; align-items: center; gap: .8rem; padding: .7rem; color: #536a88; }
 .planning-compact-empty > svg { flex: 0 0 auto; }
 .planning-compact-empty strong { display: block; color: #20334d; font-size: .78rem; }
-.planning-compact-empty p { margin: .18rem 0 0; color: var(--spatial-muted); font-size: .62rem; }
+.planning-compact-empty p { margin: .18rem 0 0; color: var(--spatial-muted); }
 .planning-date-glyph { display: grid; width: 2.8rem; height: 2.8rem; flex: 0 0 auto; place-items: center; border-radius: var(--r-control); background: rgba(242,248,252,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.48); color: #243a58; font-size: 1.2rem; font-weight: 600; }
 .planning-task-overview { display: grid; grid-template-columns: 5rem minmax(0,1fr); align-items: center; gap: 1rem; margin-top: .65rem; }
 .planning-progress-ring { --planning-progress: 0deg; position: relative; display: grid; width: 4.8rem; height: 4.8rem; place-items: center; border-radius: 50%; background: conic-gradient(#5e7de3 var(--planning-progress), rgba(255,255,255,.27) 0); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), var(--shadow-rest); }
@@ -785,7 +527,6 @@ body .text-base { font-size: 1.05rem; }
 .finance-summary-module { border-radius: var(--r-card) !important; background: rgba(218,230,240,.37); }
 .finance-metric-module { min-height: 7.4rem; background: linear-gradient(150deg, rgba(237,244,249,.34), rgba(207,224,237,.26)); }
 .finance-metric-module:nth-of-type(3) { border-radius: var(--r-card) !important; }
-.finance-metric-module--pace { border-radius: var(--r-card) !important; }
 .finance-breakdown-module { background: rgba(207,225,239,.34); }
 .finance-history-module { background: rgba(221,230,238,.33); }
 .finance-ledger-workspace { width: 100%; max-width: 1040px; padding: 1rem; border-radius: var(--r-card); background: rgba(215,230,241,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), var(--shadow-rest); backdrop-filter: blur(18px); }
@@ -807,13 +548,13 @@ body .text-base { font-size: 1.05rem; }
 /* Mail workspace */
 .mail-page-header { position: relative; z-index: 2; }
 .mail-workspace { position: relative; }
-.mail-inbox-workspace { padding: .8rem; border-radius: var(--r-card); background: rgba(210,226,239,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), var(--shadow-rest); backdrop-filter: blur(20px); }
+.mail-inbox-workspace { padding: .8rem; border-radius: var(--r-card); background: rgba(210,226,239,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), var(--shadow-rest); }
 .mail-connection-module { min-height: 7rem; background: linear-gradient(145deg, rgba(232,241,247,.39), rgba(204,224,239,.29)); }
 .mail-row { border-top: 0; border-right: 0; border-bottom: 0; background: rgba(237,244,249,.19); }
 .mail-row.is-unread { background: rgba(230,240,248,.31); box-shadow: inset 0 1px 0 rgba(255,255,255,.44), var(--shadow-rest); }
 
 /* Destination workspace */
-.trip-detail-hero { position: relative; min-height: 13rem; overflow: hidden; border: 1px solid rgba(255,255,255,.38); border-radius: var(--r-card); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), var(--shadow-rest); }
+.trip-detail-hero { position: relative; min-height: 13rem; overflow: hidden; border: 1px solid rgba(255,255,255,.38); }
 .trip-detail-hero__photo { position: absolute; inset: 0; background: url('/backgrounds/evening-glass-pavilion-v5.jpg') center 52% / cover no-repeat; filter: saturate(.8) contrast(.92); }
 .trip-detail-hero__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,32,49,.72), rgba(18,32,49,.22) 58%, rgba(18,32,49,.08)); }
 .trip-detail-hero__content { position: relative; z-index: 1; display: flex; min-height: 13rem; max-width: 34rem; flex-direction: column; justify-content: flex-end; padding: 1.4rem; color: white; }
@@ -826,7 +567,6 @@ body .text-base { font-size: 1.05rem; }
 
 /* System and profile panels */
 .system-control-panel, .profile-control-panel { align-items: stretch; }
-.system-section { min-height: 13rem; }
 .system-section--data { background: linear-gradient(145deg, rgba(221,234,243,.4), rgba(204,222,236,.28)); }
 .system-section--gmail { background: linear-gradient(145deg, rgba(231,237,241,.39), rgba(210,226,238,.28)); }
 .profile-identity-module { background: linear-gradient(145deg, rgba(232,241,247,.43), rgba(206,225,239,.3)); }
@@ -841,11 +581,10 @@ body .text-base { font-size: 1.05rem; }
 }
 
 @media (min-width: 1024px) {
-  .spatial-page-header { padding-top: 1.25rem; padding-bottom: .9rem; }
   /* ページ名はその画面の主役。HOMEの時刻に相当する位置なので、はっきり大きく。 */
-  .spatial-page-header__title { font-size: 1.85rem !important; }
-  .app-header:not(.app-header--home) { min-height: 3.55rem; border-bottom-color: rgba(255,255,255,.14); background: linear-gradient(115deg, rgba(225,238,247,.17), rgba(211,228,240,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.24); backdrop-filter: blur(14px) saturate(118%); }
-  .spatial-sheet { margin-bottom: 1rem; border-radius: var(--r-card) !important; }
+  .spatial-page-header__title { font-size: 1.85rem; }
+  .app-header:not(.app-header--home) { min-height: 3.55rem; border-bottom-color: rgba(255,255,255,.14); }
+  .spatial-sheet { margin-bottom: 1rem; border-radius: var(--r-card); }
   .planning-page .spatial-page-tabs, .finance-page .spatial-page-tabs { max-width: 52rem; }
   .notes-widget-grid { grid-auto-rows: 1fr; }
   .mail-inbox-workspace { min-height: 0; }
@@ -860,8 +599,8 @@ body .text-base { font-size: 1.05rem; }
 }
 
 @media (max-width: 639px) {
-  .spatial-page-content, .destination-workspace, .mail-workspace { padding-inline: .75rem !important; }
-  .spatial-page-tabs { margin-inline: .75rem !important; }
+  .spatial-page-content, .destination-workspace, .mail-workspace { padding-inline: .75rem; }
+  .spatial-page-tabs { margin-inline: .75rem; }
   .spatial-module { border-radius: var(--r-card) !important; }
   .spatial-empty { padding: .9rem .5rem; }
   .planning-today__grid { gap: .55rem; }
@@ -890,7 +629,6 @@ body .text-base { font-size: 1.05rem; }
   .trip-detail-hero__content { min-height: 10.5rem; padding: 1rem; }
   .trip-detail-workspace { padding-inline: .75rem; }
   .system-control-panel, .profile-control-panel { padding-inline: .75rem; }
-  .system-section { min-height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -905,12 +643,11 @@ body .text-base { font-size: 1.05rem; }
 /* 予定・タスクが1件も無い時の囲い。ある時は行そのものが面になるので出さない。
    左のタイムラインだけに面があり、右のタスクは案内が地の上に浮いていたので、
    同じくぼみを敷いて2枚の見え方を揃えた(2026-08-30)。 */
-.planning-empty-control--timeline,
-.planning-empty-control--tasks { border-radius: var(--hub-r-sm); background-color: var(--hub-inset); }
+.planning-empty-control--timeline { border-radius: var(--hub-r-sm); background-color: var(--hub-inset); }
 .planning-empty-footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .2rem .7rem 0; padding-top: .62rem; border-top: 1px solid rgba(255,255,255,.3); }
 .planning-empty-footer > span { display: inline-flex; align-items: center; gap: .35rem; color: rgba(48,67,91,.61); font-size: .56rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .planning-empty-footer > span i { width: .36rem; height: .36rem; border-radius: 50%; background: #5e7de3; box-shadow: 0 0 7px rgba(76,107,218,.4); }
-.planning-empty-footer button { display: inline-flex; min-height: 2rem; align-items: center; gap: .28rem; padding: .35rem .55rem; border-radius: var(--r-control); color: #4262c2; font-size: .64rem; font-weight: 700; transition: background 180ms ease; }
+.planning-empty-footer button { display: inline-flex; min-height: 2rem; align-items: center; gap: .28rem; padding: .35rem .55rem; border-radius: var(--r-control); color: #4262c2; font-weight: 700; transition: background 180ms ease; }
 .planning-empty-footer button:hover { background: rgba(255,255,255,.18); }
 .planning-module-heading span, .planning-module-heading b { color: rgba(42,61,85,.55); }
 .planning-time-rail { color: rgba(43,61,84,.51); }
@@ -932,23 +669,23 @@ body .text-base { font-size: 1.05rem; }
 .mail-connect-capability { display: inline-flex; align-items: center; gap: .35rem; margin-top: .65rem; padding: .35rem .5rem; border-radius: var(--r-tag); background: rgba(241,247,251,.18); color: #5b7090; font-size: .6rem; }
 .mail-connect-capability strong { margin-left: .2rem; color: rgba(48,67,91,.62); font-weight: 700; }
 .mail-connect-action { display: flex; min-width: 9rem; flex-direction: column; align-items: flex-end; gap: .8rem; }
-.mail-connect-action > span { display: inline-flex; align-items: center; gap: .35rem; color: rgba(48,67,91,.58); font-size: .54rem; font-weight: 700; letter-spacing: .1em; }
+.mail-connect-action > span { align-items: center; gap: .35rem; color: rgba(48,67,91,.58); font-size: .54rem; font-weight: 700; letter-spacing: .1em; }
 .mail-connect-action > span i { width: .36rem; height: .36rem; border-radius: 50%; background: #a1acba; }
 
-.notes-toolbar { margin-bottom: .8rem !important; }
+.notes-toolbar { margin-bottom: .8rem; }
 .notes-empty-control { width: 100%; max-width: 58rem; margin-inline: auto; padding: 1rem; border-radius: var(--r-card); background: linear-gradient(145deg, rgba(225,237,246,.32), rgba(205,225,239,.22)); box-shadow: inset 0 1px 0 rgba(255,255,255,.42), var(--shadow-rest); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .notes-empty-control__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .notes-empty-control__heading span { color: rgba(46,65,89,.6); font-size: .55rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .notes-empty-control__heading h2 { margin-top: .16rem; color: #1b304b; font-size: .9rem; font-weight: 700; }
 .notes-empty-control__heading > strong { color: rgba(47,66,90,.58); font-size: .55rem; letter-spacing: .08em; }
-.notes-empty-control__types { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin-top: .75rem; }
-.notes-empty-control__types > div { display: grid; min-height: 4rem; grid-template-columns: 1.7rem minmax(0,1fr) auto; align-items: center; gap: .35rem; padding: .65rem; border-radius: var(--r-control); background: rgba(240,247,251,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.32); color: #597194; }
+.notes-empty-control__types { display: grid; gap: .55rem; margin-top: .75rem; }
+.notes-empty-control__types > div { display: grid; min-height: 4rem; grid-template-columns: 1.7rem minmax(0,1fr) auto; padding: .65rem; border-radius: var(--r-control); background: rgba(240,247,251,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.32); color: #597194; }
 .notes-empty-control__types span { color: #3d536f; font-size: 0.6875rem; font-weight: 700; }
 .notes-empty-control__types strong { color: #203652; font-size: 1rem; font-weight: 600; }
 .notes-empty-control__action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .65rem; padding: 0.6875rem .1rem .05rem; border-top: 1px solid rgba(255,255,255,.31); }
 .notes-empty-control__action p strong, .notes-empty-control__action p span { display: block; }
 .notes-empty-control__action p strong { color: #203550; font-size: .72rem; }
-.notes-empty-control__action p span { margin-top: .15rem; color: var(--spatial-muted); font-size: .62rem; }
+.notes-empty-control__action p span { margin-top: .15rem; color: var(--spatial-muted); }
 .notes-empty-control__action button, .destination-empty-control__action button { display: inline-flex; min-height: 2.35rem; flex: 0 0 auto; align-items: center; gap: .35rem; padding: .55rem .75rem; border-radius: var(--r-control); background: var(--color-accent); color: white; font-size: 0.6875rem; font-weight: 700; box-shadow: var(--shadow-rest); }
 
 .destination-empty-control { display: grid; width: 100%; max-width: 64rem; min-height: 11rem; grid-template-columns: 8rem minmax(0,1fr) auto; align-items: center; gap: 1.35rem; margin-inline: auto; padding: 1rem !important; background: linear-gradient(145deg, rgba(220,235,243,.34), rgba(203,224,238,.23)); }
@@ -966,7 +703,7 @@ body .text-base { font-size: 1.05rem; }
 .destination-empty-control__copy > div strong { color: #213852; font-size: .7rem; }
 .destination-empty-control__copy > div b { color: #193049; font-size: 1.65rem; font-weight: 700; }
 .destination-empty-control__copy h2 { margin-top: .15rem; color: #1c324d; font-size: 1rem; font-weight: 700; }
-.destination-empty-control__copy p { max-width: 34rem; margin-top: .28rem; color: var(--spatial-muted); font-size: .7rem; line-height: 1.5; }
+.destination-empty-control__copy p { max-width: 34rem; margin-top: .28rem; color: var(--spatial-muted); line-height: 1.5; }
 .destination-empty-control__action { display: flex; min-width: 8.5rem; flex-direction: column; align-items: flex-end; gap: .65rem; }
 
 .system-section { display: flex; min-height: 17rem; flex-direction: column; padding: 1.15rem; }
@@ -993,7 +730,7 @@ body .text-base { font-size: 1.05rem; }
 .profile-identity-content { display: flex; align-items: center; gap: 1rem; margin-top: .95rem; }
 .profile-placeholder-avatar { display: grid; width: 3.5rem; height: 3.5rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: rgba(235,245,250,.36); color: #607896; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
 .profile-identity-login { margin-left: auto; flex: 0 0 auto; }
-.profile-sync-module, .profile-gmail-module { display: flex; min-height: 14rem; flex-direction: column; padding: 1.15rem; }
+.profile-sync-module, .profile-gmail-module { display: flex; flex-direction: column; padding: 1.15rem; }
 .profile-state-row { margin-top: .85rem; }
 .profile-state-row strong { margin-top: 0; }
 
@@ -1005,7 +742,7 @@ body .text-base { font-size: 1.05rem; }
   .planning-today__grid, .calendar-workspace, .finance-control-center { gap: .62rem; }
   .planning-empty-footer { margin-inline: .35rem; gap: .35rem; }
   .planning-empty-footer > span { font-size: .5rem; letter-spacing: .03em; }
-  .planning-empty-footer button { padding-inline: .4rem; font-size: .58rem; }
+  .planning-empty-footer button { padding-inline: .4rem; }
   .mail-connect-control { grid-template-columns: 3.4rem minmax(0,1fr); gap: .8rem; padding: .95rem; }
   .mail-connect-visual { min-height: 3.8rem; padding: .55rem; }
   .mail-connect-visual__preview, .mail-connect-visual > span { display: none; }
@@ -1025,7 +762,6 @@ body .text-base { font-size: 1.05rem; }
   .destination-empty-control__visual::before { inset: .45rem; }
   .destination-empty-control__visual::after { inset: 1rem; }
   .destination-empty-control__visual i { display: none; }
-  .destination-empty-control__copy p { font-size: .64rem; }
   .destination-empty-control__action { grid-column: 1 / -1; min-width: 0; flex-direction: row; align-items: center; justify-content: space-between; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.3); }
   .system-section { min-height: auto; padding: 1rem; }
   .system-section__header, .profile-module__header { gap: .5rem; }
@@ -1033,11 +769,11 @@ body .text-base { font-size: 1.05rem; }
   .system-section__actions, .profile-module__actions { margin-top: .75rem; }
   .profile-identity-content { flex-wrap: wrap; gap: .75rem; }
   .profile-identity-login { width: 100%; margin-left: 0; }
-  .profile-sync-module, .profile-gmail-module { min-height: auto; padding: 1rem; }
+  .profile-sync-module, .profile-gmail-module { padding: 1rem; }
 }
 
 @media (max-width: 359px) {
-  .notes-empty-control__types > div { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .notes-empty-control__types > div { display: flex; }
   .notes-empty-control__types > div > svg { display: none; }
   .notes-empty-control__types > div strong { grid-column: auto; line-height: 1; }
   .notes-empty-control__types span { white-space: nowrap; }
@@ -1090,9 +826,7 @@ body .text-base { font-size: 1.05rem; }
 .finance-balance-module,
 .finance-summary-module,
 .finance-metric-module,
-.finance-metric-module--pace,
 .trip-memo-note {
-  border-radius: var(--hub-r-md) !important;
   border: 1px solid var(--hub-edge);
   background-image: none;
   background-color: var(--hub-surface);
@@ -1116,7 +850,7 @@ body .text-base { font-size: 1.05rem; }
 
 /* 写真そのものが中身のヒーローは、白い面を敷かず角丸と影だけ合わせる。 */
 .trip-detail-hero {
-  border-radius: var(--hub-r-lg) !important;
+  border-radius: var(--hub-r-lg);
   border-color: var(--hub-edge);
   box-shadow: var(--hub-shadow-inset), var(--shadow-rest);
 }
@@ -1130,11 +864,7 @@ body .text-base { font-size: 1.05rem; }
 .calendar-compact-empty,
 .mail-connect-visual,
 .notes-empty-control__types > div {
-  border-radius: var(--hub-r-sm) !important;
-  border: 1px solid transparent;
-  background-image: none;
   background-color: var(--hub-inset);
-  box-shadow: none;
 }
 
 /* --- 面に載っていない行は、行ではなくカードにする ------------------------
@@ -1202,22 +932,15 @@ body .text-base { font-size: 1.05rem; }
 /* --- 前面に出る面(シート・モーダル・ナビ) -------------------------------- */
 .spatial-sheet,
 .glass-modal {
-  border-radius: var(--hub-r-lg) !important;
+  border-radius: var(--hub-r-lg);
   border-color: var(--hub-edge);
-  background: rgba(255, 255, 255, 0.96);
-}
-
-.spatial-sheet-backdrop {
-  background: rgba(10, 24, 46, 0.28);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 /* HOMEだけはヘッダーを写真の上に透過させる(.app-header--home を参照)。 */
 .glass-header:not(.app-header--home),
 .app-header:not(.app-header--home) {
-  background: rgba(255, 255, 255, 0.74) !important;
-  border-bottom-color: var(--hub-hairline) !important;
+  background: rgba(255, 255, 255, 0.74);
+  border-bottom-color: var(--hub-hairline);
   box-shadow: none;
   backdrop-filter: var(--hub-blur);
   -webkit-backdrop-filter: var(--hub-blur);
@@ -1225,14 +948,6 @@ body .text-base { font-size: 1.05rem; }
 
 /* 追従ナビは画面下に浮くカードなので、角を落として他の面と同じ語彙にする
    (これまでは角丸ゼロの帯で、ここだけ別の素材に見えていた)。 */
-.glass-nav {
-  border-radius: var(--hub-r-lg);
-  border: 1px solid var(--hub-edge);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: var(--hub-shadow-inset), var(--shadow-float);
-  backdrop-filter: var(--hub-blur);
-  -webkit-backdrop-filter: var(--hub-blur);
-}
 
 /* --- インク --------------------------------------------------------------
    Tailwindのslateではなく、HOMEと同じ3段のインク(--hub-ink / -2 / -3)に寄せる。
@@ -1293,27 +1008,20 @@ body .text-sm { line-height: 1.5; }
    ようにする(帯の素材はヘッダーと同じ)。 */
 @media (max-width: 1023px) {
   .app-header:not(.app-header--home) {
-    border-bottom-color: transparent !important;
+    border-bottom-color: transparent;
   }
 
   .spatial-page-header,
   .mail-page-header {
-    margin-top: -1px;
-    padding-top: 0.3rem !important;
-    padding-bottom: 0.6rem !important;
-    border-bottom: 1px solid var(--hub-hairline);
-    background: rgba(255, 255, 255, 0.74);
-    backdrop-filter: var(--hub-blur);
-    -webkit-backdrop-filter: var(--hub-blur);
+    padding-top: 0.3rem;
+    padding-bottom: 0.6rem;
   }
 
   .spatial-page-header__title,
   .spatial-page-header h1 {
-    font-size: 1.22rem !important;
+    font-size: 1.22rem;
     letter-spacing: -0.025em;
   }
-
-  .spatial-page-header p { color: var(--hub-ink-2); }
 }
 
 /* ==========================================================================
@@ -1332,46 +1040,18 @@ body .text-sm { line-height: 1.5; }
    ========================================================================== */
 
 :root {
-  --font-display: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", YuMincho,
-    "BIZ UDPMincho", "Noto Serif JP", "Songti SC", serif;
   /* 押し込み・戻りの共通イージング(わずかに行き過ぎてから収まる)。 */
   --press-ease: cubic-bezier(0.34, 1.3, 0.44, 1);
   /* 押した時の縮み具合（--press-scale）は、ここでは決めない。src/lib/pressFeedback.ts が
      大きさから決め、特に深く沈ませたい部品だけ touch-tokens.css で要素に持たせる
      （ここに置くと全部の要素へ受け継がれて、大きさに合わせた値が使われなくなる）。 */
   /* 写真の上に白抜きで文字を置くときの影。1枚では明るい空に負けるので2枚重ねる。 */
-  --on-photo-shadow: drop-shadow(0 1px 2px rgba(8, 18, 34, 0.5)) drop-shadow(0 2px 14px rgba(8, 18, 34, 0.4));
 }
 
 /* 面をわずかに暖色寄りの紙白にする。青白い写真の上に置いたとき、純白より
    ざらつきのない上質な紙に見える。 */
-:root {
-  --hub-surface: rgba(253, 252, 250, 0.9);
-  --hub-edge: rgba(255, 255, 255, 0.86);
-}
 
 /* --- 1. 写真: 全ルート共通の wash ---------------------------------------- */
-.ambient-background .ambient-background__wash,
-.ambient-background--home .ambient-background__wash,
-.ambient-background--schedule .ambient-background__wash,
-.ambient-background--notes .ambient-background__wash,
-.ambient-background--finance .ambient-background__wash,
-.ambient-background--gmail .ambient-background__wash,
-.ambient-background--night .ambient-background__wash {
-  /* 濃さの切り替えを % ではなく px で置く。% にすると、画面の高さによって
-     スクリーンの終わる位置が変わり、同じ「ページタイトル」がスマホでは濃い所、
-     デスクトップでは薄い所に乗ってしまう(白抜きの文字が写真に負ける)。
-     ヘッダー + ページタイトルがちょうど収まる 300px を暗部の範囲とする。 */
-  background: linear-gradient(
-    180deg,
-    rgba(9, 20, 37, 0.62) 0px,
-    rgba(9, 20, 37, 0.46) 130px,
-    rgba(9, 20, 37, 0.24) 230px,
-    rgba(11, 24, 42, 0.07) 320px,
-    rgba(226, 238, 249, 0.16) 62%,
-    rgba(230, 240, 249, 0.28) 100%
-  );
-}
 
 /* ヘッダーは全ルートで面を持たない。スクロールした中身がアイコンと重なって
    読めなくなるのを防ぐため、ヘッダー自身の背面に少し背の高いスクリーンを敷き、
@@ -1382,11 +1062,7 @@ body .text-sm { line-height: 1.5; }
 .glass-header:not(.app-header--home),
 .app-header:not(.app-header--home) {
   position: sticky;
-  background: transparent !important;
-  border-bottom-color: transparent !important;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
 }
 
 .app-header::before {
@@ -1416,8 +1092,8 @@ body .text-sm { line-height: 1.5; }
    気になる、という話だったので(2026-08-26の指示)、TOP以外は素直に面を敷いて
    ぼかしをやめる。TOPは写真の上に文字を直接置くのが元からの姿なのでそのまま。 */
 .app-header:not(.app-header--home) {
-  border-bottom: 1px solid var(--hub-hairline) !important;
-  background: linear-gradient(180deg, #ffffff, #f5f9fd) !important;
+  border-bottom: 1px solid var(--hub-hairline);
+  background: linear-gradient(180deg, #ffffff, #f5f9fd);
   box-shadow: 0 1px 0 rgba(16, 32, 58, 0.04);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -1441,26 +1117,11 @@ body .text-sm { line-height: 1.5; }
 .spatial-page-header,
 .mail-page-header {
   margin-top: 0;
-  border-bottom: 0 !important;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  border-bottom: 0;
 }
 
 /* .app-shell を噛ませて、Tailwindのtext-slate-*を上書きしている前段のインク
    補正(同じ 0,2,0 の詳細度)より後ろに立たせる。 */
-.app-shell .spatial-page-header__title,
-.app-shell .spatial-page-header h1,
-.app-shell .mail-page-header h1 {
-  color: rgba(255, 255, 255, 0.97);
-  text-shadow: 0 1px 2px rgba(8, 18, 34, 0.45), 0 2px 18px rgba(8, 18, 34, 0.35);
-}
-
-.app-shell .spatial-page-header p,
-.app-shell .mail-page-header p {
-  color: rgba(255, 255, 255, 0.82);
-  text-shadow: 0 1px 10px rgba(8, 18, 34, 0.45);
-}
 
 .app-shell .spatial-page-header a[aria-label="戻る"],
 .app-shell .spatial-page-header button[aria-label="戻る"],
@@ -1477,10 +1138,6 @@ body .text-sm { line-height: 1.5; }
 /* カードの列に付く見出し(旅行の「1日目・…」「必需品」「登録した場所」など)は、
    面ではなく写真の上に直接置かれる。ページタイトルと同じ扱いにして白抜きにする —
    面の中の見出しには付けないこと(その場合は濃いインクのままが正しい)。 */
-.app-shell .label-on-photo {
-  color: var(--hub-on-photo-2);
-  text-shadow: 0 1px 10px rgba(8, 18, 34, 0.45);
-}
 
 .app-shell .spatial-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
 .app-shell .spatial-page-header a:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
@@ -1497,13 +1154,10 @@ body .text-sm { line-height: 1.5; }
 .app-shell h1,
 .app-shell h2,
 .spatial-page-header__title,
-.hub-tile__name,
-.hub-focus__title,
 .planning-module-heading p,
 .system-section__identity h2,
 .empty-state h3,
-.trip-detail-hero__content h2,
-.hub-trip__place {
+.trip-detail-hero__content h2 {
   /* 明朝は太らせない。合成ボールドで潰れると途端に安っぽくなるので、階層は
      太さではなく大きさと字間で作る(iOSならW6ではなくW3寄りに解決される)。
      → 2026-10-12（UI/UX 調査メモ 第4弾 B-2）: 見出しの書体は theme-warm.css で
@@ -1521,15 +1175,7 @@ body .text-sm { line-height: 1.5; }
   letter-spacing: 0.04em;
 }
 
-.hub-greeting__date {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
 /* 数字は明朝にすると桁が揃わず、家計簿の金額が読みにくくなる。 */
-.hub-greeting__clock,
-.hub-metric strong,
 .tabular-nums {
   font-family: inherit;
 }
@@ -1560,11 +1206,6 @@ body .text-sm { line-height: 1.5; }
 /* 選択中のナビは、色だけでなくアイコンの大きさでも分かるようにする。 */
 .glass-nav a svg {
   transition: transform 320ms var(--press-ease);
-}
-
-.glass-nav a[aria-current="page"] svg,
-.glass-nav a.is-active svg {
-  transform: translateY(-1px) scale(1.08);
 }
 
 /* ボタン。単色の塗りではなく、上端が明るい微妙な階調と内側のハイライトを持たせ、
@@ -1812,18 +1453,6 @@ body .text-sm { line-height: 1.5; }
     font-size: .86rem;
   }
 
-  /* HOMEの語彙は hub.css が index.css より後に読み込まれるので、同じ (0,1,0)
-     では勝てない。.app-shell を噛ませて一段上げる。 */
-  .app-shell .hub-focus__date span,
-  .app-shell .hub-focus__kicker,
-  .app-shell .hub-trip__kicker,
-  .app-shell .hub-tile__badge,
-  .app-shell .hub-status {
-    font-size: .88rem;
-  }
-
-  .app-shell .hub-ring small { font-size: .72rem; }
-
   /* --- 本文・説明文 ------------------------------------------------------ */
   .planning-compact-empty p,
   .planning-task-overview > div:last-child p,
@@ -1895,7 +1524,7 @@ body .text-sm { line-height: 1.5; }
   transform: translate3d(0, 26px, 0) scale(0.985);
   filter: blur(6px);
   /* 旧 spatial-module-in と重なると同じ要素が二度動いて跳ねて見える。 */
-  animation: none !important;
+  animation: none;
 }
 
 /* transition は「出現後」の側にだけ置く。出現前の状態に transition を書くと、
@@ -1996,11 +1625,6 @@ body .text-sm { line-height: 1.5; }
    HOME側の濃い方に寄せる — 明るい方は白い面の上でコントラストも足りていない。
    ========================================================================== */
 
-:root {
-  --color-accent: #2f5ae0;
-  --color-accent-light: rgba(47, 90, 224, 0.1);
-}
-
 /* ==========================================================================
    空の状態(2026-08)
 
@@ -2042,7 +1666,6 @@ body .text-sm { line-height: 1.5; }
 
 :root {
   /* カードの角。ページを包む面(--hub-r-lg 28px)より一段内側、行(14px)より外側。 */
-  --hub-r-card: 24px;
 }
 
 .glass-card,
@@ -2059,7 +1682,6 @@ body .text-sm { line-height: 1.5; }
 .finance-balance-module,
 .finance-summary-module,
 .finance-metric-module,
-.finance-metric-module--pace,
 .trip-memo-note {
   border-radius: var(--hub-r-card) !important;
 }
@@ -2218,15 +1840,15 @@ body .text-sm { line-height: 1.5; }
    iPhoneではぼかしのかかった巨大な面を描けず、中身ごと消える(「gmailの画面で真っ白」)。背景は無地に近く、
    ぼかしても見た目はほとんど変わらない。 */
 .mail-inbox-workspace {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* メールの行1本ごとのぼかしも外す(2026-10-13、本人「Gmail だけ画面の切り替わりが遅い」)。50行ぶんのぼかしの層を
    iPhone は描くのに時間がかかる。行の背景はほぼ不透明で、ぼかしても見た目は変わらない。 */
 .mail-row {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* 起動の待ちが終わらない時の知らせ(src/lib/bootStall.ts。2026-11-09「切り替えて戻ると真っ白から動かない」)。

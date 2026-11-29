@@ -35,18 +35,6 @@
 
 /* ---- 日付（画面のいちばん上） ------------------------------------------- */
 
-.warm-greet {
-  padding: 0.35rem 0.15rem 0.1rem;
-}
-
-.warm-greet__date {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--warm-ink);
-}
-
 /* ---- 共通のカード ------------------------------------------------------ */
 
 .warm-card {
@@ -87,9 +75,7 @@ a.warm-card {
   gap: 0.15rem;
   margin-left: auto;
   font-size: 0.72rem;
-  font-weight: 600;
   white-space: nowrap;
-  color: var(--warm-ink-3);
 }
 
 .warm-card__badge {
@@ -97,13 +83,10 @@ a.warm-card {
   overflow: hidden;
   margin-left: auto;
   border-radius: var(--r-pill);
-  background: var(--warm-surface-sunk);
   padding: 0.16rem 0.55rem;
   font-size: 0.6875rem;
-  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--warm-ink-2);
 }
 
 .warm-card__foot {
@@ -114,8 +97,6 @@ a.warm-card {
   margin-top: auto;
   padding-top: 0.8rem;
   font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--warm-ink-2);
 }
 
 /* ---- ヒーロー（時刻＋写真） --------------------------------------------
@@ -123,116 +104,6 @@ a.warm-card {
    スマホでは、この一番上だけカードにしない（2026-08-31、参考画像に合わせて）。
    写真が画面の左右の端まで届き、角丸・縁・影を持たない形。幅が広い時（768px 以上）は
    今までどおりカードのまま。実際の規則はこのファイルの下の方にある。 */
-
-.warm-hero {
-  position: relative;
-  display: flex;
-  overflow: hidden;
-  min-height: 15.5rem;
-  border: 1px solid var(--warm-line);
-  border-radius: var(--warm-r-xl);
-  box-shadow: var(--shadow-rest);
-  color: var(--warm-ink);
-}
-
-.warm-hero__photo {
-  position: absolute;
-  inset: 0;
-  background-position: center;
-  background-size: cover;
-  /* 2026-08-31（2回目）: 素材にかけていた sepia(0.22) を外した。写真が黄色く転び、
-     このヒーローが「画面全体がベージュ」の一番の出どころになっていたため。
-     夜の室内カットが沈まないよう、明るさを上げるのはそのまま残す。 */
-  filter: saturate(1.02) brightness(1.1);
-}
-
-/* 写真の上に文字を置くので、読みやすさ用の膜を必ず敷く
-   （ふりかえりのヘッダーで文字が飛んだのと同じことを起こさないため）。
-   文字が乗る左側はほぼ塗りつぶし、右へ抜けるにつれて写真を見せる。
-   膜の色は生成り（rgba(255,251,244)）をやめて白 — カードの9割を占める面なので、
-   ここが生成りだとホームがまるごとベージュに見えていた。 */
-.warm-hero__veil {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(100deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.93) 40%, rgba(255, 255, 255, 0.3) 68%, rgba(255, 255, 255, 0.1) 88%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent 45%);
-}
-
-.warm-hero__copy {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.15rem;
-  padding: 1.4rem 1.3rem;
-  max-width: 22rem;
-}
-
-.warm-hero__date {
-  margin: 0;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--warm-ink-2);
-}
-
-/* 2026-08-31: 時刻とひとことで書体を分ける（参考画像では時刻が丸ゴシック、
-   ひとことがセリフ体で、いまはどちらも本文と同じゴシックだった）。
-   時刻は数字と「AM」だけの欧文なので、丸ゴシックがそのまま効く。 */
-.warm-hero__clock {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  margin: 0.1rem 0 0;
-  font-family: var(--font-rounded);
-  font-size: clamp(3.1rem, 13vw, 4.4rem);
-  font-weight: 700;
-  line-height: 1.02;
-  /* 丸ゴシックは字面が広いので、詰めを少しゆるめる（-0.035em だと数字がぶつかる）。 */
-  letter-spacing: -0.02em;
-  color: var(--warm-ink);
-}
-
-.warm-hero__clock small {
-  font-size: 0.29em;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--warm-ink-2);
-}
-
-/* ひとことはセリフ体（欧文は Palatino 系、和文は明朝）。
-   斜体は掛けない — ひとこと（「静かに、今日を始める。」など）は日本語で、
-   和文の明朝にイタリック体は無く、font-style: italic だとブラウザが機械的に
-   傾けるだけになって字が潰れて見えるため（依頼にも「不自然なら無理に斜体に
-   しなくてよい」とある）。参考画像のイタリックは欧文の一文だったので事情が違う。
-   代わりに、セリフ体＋字間を少し空けて「本文とは別の声」に見せる。 */
-.warm-hero__quote {
-  margin: 0.6rem 0 0;
-  font-family: var(--font-serif);
-  font-size: 1.06rem;
-  line-height: 1.65;
-  letter-spacing: 0.02em;
-  color: var(--warm-ink-2);
-}
-
-/* 2026-08-31: 「今日のハイライト」カード（達成率のリング＋色つきドットの一覧）は
-   本人の指示で削除した。中の数字はそれぞれの画面とふりかえりで見られる。
-   下のドットだけは予定の分類で使い続けているので残す。 */
-
-.warm-dot {
-  flex: 0 0 auto;
-  width: 0.44rem;
-  height: 0.44rem;
-  border-radius: 50%;
-  background: var(--warm-ink-3);
-}
-
-/* 予定の分類（仕事=accent／プライベート=success／重要=danger／その他=neutral）。 */
-.warm-dot--accent { background: var(--tone-schedule); }
-.warm-dot--success { background: var(--tone-task); }
-.warm-dot--danger { background: var(--tone-gmail); }
-.warm-dot--neutral { background: var(--warm-ink-3); }
 
 /* ---- 旅行（写真つき） -------------------------------------------------- */
 
@@ -277,11 +148,6 @@ a.warm-card {
   align-items: center;
   align-self: flex-start;
   gap: 0.3rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.22);
-  padding: 0.2rem 0.6rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
 }
 
 .warm-trip__place {
@@ -302,11 +168,6 @@ a.warm-card {
 
 /* ---- 4分割のリストカード ----------------------------------------------- */
 
-.warm-lists {
-  display: grid;
-  gap: var(--warm-gap);
-}
-
 .warm-list {
   display: grid;
   gap: 0.55rem;
@@ -318,15 +179,6 @@ a.warm-card {
   gap: 0.6rem;
   min-width: 0;
   color: inherit;
-}
-
-.warm-list__time {
-  flex: 0 0 auto;
-  padding-top: 0.06rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--warm-ink-2);
 }
 
 .warm-list__copy { min-width: 0; flex: 1; }
@@ -351,35 +203,7 @@ a.warm-card {
   color: var(--warm-ink-3);
 }
 
-.warm-list__meta {
-  flex: 0 0 auto;
-  padding-top: 0.06rem;
-  font-size: 0.6875rem;
-  color: var(--warm-ink-3);
-  white-space: nowrap;
-}
-
 .warm-list__row.is-past { opacity: 0.5; }
-
-/* タスクの丸いチェック */
-.warm-check {
-  display: grid;
-  flex: 0 0 auto;
-  width: 1.15rem;
-  height: 1.15rem;
-  place-items: center;
-  border: 1.6px solid var(--warm-line-strong);
-  border-radius: 50%;
-  background: transparent;
-  color: transparent;
-  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
-}
-
-.warm-check[aria-pressed="true"] {
-  border-color: var(--tone-task);
-  background: var(--tone-task);
-  color: #fff;
-}
 
 .warm-list__row.is-done .warm-list__copy strong {
   color: var(--warm-ink-3);
@@ -440,19 +264,6 @@ a.warm-card {
   margin: 0.1rem 0 0;
   font-size: 0.7rem;
   color: var(--warm-ink-3);
-}
-
-/* メールの丸いアバター */
-.warm-avatar {
-  display: grid;
-  flex: 0 0 auto;
-  width: 1.8rem;
-  height: 1.8rem;
-  place-items: center;
-  border-radius: 50%;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: #fff;
 }
 
 /* 使われなくなった機能のお知らせ（2026-09-13）。お知らせがある月だけ出る1枚。
@@ -516,7 +327,6 @@ a.warm-card {
   gap: 0.12rem;
   min-width: 0;
   border-radius: var(--warm-r-lg, 0.85rem);
-  background: var(--warm-surface-sunk);
   padding: 0.6rem 0.7rem 0.65rem;
   color: inherit;
 }
@@ -526,24 +336,19 @@ a.warm-card {
   align-items: center;
   gap: 0.25rem;
   font-size: 0.6875rem;
-  font-weight: 600;
   white-space: nowrap;
-  color: var(--warm-ink-3);
 }
 
 .warm-brief__count {
   font-size: 1.35rem;
-  font-weight: 700;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  color: var(--warm-ink);
 }
 
 .warm-brief__count small {
   margin-left: 0.12rem;
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--warm-ink-3);
 }
 
 /* 重要な未読・返信待ちがある時だけ、数字を Tailwind の danger と同じ色にする。 */
@@ -554,7 +359,6 @@ a.warm-card {
   font-size: 0.6875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--warm-ink-3);
 }
 
 /* 2026-08-31: 一番下にあった「写真つきの機能カード」6枚（予定・タスク／お金管理／
@@ -565,125 +369,11 @@ a.warm-card {
 
 /* スマホでは一番上のヒーローをカードにしない（参考画像と同じ、写真が端まで届く形）。
    ホームの左右の余白ぶん外へ広げて、角丸・縁・影を外す。 */
-@media (max-width: 767px) {
-  .warm-hero {
-    margin-inline: calc(var(--warm-pad) * -1);
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
 
 /* ---- 今週これから（PC幅だけ。TopPage が useIsDesktop で出し分ける） --------
    上の「次の予定」は今日ぶんしか出さないので、PC幅では画面の下半分が空いていた
    （2026-09-07、本人の指示「TOPページのPC時が寂しいから、情報量多くしたい」）。
    明日から7日ぶんを1列ずつ、横に並べて受け持つ。 */
-
-.warm-week__grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.55rem;
-  margin-top: 0.55rem;
-}
-
-.warm-week__day {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  /* 7列が同じ高さで並ぶように下限を決める。列ごとに高さが変わると、日付の行が
-     そろわず「週の並び」に見えない。 */
-  min-height: 7.5rem;
-  min-width: 0;
-  padding: 0.55rem 0.5rem 0.6rem;
-  border-radius: var(--warm-r-lg, 0.85rem);
-  background: var(--warm-surface-sunk);
-}
-
-/* 予定の無い日は、地の色を薄くして「その日は空いている」が一目で分かるようにする。
-   透明にはしない — 7列のうち何列かだけ箱が消えると、並びが歯抜けに見えるため。 */
-.warm-week__day.is-quiet { background: color-mix(in srgb, var(--warm-surface-sunk) 45%, transparent); }
-
-.warm-week__date {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  margin: 0;
-  color: var(--warm-ink-2);
-}
-
-.warm-week__date b {
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--warm-ink);
-}
-
-.warm-week__date span { font-size: 0.66rem; }
-
-/* 土は青、日と祝日は赤（月表示のカレンダーと同じ色分け）。 */
-.warm-week__date.is-sat b, .warm-week__date.is-sat span { color: #2f6fd0; }
-.warm-week__date.is-sun b, .warm-week__date.is-sun span { color: #d64562; }
-
-.warm-week__holiday {
-  margin: 0;
-  overflow: hidden;
-  color: #d64562;
-  font-size: 0.6rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.warm-week__items {
-  display: grid;
-  gap: 0.32rem;
-  margin: 0.1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.warm-week__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.34rem;
-  min-width: 0;
-}
-
-.warm-week__item .warm-dot { margin-top: 0.34rem; }
-
-.warm-week__copy { min-width: 0; }
-
-/* 予定名は2行まで。1行に切ると「打ち合わせ（…」ばかりになって何の予定か分からず、
-   かといって無制限だと列の高さが日ごとにばらつくため。 */
-.warm-week__copy strong {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--warm-ink);
-}
-
-.warm-week__copy small {
-  display: block;
-  font-size: 0.63rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--warm-ink-3);
-}
-
-.warm-week__none,
-.warm-week__more {
-  margin: 0.1rem 0 0;
-  font-size: 0.64rem;
-  color: var(--warm-ink-3);
-}
-
-@media (min-width: 768px) {
-  .warm-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 
 @media (min-width: 1024px) {
   .warm-home {
@@ -691,19 +381,6 @@ a.warm-card {
     --warm-pad: 2rem;
     padding: 0.75rem var(--warm-pad) 2.5rem;
   }
-
-  .warm-greet__date { font-size: 1.3rem; }
-
-  .warm-top {
-    display: grid;
-    /* ハイライトを消して、ヒーローと旅行の2枚になった。 */
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: var(--warm-gap);
-    align-items: stretch;
-  }
-
-  .warm-hero { min-height: 17rem; }
-  .warm-lists { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (hover: hover) and (pointer: fine) {

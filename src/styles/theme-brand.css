@@ -52,15 +52,15 @@
    ------------------------------------------------------------------------ */
 .app-header__mobile-brand { display: inline-flex; align-items: center; gap: 0.4em; }
 /* 前の葉(疑似要素)は外し、BrandMark(JSX)に置き換えた。 */
-.app-header__mobile-brand::before { content: none !important; display: none !important; }
+.app-header__mobile-brand::before { content: none; display: none; }
 .app-header__brand-mark { width: 1.15em; height: 1.15em; flex: none; color: var(--brand-500); }
 
 .sidebar-brand__mark,
 .app-shell .sidebar-brand__mark {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--brand-500) !important;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--brand-500);
 }
 .sidebar-brand__mark svg { width: 2rem; height: 2rem; }
 
@@ -76,12 +76,12 @@
 .lh-gmail-clear::before,
 .calendar-compact-empty::before,
 p.subs-empty::before {
-  width: 1em !important;
-  height: 1em !important;
-  background: var(--brand-500) !important;
+  width: 1em;
+  height: 1em;
+  background: var(--brand-500);
   /* 印の SVG(src/components/ui/BrandMark.tsx と同じ形。針は mask でくり抜く)。 */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* ---------------------------------------------------------------------------
@@ -139,17 +139,17 @@ p.subs-empty::before {
   color: var(--brand-700) !important;
 }
 .trip-route__day.is-active small {
-  background: var(--brand-100) !important;
-  color: var(--brand-900) !important;
+  background: var(--brand-100);
+  color: var(--brand-900);
 }
 
 /* 中身の中の下線のタブ: 線はロゴの色(絵)、字は青緑 700(5.31:1)。 */
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected {
-  color: var(--brand-700) !important;
+  color: var(--brand-700);
 }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected::after {
-  background: var(--brand-500) !important;
-  height: 3px !important;
+  background: var(--brand-500);
+  height: 3px;
   border-radius: 2px;
 }
 
@@ -177,38 +177,38 @@ input[type="range"] { accent-color: var(--brand-700); }
   background: var(--brand-50) !important;
   color: var(--brand-900) !important;
 }
-.sidebar-link--active svg { color: var(--brand-700) !important; }
+.sidebar-link--active svg { color: var(--brand-700); }
 
 /* ---------------------------------------------------------------------------
    5. 今日・選んだ日(カレンダー・7日の帯)
    ------------------------------------------------------------------------ */
 .lh-home .lh-week__day.is-today {
-  background: var(--brand-700) !important;
-  box-shadow: var(--brand-shadow-soft) !important;
+  background: var(--brand-700);
+  box-shadow: var(--brand-shadow-soft);
 }
 .subs-calendar__cell.is-today .subs-calendar__day,
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child,
 .week-view__day-head.is-today .week-view__date {
-  background: var(--brand-700) !important;
-  color: #ffffff !important;
+  background: var(--brand-700);
+  color: #ffffff;
 }
 .spatial-page .spatial-calendar__cell.is-selected,
-.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--brand-50) !important; }
+.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--brand-50); }
 .spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--brand-500) !important; }
-.lh-week__dot.is-task { background: var(--brand-500) !important; }
+.lh-week__dot.is-task { background: var(--brand-500); }
 
 /* ---------------------------------------------------------------------------
    6. 進み具合・グラフ(絵なので、ロゴの色そのもの)
    ------------------------------------------------------------------------ */
-.lh-home .lh-money__bar { background: var(--brand-100) !important; }
-.lh-home .lh-money__bar i { background: var(--brand-500) !important; }
+.lh-home .lh-money__bar { background: var(--brand-100); }
+.lh-home .lh-money__bar i { background: var(--brand-500); }
 .lh-money__col.is-today i { background: var(--brand-500) !important; }
 .bg-success { background-color: var(--brand-500) !important; }
 .task-progress { background: var(--brand-100) !important; }
 .task-progress > div { background-color: var(--brand-500) !important; }
 .spatial-page .planning-progress-ring {
-  background: conic-gradient(var(--brand-500) var(--planning-progress), var(--brand-100) 0) !important;
+  background: conic-gradient(var(--brand-500) var(--planning-progress), var(--brand-100) 0);
 }
 .lh-setup__ring-bar { stroke: var(--brand-500); }
 .lh-setup__ring-track { stroke: var(--brand-100); }
@@ -219,7 +219,7 @@ input[type="range"] { accent-color: var(--brand-700); }
 .review-trend .bg-accent,
 .app-header .bg-accent,
 .spatial-calendar .bg-accent,
-[data-testid="feedback-gauge"] .bg-accent { background-color: var(--brand-500) !important; }
+[data-testid="feedback-gauge"] .bg-accent { background-color: var(--brand-500); }
 .finance-balance-module svg .chart-line { stroke-width: 2.25; }
 
 /* ---------------------------------------------------------------------------
@@ -228,7 +228,7 @@ input[type="range"] { accent-color: var(--brand-700); }
    ------------------------------------------------------------------------ */
 .lh-home > .lh-money .warm-amount:not(.is-negative),
 .lh-home > .lh-money .warm-amount:not(.is-negative) small,
-.finance-balance-module p.num.text-navy { color: var(--brand-700) !important; }
+.finance-balance-module p.num.text-navy { color: var(--brand-700); }
 .lh-home > .lh-money.is-unset .warm-amount { color: var(--s-ink) !important; }
 
 /* ---------------------------------------------------------------------------

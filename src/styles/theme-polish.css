@@ -14,7 +14,7 @@
    ------------------------------------------------------------------------ */
 .lh-money__stats--home,
 .subs-total__stats {
-  grid-template-columns: repeat(3, minmax(min-content, 1fr)) !important;
+  grid-template-columns: repeat(3, minmax(min-content, 1fr));
 }
 .lh-money__stats--home dd,
 .subs-total__stats dd {
@@ -92,8 +92,8 @@
       透かさずに、題名と札を落ち着いた灰(白地で 4.5:1 以上)にして「済んだ」ことを見せる。
    ------------------------------------------------------------------------ */
 .task-completion--done .task-meta > * {
-  background: #f1f4f3 !important;
-  color: #5f6b6a !important;
-  font-weight: 400 !important;
+  background: #f1f4f3;
+  color: #5f6b6a;
+  font-weight: 400;
 }
-.task-completion--done .task-meta > *::before { display: none !important; }
+.task-completion--done .task-meta > *::before { display: none; }
