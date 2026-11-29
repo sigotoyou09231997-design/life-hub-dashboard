@@ -65,6 +65,16 @@ const SCREENS = [
   ["account", "/account"],
   ["ai-news", "/ai-news"],
   ["changelog", "/changelog"],
+  // 開いた状態(シート・フォーム・メール1通・検索・通知)。フォームの見た目(forms.css など)も比べられるように。
+  ["mail-open", "/gmail?mail=demo-mail-1"],
+  ["form-event", "/schedule?new=event"],
+  ["form-task", "/schedule?new=task"],
+  ["form-expense", "/records/expense?new=expense"],
+  ["form-salary", "/records/expense?new=salary"],
+  ["form-note", "/records/notes?new=note"],
+  ["add-chooser", "/", { click: "^追加$", pcOnly: true }],
+  ["search-palette", "/", { press: "ControlOrMeta+k", pcOnly: true }],
+  ["notifications", "/", { click: "^通知" }],
 ];
 
 const VIEWS = [
@@ -152,6 +162,10 @@ async function shootView(browser, viewName, viewport, outDir) {
     await page.waitForTimeout(900);
     if (extra.click) {
       await page.getByRole("button", { name: new RegExp(extra.click) }).first().click();
+      await page.waitForTimeout(500);
+    }
+    if (extra.press) {
+      await page.keyboard.press(extra.press);
       await page.waitForTimeout(500);
     }
     if (extra.tab) {

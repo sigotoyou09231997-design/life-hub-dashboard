@@ -37,15 +37,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--r-card);
   padding: 1.2rem 1.25rem 1.1rem;
-  background:
-    radial-gradient(520px circle at var(--mx, 85%) var(--my, -10%), rgba(124, 194, 184, 0.28), transparent 46%),
-    radial-gradient(380px circle at 110% 120%, rgba(27, 94, 87, 0.18), transparent 55%),
-    linear-gradient(160deg, #1d2226 0%, var(--ink-black) 62%);
-  box-shadow: var(--shadow-rest);
-  color: #f4f7f7;
 }
 /* 光沢の帯（theme-teal.css の is-sheen と同じ動き。useDesignMotion.ts が付ける） */
 .subs-total::after {
@@ -66,10 +58,6 @@
 }
 .subs-total__label {
   margin: 0;
-  color: rgba(244, 247, 247, 0.72);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
 }
 
 /* 月額／年額。1つずつ分けた丸いボタン（本人の好み、2026-09-06） */
@@ -79,19 +67,13 @@
 }
 .subs-unit button {
   min-height: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--r-pill);
   padding: 0.2rem 0.8rem;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(244, 247, 247, 0.78);
   font-size: 0.76rem;
-  font-weight: 700;
   transition: background-color 220ms ease, color 220ms ease, transform 380ms var(--spring);
 }
 .subs-unit button[aria-pressed="true"] {
   border-color: #fff;
-  background: #fff;
-  color: var(--ink-black);
   animation: teal-chip-pop 460ms var(--spring);
 }
 
@@ -100,22 +82,16 @@
   align-items: baseline;
   gap: 0.2rem;
   margin: 0.45rem 0 0;
-  color: #fff;
-  font-size: 2.7rem;
   font-weight: 700;
-  letter-spacing: -0.04em;
   line-height: 1.05;
 }
 .subs-total__amount small {
-  color: rgba(255, 255, 255, 0.6);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0;
 }
 .subs-total__note {
   margin: 0.35rem 0 0;
-  color: rgba(244, 247, 247, 0.6);
-  font-size: 0.74rem;
 }
 
 .subs-total__stats {
@@ -123,16 +99,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   margin: 0.95rem 0 0;
-  padding-top: 0.85rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 .subs-total__stats dt {
-  overflow: hidden;
-  color: rgba(244, 247, 247, 0.55);
-  font-size: 0.66rem;
-  font-weight: 600;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .subs-total__stats dd {
   display: flex;
@@ -140,11 +109,6 @@
   gap: 0.35rem;
   min-height: 1.5rem;
   margin: 0.2rem 0 0;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
 }
 .subs-total__next span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -156,9 +120,7 @@
   border: 0;
   background: none;
   padding: 0.2rem 0;
-  color: var(--teal-400);
   font-size: 0.76rem;
-  font-weight: 700;
 }
 .subs-total__toggle svg { transition: transform 300ms var(--spring); }
 .subs-total__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -177,12 +139,10 @@
   gap: 0.55rem;
   border-radius: var(--r-control);
   padding: 0.5rem 0.65rem;
-  background: rgba(255, 255, 255, 0.06);
   font-size: 0.82rem;
 }
 .subs-total__rank {
   width: 1.1rem;
-  color: var(--teal-400);
   font-weight: 700;
   text-align: center;
 }
@@ -198,7 +158,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.subs-total__value small { margin-left: 0.1rem; color: rgba(255, 255, 255, 0.55); font-size: 0.6875rem; }
+.subs-total__value small { margin-left: 0.1rem; font-size: 0.6875rem; }
 
 @keyframes subs-fade-in {
   from { opacity: 0; transform: translateY(-4px); }
@@ -207,9 +167,7 @@
 
 @media (min-width: 1024px) {
   .subs-total { padding: 1.6rem 1.6rem 1.4rem; }
-  .app-shell .subs-total__amount { font-size: 3.2rem; }
   .subs-total__stats { gap: 0.75rem; }
-  .subs-total__stats dd { font-size: 1.1rem; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -248,7 +206,6 @@
 }
 .subs-icon--lg.is-long { font-size: 0.98rem; }
 /* 黒いカードの上では、白い縁で背景から浮かせる */
-.subs-total .subs-icon { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.2); }
 
 /* ---------------------------------------------------------------------------
    一覧の行
@@ -322,7 +279,6 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 .subs-row__track {
   position: absolute;
   right: 1rem;
-  bottom: 0.5rem;
   left: 3.95rem;
   height: 3px;
   overflow: hidden;
@@ -403,11 +359,6 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
   transition: background-color 220ms ease, color 220ms ease;
 }
 .subs-chip:hover { background: #dfe5e5; color: var(--warm-ink); }
-.subs-chip[aria-pressed="true"] {
-  border-color: var(--ink-black);
-  background: var(--ink-black);
-  color: #fff;
-}
 
 /* ---------------------------------------------------------------------------
    追加の1段目: サービスを選ぶ
@@ -565,13 +516,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 }
 .subs-calendar__nav {
   display: grid;
-  width: 2.2rem;
-  height: 2.2rem;
   place-items: center;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--warm-surface-sunk);
-  color: var(--warm-ink-2);
 }
 .subs-calendar__weekdays,
 .subs-calendar__grid {
@@ -675,7 +620,6 @@ button.lh-row:focus-visible { outline: 2px solid var(--teal-500); outline-offset
 .subs-donut__center small { color: var(--warm-ink-3); font-size: 0.6875rem; font-weight: 700; }
 
 .subs-legend { padding: 0.2rem 0 0; }
-.subs-legend__group + .subs-legend__group { border-top: 1px solid var(--warm-line); }
 .subs-legend__row { transition: opacity 220ms ease, background-color 200ms ease; }
 .subs-legend__row.is-dim { opacity: 0.45; }
 .subs-legend__dot {

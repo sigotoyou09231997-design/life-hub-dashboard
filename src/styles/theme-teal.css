@@ -19,22 +19,9 @@
    ========================================================================= */
 
 :root {
-  --teal-700: #0f736e;
-  --teal-600: #128a84;
-  --teal-500: #17a199;
-  --teal-400: #3cbab2;
-  --teal-100: #d4f0ed;
-  --teal-50: #ebf8f6;
-  --ink-black: #121416;
-  --ink-black-2: #1d2124;
 
   /* 地は白(2026-10-19 本人「背景は白にしたデザインがいい」)。以前は少し青緑に寄せた灰 #f3f6f6 で、
      薄い緑の面に見えていた。白いカードとの境目は、細い線と影で分ける。 */
-  --warm-ground: #ffffff;
-  --warm-surface-soft: #f3f5f5;
-  --warm-surface-sunk: #eceff0;
-  --warm-line: rgba(18, 28, 30, 0.07);
-  --warm-line-strong: rgba(18, 28, 30, 0.13);
   /* 影は2段（UI/UX 調査メモ 第4弾 B-4）。
      --shadow-rest  … ページに置いてある物（カード・ボタン・選んでいるタブ）
      --shadow-float … 浮いている物（シート・お知らせ・日付の吹き出し・右下の「＋」・下のナビ）。
@@ -43,16 +30,7 @@
                       （段ではなく、置いてある物の押した状態。A-1 の沈む動きと組で使う）。
      色の付いた光（点の光・アイコンの台の光）、内側の光（inset）、選んでいる印の輪（0 0 0 Npx）は
      影ではないので、この2段には入れない。 */
-  --shadow-rest: 0 1px 2px rgba(16, 32, 34, 0.04), 0 8px 24px rgba(16, 32, 34, 0.05);
-  --shadow-float: 0 2px 6px rgba(16, 32, 34, 0.06), 0 18px 44px rgba(16, 32, 34, 0.14);
-  --shadow-press: 0 1px 2px rgba(16, 32, 34, 0.05), 0 3px 10px rgba(16, 32, 34, 0.05);
   /* 前からある影の名前は残して、2段のどちらかへ読み替える（各画面の CSS が直接使っている）。 */
-  --warm-shadow: var(--shadow-rest);
-  --warm-shadow-lift: var(--shadow-float);
-  --warm-shadow-nav: var(--shadow-float);
-  --hub-shadow: var(--shadow-rest);
-  --hub-shadow-lift: var(--shadow-float);
-  --shadow-panel: var(--shadow-rest);
 
   /* 角丸は4段（UI/UX 調査メモ 第4弾 B-3）。CSS ではこの4つ以外の値を使わない。
      --r-pill    … 丸いボタン・チップ・タブ・細い印の線
@@ -61,9 +39,6 @@
      --r-tag     … 小さい札・キーの印・写真の小さな枠・溝の中の選択肢
      例外は円（50%）と、カレンダーの予定の帯（TimeTree の実測に合わせた寸法なので、そのまま）。 */
   --r-pill: 999px;
-  --r-card: 22px;
-  --r-control: 14px;
-  --r-tag: 8px;
   /* 前からある角丸の名前も、4段のどれかへ読み替える（hub.css / theme-warm.css の --hub-r-* は
      theme-warm.css で --warm-r-* を指しているが、ここでも直に向けておく）。 */
   --warm-r-xl: var(--r-card);
@@ -75,17 +50,9 @@
   --hub-r-card: var(--r-card);
   --hub-r-md: var(--r-control);
   --hub-r-sm: var(--r-control);
-  --warm-ink: #141618;
-  --warm-ink-2: #5d6468;
   /* 補足の文字の色。2026-10-13(第5弾 C-1)に #9aa2a6 → #656c70。前は白地で約2.6:1・灰色の箱の上で約2.2:1と薄すぎ、
      読みやすさの目安 4.5:1 に届かなかった。#656c70 は、白地で約5.3:1・ページの地(#f3f6f6)で約4.9:1・灰色の箱(#eceff0)の上でも約4.6:1(調査メモの案 #6b7276 だと、灰色の箱の上で4.2:1で届かないため、少しだけ濃くした)。 */
-  --warm-ink-3: #656c70;
-
-  --color-accent: var(--teal-500);
   /* 旧グラス時代の「UIの青」。旅行・入力フォーム・hub.css が選択中の印やボタンに使っている。 */
-  --hub-blue: var(--teal-500);
-  --color-accent-light: rgba(235, 248, 246, 0.92);
-  --color-navy: var(--ink-black);
 
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -93,26 +60,9 @@
   /* 文字の大きさは5段(UI/UX 調査メモ 第6弾 D-8、2026-10-16)。大きな数字 → ページ見出し → セクション見出し → 本文 → 補足。
      前は大きな金額(約40px)の次がセクション見出し(約13px)で、あいだの段が無く見出しが本文に埋もれていた。
      数字(--font-num)の大きさはそのまま。新しく書く CSS は、この5つから選ぶ。 */
-  --fs-display: 2.25rem;
-  --fs-page: 1.5rem;
-  --fs-section: 1rem;
-  --fs-body: 0.875rem;
-  --fs-caption: 0.75rem;
 }
 
 /* 画面ごとの色（pages-warm.css の --page-tone）も青緑1色にそろえる。 */
-.planning-page,
-.finance-page,
-.notes-page,
-.mail-page,
-.trips-page,
-.trip-detail-page,
-.review-page {
-  --page-tone: var(--teal-500);
-  --page-tint: rgba(27, 94, 87, 0.1);
-}
-
-::selection { background: var(--teal-100); color: var(--ink-black); }
 
 /* ---------------------------------------------------------------------------
    1. カード（白・細い線・柔らかい影）＋ PC では指の位置に薄い光
@@ -131,12 +81,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a.warm-card:hover,
-  .warm-card:hover,
-  .glass-card:hover {
-    border-color: rgba(27, 94, 87, 0.18);
-    box-shadow: var(--shadow-float);
-  }
   a.warm-card:hover { transform: translateY(-3px); }
 }
 
@@ -158,12 +102,6 @@
 .warm-card__foot svg { transition: transform 300ms var(--spring); }
 .warm-card__foot:hover svg,
 a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
-
-/* 見出しの日付は大きく太く。参考のキャッチの強さを、日付に持たせる。 */
-.app-shell .warm-greet__date {
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
 
 /* ---------------------------------------------------------------------------
    2. 今日のまとめ — 参考の「節約実績」の、青緑の薄い面＋大きな青緑の数字
@@ -209,7 +147,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
     radial-gradient(520px circle at var(--mx, 85%) var(--my, 10%), rgba(27, 94, 87, 0.34), transparent 58%),
     radial-gradient(380px circle at 110% 120%, rgba(27, 94, 87, 0.18), transparent 55%),
     linear-gradient(160deg, #1d2226 0%, var(--ink-black) 62%);
-  box-shadow: var(--shadow-rest);
   color: #f4f7f7;
 }
 
@@ -251,30 +188,18 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   /* 出現の順番待ち（useHubMotion が付ける transition-delay）が残っていると、
      傾きがマウスから0.3秒遅れてついてくるので、乗っている間は待たない。 */
   transition-delay: 0s !important;
-  border-color: rgba(124, 194, 184, 0.3);
-  box-shadow: var(--shadow-float);
 }
 
 /* 給与がまだ無い時の「今月の支出」(TopPage.tsx)は中にリンクを2つ持つのでカード自体は
    リンクではない(div)。色はリンクの時と同じにする。傾き・浮き上がりはリンクの時だけ。 */
 .lh-home > .lh-money .warm-card__title { color: rgba(244, 247, 247, 0.72); font-weight: 700; }
-.lh-home > .lh-money .warm-amount { color: #fff; font-weight: 700; letter-spacing: -0.03em; }
-.lh-home > .lh-money .warm-amount small { color: rgba(255, 255, 255, 0.6); }
 .lh-home > .lh-money .warm-amount.is-negative { color: #ff8f80; }
-.lh-home > .lh-money .warm-amount__note { color: rgba(244, 247, 247, 0.62); }
-.lh-home > .lh-money .warm-card__foot { color: var(--teal-400); }
 
 /* お金管理の「使えるお金」。中は Tailwind の文字色クラスなので、カードの中だけ白へ。 */
 .finance-control-center > .finance-balance-module {
   --color-accent: var(--teal-400);
 }
-.finance-control-center > .finance-balance-module :is(.text-navy, .text-slate-800, .text-slate-900) { color: #fff !important; }
-.finance-control-center > .finance-balance-module :is(.text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700) {
-  color: rgba(244, 247, 247, 0.62) !important;
-}
 .finance-control-center > .finance-balance-module .tabular-nums { font-weight: 700; letter-spacing: -0.035em; }
-.finance-control-center > .finance-balance-module .text-danger { color: #ff8f80 !important; }
-.finance-control-center > .finance-balance-module :is(button, a):not(.app-button) { color: var(--teal-400); }
 .finance-control-center > .finance-balance-module .app-button {
   border-color: rgba(255, 255, 255, 0.14) !important;
   background: rgba(255, 255, 255, 0.08) !important;
@@ -304,9 +229,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 }
 .spatial-page .spatial-tabs button[aria-selected="true"],
 .spatial-tabs .spatial-tabs__tab.is-selected {
-  border-color: var(--ink-black);
-  background: var(--ink-black);
-  color: #fff;
   box-shadow: var(--shadow-rest);
   animation: teal-chip-pop 460ms var(--spring);
 }
@@ -320,7 +242,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    5. ボタン・小物
    ------------------------------------------------------------------------ */
 .app-button.bg-accent {
-  border-color: transparent !important;
+  border-color: transparent;
   background: var(--color-accent);
   box-shadow: var(--shadow-rest);
 }
@@ -330,8 +252,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    pages-warm.css が画面ごとの色を `.app-shell:has(.planning-page) #page-fab-root > button`
    （詳細度が高い）で塗っているので、ここだけ !important で上から塗る。 */
 #page-fab-root > button {
-  background: var(--ink-black) !important;
-  box-shadow: var(--shadow-float), 0 0 0 0 rgba(27, 94, 87, 0.4);
   transition: transform 420ms var(--spring), box-shadow 300ms ease;
 }
 #page-fab-root > button:hover {
@@ -339,21 +259,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   box-shadow: var(--shadow-float), 0 0 0 6px rgba(27, 94, 87, 0.16);
 }
 
-.warm-check[aria-pressed="true"] {
-  border-color: var(--teal-500);
-  background: var(--teal-500);
-}
-
 /* 「あと12分」など。参考の「今日・明日・あと N 日」の色付きの札。 */
-.warm-list__meta {
-  flex-shrink: 0;
-  border-radius: var(--r-pill);
-  padding: 0.08rem 0.42rem;
-  font-size: 0.6875rem;
-  background: var(--teal-50);
-  color: var(--teal-700);
-  font-weight: 700;
-}
 .warm-list__row {
   border-radius: var(--r-control);
   transition: background-color 220ms ease, transform 300ms var(--spring);
@@ -386,8 +292,8 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 /* カレンダーの今日は、参考と同じ黒い丸。 */
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child {
-  background: var(--ink-black) !important;
-  color: #fff !important;
+  background: var(--ink-black);
+  color: #fff;
 }
 
 /* ---------------------------------------------------------------------------
@@ -407,18 +313,9 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 
 .sidebar-brand__mark {
   border-color: transparent;
-  background: var(--ink-black);
-  color: var(--teal-400);
 }
 .sidebar-link { transition: background-color 220ms ease, color 220ms ease; }
-.sidebar-link:hover svg { color: var(--teal-600); }
-.sidebar-link--active {
-  color: var(--teal-700);
-  background: var(--teal-50);
-}
-.sidebar-link--active svg { color: var(--teal-600); }
 .sidebar-link--active .sidebar-link__indicator {
-  display: block;
   position: absolute;
   left: 0.35rem;
   top: 22%;
@@ -466,10 +363,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   height: 2.5rem;
   min-width: 0;
   padding: 0 0.45rem 0 0.8rem;
-  border: 1px solid var(--warm-line-strong);
   border-radius: var(--r-control);
-  background: var(--warm-surface-sunk);
-  color: var(--warm-ink-3);
   font-size: 0.875rem;
   text-align: left;
   cursor: text;
@@ -485,7 +379,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   border: 0;
   border-radius: var(--r-pill);
   padding: 0 1rem 0 0.8rem;
-  background: var(--ink-black);
   color: #fff;
   font-size: 0.86rem;
   font-weight: 700;
@@ -499,7 +392,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   background: #fff;
 }
 .app-header__search-field:focus-visible {
-  outline: none;
   border-color: var(--teal-500);
   background: #fff;
   box-shadow: 0 0 0 3px rgba(27, 94, 87, 0.18);
@@ -605,7 +497,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    いつも塗られて「押したことになっている」ように見えるため。 */
 @media (hover: hover) and (pointer: fine) {
   .cmd-row.is-active { background: var(--teal-50); }
-  .cmd-row.is-active .cmd-row__icon { background: var(--teal-500); color: #fff; }
   .cmd-row.is-active .cmd-row__enter { opacity: 1; }
 }
 
@@ -653,7 +544,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    ------------------------------------------------------------------------ */
 .glass-nav {
   border-color: rgba(18, 28, 30, 0.06);
-  box-shadow: var(--shadow-float);
 }
 .glass-nav nav { position: relative; isolation: isolate; }
 .glass-nav nav::before {
@@ -664,8 +554,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
   left: 0;
   width: var(--ind-w, 0px);
   height: var(--ind-h, 0px);
-  border-radius: var(--r-control);
-  background: var(--teal-50);
   opacity: var(--ind-o, 0);
   transform: translate(var(--ind-x, 0px), var(--ind-y, 0px));
   transition:
@@ -675,11 +563,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 }
 .glass-nav nav.is-ind-instant::before { transition: none; }
 /* 右端の「すべて」(QuickActionBar.tsx)はリンクではなくボタンなので、両方に当てる。 */
-.glass-nav nav :is(a, button) svg { color: var(--warm-ink-3) !important; }
-.glass-nav nav :is(a, button) span:not(.absolute) { color: var(--warm-ink-3) !important; }
-.glass-nav nav :is(a, button).is-active svg,
-.glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--teal-600) !important; }
-.glass-nav nav a > span.absolute { display: none; }
 
 /* ---------------------------------------------------------------------------
    8. 数字のカウントアップ中は、桁が揺れないように等幅の数字にしておく
@@ -719,7 +602,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 }
 .spatial-page .planning-empty-footer button { color: var(--teal-700); }
 .spatial-page .spatial-calendar__cell.is-selected { box-shadow: inset 0 0 0 1px var(--teal-500); }
-.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--teal-500); }
 
 /* Tailwind の text-slate-400(#94a3b8)も、同じ濃さにそろえる(第5弾 C-1)。TSX に約97か所あり、白地で約2.6:1と薄い。
    :root を前に付けて、Tailwind の同名の指定(と index.css の .micro-contrast .text-slate-400)より強くする。 */
@@ -733,7 +615,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    ------------------------------------------------------------------------ */
 .app-shell .spatial-page-header__title,
 .app-shell .spatial-page-header h1 {
-  font-size: var(--fs-page) !important;
+  font-size: var(--fs-page);
 }
 .app-shell .lh-section__title,
 .app-shell .lh-home .warm-brief .warm-card__title,
@@ -757,7 +639,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 .spatial-page .mail-connect-visual,
 .spatial-page .notes-empty-control__types > div,
 .spatial-page .planning-empty-control--timeline,
-.spatial-page .planning-empty-control--tasks,
 .spatial-page .mail-connect-capability {
   border: 1px solid var(--warm-line);
   background-color: var(--warm-surface);
@@ -778,7 +659,6 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 .field-shell,
 .segmented { background: var(--warm-surface); border-color: rgba(18, 28, 30, 0.14); }
 .segmented--separate .segmented__option { background: var(--warm-surface); border: 1px solid var(--warm-line); }
-.app-header__search-field { background: var(--warm-surface); border: 1px solid var(--warm-line); }
 /* 押せる行は、右端の › かホバーの面で分かるようにする(見分けがつかなくならないこと)。 */
 
 /* X-2 PC では、幅いっぱいの青緑の帯のボタンをやめる。リストの末尾の追加は小さな「＋ 追加」(左揃え)。 */
@@ -842,11 +722,10 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 .spatial-page .profile-module__header h2 { font-size: var(--fs-section); font-weight: 600; color: var(--ink-black); }
 
 /* X-5 空の状態: 線画 → 題名(15px・600) → 説明(13px) → ボタン1つ。 */
-.lh-empty__title { font-size: 0.9375rem; font-weight: 600; color: var(--warm-ink); }
-.lh-empty__desc { color: var(--warm-ink-2); font-size: 0.8125rem; }
+.lh-empty__desc { font-size: 0.8125rem; }
 
 /* X-6 サブスクの二段目のタブ: 見出しの行の右の小さな切り替え(上のタブと見分けがつくように)。 */
-.subs-views-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.subs-views-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .subs-views-row__label { white-space: nowrap; color: var(--warm-ink); font-size: var(--fs-section); font-weight: 600; }
 .subs-views-row .subs-views { margin: 0; }
 .subs-views-row .subs-views [role="tab"] { min-height: 2rem; padding: 0 0.7rem; font-size: 0.8125rem; }
@@ -860,13 +739,9 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
     width: auto;
     min-height: 2.25rem;
     padding: 0 0.9rem;
-    border: 1px solid var(--warm-line-strong);
     border-radius: var(--r-pill);
-    background: var(--warm-surface);
-    color: var(--teal-700);
     font-size: var(--fs-body);
     font-weight: 700;
-    box-shadow: none;
   }
   .system-section__actions .app-button:hover,
   .profile-module__actions .app-button:hover { background: var(--teal-50); }

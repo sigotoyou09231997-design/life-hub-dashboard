@@ -22,10 +22,6 @@
 
 /* --- シートの地 ----------------------------------------------------------
    白い面(パネル)を浮かせるために、シートの本体をわずかに沈ませる。 */
-.spatial-sheet .sheet-body,
-.glass-modal .sheet-body {
-  background: linear-gradient(180deg, rgba(232, 238, 246, 0.72), rgba(226, 234, 244, 0.86));
-}
 
 /* --- パネル --------------------------------------------------------------- */
 .form-panel {
@@ -162,10 +158,6 @@ textarea.field-shell {
   resize: none;
 }
 
-.field-shell:hover:not(:disabled) {
-  border-color: rgba(23, 46, 78, 0.18);
-}
-
 .field-shell:focus,
 .field-shell:focus-visible,
 .field-shell:focus-within {
@@ -173,15 +165,6 @@ textarea.field-shell {
   background: #fff;
   box-shadow: 0 0 0 3px rgba(47, 90, 224, 0.15);
   outline: none;
-}
-
-.field.has-error .field-shell {
-  border-color: rgba(197, 63, 85, 0.55);
-  background: rgba(255, 246, 247, 0.95);
-}
-
-.field.has-error .field-shell:focus {
-  box-shadow: 0 0 0 3px rgba(197, 63, 85, 0.16);
 }
 
 /* 押して開くフィールド(日付・分類)。値が入っていないときは薄く。 */
@@ -286,7 +269,6 @@ textarea.field-shell {
   border-color: var(--hub-edge);
   background: #fff;
   color: var(--hub-blue);
-  box-shadow: var(--shadow-rest);
 }
 
 /* 1つずつ分けたボタン(SegmentedField の separate)。溝を無くし、選んでいない方にも面と縁を持たせる。 */
@@ -299,14 +281,7 @@ textarea.field-shell {
 }
 
 .segmented--separate .segmented__option {
-  border-color: var(--hub-hairline);
   border-radius: var(--hub-r-sm);
-  background: rgba(240, 244, 250, 0.9);
-}
-
-.segmented--separate .segmented__option[aria-pressed="true"] {
-  border-color: var(--hub-blue);
-  background: #fff;
 }
 
 .segmented__option:focus-visible {
@@ -325,7 +300,6 @@ textarea.field-shell {
   border: 1px solid var(--hub-hairline);
   border-radius: var(--hub-r-md);
   background: #fff;
-  box-shadow: var(--shadow-float);
   animation: field-expand 260ms var(--hub-ease-out);
 }
 
@@ -370,7 +344,6 @@ textarea.field-shell {
   display: grid;
   align-items: stretch;
   gap: 0.4rem;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
 
 /* グリッドの子は既定の最小幅が「中身の幅」なので、自前の幅を持つ部品は
@@ -538,10 +511,6 @@ textarea.field-shell {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
   margin: 0.2rem -1.15rem calc(env(safe-area-inset-bottom) * -1 - 1.25rem);
   padding: 0.75rem 1.15rem calc(env(safe-area-inset-bottom) + 0.85rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.6);
-  background: linear-gradient(180deg, rgba(236, 241, 248, 0.82), rgba(232, 238, 246, 0.97));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .form-actions--single {
@@ -591,7 +560,7 @@ textarea.field-shell {
   transition: background-color 200ms ease, color 200ms ease, transform 200ms var(--hub-ease);
 }
 
-.sheet-close:hover { background: rgba(18, 40, 72, 0.12); color: var(--hub-ink); }
+.sheet-close:hover { color: var(--hub-ink); }
 .sheet-close:focus-visible { outline: 3px solid var(--hub-blue); outline-offset: 2px; }
 
 .sheet-body {
@@ -645,13 +614,13 @@ textarea.field-shell {
    はみ出さないように器の側で切る。 */
 .sheet-panel {
   overflow: hidden;
-  border-bottom-right-radius: 0 !important;
-  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 @media (min-width: 1024px) {
   .sheet-panel {
-    border-radius: var(--hub-r-xl) !important;
+    border-radius: var(--hub-r-xl);
     animation: sheet-zoom 320ms var(--hub-ease-out) !important;
   }
 }
@@ -741,7 +710,6 @@ textarea.field-shell {
   height: 1.44rem;
   border-radius: var(--r-pill);
   background: #fff;
-  box-shadow: 0 2px 6px rgba(10, 24, 46, 0.28);
   transition: transform 240ms var(--hub-ease);
 }
 
@@ -759,27 +727,6 @@ textarea.field-shell {
 }
 
 /* --- 進み具合のつまみ ------------------------------------------------------ */
-.progress-field {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.progress-field input[type="range"] {
-  height: 1.6rem;
-  min-width: 0;
-  flex: 1;
-  accent-color: var(--hub-blue);
-}
-
-.progress-field strong {
-  min-width: 3.4rem;
-  color: var(--hub-ink);
-  font-size: 1.2rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
 
 /* --- 選ぶだけのシート ----------------------------------------------------- */
 .choice-grid {
@@ -811,8 +758,6 @@ textarea.field-shell {
   height: 2.9rem;
   place-items: center;
   border-radius: var(--hub-r-sm);
-  background: var(--hub-inset-2);
-  color: var(--hub-blue);
 }
 
 .choice-grid__option strong { margin-top: 0.35rem; font-size: 1.06rem; font-weight: 700; }

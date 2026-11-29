@@ -49,7 +49,6 @@
   --spatial-control: var(--warm-surface-sunk);
   --spatial-edge: var(--warm-line);
   --spatial-shadow: var(--warm-shadow);
-  --spatial-ink: var(--warm-ink);
   --spatial-muted: var(--warm-ink-2);
 }
 
@@ -136,12 +135,8 @@
    「いまどこか」が色で分かるようにするための、参考デザインの機能別の色の応用。 */
 .spatial-page-header__title::before {
   content: "";
-  display: inline-block;
-  width: 0.42rem;
-  height: 0.42rem;
   margin-right: 0.5rem;
   border-radius: 50%;
-  background: var(--page-tone, var(--warm-ink-3));
   vertical-align: 0.16em;
 }
 
@@ -149,10 +144,7 @@
    薄い縁を足して「押せる丸」として見えるようにする。 */
 .app-shell .spatial-page-header a[aria-label="戻る"],
 .app-shell .spatial-page-header button[aria-label="戻る"] {
-  border: 1px solid var(--warm-line);
   border-radius: 50%;
-  background: var(--warm-surface);
-  box-shadow: var(--shadow-rest);
 }
 
 /* ---------------------------------------------------------------------------
@@ -230,7 +222,6 @@
 .spatial-page .finance-balance-module,
 .spatial-page .finance-summary-module,
 .spatial-page .finance-metric-module,
-.spatial-page .finance-metric-module--pace,
 .spatial-page .finance-breakdown-module,
 .spatial-page .finance-history-module,
 .spatial-page .mail-connection-module,
@@ -255,7 +246,6 @@
   border-radius: var(--warm-r-xl) !important;
   border: 1px solid var(--warm-line);
   background-image: none;
-  background-color: var(--warm-surface-soft);
   box-shadow: var(--shadow-rest);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -408,7 +398,6 @@
 }
 
 .spatial-page .planning-progress-ring {
-  background: conic-gradient(var(--tone-task) var(--planning-progress), var(--warm-surface-sunk) 0);
   box-shadow: none;
 }
 
@@ -422,8 +411,7 @@
   color: var(--warm-ink);
 }
 
-.spatial-page .planning-empty-control--timeline,
-.spatial-page .planning-empty-control--tasks {
+.spatial-page .planning-empty-control--timeline {
   border-radius: var(--warm-r-md);
   background-color: var(--warm-surface-sunk);
 }
@@ -435,7 +423,6 @@
 
 .spatial-page .planning-empty-footer button {
   border-radius: var(--r-pill);
-  color: var(--tone-schedule);
 }
 
 .spatial-page .planning-empty-footer button:hover {
@@ -453,7 +440,6 @@
 
 .spatial-page .spatial-calendar__cell.is-selected {
   background: var(--page-tint, var(--warm-surface-sunk));
-  box-shadow: inset 0 0 0 1px var(--tone-schedule);
 }
 
 .spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after {
@@ -464,7 +450,6 @@
   width: 0.3rem;
   height: 0.3rem;
   border-radius: 50%;
-  background: var(--tone-schedule);
   box-shadow: none;
   transform: translateX(-50%);
 }
@@ -961,10 +946,6 @@ button.week-view__bar:hover {
   background-size: 100% var(--week-hour);
 }
 
-.week-view__day.is-today {
-  background-color: rgba(27, 94, 87, 0.04);
-}
-
 /* 空いている30分。押せる所だと分かるよう、指を乗せた時だけ「＋ 14:30」を出す。 */
 .week-view__slot {
   position: absolute;
@@ -1162,8 +1143,6 @@ button.week-view__bar:hover {
    ui/Tabs.tsx の .spatial-tabs--scroll と同じ見せ方)。内側の少しの余白は、選んだチップの
    フォーカスの輪が箱の縁で切れないため(同じだけ外へ負の余白で返して、位置は変えない)。 */
 .mail-filter-chips {
-  margin: -0.2rem;
-  padding: 0.2rem;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
@@ -1194,15 +1173,7 @@ button.week-view__bar:hover {
 
 .mail-compact {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas:
-    "from marks time"
-    "text text text";
-  align-items: center;
   column-gap: 0.5rem;
-  row-gap: 0.1rem;
-  padding: 0.5rem 0.25rem 0.5rem 0.8rem;
-  font-size: 0.8125rem;
   line-height: 1.4;
 }
 .mail-compact:active { background: rgba(255, 255, 255, 0.6); }
@@ -1210,8 +1181,6 @@ button.week-view__bar:hover {
 .mail-compact__text { grid-area: text; min-width: 0; }
 /* 件名と抜粋の間の区切り。抜粋が無いメールでは出さない(抜粋の側に付けてあるため)。 */
 .mail-compact__snippet::before {
-  content: "—";
-  margin: 0 0.45em;
   color: var(--warm-ink-3);
 }
 .mail-compact__marks { grid-area: marks; display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -1219,8 +1188,6 @@ button.week-view__bar:hover {
 
 @container (min-width: 40rem) {
   .mail-compact {
-    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr) auto 4.5rem;
-    grid-template-areas: "from text marks time";
     padding-block: 0.6rem;
   }
   .mail-compact__time { text-align: right; }
@@ -1399,7 +1366,7 @@ button.week-view__bar:hover {
    ------------------------------------------------------------------------ */
 
 .spatial-page .trip-detail-hero {
-  border-radius: var(--warm-r-xl) !important;
+  border-radius: var(--warm-r-xl);
   border: 1px solid var(--warm-line);
   box-shadow: var(--shadow-rest);
 }
@@ -1483,7 +1450,6 @@ button.week-view__bar:hover {
 .spatial-page .system-section__header,
 .spatial-page .profile-module__header {
   position: relative;
-  padding-left: 0.7rem;
 }
 
 .spatial-page .system-section__header::before,
@@ -1547,9 +1513,6 @@ button.week-view__bar:hover {
 
 /* 後ろを落とす幕。青黒（rgba(10,24,46,·)）でも焦茶（rgba(46,36,24,·)）でも、
    シートを開くたびに画面全体がその色へ振れて見える。色を持たない黒にする。 */
-.spatial-sheet-backdrop {
-  background: rgba(18, 22, 30, 0.3);
-}
 
 .form-panel,
 .choice-grid__option,
@@ -1560,8 +1523,6 @@ button.week-view__bar:hover {
 
 .field-shell,
 .segmented {
-  border-color: var(--warm-line);
-  background: var(--warm-surface-sunk);
   box-shadow: none;
 }
 
@@ -1596,7 +1557,6 @@ button.week-view__bar:hover {
 
 .segmented--separate .segmented__option {
   border-color: var(--warm-line);
-  background: var(--warm-surface-sunk);
 }
 
 .segmented--separate .segmented__option[aria-pressed="true"] {
@@ -1791,11 +1751,6 @@ button.week-view__bar:hover {
   .spatial-page .calendar-workspace__month .spatial-calendar__weekdays > div:nth-child(6),
   .spatial-page .calendar-workspace__month .spatial-calendar__days > button:nth-child(7n + 6) > span.text-slate-700 {
     color: #2f6fd0;
-  }
-
-  .spatial-page .calendar-workspace__month .spatial-calendar__weekdays > div:nth-child(7),
-  .spatial-page .calendar-workspace__month .spatial-calendar__days > button:nth-child(7n) > span.text-slate-700 {
-    color: #d64562;
   }
 
   /* 月の見出し（◀ 2026年9月 ▶）と「誰の」の絞り込みは、マスと違って端に貼りつくと
