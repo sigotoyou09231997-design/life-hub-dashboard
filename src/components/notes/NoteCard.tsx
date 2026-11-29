@@ -152,7 +152,8 @@ export function NoteCard({ note, photos = [], onEdit, onDelete }: Props) {
               if (note.id) onDelete(note.id);
             }}
             aria-label="削除"
-            className="ml-auto flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-400 transition-colors active:bg-red-50 active:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+            // 押せる大きさは 28×28(axe の target-size は 24×24 以上。前は 30×22 で足りなかった。2026-11-30)。
+            className="ml-auto flex h-7 w-7 items-center justify-center rounded-lg text-xs text-slate-400 transition-colors active:bg-red-50 active:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
           >
             <Trash2 size={14} />
           </button>

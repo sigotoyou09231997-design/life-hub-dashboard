@@ -58,7 +58,6 @@
   margin: 0;
   max-width: 34rem;
   color: rgba(244, 247, 247, 0.78);
-  font-size: 0.8rem;
   line-height: 1.6;
 }
 .soccer__stack {
@@ -357,7 +356,7 @@
   padding: 0.05rem 0.5rem;
   background: var(--ink-black);
   color: #fff;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.5;

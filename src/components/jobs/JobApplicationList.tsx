@@ -135,7 +135,7 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
             aria-expanded={showClosed}
             className="glass-row flex min-h-11 w-full items-center justify-between rounded-xl px-4 text-sm font-medium text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >
-            <span>終わった応募 {closed.length} 件</span>
+            <span>終わった応募 {closed.length}件</span>
             <ChevronDown
               size={17}
               style={{ transform: showClosed ? "rotate(180deg)" : undefined, transition: "transform 220ms" }}

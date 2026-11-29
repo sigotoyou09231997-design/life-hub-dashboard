@@ -28,7 +28,7 @@ export function UsageAlertCard({
       <aside className="warm-usage-band" aria-label="最近使われていない機能">
         <TrendingDown size={15} aria-hidden="true" />
         <Link to="/review" className="warm-usage-band__link">
-          最近使われていない機能が {alerts.length} 件
+          最近使われていない機能が {alerts.length}件
           <ArrowRight size={13} aria-hidden="true" />
         </Link>
         <button type="button" onClick={onDismiss} className="warm-usage-band__dismiss">
@@ -59,7 +59,7 @@ export function UsageAlertCard({
           </li>
         ))}
       </ul>
-      {rest > 0 && <p className="warm-usage__more">ほか {rest} 件</p>}
+      {rest > 0 && <p className="warm-usage__more">ほか {rest}件</p>}
       <div className="warm-usage__actions">
         <Link to="/review" className="warm-usage__button is-primary">
           ふりかえりで見る <ArrowRight size={13} />

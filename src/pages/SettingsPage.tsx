@@ -418,14 +418,14 @@ export default function SettingsPage() {
             <Card className="system-section system-section--calendar lg:col-span-2">
               <div className="system-section__header">
                 <div className="system-section__identity"><span><CalendarArrowUp size={17} /></span><div><h2>カレンダーへ書き出す</h2></div></div>
-                <div className={`system-status ${(calendarEvents ?? []).length > 0 ? "is-online" : ""}`}><i />{calendarEvents === undefined ? "確認中" : `${calendarEvents.length} 件`}</div>
+                <div className={`system-status ${(calendarEvents ?? []).length > 0 ? "is-online" : ""}`}><i />{calendarEvents === undefined ? "確認中" : `${calendarEvents.length}件`}</div>
               </div>
               <p className="system-section__description text-xs text-slate-500">
                 予定をまとめて .ics ファイルにします。iPhoneの標準カレンダーやGoogleカレンダーに取り込めます。
                 書き出した時点の写しなので、あとでこのアプリ側を直しても取り込んだ先には反映されません。
               </p>
               <div className="system-state-control">
-                <div><span>書き出す対象</span><strong>予定 {(calendarEvents ?? []).length} 件</strong></div>
+                <div><span>書き出す対象</span><strong>予定 {(calendarEvents ?? []).length}件</strong></div>
                 <small>タスクは含みません</small>
               </div>
               <div className="system-section__actions">
@@ -470,7 +470,7 @@ export default function SettingsPage() {
             <Card className="system-section system-section--savings">
               <div className="system-section__header">
                 <div className="system-section__identity"><span><PiggyBank size={17} /></span><div><h2>貯金目標</h2></div></div>
-                <div className={`system-status ${goalTotal > 0 ? "is-online" : ""}`}><i />{goalTotal > 0 ? `${(savingsGoals ?? []).length} 件` : "未設定"}</div>
+                <div className={`system-status ${goalTotal > 0 ? "is-online" : ""}`}><i />{goalTotal > 0 ? `${(savingsGoals ?? []).length}件` : "未設定"}</div>
               </div>
               <p className="system-section__description text-xs text-slate-500">
                 「旅行用」「生活防衛費用」のように名前を付けて、いくつでも持てます。毎月これだけ残したい、という金額です。
@@ -554,7 +554,7 @@ export default function SettingsPage() {
             <Card className="system-section system-section--budget">
               <div className="system-section__header">
                 <div className="system-section__identity"><span><Wallet size={17} /></span><div><h2>カテゴリ別の予算</h2></div></div>
-                <div className={`system-status ${budgetTotal > 0 ? "is-online" : ""}`}><i />{budgetTotal > 0 ? `${(categoryBudgets ?? []).length} 件` : "未設定"}</div>
+                <div className={`system-status ${budgetTotal > 0 ? "is-online" : ""}`}><i />{budgetTotal > 0 ? `${(categoryBudgets ?? []).length}件` : "未設定"}</div>
               </div>
               <p className="system-section__description text-xs text-slate-500">
                 「食費は月3万円まで」のように、カテゴリごとの上限を決められます。

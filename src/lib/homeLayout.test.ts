@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CalendarEvent, FixedCost, Task } from "../types";
-import { aheadDates, aheadDayLabel, buildConcerns, homeStatusLine, homeSubscriptions, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "./homeLayout";
+import { aheadDates, aheadDayLabel, buildConcerns, homeStatusLine, homeSubscriptions, tripCardSize, topSpendCategories, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "./homeLayout";
 
 describe("ホームの組み直し(2026-10-17)", () => {
   it("「今日と、この先」は今日から7日。呼び名は今日・明日・明後日(それより先は無し)", () => {
@@ -109,5 +109,28 @@ describe("ホームの組み直し(2026-10-17)", () => {
     expect(rows[0].to).toBe("/gmail/mail/m1");
     expect(rows[1].note).toBe("このままだと約¥3,200超え");
     expect(buildConcerns({ waiting: [], forecasts: [], overdueTasks: 0, reauthEmails: [], setupItems: [] })).toEqual([]);
+  });
+});
+
+describe("ホームのお金のカードの「今期の内訳」(2026-11-30)", () => {
+  it("支出だけを、多い順に3件まで。割合は支出全体に対して", () => {
+    const rows = [
+      { type: "expense", category: "食費", amount: 3000 },
+      { type: "expense", category: "食費", amount: 2000 },
+      { type: "expense", category: "交通費", amount: 1000 },
+      { type: "expense", category: "娯楽", amount: 2500 },
+      { type: "expense", category: "日用品", amount: 1500 },
+      { type: "income", category: "副業", amount: 99999 },
+    ];
+    expect(topSpendCategories(rows)).toEqual([
+      { category: "食費", amount: 5000, percent: 50 },
+      { category: "娯楽", amount: 2500, percent: 25 },
+      { category: "日用品", amount: 1500, percent: 15 },
+    ]);
+  });
+  it("支出が無ければ空。カテゴリが空なら「その他」", () => {
+    expect(topSpendCategories([])).toEqual([]);
+    expect(topSpendCategories([{ type: "income", category: "給与", amount: 1000 }])).toEqual([]);
+    expect(topSpendCategories([{ type: "expense", category: "", amount: 800 }])).toEqual([{ category: "その他", amount: 800, percent: 100 }]);
   });
 });

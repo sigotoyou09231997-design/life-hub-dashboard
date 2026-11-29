@@ -160,6 +160,31 @@ export function weekSpendBars(dates: string[], amounts: number[]): WeekSpendBar[
   });
 }
 
+export interface SpendCategoryShare {
+  category: string;
+  amount: number;
+  /** 今期の支出全体に対する割合(%、整数)。 */
+  percent: number;
+}
+
+/** ホームのお金のカード(PC)の「今期の内訳」: 支出の多いカテゴリを上から最大 limit 件(2026-11-30)。
+ * 支出が無ければ空(呼び出し側は何も出さない)。カテゴリが空の行は「その他」に入れる。 */
+export function topSpendCategories(rows: { type: string; category?: string; amount: number }[], limit = 3): SpendCategoryShare[] {
+  const totals = new Map<string, number>();
+  let total = 0;
+  for (const row of rows) {
+    if (row.type !== "expense" || !(row.amount > 0)) continue;
+    const key = row.category?.trim() || "その他";
+    totals.set(key, (totals.get(key) ?? 0) + row.amount);
+    total += row.amount;
+  }
+  if (total <= 0) return [];
+  return [...totals.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))
+    .slice(0, limit)
+    .map(([category, amount]) => ({ category, amount, percent: Math.round((amount / total) * 100) }));
+}
+
 export interface HomeSubscriptionRow {
   id: string;
   title: string;

@@ -106,7 +106,7 @@
 .stat-unit {
   margin-left: 0.1em;
   color: var(--s-ink-2);
-  font-size: 0.72em;
+  font-size: max(0.72em, 0.6875rem);
   font-weight: 600;
 }
 /* お金管理の4枚は下に線があった(上の「◯日から・使用済み」との区切り)。タイルにしたので線は不要。 */

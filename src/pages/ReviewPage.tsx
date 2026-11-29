@@ -377,7 +377,7 @@ export default function ReviewPage() {
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/35 pt-3 text-xs text-slate-500">
                 <span>1日あたり {yen(summary.expensePerDay)}</span>
-                <span>{summary.expenseCount} 件の支出</span>
+                <span>{summary.expenseCount}件の支出</span>
               </div>
             </Card>
 
@@ -385,10 +385,10 @@ export default function ReviewPage() {
               <p className="text-[11px] font-semibold tracking-[0.08em] text-slate-500">この{spanWord}の記録</p>
               <div className="mt-5 divide-y divide-white/35">
                 {[
-                  ["完了したタスク", `${summary.tasksCompleted} 件`],
-                  ["予定", `${summary.eventCount} 件`],
-                  ["書いた日記", `${summary.diaryCount} 件`],
-                  ["追加したメモ", `${summary.noteCount} 件`],
+                  ["完了したタスク", `${summary.tasksCompleted}件`],
+                  ["予定", `${summary.eventCount}件`],
+                  ["書いた日記", `${summary.diaryCount}件`],
+                  ["追加したメモ", `${summary.noteCount}件`],
                   ["記録した収入", yen(summary.incomeTotal)],
                 ].map(([label, value]) => (
                   <div key={label} className="flex items-center justify-between py-3 text-sm">
@@ -427,20 +427,20 @@ export default function ReviewPage() {
             <MetricCard
               icon={CheckSquare}
               label="片付いたタスク"
-              value={`${summary.tasksCompleted} 件`}
-              note={summary.tasksCompleted > 0 ? `1日あたり ${(summary.tasksCompleted / Math.max(1, summary.elapsedDays)).toFixed(1)} 件` : "この期間の完了はありません"}
+              value={`${summary.tasksCompleted}件`}
+              note={summary.tasksCompleted > 0 ? `1日あたり ${(summary.tasksCompleted / Math.max(1, summary.elapsedDays)).toFixed(1)}件` : "この期間の完了はありません"}
             />
             <MetricCard
               icon={CalendarDays}
               label="何か記録した日"
-              value={`${summary.activeDays} / ${summary.elapsedDays} 日`}
-              note={summary.elapsedDays < dayCount ? `この${spanWord}の今日までの ${summary.elapsedDays} 日間` : `この${spanWord}は ${dayCount} 日間`}
+              value={`${summary.activeDays} / ${summary.elapsedDays}日`}
+              note={summary.elapsedDays < dayCount ? `この${spanWord}の今日までの ${summary.elapsedDays}日間` : `この${spanWord}は ${dayCount}日間`}
             />
             <MetricCard
               icon={NotebookPen}
               label="日記とメモ"
-              value={`${summary.diaryCount + summary.noteCount} 件`}
-              note={`日記 ${summary.diaryCount} 件 / メモ ${summary.noteCount} 件`}
+              value={`${summary.diaryCount + summary.noteCount}件`}
+              note={`日記 ${summary.diaryCount}件 / メモ ${summary.noteCount}件`}
             />
             <MetricCard
               icon={Wallet}

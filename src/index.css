@@ -802,7 +802,7 @@ body .text-base { font-size: 1.05rem; }
 .note-widget__progress small, .note-widget__shopping small { display: block; margin-top: .35rem; color: var(--spatial-muted); font-size: .58rem; }
 .note-widget__shopping { margin-top: .55rem; }
 .note-widget__shopping strong { color: #263b56; font-size: 1.45rem; font-weight: 700; }
-.note-widget__shopping > span { margin-left: .25rem; color: var(--spatial-muted); font-size: .55rem; text-transform: uppercase; }
+.note-widget__shopping > span { margin-left: .1em; color: var(--spatial-muted); font-size: .55rem; text-transform: uppercase; }
 
 /* Mail workspace */
 .mail-page-header { position: relative; z-index: 2; }
@@ -819,7 +819,7 @@ body .text-base { font-size: 1.05rem; }
 .trip-detail-hero__content { position: relative; z-index: 1; display: flex; min-height: 13rem; max-width: 34rem; flex-direction: column; justify-content: flex-end; padding: 1.4rem; color: white; }
 .trip-detail-hero__content span { color: rgba(255,255,255,.68); font-size: .56rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .trip-detail-hero__content h2 { margin: .35rem 0 0; font-size: clamp(1.5rem,3vw,2.35rem); font-weight: 600; letter-spacing: -.035em; }
-.trip-detail-hero__content p { margin: .35rem 0 0; color: rgba(255,255,255,.76); font-size: .68rem; }
+.trip-detail-hero__content p { margin: .35rem 0 0; color: rgba(255,255,255,.76); font-size: 0.6875rem; }
 /* Googleの場所の写真を使った時の撮影者クレジット（規約上、写真と一緒に出す）。 */
 .trip-detail-hero__credit { position: absolute; right: .7rem; bottom: .5rem; z-index: 1; color: rgba(255,255,255,.62); font-size: .55rem; letter-spacing: .02em; }
 .trip-memo-note { max-width: 800px; background: rgba(210,227,239,.34); }
@@ -943,13 +943,13 @@ body .text-base { font-size: 1.05rem; }
 .notes-empty-control__heading > strong { color: rgba(47,66,90,.58); font-size: .55rem; letter-spacing: .08em; }
 .notes-empty-control__types { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .55rem; margin-top: .75rem; }
 .notes-empty-control__types > div { display: grid; min-height: 4rem; grid-template-columns: 1.7rem minmax(0,1fr) auto; align-items: center; gap: .35rem; padding: .65rem; border-radius: var(--r-control); background: rgba(240,247,251,.17); box-shadow: inset 0 1px 0 rgba(255,255,255,.32); color: #597194; }
-.notes-empty-control__types span { color: #3d536f; font-size: .68rem; font-weight: 700; }
+.notes-empty-control__types span { color: #3d536f; font-size: 0.6875rem; font-weight: 700; }
 .notes-empty-control__types strong { color: #203652; font-size: 1rem; font-weight: 600; }
-.notes-empty-control__action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .65rem; padding: .68rem .1rem .05rem; border-top: 1px solid rgba(255,255,255,.31); }
+.notes-empty-control__action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .65rem; padding: 0.6875rem .1rem .05rem; border-top: 1px solid rgba(255,255,255,.31); }
 .notes-empty-control__action p strong, .notes-empty-control__action p span { display: block; }
 .notes-empty-control__action p strong { color: #203550; font-size: .72rem; }
 .notes-empty-control__action p span { margin-top: .15rem; color: var(--spatial-muted); font-size: .62rem; }
-.notes-empty-control__action button, .destination-empty-control__action button { display: inline-flex; min-height: 2.35rem; flex: 0 0 auto; align-items: center; gap: .35rem; padding: .55rem .75rem; border-radius: var(--r-control); background: var(--color-accent); color: white; font-size: .68rem; font-weight: 700; box-shadow: var(--shadow-rest); }
+.notes-empty-control__action button, .destination-empty-control__action button { display: inline-flex; min-height: 2.35rem; flex: 0 0 auto; align-items: center; gap: .35rem; padding: .55rem .75rem; border-radius: var(--r-control); background: var(--color-accent); color: white; font-size: 0.6875rem; font-weight: 700; box-shadow: var(--shadow-rest); }
 
 .destination-empty-control { display: grid; width: 100%; max-width: 64rem; min-height: 11rem; grid-template-columns: 8rem minmax(0,1fr) auto; align-items: center; gap: 1.35rem; margin-inline: auto; padding: 1rem !important; background: linear-gradient(145deg, rgba(220,235,243,.34), rgba(203,224,238,.23)); }
 .destination-empty-control__visual { position: relative; display: grid; width: 7rem; height: 7rem; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); }
@@ -1001,7 +1001,7 @@ body .text-base { font-size: 1.05rem; }
 .spatial-calendar__cell .text-slate-200 { color: rgba(83,100,124,.4); }
 
 @media (max-width: 639px) {
-  .spatial-page-header { padding-bottom: .68rem; }
+  .spatial-page-header { padding-bottom: 0.6875rem; }
   .planning-today__grid, .calendar-workspace, .finance-control-center { gap: .62rem; }
   .planning-empty-footer { margin-inline: .35rem; gap: .35rem; }
   .planning-empty-footer > span { font-size: .5rem; letter-spacing: .03em; }

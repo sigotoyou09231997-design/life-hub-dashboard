@@ -83,20 +83,6 @@ p.subs-empty::before {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
-/* 旅行の表紙の印: 屋根の下の時計は葉より面が大きく、大きく切って置くと「時計の絵の表紙」に見えた
-   (2026-11-29 夕の採点で気づいた。旅行に時計は関係がない)。大きな表紙では、右下に小さく・切らずに置く透かしに。 */
-.trip-cover-art__leaf { opacity: 0.1 !important; transform: none !important; }
-.trip-cover-art.trip-cover-art--hero .trip-cover-art__leaf.trip-cover-art__leaf {
-  top: auto !important;
-  right: 1rem !important;
-  bottom: 1rem !important;
-  width: 3.5rem !important;
-  height: 3.5rem !important;
-  opacity: 0.14 !important;
-}
-@media (min-width: 1024px) {
-  .trip-cover-art.trip-cover-art--hero .trip-cover-art__leaf.trip-cover-art__leaf { right: 1.5rem !important; bottom: 1.5rem !important; width: 4.5rem !important; height: 4.5rem !important; }
-}
 
 /* ---------------------------------------------------------------------------
    2. 主ボタン: 黒 → 青緑 700 の塗り＋白い字(5.31:1)＋青緑の影
