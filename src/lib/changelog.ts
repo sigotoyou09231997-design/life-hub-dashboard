@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-222",
+    date: "2026-11-29",
+    area: "デザイン",
+    title: "下のメニュー・上の帯・お金の履歴を見やすく",
+    description:
+      "下のメニューは、いま開いている画面のアイコンの後ろに薄い青緑の丸い札を付けました。上の帯の検索・通知・設定と「戻る」は薄い灰色の丸の中に入れ、押せる所が分かりやすくなりました。お金管理の履歴は、各行の頭にカテゴリの絵を付け、文字を読む前に種類が分かるようにしました。",
+  },
+  {
     id: "2026-11-29-221",
     date: "2026-11-29",
     area: "お金管理",
