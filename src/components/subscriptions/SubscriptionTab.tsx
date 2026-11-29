@@ -147,12 +147,12 @@ export function SubscriptionTab() {
           <YenFigure amount={total} />
           <small>{unitLabel}</small>
         </p>
+        {/* 大きな数字の下に、件数の小さな札と、どう合計したかの一言(2026-11-30、X の参考 @AmenaiSabuwala の「SPENT / MONTH」)。 */}
         <p className="subs-total__note">
-          {summary.active.length}件のサブスク
-          {summary.yearlyCount > 0 &&
-            (unit === "year"
-              ? ` · 毎月払いは12か月ぶんで合計`
-              : ` · 年払い${summary.yearlyCount}件は月あたりに直して合計`)}
+          <span className="subs-total__count">{summary.active.length}件のサブスク</span>
+          {summary.yearlyCount > 0 && (
+            <span>{unit === "year" ? "毎月払いは12か月ぶんで合計" : `年払い${summary.yearlyCount}件は月あたりに直して合計`}</span>
+          )}
         </p>
         <dl className="subs-total__stats">
           <div>

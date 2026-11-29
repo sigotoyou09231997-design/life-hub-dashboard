@@ -49,3 +49,20 @@
   border-radius: var(--r-control);
   font-weight: 600;
 }
+
+/* ボタンの中の小さな札(Button の chip)。主ボタンの青緑の上に、一段濃い面と白い字で金額などを置く。
+   面は黒を 20% 重ねた色(白い字で 6.9:1。乗せた時の 800 の上でも 9:1)、縁は白の細い線で内側に。 */
+.app-button__chip {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}

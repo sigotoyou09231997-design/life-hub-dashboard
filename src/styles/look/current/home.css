@@ -1,16 +1,38 @@
 /* ---------------------------------------------------------------------------
    8. ホーム
    ------------------------------------------------------------------------ */
-.lh-today { gap: 0.25rem; }
-.lh-today__hello,
-.lh-home .lh-today__hello { color: var(--ink-2); font-size: var(--fs-caption); font-weight: 400; }
-.lh-home .lh-today__date {
-  color: var(--ink);
-  font-size: var(--fs-page);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+/* 見出し: 2色の2行(2026-11-30、X の参考 @AmenaiSabuwala)。あいさつ(灰)と日付(黒)を同じ大きさ・太さで並べ、
+   色だけで主従を付ける。灰は --ink-3(白地で 4.7:1。文字の目安 4.5:1 を割らない一番薄い灰)。
+   右に点描のロゴの絵(src/components/ui/DotMatrix.tsx・components/dot-matrix.css)を、文字の高さに合わせて置く。 */
+.lh-today {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
 }
+.lh-today__text { display: flex; min-width: 0; flex-direction: column; gap: 0.5rem; }
+/* .app-shell h1(明朝の頃の 600・字間 +0.02em)より強く。 */
+.lh-home .lh-today__headline {
+  margin: 0;
+  color: var(--ink);
+  /* 一番長いあいさつ(おはようございます。)が、横の絵と並んでも 375px 幅で1行に収まる大きさ。 */
+  font-size: clamp(1.5rem, 6.8vw, var(--fs-page));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lh-home .lh-today__hello,
+.lh-home .lh-today__date { display: block; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.lh-home .lh-today__hello { margin: 0; color: var(--ink-3); }
+.lh-home .lh-today__date { color: var(--ink); }
 .lh-home .lh-today__status { color: var(--ink-2); font-size: var(--fs-caption); }
+.lh-today__art { width: 3.75rem; }
+/* 320px 幅などでは、絵を出すとあいさつが2行に割れるので、絵を出さない。 */
+@media (max-width: 359px) { .lh-today__art { display: none; } }
+@media (min-width: 1024px) {
+  .lh-home .lh-today__headline { font-size: var(--fs-display); }
+  .lh-today__art { width: 5.5rem; }
+}
 
 /* 今月のお金: 白い主役のカード(角20)。大きな数字・細い線・小さな数字3つ。 */
 .lh-home > .lh-money,

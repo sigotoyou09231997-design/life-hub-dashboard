@@ -1,0 +1,5 @@
+/* 点描の絵(src/components/ui/DotMatrix.tsx)。形の点はロゴの青緑(#00A493 は絵・線だけに使う色)、
+   地の点はその色をごく薄く。大きさは置く側(.lh-today__art など)が幅で決め、高さは比で付いてくる。 */
+.dot-matrix { display: block; height: auto; flex-shrink: 0; }
+.dot-matrix__on { fill: var(--brand-500); }
+.dot-matrix__off { fill: var(--brand-500); opacity: 0.16; }
