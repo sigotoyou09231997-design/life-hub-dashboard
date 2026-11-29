@@ -1,5 +1,5 @@
 /* 設定の「海外サッカー」(src/components/settings/SoccerTeamsCard.tsx)。
-   色は theme-teal.css の青緑と黒だけ。上に黒い帯(チームの数と紋章の重なり)、下に白い面でリーグ別の選び方。 */
+   色は layout-teal.css の青緑と黒だけ。上に黒い帯(チームの数と紋章の重なり)、下に白い面でリーグ別の選び方。 */
 
 .soccer {
   min-width: 0;

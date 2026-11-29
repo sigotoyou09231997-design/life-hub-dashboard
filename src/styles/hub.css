@@ -1,29 +1,3 @@
-/* ==========================================================================
-   LIFE HUB — Liquid Glass design language (2026-08 redesign)
-
-   Written from scratch to replace the previous "Spatial Personal OS" look.
-   The structural break from the old home screen is deliberate and is the point:
-     - no oversized clock hero; a greeting sets the tone instead
-     - one dark "focus" card carries the single next thing that matters
-     - a four-cell metric strip replaces scanning four cards for four numbers
-     - tiles are mixed-width, not six identical stacked blocks
-   Materially: glass is near-solid white so text clears WCAG AA over any of the
-   photographic backgrounds, corners are much softer, and motion is layered
-   (enter / respond / scroll).
-   ========================================================================== */
-
-:root {
-  /* Radii */
-
-  /* Surfaces. Near-opaque on purpose — the old 0.24-alpha glass is exactly what
-     made the previous design hard to read over photography. */
-
-  /* Ink */
-
-  --hub-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
-  --hub-ease-out: cubic-bezier(0.16, 0.84, 0.28, 1);
-}
-
 /* --------------------------------------------------------------------------
    Page frame
    -------------------------------------------------------------------------- */
@@ -36,22 +10,6 @@
   padding: 0.25rem 1rem 1.5rem;
   color: var(--hub-ink);
 }
-
-/* --------------------------------------------------------------------------
-   Greeting — the only text sitting directly on photography
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Layout — deliberately mixed widths
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Focus card — the one dark surface, and the visual anchor of the screen
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Tile — the shared light surface
-   -------------------------------------------------------------------------- */
 
 /* Scroll reveal */
 [data-reveal] {
@@ -76,26 +34,6 @@
     box-shadow 260ms var(--hub-ease),
     border-color 220ms ease;
 }
-
-/* --------------------------------------------------------------------------
-   Schedule tile
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Task tile
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Mail tile
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Notes tile
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Travel tile — photographic
-   -------------------------------------------------------------------------- */
 
 /* --------------------------------------------------------------------------
    Motion keyframes
@@ -163,7 +101,3 @@
   .hub-tap:hover,
   .hub-tap:active { transform: none !important; }
 }
-
-/* --------------------------------------------------------------------------
-   No-backdrop-filter fallback
-   -------------------------------------------------------------------------- */

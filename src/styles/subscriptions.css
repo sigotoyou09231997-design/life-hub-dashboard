@@ -1,7 +1,7 @@
 /* ============================================================================
    お金管理「サブスク」タブ（2026-10-12）— 参考: App Store の「サブスクBOX」
 
-   SubscriptionTab.tsx とその部品の見た目。色は theme-teal.css の青緑と黒
+   SubscriptionTab.tsx とその部品の見た目。色は layout-teal.css の青緑と黒
    （--teal-* / --ink-black / --warm-*）だけを使う。
    スマホ: 黒い合計カード → 一覧／カレンダー／分析 のタブ → 中身。
    PC   : 左に黒い合計カード（上に貼りつく）、右に中身。
@@ -39,7 +39,7 @@
   isolation: isolate;
   padding: 1.2rem 1.25rem 1.1rem;
 }
-/* 光沢の帯（theme-teal.css の is-sheen と同じ動き。useDesignMotion.ts が付ける） */
+/* 光沢の帯（layout-teal.css の is-sheen と同じ動き。useDesignMotion.ts が付ける） */
 .subs-total::after {
   content: "";
   position: absolute;
@@ -205,7 +205,6 @@
   font-size: 1.2rem;
 }
 .subs-icon--lg.is-long { font-size: 0.98rem; }
-/* 黒いカードの上では、白い縁で背景から浮かせる */
 
 /* ---------------------------------------------------------------------------
    一覧の行

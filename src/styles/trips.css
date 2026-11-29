@@ -1173,7 +1173,6 @@ a.trip-leg-mode--link {
   margin-right: 0.5rem;
 }
 
-
 .trip-route-card {
   display: flex;
   flex-direction: column;
@@ -1687,10 +1686,6 @@ a.trip-leg-mode--link {
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
-
-/* 選んでいる所だけ黒く塗る(theme-teal.css の決まり。ページのタブと同じ黒)。以前は青緑で塗っていて、
-   黒いタブのすぐ下に青緑の日にちが並び、「選んでいる」の印が2通りあった(2026-10-12)。
-   --ink-black は theme-teal.css にあるので、あの1行を外せば元の青に戻る。 */
 
 /* その日に1件も入っていないとき。空の列を出すより、足す入り口を置く。 */
 .trip-route__day-empty {
@@ -2260,7 +2255,7 @@ a.trip-leg-mode--link {
    共有リンクで開く閲覧専用ページ (/share/trip/:token) — 2026-09-05
 
    アプリ本体ではなく「渡された1枚のしおり」なので、ヘッダー・サイドバー・
-   タブ・追加ボタンをどれも持たない。地と面は theme-warm.css の --warm-* を
+   タブ・追加ボタンをどれも持たない。地と面は pages-warm.css の --warm-* を
    そのまま使い、この画面のために新しい色を足さない。
    ========================================================================== */
 
@@ -2536,7 +2531,6 @@ a.trip-leg-mode--link {
 .trip-rtime__move strong {
   font-weight: 700;
 }
-
 
 /* ==========================================================================
    旅行の詳細: 表紙(2026-10-12)

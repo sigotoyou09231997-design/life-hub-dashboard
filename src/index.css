@@ -213,7 +213,6 @@ a {
   transition: transform 260ms ease-out, box-shadow 260ms ease-out, border-color 220ms ease-out;
 }
 
-
 .empty-state > :first-child,
 .empty-state > :nth-child(2),
 .empty-state > .app-button {
@@ -357,7 +356,6 @@ body .text-base { font-size: 1.05rem; }
 
 ::-webkit-scrollbar { width: 0; height: 0; }
 
-
 /* HOME sits directly on photography, so it darkens the top of the ambient wash
    and floats a transparent header over it — the only route that does either. */
 
@@ -367,21 +365,12 @@ body .text-base { font-size: 1.05rem; }
   -webkit-backdrop-filter: none;
 }
 
-.app-header--home .app-header__mobile-brand,
-.app-header--home [aria-label="ホーム"],
-.app-header--home [aria-label="通知"],
-.app-header--home [aria-label="設定"] {
-  /* 白い文字が明るい空の写真に溶けるので、輪郭用の短い影と、面を持ち上げる
-     ための広い影を重ねる(1枚だけだと明るい背景でほとんど効かない)。 */
-}
-
 /* ここには以前、HOMEが全画面の写真を背負っていた頃の
    `.app-shell:has(.hub-home) …`（サイドバー・ナビの文字を写真の上で読ませるための
    青灰）が4つあった。暖色刷新でHOMEの根っこが .warm-home に変わり、地も写真では
-   なく生成りになったので、いまの受け持ちは theme-warm.css の
+   なく生成りになったので、いまの受け持ちは pages-warm.css の
    `.app-shell:has(.warm-home) …` 側にある。残しておくと当たらない規則が
    「効いているつもり」で読まれるので消した(2026-08-30)。 */
-
 
 /* Desktop navigation. The previous pass collapsed this to a 71px icon-only rail
    with hover tooltips, which was too small to read or aim at — it is a full
@@ -427,9 +416,6 @@ body .text-base { font-size: 1.05rem; }
 
   .app-header--home .app-header__title { visibility: hidden; }
 }
-
-
-
 
 /* Final rollout — shared Spatial Personal OS language. Page-specific
    workspaces below intentionally reuse material tokens without copying HOME's
@@ -810,8 +796,6 @@ body .text-base { font-size: 1.05rem; }
      カード / モジュール                --hub-r-md (20px)
      カード内の行・入力欄・チップ        --hub-r-sm (14px)
    ========================================================================== */
-
-/* --- カード / モジュール ------------------------------------------------- */
 .glass-card,
 .spatial-module,
 .note-widget,
@@ -946,9 +930,6 @@ body .text-base { font-size: 1.05rem; }
   -webkit-backdrop-filter: var(--hub-blur);
 }
 
-/* 追従ナビは画面下に浮くカードなので、角を落として他の面と同じ語彙にする
-   (これまでは角丸ゼロの帯で、ここだけ別の素材に見えていた)。 */
-
 /* --- インク --------------------------------------------------------------
    Tailwindのslateではなく、HOMEと同じ3段のインク(--hub-ink / -2 / -3)に寄せる。
    面が近似不透明なので、写真前提だった旧コントラスト補正はここで打ち消す。
@@ -1024,34 +1005,8 @@ body .text-sm { line-height: 1.5; }
   }
 }
 
-/* ==========================================================================
-   写真の統一・明朝の見出し・触り心地(2026-08)
-
-   1. 写真: これまでTOPだけが「写真の上に浮くUI」で、他のページは写真を白い
-      wash で覆った別世界だった。全ルートでTOPと同じ扱いに統一する — 上端は
-      濃いスクリーンで引き締め、下へ向かって淡く抜ける。ヘッダーとページ
-      タイトルは面を持たず写真の上に直接置き、白抜きにする。
-   2. 見出し: 本文はゴシックのまま、見出しだけ明朝にする。Webフォントは足さない
-      (PWAのオフライン動作と初回表示を犠牲にしないため) — iOSはヒラギノ明朝、
-      WindowsはYu Mincho、Androidは serif が Noto Serif CJK に解決される。
-   3. 触り心地: 押した瞬間に必ず何かが返るようにする。面は沈み、影は浅くなり、
-      指を離すと戻る。減速だけの ease-out ではなく、わずかに行き過ぎて戻る
-      イージングを共通で使う。
-   ========================================================================== */
-
-:root {
-  /* 押し込み・戻りの共通イージング(わずかに行き過ぎてから収まる)。 */
-  --press-ease: cubic-bezier(0.34, 1.3, 0.44, 1);
-  /* 押した時の縮み具合（--press-scale）は、ここでは決めない。src/lib/pressFeedback.ts が
-     大きさから決め、特に深く沈ませたい部品だけ touch-tokens.css で要素に持たせる
-     （ここに置くと全部の要素へ受け継がれて、大きさに合わせた値が使われなくなる）。 */
-  /* 写真の上に白抜きで文字を置くときの影。1枚では明るい空に負けるので2枚重ねる。 */
-}
-
 /* 面をわずかに暖色寄りの紙白にする。青白い写真の上に置いたとき、純白より
    ざらつきのない上質な紙に見える。 */
-
-/* --- 1. 写真: 全ルート共通の wash ---------------------------------------- */
 
 /* ヘッダーは全ルートで面を持たない。スクロールした中身がアイコンと重なって
    読めなくなるのを防ぐため、ヘッダー自身の背面に少し背の高いスクリーンを敷き、
@@ -1158,12 +1113,6 @@ body .text-sm { line-height: 1.5; }
 .system-section__identity h2,
 .empty-state h3,
 .trip-detail-hero__content h2 {
-  /* 明朝は太らせない。合成ボールドで潰れると途端に安っぽくなるので、階層は
-     太さではなく大きさと字間で作る(iOSならW6ではなくW3寄りに解決される)。
-     → 2026-10-12（UI/UX 調査メモ 第4弾 B-2）: 見出しの書体は theme-warm.css で
-     ゴシックになったので、太さを「本文400・見出し600・大きな数字700」の3段に
-     そろえ、見出しは600（ヒラギノのW6）にした。500 はヒラギノに無い太さで、
-     iPhone では本文と同じW3に落ちていた（指定と見た目が食い違っていた）。 */
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1174,8 +1123,6 @@ body .text-sm { line-height: 1.5; }
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-
-/* 数字は明朝にすると桁が揃わず、家計簿の金額が読みにくくなる。 */
 .tabular-nums {
   font-family: inherit;
 }
@@ -1664,10 +1611,6 @@ body .text-sm { line-height: 1.5; }
    レイアウトは変えずに、この3つだけHOME側に合わせる。
    ========================================================================== */
 
-:root {
-  /* カードの角。ページを包む面(--hub-r-lg 28px)より一段内側、行(14px)より外側。 */
-}
-
 .glass-card,
 .spatial-module,
 .note-widget,
@@ -1726,31 +1669,6 @@ body .text-sm { line-height: 1.5; }
   .app-shell .planning-module-heading b {
     font-size: 0.86rem;
   }
-}
-
-/* ==========================================================================
-   空状態の高さ(2026-08-30 → 2026-09-07 に考え方を入れ替えた)
-
-   予定0件の日・給与未登録・メモ0件のように、面が1〜2枚しか出ない画面のための
-   指定。2026-08-30 は「カードの下に背景だけの帯が残るのが未完成に見える」として
-   `100dvh - 上下に載るものの高さ` を入れ、空のカードを画面の残り全部まで
-   引き伸ばしていた。
-
-   2026-09-07、本人の指示でやめた（「こういう何もないところが、上下に余白
-   大きいから全ページ見て調整して」）。1440x900 だと、案内が2行しかない
-   「今月の記録がまだありません」が高さ600px超の箱になり、文字の上下に
-   画面の3分の1ずつの空きができる。帯が残るより、間延びしたカードの方が
-   よほど壊れて見えていた。
-
-   いまは「案内が1枚の面として成立する最低限」だけを持たせる。中身の方が
-   高ければそちらが勝つ(min-height なので)。余った高さは背景のまま残る。
-   --plain はタブが無いページ(旅行計画・Gmail)用で、載っている案内が
-   もともと大きいぶんだけ広く取る。
-   ========================================================================== */
-
-:root {
-  --empty-fill: 13rem;
-  --empty-fill-plain: 15rem;
 }
 
 @media (min-width: 1024px) {

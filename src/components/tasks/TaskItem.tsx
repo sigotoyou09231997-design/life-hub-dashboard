@@ -162,7 +162,7 @@ export function TaskItem({ task, allTasks, onToggle, onEdit, onDelete, onAddSubt
                 書き込みが済んだら、ふつうの line-through に入れ替わる。 */}
             <span className={completion ? "task-strike is-striking" : "task-strike"}>{task.title}</span>
           </p>
-          {/* 補足の札。色を付けるのは「期限切れ」と「優先度 高」だけ(60/30/10 の色の配分。theme-ref.css の .task-meta)。 */}
+          {/* 補足の札。色を付けるのは「期限切れ」と「優先度 高」だけ(60/30/10 の色の配分。theme.css の .task-meta)。 */}
           <div className="task-meta mt-1 flex flex-wrap items-center gap-1.5">
             <Badge tone={PRIORITY_TONE[task.priority]} className={`task-meta__priority is-${task.priority}`}>優先度 {PRIORITY_LABEL[task.priority]}</Badge>
             {task.dueDate && (

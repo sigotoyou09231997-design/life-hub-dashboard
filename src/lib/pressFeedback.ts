@@ -2,7 +2,7 @@
  * 押すと沈んで、ばねで戻る（UI/UX 調査メモ 第4弾 A-1、2026-10-12）。
  *
  * ボタン・押せるカード・チップ・タブ・下のナビを押した瞬間に約0.08秒で少し縮め、離すと
- * theme-teal.css の --spring（少し行き過ぎてから収まる曲線）で元の大きさへ戻す。
+ * layout-teal.css の --spring（少し行き過ぎてから収まる曲線）で元の大きさへ戻す。
  * アプリ全体に1か所から効かせるため、document で指の出来事を聞き、決まったクラスの要素を
  * 見つけて動かす（ページ側の JSX には手を入れない。useDesignMotion.ts と同じ考え方）。
  *
@@ -79,7 +79,7 @@ export const RELEASE_MS = 480;
 export const TOUCH_DELAY_MS = 60;
 /** これより指が動いたら、押すのをやめたと見なして戻す（スクロール・横に払う操作）。 */
 const MOVE_TOLERANCE_PX = 8;
-/** theme-teal.css の --spring と同じ曲線。CSS 変数が読めない時だけ使う。 */
+/** layout-teal.css の --spring と同じ曲線。CSS 変数が読めない時だけ使う。 */
 const SPRING_FALLBACK = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 
 /**
