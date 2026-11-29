@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-224",
+    date: "2026-11-29",
+    area: "デザイン",
+    title: "大きな金額でも数字がはみ出さないように",
+    description:
+      "ホームとサブスクの小さな3枚の数字のタイルで、7桁以上の金額が枠からはみ出していたのを直しました(長い金額のタイルだけ少し広がります)。旅行の日程の場所を押しやすくし、名前の無いメモは「無題のメモ」と出るようにしました。",
+  },
+  {
     id: "2026-11-29-223",
     date: "2026-11-29",
     area: "デザイン",
