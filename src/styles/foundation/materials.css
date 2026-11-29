@@ -47,7 +47,7 @@
    大きい角丸を使い、影は内側のカードより浅くして階層を保つ。 */
 .mail-inbox-workspace,
 .finance-ledger-workspace {
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   border: 1px solid var(--surface-edge);
   background-image: none;
   background-color: var(--surface);

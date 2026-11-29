@@ -135,7 +135,7 @@
   box-shadow: 0 6px 14px rgba(27, 94, 87, 0.3);
 }
 .glass-nav nav :is(a, button).is-active svg,
-.glass-nav nav :is(a, button).is-active span:not(.absolute) { color: #fff !important; }
+.glass-nav nav :is(a, button).is-active span:not(.absolute) { color: #fff; }
 
 /* ---------------------------------------------------------------------------
    全画面: タブ（選んでいる所だけ深い青緑の塗り）
@@ -250,7 +250,7 @@
    中の行・箱(.glass-row = ListRow)は 10px にした（前は 14px で、外の 20px と余白の割に丸すぎ、
    角の外側の余白がふくらんで見えていた）。外のカード・ボタン・札の丸みは変えない。
    ------------------------------------------------------------------------ */
-.glass-row { border-radius: var(--r-nested) !important; }
+.glass-row { border-radius: var(--r-nested); }
 
 /* ページの見出しは 28px・700（第9弾）。 */
 .spatial-page-header__title,
@@ -289,8 +289,8 @@
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"] {
   border-color: var(--accent) !important;
-  background: var(--accent) !important;
-  color: #fff !important;
+  background: var(--accent);
+  color: #fff;
 }
 .segmented__check { flex-shrink: 0; }
 

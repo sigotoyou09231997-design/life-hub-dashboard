@@ -23,7 +23,7 @@
 .finance-summary-module,
 .finance-metric-module,
 .trip-memo-note {
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
 }
 
 /* カードの見出し。HOMEの .hub-tile__name と同じ大きさに揃える。 */

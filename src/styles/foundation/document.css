@@ -285,14 +285,14 @@ body,
   .empty-state > :first-child,
   .empty-state > :nth-child(2),
   .empty-state > .app-button {
-    opacity: 1 !important;
+    opacity: 1;
     transform: none !important;
   }
   .sidebar-link:hover,
   .sidebar-link:hover svg,
   .sidebar-link:hover > span:last-child,
   .card-interactive:hover,
-  .card-interactive:active { transform: none !important; }
+  .card-interactive:active { transform: none; }
 }
 
 body .text-\[10px\] { font-size: .74rem; }

@@ -53,16 +53,16 @@ p.subs-empty::before {
 .app-header__add:hover,
 .lh-home .lh-add-pill.is-primary,
 .lh-home .lh-add-pill.is-primary:hover {
-  background: var(--brand-700) !important;
-  color: #ffffff !important;
-  box-shadow: var(--brand-shadow) !important;
+  background: var(--brand-700);
+  color: #ffffff;
+  box-shadow: var(--brand-shadow);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-button.bg-accent:hover:not(:disabled),
   .app-header__add:hover,
-  .lh-home .lh-add-pill.is-primary:hover { background: var(--brand-800) !important; }
+  .lh-home .lh-add-pill.is-primary:hover { background: var(--brand-800); }
 }
-.app-button.bg-accent:active:not(:disabled) { background: var(--brand-800) !important; }
+.app-button.bg-accent:active:not(:disabled) { background: var(--brand-800); }
 .app-button.bg-accent:disabled { box-shadow: none !important; }
 
 /* 会議の「参加」も主ボタンと同じ扱い。 */
@@ -84,7 +84,7 @@ p.subs-empty::before {
 .subs-unit button[aria-pressed="true"] {
   background: var(--brand-700) !important;
   color: #ffffff !important;
-  box-shadow: var(--brand-shadow-soft) !important;
+  box-shadow: var(--brand-shadow-soft);
 }
 .trip-day__head .trip-day__sort.is-active { background: var(--brand-700); color: #ffffff; }
 /* 旅行の日付の札は2段目なので塗らない(上のタブより弱く)。選んだ日は青緑の枠＋青緑の字(5.31:1)。 */
@@ -116,7 +116,7 @@ input[type="range"] { accent-color: var(--brand-700); }
    4. 下のナビ(スマホ)・PC の左のメニュー
    ------------------------------------------------------------------------ */
 /* 選んでいる所: アイコンはロゴの色(絵なので 3:1 で足りる。白地で 3.12:1)、字は青緑 700 の太字。 */
-.glass-nav nav :is(a, button).is-active svg { color: var(--brand-500) !important; }
+.glass-nav nav :is(a, button).is-active svg { color: var(--brand-500); }
 .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-700) !important; }
 /* 真ん中の「＋」: 主ボタンと同じ青緑 700 の丸(2026-11-29 夕。前はロゴの 500 で、同じ画面の「予定を追加」などの
    700 の主ボタンと青緑が2種類に見えた。押す物の塗りは 700 に一本化し、500 は絵(ロゴ・グラフ・点)だけに)。 */
@@ -129,7 +129,7 @@ input[type="range"] { accent-color: var(--brand-700); }
 /* PC: 選んでいる行はごく薄い青緑の面＋濃い青緑の太字。アイコンは 700(面の上で 4.94:1)。 */
 .sidebar-link--active,
 .sidebar-link--active:hover {
-  background: var(--brand-50) !important;
+  background: var(--brand-50);
   color: var(--brand-900) !important;
 }
 .sidebar-link--active svg { color: var(--brand-700); }
@@ -159,7 +159,7 @@ input[type="range"] { accent-color: var(--brand-700); }
 .lh-home .lh-money__bar { background: var(--brand-100); }
 .lh-home .lh-money__bar i { background: var(--brand-500); }
 .lh-money__col.is-today i { background: var(--brand-500) !important; }
-.bg-success { background-color: var(--brand-500) !important; }
+.bg-success { background-color: var(--brand-500); }
 .task-progress { background: var(--brand-100) !important; }
 .task-progress > div { background-color: var(--brand-500) !important; }
 .spatial-page .planning-progress-ring {

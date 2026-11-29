@@ -7,7 +7,7 @@
   .app-button.lh-add-end--same-as-header { display: none; }
   .app-button.lh-add-end:not(.lh-add-end--same-as-header) {
     align-self: flex-start;
-    width: auto !important;
+    width: auto;
     background: #ffffff;
     color: var(--ink);
     box-shadow: var(--shadow-soft);

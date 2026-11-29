@@ -150,9 +150,9 @@
 }
 .glass-nav nav :is(a, button).is-active > svg {
   background: var(--brand-100);
-  color: var(--brand-800) !important;
+  color: var(--brand-800);
 }
-.glass-nav nav :is(a, button) { gap: 0.125rem !important; }
+.glass-nav nav :is(a, button) { gap: 0.125rem; }
 @media (prefers-reduced-motion: reduce) {
   .glass-nav nav :is(a, button) > svg { transition: none; }
 }
@@ -169,9 +169,9 @@
   color: var(--ink);
 }
 @media (hover: hover) and (pointer: fine) {
-  .app-header__actions > :is(button, a).h-9:hover { background: #e9edec !important; }
+  .app-header__actions > :is(button, a).h-9:hover { background: #e9edec; }
 }
-.app-header__actions > :is(button, a).h-9:active { background: #e3e8e7 !important; }
+.app-header__actions > :is(button, a).h-9:active { background: #e3e8e7; }
 /* 通知の点は、丸い台の右上の縁に乗せる(台の中だと点がアイコンに重なって見えた)。白い縁で台から切り離す。 */
 .app-header__actions > button.h-9 > span.absolute {
   top: 0.3125rem;
@@ -189,7 +189,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
-  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: #e9edec !important; }
+  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: #e9edec; }
 }
 
 /* 見出しの字間: 大きい見出しほど少し詰める(28px は −0.02em・17px の区切りは −0.01em)。本文は 0 のまま。 */

@@ -249,7 +249,7 @@
 .spatial-page .planning-empty-control--timeline,
 .spatial-page .system-state-control,
 .spatial-page .notes-empty-control__types > div {
-  background: transparent !important;
+  background: transparent;
   border: 1px solid var(--line-strong);
 }
 

@@ -37,10 +37,10 @@
 }
 .app-header__add,
 .app-header__add:hover {
-  border: 0 !important;
-  background: var(--ink) !important;
-  color: #ffffff !important;
-  box-shadow: var(--shadow-button) !important;
+  border: 0;
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
 }
 
 /* PC の左のメニュー: 白・枠なし。選んでいる所は薄い灰の丸い面＋黒の太字。 */
@@ -67,12 +67,12 @@
   background: transparent;
 }
 .sidebar-link svg { color: var(--ink-2); }
-.sidebar-link:hover { background: var(--fill) !important; color: var(--ink) !important; }
-.sidebar-link:hover svg { color: var(--ink) !important; }
+.sidebar-link:hover { background: var(--fill); color: var(--ink) !important; }
+.sidebar-link:hover svg { color: var(--ink); }
 .sidebar-link--active,
 .sidebar-link--active:hover {
   font-weight: 700;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .sidebar-link__indicator { display: none; }
 .sidebar-account {
@@ -89,7 +89,7 @@
   color: var(--ink);
   font-size: var(--fs-page) !important;
   font-weight: 700;
-  letter-spacing: 0.01em !important;
+  letter-spacing: 0.01em;
   line-height: 1.25;
 }
 .spatial-page-header p { color: var(--ink-2); font-size: var(--fs-caption); }

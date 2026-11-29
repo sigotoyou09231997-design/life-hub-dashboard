@@ -8,7 +8,7 @@
 svg.lucide:not([stroke-width^="3"]),
 :is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"], .is-active, .is-selected, .sidebar-link--active) svg.lucide:not([stroke-width^="3"]),
 .glass-nav nav :is(a, button).is-active svg {
-  stroke-width: 1.75 !important;
+  stroke-width: 1.75;
 }
 svg.lucide:not([stroke-width^="3"]):is([width="10"], [width="11"], [width="12"], [width="13"], [width="14"], [width="15"]) {
   width: 14px;
@@ -88,7 +88,7 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 .lh-row__icon.lh-tone--danger { color: #b42318; }
 /* 検索パレットで選んでいる行の丸は黒(青緑で塗らない)。 */
 @media (hover: hover) and (pointer: fine) {
-  .cmd-row.is-active .cmd-row__icon { background: var(--ink) !important; color: #ffffff !important; }
+  .cmd-row.is-active .cmd-row__icon { background: var(--ink); color: #ffffff; }
 }
 
 /* 飾りのアイコンに付いていた青緑(メモのピン・ふりかえりの印・浮いたお金の豚・ルートの「日程に入っている場所」の印)は灰に。

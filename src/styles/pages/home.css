@@ -314,7 +314,7 @@
 .subs-row__track-label { position: absolute; left: 3.95rem; color: var(--ink-2); font-weight: 600; letter-spacing: 0.02em; pointer-events: none; }
 .subs-row__track { bottom: 0.45rem; }
 .spatial-page .lh-savings.subs-saved,
-.lh-savings.subs-saved { border: 1px solid var(--line) !important; background: var(--surface); }
+.lh-savings.subs-saved { border: 1px solid var(--line); background: var(--surface); }
 
 /* 第8弾 3本目 お金 M-3: 記録0件の黒いカードの1行。 */
 .finance-trend-empty { margin: 0; padding: 1.2rem 0; color: rgba(244, 247, 247, 0.62); font-size: var(--fs-body); }

@@ -10,7 +10,7 @@
 
 .spatial-module {
   border-color: var(--line);
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   background: linear-gradient(140deg, rgba(255,255,255,.16), transparent 40%), var(--surface);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.56), var(--shadow-card);
   backdrop-filter: blur(20px) saturate(128%);
@@ -18,7 +18,7 @@
 }
 .spatial-control {
   border-color: rgba(255,255,255,.28);
-  border-radius: var(--r-control) !important;
+  border-radius: var(--r-control);
   background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(230,240,248,.13));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.38), var(--shadow-card);
 }
@@ -41,8 +41,8 @@
 
 /* Planning workspace */
 .planning-page { max-width: 1620px; margin-inline: auto; }
-.planning-timeline-module { border-radius: var(--r-card) !important; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 42%), var(--surface); }
-.planning-task-module { border-radius: var(--r-card) !important; background: linear-gradient(150deg, rgba(244,249,252,.4), rgba(205,224,238,.31)); }
+.planning-timeline-module { border-radius: var(--r-card); background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 42%), var(--surface); }
+.planning-task-module { border-radius: var(--r-card); background: linear-gradient(150deg, rgba(244,249,252,.4), rgba(205,224,238,.31)); }
 .planning-module-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .planning-module-heading span { color: rgba(42,61,85,.5); font-size: .56rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
 .planning-module-heading p { margin: .18rem 0 0; color: #213550; font-size: .9rem; font-weight: 700; }
@@ -77,7 +77,7 @@
 
 /* Calendar workspace */
 .calendar-workspace__month { background: linear-gradient(145deg, rgba(239,246,250,.31), rgba(205,224,238,.31)); }
-.calendar-workspace__detail { border-radius: var(--r-card) !important; background: linear-gradient(150deg, rgba(229,239,246,.4), rgba(205,222,235,.3)); }
+.calendar-workspace__detail { border-radius: var(--r-card); background: linear-gradient(150deg, rgba(229,239,246,.4), rgba(205,222,235,.3)); }
 .calendar-detail-date { color: #213650; font-size: 1rem; font-weight: 700; }
 .calendar-compact-empty { padding-left: .75rem; border-radius: var(--r-control); background: rgba(241,247,251,.13); text-align: left; }
 .spatial-calendar__weekdays { border-color: rgba(255,255,255,.26); }
@@ -90,8 +90,8 @@
 /* Finance workspace */
 .finance-page { max-width: 1660px; margin-inline: auto; }
 .finance-control-center { align-items: stretch; }
-.finance-balance-module { border-radius: var(--r-card) !important; background: linear-gradient(140deg, rgba(245,249,252,.34), transparent 42%), rgba(202,221,238,.42); }
-.finance-summary-module { border-radius: var(--r-card) !important; background: rgba(218,230,240,.37); }
+.finance-balance-module { border-radius: var(--r-card); background: linear-gradient(140deg, rgba(245,249,252,.34), transparent 42%), rgba(202,221,238,.42); }
+.finance-summary-module { border-radius: var(--r-card); background: rgba(218,230,240,.37); }
 .finance-metric-module { min-height: 7.4rem; background: linear-gradient(150deg, rgba(237,244,249,.34), rgba(207,224,237,.26)); }
 .finance-metric-module:nth-of-type(3) { border-radius: var(--r-card) !important; }
 .finance-breakdown-module { background: rgba(207,225,239,.34); }
@@ -101,7 +101,7 @@
 /* Notes workspace */
 .notes-page { max-width: 1640px; margin-inline: auto; }
 .notes-toolbar { padding: .65rem; border: 0; border-radius: var(--r-card); background: rgba(215,230,241,.24); box-shadow: inset 0 1px 0 rgba(255,255,255,.36), var(--shadow-card); backdrop-filter: blur(18px); }
-.note-widget { border-radius: var(--r-card) !important; background: linear-gradient(145deg, rgba(240,246,250,.29), rgba(206,225,239,.27)); transition: transform 230ms ease-out, box-shadow 230ms ease-out; }
+.note-widget { border-radius: var(--r-card); background: linear-gradient(145deg, rgba(240,246,250,.29), rgba(206,225,239,.27)); transition: transform 230ms ease-out, box-shadow 230ms ease-out; }
 .note-widget--checklist { background: linear-gradient(145deg, rgba(226,240,240,.33), rgba(202,225,229,.25)); }
 .note-widget--shopping { background: linear-gradient(145deg, rgba(236,236,238,.35), rgba(220,224,226,.25)); }
 .note-widget__progress { margin-top: .65rem; }
@@ -166,7 +166,7 @@
 @media (max-width: 639px) {
   .spatial-page-content, .destination-workspace, .mail-workspace { padding-inline: .75rem; }
   .spatial-page-tabs { margin-inline: .75rem; }
-  .spatial-module { border-radius: var(--r-card) !important; }
+  .spatial-module { border-radius: var(--r-card); }
   .spatial-empty { padding: .9rem .5rem; }
   .planning-today__grid { gap: .55rem; }
   .planning-timeline-module, .planning-task-module { min-height: 12rem; padding: .9rem; }
@@ -197,8 +197,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spatial-page-content > *, .planning-today__grid > *, .finance-control-center > *, .notes-widget-grid > * { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .spatial-page .spatial-module.card-interactive:hover, .note-widget:hover { transform: none !important; }
+  .spatial-page-content > *, .planning-today__grid > *, .finance-control-center > *, .notes-widget-grid > * { animation: none !important; opacity: 1 !important; transform: none; }
+  .spatial-page .spatial-module.card-interactive:hover, .note-widget:hover { transform: none; }
   .note-widget__actions { opacity: 1 !important; }
 }
 

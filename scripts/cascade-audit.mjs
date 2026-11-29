@@ -2,7 +2,7 @@
 // CSS をカスケードレイヤー(@layer)へ組み替えたり !important を外したりする時に、「どの要素のどの性質でも、
 // 勝つ宣言の値が変わっていない」ことを確かめるために作った。scripts/style-diff.mjs(計算後のスタイル)と違い、
 // 乗せた時・押した時・選んだ時(:hover / :active / :focus / :focus-visible / :focus-within)を、
-// 「その状態にもなりうる」として全部の要素について同時に数える(状態を1つずつ作らなくてよい)。
+// 状態ごとに「その状態にもなりうる」として全部の要素について数える(要素ごとに状態を作らなくてよい)。
 //
 //   node scripts/cascade-audit.mjs snapshot <出力.json> [--port 5176] [--only <名前の一部>] [--reduced-motion]
 //   node scripts/cascade-audit.mjs compare <前.json> <後.json> [--max 40]
@@ -13,7 +13,8 @@
 //   1. 開発サーバーから、src/main.tsx が読む順に CSS を取ってくる(?direct。Tailwind の出力も入る)。
 //   2. postcss で規則ごとに分け、セレクタの詳細度・疑似要素・@media / @supports / @container / @layer を読む。
 //   3. 画面ごとに、ブラウザの querySelectorAll で「どの規則がどの要素に当たるか」を数える。
-//      :hover などの動く状態は外したセレクタでも当て、当たれば「当たりうる」に入れる。@container は「当たりうる」。
+//      :hover などの動く状態は、乗せた時・押した時・選んだ時ごとに外したセレクタでも当て、その状態の記録に入れる。
+//      @container は「当たりうる」。
 //   4. 宣言は、ブラウザに一度入れて個別の性質(margin → margin-top …)に分けてから、CSS の決まり
 //      (!important・レイヤーの順・詳細度・書いた順・style 属性)で勝つものを決める。
 //   比べるのは、要素(と疑似要素)・性質ごとの「勝った値」。どのファイルの何行目かは違っていてよい。
@@ -36,9 +37,16 @@ const BASE = `http://localhost:${PORT}`;
 const ONLY = opt("only", "");
 const FIXED_NOW = new Date(opt("now", "2026-11-30T10:00:00+09:00"));
 const REDUCED_MOTION = args.includes("--reduced-motion");
+/** 動きを 0 秒にする確認用の CSS を入れない(その CSS が画面の JS の測り方を変えていないか確かめる時)。 */
+const FREEZE = !args.includes("--no-freeze");
 const MAX_SHOWN = Number(opt("max", 40));
 
-const DYNAMIC = new Set([":hover", ":focus", ":focus-visible", ":focus-within", ":active"]);
+/** 動く状態ごとに、外す疑似クラス。押している時(active)は乗せてもいる。 */
+const MODES = {
+  hover: new Set([":hover"]),
+  active: new Set([":active", ":hover"]),
+  focus: new Set([":focus", ":focus-visible", ":focus-within"]),
+};
 const LEGACY_PSEUDO_ELEMENTS = new Set([":before", ":after", ":first-line", ":first-letter"]);
 
 /** 調べる開発サーバーの src/main.tsx が読む CSS を、読む順に(手元のファイルではなく、サーバーが配っている物から読む)。 */
@@ -124,16 +132,21 @@ function analyseSelector(sel) {
     return s.toString().trim();
   };
   const staticSel = fix(clone.clone());
-  const dynamic = clone.clone();
-  let changed = false;
-  dynamic.each((n) => {
-    if (n.type === "pseudo" && DYNAMIC.has(n.value.toLowerCase())) {
-      n.remove();
-      changed = true;
-    }
-  });
-  const dynamicSel = changed ? fix(dynamic) : "";
-  return { spec, pseudoElement, staticSel, dynamicSel };
+  // 動く状態は、状態ごとに分けて「その状態なら当たる」セレクタを作る(乗せた時と押した時を混ぜると、
+  // 押した時の指定が乗せた時の違いを隠してしまう。2026-11-30 に実際に見落とした)。
+  const dynamic = {};
+  for (const [mode, names] of Object.entries(MODES)) {
+    const variant = clone.clone();
+    let changed = false;
+    variant.each((n) => {
+      if (n.type === "pseudo" && names.has(n.value.toLowerCase())) {
+        n.remove();
+        changed = true;
+      }
+    });
+    if (changed) dynamic[mode] = fix(variant);
+  }
+  return { spec, pseudoElement, staticSel, dynamic };
 }
 
 // ---------------------------------------------------------------- 規則を集める
@@ -252,36 +265,48 @@ function matchPage(rules) {
     }
     return qsaCache.get(sel) ?? [];
   };
-  const hits = new Map(); // "index|pseudo" -> Map(ruleId -> spec)
+  // 状態なし("")と、状態ごと(hover / active / focus)に、要素ごとの当たった規則を集める。
+  const hits = { "": new Map(), hover: new Map(), active: new Map(), focus: new Map() };
   const badSelectors = new Set();
   const used = new Set();
+  const add = (mode, el, s, r) => {
+    const index = indexOf.get(el);
+    if (index === undefined) return;
+    const key = `${index}|${s.pseudoElement}`;
+    let m = hits[mode].get(key);
+    if (!m) hits[mode].set(key, (m = new Map()));
+    const prev = m.get(r.id);
+    // 同じ規則の中で、当たったセレクタのうち詳細度のいちばん高いものを使う。
+    const higher = !prev || prev[0] < s.spec[0] || (prev[0] === s.spec[0] && (prev[1] < s.spec[1] || (prev[1] === s.spec[1] && prev[2] < s.spec[2])));
+    if (higher) m.set(r.id, s.spec);
+    used.add(r.id);
+  };
   for (const r of rules) {
     if (!condOk(r.conds)) continue;
     for (const s of r.selectors) {
-      const found = new Set(qsa(s.staticSel));
+      for (const el of qsa(s.staticSel)) add("", el, s, r);
       if (qsaCache.get(s.staticSel) === null) badSelectors.add(s.staticSel);
-      for (const el of qsa(s.dynamicSel)) found.add(el);
-      for (const el of found) {
-        const index = indexOf.get(el);
-        if (index === undefined) continue;
-        const key = `${index}|${s.pseudoElement}`;
-        let m = hits.get(key);
-        if (!m) hits.set(key, (m = new Map()));
-        const prev = m.get(r.id);
-        // 同じ規則の中で、当たったセレクタのうち詳細度のいちばん高いものを使う。
-        const higher = !prev || prev[0] < s.spec[0] || (prev[0] === s.spec[0] && (prev[1] < s.spec[1] || (prev[1] === s.spec[1] && prev[2] < s.spec[2])));
-        if (higher) m.set(r.id, s.spec);
-        used.add(r.id);
-      }
+      for (const [mode, sel] of Object.entries(s.dynamic)) for (const el of qsa(sel)) add(mode, el, s, r);
     }
   }
   const rows = [];
-  for (const [key, m] of hits) {
+  const push = (key, m, mode) => {
     const [index, pseudo] = key.split("|");
     const el = all[Number(index)];
     const inline = [];
     if (!pseudo && el.style) for (let i = 0; i < el.style.length; i++) inline.push([el.style[i], el.style.getPropertyValue(el.style[i]), el.style.getPropertyPriority(el.style[i]) === "important" ? 1 : 0]);
-    rows.push([Number(index), pseudo, [...m].map(([id, spec]) => [id, ...spec]).sort((x, y) => x[0] - y[0]), inline]);
+    rows.push([Number(index), pseudo + (mode ? `@${mode}` : ""), [...m].map(([id, spec]) => [id, ...spec]).sort((x, y) => x[0] - y[0]), inline]);
+  };
+  for (const [key, m] of hits[""]) push(key, m, "");
+  for (const mode of ["hover", "active", "focus"]) {
+    for (const [key, extra] of hits[mode]) {
+      const merged = new Map(hits[""].get(key) ?? []);
+      for (const [id, spec] of extra) {
+        const prev = merged.get(id);
+        if (!prev || prev[0] < spec[0] || (prev[0] === spec[0] && (prev[1] < spec[1] || (prev[1] === spec[1] && prev[2] < spec[2])))) merged.set(id, spec);
+      }
+      push(key, merged, mode);
+    }
   }
   return { rows, bad: [...badSelectors], used: [...used], elements: all.length };
 }
@@ -357,7 +382,7 @@ async function snapshot(outFile) {
   let expanded = null;
   try {
     for (const [viewName, viewport] of VIEWS) {
-      const context = await newStableContext(browser, { base: BASE, viewName, viewport, now: FIXED_NOW, reducedMotion: REDUCED_MOTION });
+      const context = await newStableContext(browser, { base: BASE, viewName, viewport, now: FIXED_NOW, reducedMotion: REDUCED_MOTION, freeze: FREEZE });
       const page = await context.newPage();
       await openDemo(page, BASE);
       if (!expanded) expanded = await page.evaluate(expandDeclarations, rules);
@@ -455,9 +480,18 @@ function alignToSources(rules) {
   }
   const norm = (sel) => sel.replace(/\s+/g, " ").trim();
   const map = new Array(rules.length).fill(null);
+  // 開発サーバーは、同じセレクタの規則が続くと1つにまとめて配ることがある。宣言の数が合う間は、続く規則も同じ1つに対応させる。
+  const declCount = (rule) => rule.nodes.filter((n) => n.type === "decl").length;
   let k = 0;
   for (const r of rules) {
-    if (k < sourceRules.length && norm(sourceRules[k].rule.selector) === norm(r.selector)) map[r.id] = sourceRules[k++];
+    if (k >= sourceRules.length || norm(sourceRules[k].rule.selector) !== norm(r.selector)) continue;
+    const group = [sourceRules[k]];
+    let count = declCount(sourceRules[k++].rule);
+    while (k < sourceRules.length && norm(sourceRules[k].rule.selector) === norm(r.selector) && count + declCount(sourceRules[k].rule) <= r.decls.length) {
+      count += declCount(sourceRules[k].rule);
+      group.push(sourceRules[k++]);
+    }
+    map[r.id] = { file: group[0].file, rule: group[0].rule, group };
   }
   if (k !== sourceRules.length) throw new Error(`手元のファイルと突き合わせられませんでした(${k} / ${sourceRules.length}。サーバーの CSS と手元が違う?)`);
   return { map, docs };
@@ -536,11 +570,13 @@ function importantReport(files) {
   if (args.includes("--apply")) {
     const touched = new Set();
     for (const { src, decl } of result.removable) {
-      const target = src.rule.nodes.filter((n) => n.type === "decl" && n.important && n.prop === decl.prop && n.value === decl.value);
-      if (target.length !== 1) throw new Error(`手元の宣言が見つかりません: ${src.file} ${decl.prop}`);
-      target[0].important = false;
-      delete target[0].raws.important;
-      touched.add(src.file);
+      const target = src.group.flatMap((g) =>
+        g.rule.nodes.filter((n) => n.type === "decl" && n.important && n.prop === decl.prop && n.value === decl.value).map((n) => ({ n, file: g.file })),
+      );
+      if (target.length !== 1) throw new Error(`手元の宣言が見つかりません(${target.length} 個): ${src.file} ${decl.prop}`);
+      target[0].n.important = false;
+      delete target[0].n.raws.important;
+      touched.add(target[0].file);
     }
     for (const file of touched) writeFileSync(new URL(`../src/styles/${file}`, import.meta.url), docs.get(file).toString());
     console.log(`手元のファイルから外しました: ${result.removable.length} 個(${touched.size} ファイル)`);

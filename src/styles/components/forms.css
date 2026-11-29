@@ -616,7 +616,7 @@ textarea.field-shell {
 @media (min-width: 1024px) {
   .sheet-panel {
     border-radius: var(--r-card);
-    animation: sheet-zoom 320ms var(--ease-decelerate) !important;
+    animation: sheet-zoom 320ms var(--ease-decelerate);
   }
 }
 

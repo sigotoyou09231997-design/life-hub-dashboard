@@ -97,7 +97,7 @@
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  [data-reveal] { opacity: 1; transform: none; filter: none !important; }
   .hub-tap:hover,
-  .hub-tap:active { transform: none !important; }
+  .hub-tap:active { transform: none; }
 }

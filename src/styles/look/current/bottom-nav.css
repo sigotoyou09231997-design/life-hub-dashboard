@@ -18,10 +18,10 @@
 .glass-nav nav {
   max-width: 28rem;
   margin-inline: auto;
-  padding: 0.375rem 0.5rem 0.375rem !important;
+  padding: 0.375rem 0.5rem 0.375rem;
 }
 .glass-nav nav::before { display: none !important; }
-.glass-nav nav :is(a, button) svg { color: var(--ink-3) !important; }
+.glass-nav nav :is(a, button) svg { color: var(--ink-3); }
 .glass-nav nav :is(a, button) span:not(.absolute) {
   color: var(--ink-3) !important;
   font-size: 11px;
@@ -39,7 +39,7 @@
   color: #ffffff;
   transition: transform 200ms ease;
 }
-.glass-nav nav .nav-add svg { color: #ffffff !important; }
+.glass-nav nav .nav-add svg { color: #ffffff; }
 .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline: 2px solid var(--accent); outline-offset: 3px; }
 .glass-nav nav .nav-add:active .nav-add__circle { transform: scale(0.94); }
 

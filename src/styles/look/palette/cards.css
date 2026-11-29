@@ -8,7 +8,7 @@
 .warm-card,
 .glass-card {
   border-color: var(--line);
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   background:
     radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(27, 94, 87, 0.07), transparent 42%),
     var(--surface);

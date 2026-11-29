@@ -106,8 +106,8 @@
   .spatial-page-header h1,
   .spatial-page-header > div > div > p,
   .mail-page-header h1 {
-    transform: none !important;
-    opacity: 1 !important;
+    transform: none;
+    opacity: 1;
   }
 
   .task-progress > div,

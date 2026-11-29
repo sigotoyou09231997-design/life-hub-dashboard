@@ -7,7 +7,7 @@
   min-height: 2.5rem;
   padding: 0.5rem 1.05rem;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 999px;
   background: #ffffff;
   color: var(--ink);
   font-size: 0.875rem;
@@ -15,7 +15,7 @@
   box-shadow: var(--shadow-soft);
   animation: none !important;
 }
-@media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { background: #fafbfb !important; } }
+@media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { background: #fafbfb; } }
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
 .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected {
   background: var(--ink);
@@ -57,7 +57,7 @@
   border: 0 !important;
   background: #ffffff !important;
   color: var(--ink) !important;
-  box-shadow: var(--shadow-soft) !important;
+  box-shadow: var(--shadow-soft);
 }
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"],
@@ -69,8 +69,8 @@
 .person-filter .person-chip--all.is-on,
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
-  background: var(--ink) !important;
-  color: #ffffff !important;
-  box-shadow: var(--shadow-button) !important;
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
 }
 .segmented__option[aria-pressed="true"] svg { color: #ffffff !important; }

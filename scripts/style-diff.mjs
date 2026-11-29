@@ -184,9 +184,12 @@ async function capture(outDir) {
 }
 
 /** 1つの記録(rows と table)を、要素の番号 → [本体, ::before, ::after, ::placeholder] の文字に戻す。 */
+// 開発サーバーの番号(http://localhost:5177 など)は比べない(前と後を別々のサーバーで記録するため)。
+const stripOrigin = (text) => text.replace(/http:\/\/localhost:\d+/g, "");
+
 function expand(snap, table) {
   const map = new Map();
-  for (const [index, tag, ...ids] of snap.rows) map.set(index, { tag, styles: ids.map((id) => (id < 0 ? "" : table[id])) });
+  for (const [index, tag, ...ids] of snap.rows) map.set(index, { tag, styles: ids.map((id) => (id < 0 ? "" : stripOrigin(table[id]))) });
   return map;
 }
 

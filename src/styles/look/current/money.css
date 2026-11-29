@@ -44,7 +44,7 @@
   flex-direction: column;
   gap: 0;
   padding: 0 1rem;
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   background: #ffffff;
   box-shadow: var(--shadow-card);
 }

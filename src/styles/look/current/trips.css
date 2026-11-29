@@ -155,10 +155,10 @@
   animation: none !important;
 }
 .subs-unit button[aria-pressed="true"] {
-  background: var(--ink) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  box-shadow: var(--shadow-button) !important;
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: var(--shadow-button);
 }
 .subs-calendar__card,
 .subs-saved,
@@ -222,7 +222,7 @@ div.warm-card.lh-savings.subs-saved {
 }
 .trip-plan__photo { height: 8rem; border-radius: 12px; }
 .trip-lead:hover .trip-lead__photo,
-.trip-plan:hover .trip-plan__photo { transform: none !important; }
+.trip-plan:hover .trip-plan__photo { transform: none; }
 .trip-lead__veil,
 .trip-plan__veil { display: none; }
 .trip-lead > *:not(.trip-lead__photo):not(.trip-lead__veil):not(.trip-remove):not(.trip-shared-chip),
@@ -287,8 +287,8 @@ div.warm-card.lh-savings.subs-saved {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.trip-remove:focus-visible { background: #fdecea !important; color: #b42318 !important; }
-@media (hover: hover) and (pointer: fine) { .trip-remove:hover { background: #fdecea !important; color: #b42318 !important; } }
+.trip-remove:focus-visible { background: #fdecea; color: #b42318; }
+@media (hover: hover) and (pointer: fine) { .trip-remove:hover { background: #fdecea; color: #b42318; } }
 .trip-new {
   border: 0;
   background: #ffffff !important;
@@ -326,7 +326,7 @@ div.warm-card.lh-savings.subs-saved {
   border-left: 3px solid var(--chip-color);
   background: var(--fill);
 }
-@media (hover: hover) and (pointer: fine) { .planning-week__item:hover { background: #eceff0 !important; } }
+@media (hover: hover) and (pointer: fine) { .planning-week__item:hover { background: #eceff0; } }
 .planning-week__day { border-color: var(--line-soft) !important; }
 
 /* ふりかえりの開閉の帯・設定の操作の区切り */

@@ -129,18 +129,18 @@
   min-height: 2rem;
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--line) !important;
-  background: #ffffff !important;
+  background: #ffffff;
   color: var(--ink-2) !important;
   font-size: 0.8125rem;
   font-weight: 500;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
   border: 1.5px solid var(--ink) !important;
-  background: #ffffff !important;
+  background: #ffffff;
   font-weight: 700;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 .trip-route__day small,
 .trip-route__day.is-active small {
@@ -188,8 +188,8 @@
 .spatial-page .system-state-control {
   margin-top: 0.75rem;
   padding: 0.25rem 0 0.5rem;
-  border: 0 !important;
-  border-radius: 0 !important;
+  border: 0;
+  border-radius: 0;
   background: transparent !important;
 }
 .system-state-control .settings-version-id { display: inline !important; margin-left: 0.25rem; }

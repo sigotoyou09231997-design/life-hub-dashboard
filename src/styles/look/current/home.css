@@ -166,7 +166,7 @@
   background: transparent;
   box-shadow: none;
   color: var(--ink);
-  border-radius: 14px !important;
+  border-radius: 14px;
 }
 .lh-home .lh-week__day small { color: var(--ink-2); }
 .lh-home .lh-week__day.is-today {
@@ -193,9 +193,9 @@
 }
 .lh-home .lh-add-pill.is-primary,
 .lh-home .lh-add-pill.is-primary:hover {
-  background: var(--ink) !important;
-  color: #ffffff !important;
-  box-shadow: var(--shadow-button) !important;
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
 }
 
 /* 次の旅行: 写真の上に文字を重ねる(暗い膜のグラデーション)のをやめ、白いカードに小さな写真＋文字の行にする。

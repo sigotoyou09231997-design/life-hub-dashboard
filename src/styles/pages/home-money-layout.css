@@ -33,7 +33,7 @@
   gap: 0.2rem;
   z-index: 1;
   padding: 1.2rem 1.25rem 1rem;
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
 }
 .lh-money__label {
   color: rgba(244, 247, 247, 0.7);
@@ -357,7 +357,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 .spatial-page .lh-finance .lh-group,
 .lh-finance .lh-group {
   padding: 0.3rem 0;
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
 }
 .lh-finance .lh-section .lh-group { display: flex; flex-direction: column; }
 /* PC では「今期のまとめ」が隣の黒いカードと同じ高さに伸びるので、行を上に
@@ -410,7 +410,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
 /* 貯金目標 — 参考の「節約実績」。青緑の薄い面に、大きな青緑の金額 */
 .spatial-page .lh-savings,
 .lh-savings {
-  border: 1px solid rgba(27, 94, 87, 0.18) !important;
+  border: 1px solid rgba(27, 94, 87, 0.18);
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.16), transparent 60%),
     linear-gradient(160deg, #ffffff, var(--brand-50));

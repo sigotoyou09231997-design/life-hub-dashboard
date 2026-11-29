@@ -34,7 +34,7 @@
 .app-shell .spatial-page .space-y-2 > .glass-row.spatial-control:not(.note-widget),
 .app-shell .swipe-row__surface > .glass-row:not(.note-widget),
 .app-shell .spatial-page .mail-row.glass-row:not(.note-widget) {
-  border-radius: 0 !important;
+  border-radius: 0;
   background: #ffffff !important;
 }
 /* 行と行の間: 隙間ではなく線。 */

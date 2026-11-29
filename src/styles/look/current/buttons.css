@@ -12,7 +12,7 @@
   color: #ffffff;
   box-shadow: var(--shadow-button);
 }
-@media (hover: hover) and (pointer: fine) { .app-button.bg-accent:hover:not(:disabled) { background: #2a3032 !important; } }
+@media (hover: hover) and (pointer: fine) { .app-button.bg-accent:hover:not(:disabled) { background: #2a3032; } }
 
 /* 副ボタン: 白＋柔らかい影＋黒い字 */
 .app-button.bg-white\/35,
@@ -25,7 +25,7 @@
   box-shadow: var(--shadow-soft);
 }
 .app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger) svg { color: var(--ink); }
-@media (hover: hover) and (pointer: fine) { .app-button:not(.bg-accent):not(.bg-transparent):hover:not(:disabled) { background: #fafbfb !important; } }
+@media (hover: hover) and (pointer: fine) { .app-button:not(.bg-accent):not(.bg-transparent):hover:not(:disabled) { background: #fafbfb; } }
 
 /* 文字だけのボタン */
 .app-button.bg-transparent {

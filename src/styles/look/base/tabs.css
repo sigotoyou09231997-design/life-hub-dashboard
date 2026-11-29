@@ -73,7 +73,7 @@
 .spatial-page .profile-sync-module,
 .spatial-page .profile-gmail-module,
 .spatial-page .trip-memo-note {
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   border: 1px solid var(--line);
   background-image: none;
   background-color: var(--surface);
@@ -86,7 +86,7 @@
    同じ白にすると入れ子の境目が消えて、どこまでが1枚か読めなくなる。 */
 .spatial-page .mail-inbox-workspace,
 .spatial-page .finance-ledger-workspace {
-  border-radius: var(--r-card) !important;
+  border-radius: var(--r-card);
   border: 1px solid var(--line);
   background-image: none;
   box-shadow: var(--shadow-card);
@@ -103,7 +103,7 @@
 .spatial-page .calendar-compact-empty,
 .spatial-page .mail-connect-visual,
 .spatial-page .notes-empty-control__types > div {
-  border-radius: var(--r-control) !important;
+  border-radius: var(--r-control);
   border: 1px solid transparent;
   background-image: none;
   background-color: var(--fill-strong);
