@@ -296,6 +296,13 @@
   white-space: nowrap;
 }
 
+/* 延期・中止などになったサッカーの試合は、紋章を薄い灰色にして、行われない(まだ決まらない)ことが分かるようにする。
+   何が起きたかは、予定の一覧の赤い札(延期・中止など)で読む(2026-11-30)。 */
+.spatial-calendar__chip.is-soccer.is-off {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
 /* 固定費の支払日は予定ではないので、同じ形のまま一段控えめにする。 */
 .spatial-calendar__chip.is-fixed-cost {
   border-left-style: dotted;

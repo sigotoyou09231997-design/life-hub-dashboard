@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-30-234",
+    date: "2026-11-30",
+    area: "予定・タスク",
+    title: "サッカーの試合の延期・中止が分かるようになりました",
+    description:
+      "取り込んだ海外サッカーの試合が延期・中止・中断になると、予定に赤い札で出ます。新しい日時が決まれば、予定も自動でその日へ動きます。日程の確認も6時間おきから2時間おきにしました。",
+  },
+  {
     id: "2026-11-30-233",
     date: "2026-11-30",
     area: "予定・タスク",

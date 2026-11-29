@@ -45,6 +45,11 @@ describe("api/soccer の絞り込み", () => {
     });
   });
 
+  it("試合の状況(延期・中止など)の名前は残す", () => {
+    const out = trimFixtures({ events: [{ id: "1", competitions: [{ status: { type: { name: "STATUS_POSTPONED", detail: "Postponed" }, clock: 0 } }] }] });
+    expect(out.events[0].competitions?.[0].status).toEqual({ type: { name: "STATUS_POSTPONED" } });
+  });
+
   it("日程が無い・壊れた応答でも落ちない", () => {
     expect(trimFixtures(null)).toEqual({ events: [] });
     expect(trimFixtures({})).toEqual({ events: [] });

@@ -181,10 +181,10 @@ export function MonthView({
                       {chips.map((chip) => (
                         <span
                           key={chip.key}
-                          className={`spatial-calendar__chip ${chip.kind === "fixedCost" ? "is-fixed-cost" : ""}${chip.soccer ? " is-soccer" : ""}`}
+                          className={`spatial-calendar__chip ${chip.kind === "fixedCost" ? "is-fixed-cost" : ""}${chip.soccer ? " is-soccer" : ""}${chip.soccer?.status ? " is-off" : ""}`}
                           style={{ "--chip-color": chip.color } as CSSProperties}
-                          title={chip.label}
-                          aria-label={chip.soccer ? chip.soccer.title : undefined}
+                          title={chip.soccer?.status ? `【${chip.soccer.status}】${chip.label}` : chip.label}
+                          aria-label={chip.soccer ? `${chip.soccer.status ? `${chip.soccer.status} ` : ""}${chip.soccer.title}` : undefined}
                         >
                           {chip.soccer ? <SoccerCrests match={chip.soccer} size={15} /> : chip.label}
                         </span>

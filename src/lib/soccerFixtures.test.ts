@@ -27,6 +27,7 @@ import {
   toJst,
   type EspnFixture,
 } from "./soccerFixtures";
+import { parseSoccerMatch } from "./soccerMatch";
 
 function fixture(id: string, date: string, season = "2026-27 English Premier League", extra: Partial<EspnFixture> = {}): EspnFixture {
   return {
@@ -167,6 +168,33 @@ describe("syncSoccerFixtures", () => {
     expect(event.date).toBe("2026-11-03");
     expect(event.allDay).toBe(true);
     expect(event.startTime).toBeUndefined();
+  });
+
+  // 2026-11-30 本人「延期とか急な予定でスケジュール変更になっても対応できて」。
+  it("延期になった試合は「延期」の札が付き、新しい日時が決まると札が外れてその日へ動く", async () => {
+    const postponed = fixture("1", "2026-11-01T16:30Z");
+    postponed.competitions![0].status = { type: { name: "STATUS_POSTPONED" } };
+    await syncSoccerFixtures([arsenal], NOW, async () => ok([postponed]));
+    let [event] = [...mocks.events.values()];
+    expect(parseSoccerMatch(event)).toMatchObject({ status: "延期", competition: "プレミアリーグ" });
+
+    const rescheduled = fixture("1", "2026-11-12T19:45Z");
+    rescheduled.competitions![0].status = { type: { name: "STATUS_SCHEDULED" } };
+    const r = await syncSoccerFixtures([arsenal], NOW, async () => ok([rescheduled]));
+    expect(r.updated).toBe(1);
+    [event] = [...mocks.events.values()];
+    expect(event.date).toBe("2026-11-13");
+    expect(event.startTime).toBe("04:45");
+    expect(parseSoccerMatch(event)?.status).toBeUndefined();
+    expect(mocks.events.size).toBe(1);
+  });
+
+  it("中止になった試合は「中止」の札が付く(予定は消さない)", async () => {
+    const canceled = fixture("1", "2026-11-01T16:30Z");
+    canceled.competitions![0].status = { type: { name: "STATUS_CANCELED" } };
+    await syncSoccerFixtures([arsenal], NOW, async () => ok([canceled]));
+    const [event] = [...mocks.events.values()];
+    expect(parseSoccerMatch(event)?.status).toBe("中止");
   });
 
   it("日程から消えた試合は予定からも消す。過ぎた試合と自分で作った予定は触らない", async () => {
