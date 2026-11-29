@@ -169,7 +169,7 @@ export function ExpenseSummary({ onAddSalary }: Props) {
                 前は key={remaining} で描き直して薄く出し直していたが、描き直すと前の値を
                 覚えておけないので、数え上げに置き換えた。数字は数字用の文字(B-1 の .num)。 */}
             <p className={`num yen-figure mt-3 text-4xl font-medium tabular-nums tracking-[-0.05em] lg:text-6xl ${remaining < 0 ? "text-danger" : "text-navy"}`}>
-              {/* ¥ は小さく上にそろえ、数字だけを大きく(2026-11-29、X の参考 @saifgeeky・@marcelkargul。src/styles/theme-xref.css)。 */}
+              {/* ¥ は小さく上にそろえ、数字だけを大きく(2026-11-29、X の参考 @saifgeeky・@marcelkargul。src/styles/theme.css)。 */}
               {yenSign(remaining) && <span className="yen-figure__sign">{yenSign(remaining)}</span>}
               <span className="yen-figure__mark">¥</span>
               <CountingAmount value={remaining} format={formatYenDigits} resetKey={periodStartStr ?? undefined} />

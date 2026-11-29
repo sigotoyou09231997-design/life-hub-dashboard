@@ -79,7 +79,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             )}
             <span className={hasAction ? "undo-toast__message" : undefined}>{toast.message}</span>
             {toast.count > 1 && (
-              // 同じお知らせが続けて出た回数。数が変わるたびに描き直して、揺れを1回だけ流す(theme-ref.css の .toast-repeat)。
+              // 同じお知らせが続けて出た回数。数が変わるたびに描き直して、揺れを1回だけ流す(theme.css の .toast-repeat)。
               <span key={toast.count} className="toast-repeat" aria-label={`${toast.count}回目`}>
                 ×{toast.count}
               </span>

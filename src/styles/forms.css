@@ -20,9 +20,6 @@
    色・角丸・影は hub.css の --hub-* をそのまま使う。
    ========================================================================== */
 
-/* --- シートの地 ----------------------------------------------------------
-   白い面(パネル)を浮かせるために、シートの本体をわずかに沈ませる。 */
-
 /* --- パネル --------------------------------------------------------------- */
 .form-panel {
   overflow: hidden;
@@ -440,7 +437,6 @@ textarea.field-shell {
     transform 200ms var(--hub-ease);
 }
 
-
 /* 選んでいる物は黒く塗る(2026-10-12、UI/UX 調査メモ 第2弾 S-3 で全体を1つの見せ方にそろえた)。 */
 .time-quick__chip[aria-pressed="true"] {
   border-color: var(--ink-black, #121416);
@@ -492,7 +488,6 @@ textarea.field-shell {
 .title-when__chip svg { flex: none; }
 
 .title-when__chip:hover { background: var(--teal-100, #d4f0ed); }
-
 
 .title-when__chip:focus-visible {
   outline: 3px solid var(--teal-500, #1b5e57);
@@ -725,8 +720,6 @@ textarea.field-shell {
   .switch,
   .switch__knob { transition: none; }
 }
-
-/* --- 進み具合のつまみ ------------------------------------------------------ */
 
 /* --- 選ぶだけのシート ----------------------------------------------------- */
 .choice-grid {

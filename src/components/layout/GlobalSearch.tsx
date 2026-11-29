@@ -567,7 +567,7 @@ export function GlobalSearch({ open, onClose }: Props) {
           <p className="cmd-palette__note">予定・メモ・旅行・Gmailには見つかりませんでした。</p>
         )}
 
-        {/* キーで動かす人向けの案内。指で使う端末では出さない(CSS、theme-teal.css)。 */}
+        {/* キーで動かす人向けの案内。指で使う端末では出さない(CSS、layout-teal.css)。 */}
         <p className="cmd-palette__keys" aria-hidden="true">
           <span><kbd>↑</kbd><kbd>↓</kbd> 選ぶ</span>
           <span><kbd>Enter</kbd> 開く</span>

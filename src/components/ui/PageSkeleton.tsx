@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * 待っているのか止まっているのか分からない。LIFE HUB では、ページを切り替えた時は小さな「読み込み中…」の札、
  * 起動の待ちは真っ白(本人「真っ白から動かない」の見た目と同じ)だった。
  *
- * 見出し・タブ・カード2枚の形を薄い灰色で置き、ゆっくり明滅させる(動きを減らす設定では止める。theme-ref.css)。
+ * 見出し・タブ・カード2枚の形を薄い灰色で置き、ゆっくり明滅させる(動きを減らす設定では止める。theme.css)。
  * すぐ読み終わる時にちらつかないよう、delayMs たつまでは何も出さない。
  */
 export function PageSkeleton({ delayMs = 400, label = "読み込み中" }: { delayMs?: number; label?: string }) {

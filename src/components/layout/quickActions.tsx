@@ -34,7 +34,7 @@ const LEGACY_QUICK_ACTION_MIGRATIONS: Record<LegacyQuickActionKey, QuickActionKe
 // Color utilities stay literal so Tailwind includes every customizable state in
 // the production CSS, including 旅行 even when it is not part of the default four.
 // 2026-10-12: 機能ごとの色(予定=青・お金=紫…)をやめ、青緑1色にそろえた(UI/UX 調査メモ C-1。
-// 操作の部分は青緑、という theme-teal.css の決まり。下のナビは theme-teal.css が
+// 操作の部分は青緑、という layout-teal.css の決まり。下のナビは layout-teal.css が
 // 選んでいない物を灰色・選んでいる物を青緑に塗るので、ここの色は編集シートで使う)。
 export const QUICK_ACTIONS: QuickActionDefinition[] = [
   { key: "home", label: "ホーム", icon: Home, tintIcon: true, to: "/", color: "text-teal-600", underline: "bg-teal-500" },

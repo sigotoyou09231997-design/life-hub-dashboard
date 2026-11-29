@@ -9,45 +9,33 @@ import { currentVersion, markUpdateAvailable, setUpdateApplier, setUpdateChecker
 import { installLifecycleLogging } from "./lib/lifecycleLog";
 import { trackViewportGap } from "./lib/viewport";
 import { installDemoApiGuard, IS_DEMO, IS_DEMO_ENTRY } from "./lib/demoMode";
+// CSS は、この順で読む(後ろほど強い)。2026-11-30 に整理した:
+//   1. tokens.css … 色・文字・角丸・影などの値(デザイントークン)。ここだけで決める
+//   2. index.css と画面ごとの部品(hub / trips / diary / forms / photos)
+//   3. pages-warm.css … 面・文字の土台とホーム以外の画面の形(もとは theme-warm・home-warm・pages-warm の3枚)
+//   4. layout-teal.css … 白＋青緑とホーム・お金管理の並び(もとは theme-teal・layout-teal の2枚)
+//   5. 機能ごとの部品(サブスク・固定費・サッカー・AI ニュース・押した感触・数字・指の操作・元に戻す)
+//   6. theme.css … いまの見た目「静かな白」とロゴの青緑・仕上げ(もとは theme-ref・simple・brand・xref・polish の5枚)
+// 並びを入れ替えると勝ち負けが変わるので、足す時は scripts/visual-diff.mjs で前後の画素を比べる。
+import "./styles/tokens.css";
 import "./index.css";
 import "./styles/hub.css";
 import "./styles/trips.css";
 import "./styles/diary.css";
 import "./styles/forms.css";
 import "./styles/photos.css";
-// 暖色・写真ベースの新デザインの土台。既存のCSSを上書きするので必ず最後。
-import "./styles/theme-warm.css";
-import "./styles/home-warm.css";
 import "./styles/pages-warm.css";
 import "./styles/event-people.css";
-// 白＋青緑の上塗り（2026-10-12）。必ず最後に読む。外すと元の見た目に戻る。
-import "./styles/theme-teal.css";
-// ホームとお金管理の並び（2026-10-12）。theme-teal.css の後に読む。
 import "./styles/layout-teal.css";
-// お金管理の「サブスク」タブ(2026-10-12)。layout-teal.css の行の一覧の上に足す。
 import "./styles/subscriptions.css";
 import "./styles/fixed-costs.css";
-// 設定の「海外サッカー」(2026-10-25)。
 import "./styles/soccer.css";
 import "./styles/ai-news.css";
-// 押した感触・アイコンの線の太さ（UI/UX 調査メモ 第4弾 A-1・B-4・B-5）。どの画面にも効くので最後の方に読む。
 import "./styles/touch-tokens.css";
-// 数字用の文字・数字が動く・空の表示の線画(UI/UX 調査メモ 第4弾 B-1・A-5・B-6)。上の各画面の上に足す。
 import "./styles/numbers-empty.css";
-// 指の操作(スワイプ・完了の演出・引っ張って更新。UI/UX 調査メモ 第4弾 A-3・A-4・A-7)。
 import "./styles/gestures.css";
-// 「元に戻す」付きのお知らせ(UI/UX 調査メモ 第4弾 A-2)。
 import "./styles/undo-toast.css";
-// 参考 UI/UX の上塗り(2026-11-09・見本)。この1行を外せば前の見た目に戻る。
-import "./styles/theme-ref.css";
-// 静かな白＋柔らかい影(2026-11-26・「A+影」)。上の全部の層の上に塗る。この1行を外せば前の見た目に戻る。
-import "./styles/theme-simple.css";
-// ロゴの青緑をアプリの色に(2026-11-29)。主ボタン・選んでいるタブ・グラフ・今日の印。この1行を外せば黒い主ボタンと深い青緑に戻る。
-import "./styles/theme-brand.css";
-// X のシンプルなアプリ画面から取り入れた形(2026-11-29。金額の ¥・数字のタイル・下のナビ・上の帯の丸い台)。この1行を外せば前の見た目に戻る。
-import "./styles/theme-xref.css";
-// 仕上げ(2026-11-29。長い金額のタイル・押せる大きさ・小さすぎる字・設定の幅)。この1行を外せば前の見た目に戻る。
-import "./styles/theme-polish.css";
+import "./styles/theme.css";
 // デモ(/demo)の時だけ出す上の帯(src/components/layout/DemoBanner.tsx)。
 import "./styles/demo.css";
 

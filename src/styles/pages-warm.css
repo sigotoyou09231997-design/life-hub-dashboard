@@ -1,7 +1,655 @@
+/* ##########################################################################
+   面・文字・角丸の土台(2026-08-30 の全面刷新。もと theme-warm.css)
+   ########################################################################## */
+
+html {
+  background: var(--warm-ground);
+}
+
+/* 背景は写真でも生成りでもなく、ただの白。AmbientBackground はこの1枚だけを描く。
+   index.css 側の水色〜生成りのグラデーションを、色を持たない面で塗りつぶす。 */
+.ambient-background {
+  background: var(--warm-ground);
+}
+
+.app-shell::before {
+  background: none;
+}
+
+/* 文字の3段。index.css が .app-shell 内で青灰に寄せているので、無彩色の灰に戻す。 */
+.app-shell .text-slate-400 { color: var(--warm-ink-3); }
+.app-shell .text-slate-500 { color: var(--warm-ink-2); }
+.app-shell .text-slate-600 { color: #4f545c; }
+.app-shell .text-slate-700 { color: #3a3f47; }
+.app-shell .text-slate-800,
+.app-shell .text-slate-900 { color: var(--warm-ink); }
+
+/* 不透明にする理由は下の .glass-nav のコメントを参照（同じ理由・同じ直し方）。 */
+.glass-header {
+  background: var(--warm-ground-2);
+  border-bottom: 1px solid var(--warm-line);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--warm-r-lg) !important;
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ガラスの照り返しは新しいトーンに無い装飾なので消す。 */
+
+.glass-row {
+  border: 1px solid var(--warm-line);
+  background: var(--warm-surface-soft);
+  box-shadow: none;
+}
+
+.glass-modal {
+  border: 1px solid var(--warm-line);
+  border-radius: var(--warm-r-xl);
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* backdrop-filter が無い環境向けの旧フォールバックも暖色に合わせる。
+   ヘッダーと追従ナビは上の規則でもう透けさせていないので、ここでも不透明にする
+   （0.98 のままだと、この環境でだけ下の文字がうっすら透ける）。 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-shell::before { background: none; }
+  .glass-header { background: var(--warm-ground-2); }
+  .glass-card { background: var(--warm-surface); }
+  .glass-row { background: var(--warm-surface-soft); }
+  .glass-modal { background: var(--warm-surface); }
+}
+
+/* ---- サイドバー ------------------------------------------------------- */
+
+.sidebar-brand__mark {
+  border-radius: var(--warm-r-sm);
+}
+
+/* サイドバーが白になったので、hover は白より明るくできない。少し沈ませて示す。 */
+
+.sidebar-link--active {
+  box-shadow: none;
+}
+
+/* 選択中は「薄い色のかたまり」で示す（左の光る棒は使わない）。 */
+.sidebar-link__indicator,
+.sidebar-link:hover .sidebar-link__indicator,
+.sidebar-link--active .sidebar-link__indicator { display: none; }
+
+/* 2026-08-31: 参考デザインに合わせて、ここだけ「区切り線の下の1行」ではなく
+   独立したカードにする。index.css が付けている上の区切り線は外す
+   （カードの縁と二重になって、線が2本並んで見えるため）。 */
+.sidebar-account {
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-top: 1px solid var(--warm-line);
+  border-radius: var(--warm-r-md);
+  color: var(--warm-ink);
+}
+
+.sidebar-account:hover {
+  border-color: var(--warm-line-strong);
+  background: var(--warm-surface-sunk);
+}
+
+.sidebar-account__avatar {
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  color: var(--warm-ink-2);
+}
+
+.sidebar-account__text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.sidebar-account__name {
+  overflow: hidden;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--warm-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-account__sub {
+  overflow: hidden;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--warm-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-account__chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--warm-ink-3);
+}
+
+/* ---- ヘッダー / モバイルナビ ------------------------------------------ */
+
+.glass-nav a svg { color: var(--warm-ink-3); }
+
+/* index.css 側は !important 付きの強い指定で、ヘッダーを「写真の上に浮く透明な帯」
+   または白〜水色の面として描いている。同じ強さで後から書いて、暖色の面にする。 */
+.glass-header,
+.app-header,
+.glass-header:not(.app-header--home),
+.app-header:not(.app-header--home) {
+  border-bottom: 1px solid var(--warm-line);
+  /* 不透明にする理由は .glass-nav のコメントを参照。ここが実際に効いている方の
+     指定なので（上の .glass-header は index.css の !important に負ける）、
+     透けを外すにはこちらも直す必要がある。 */
+  background: var(--warm-ground-2);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ヘッダーの裏に敷いていた「中身をぼかして落とす暗い幕」。地が写真でなくなった
+   いまは、画面のいちばん上に灰色の帯が残るだけなので外す。 */
+.app-header::before,
+.app-header:not(.app-header--home)::before { content: none; }
+
+.app-header__mobile-brand,
+.app-header [aria-label="ホーム"],
+.app-header [aria-label="通知"],
+.app-header [aria-label="設定"],
+.app-header:not(.app-header--home) .app-header__mobile-brand,
+.app-header:not(.app-header--home) [aria-label="ホーム"],
+.app-header:not(.app-header--home) [aria-label="通知"],
+.app-header:not(.app-header--home) [aria-label="設定"] {
+  color: var(--warm-ink-2);
+  filter: none;
+}
+
+/* ---- 「写真の上の白抜き文字」をやめる ---------------------------------
+   全画面に敷いていた写真が無くなったので、白い文字は生成りの地に溶けて読めない。
+   ページタイトル・戻る・カード列の見出しを、すべて濃いインクに戻す。 */
+
+.app-shell .spatial-page-header__title,
+.app-shell .spatial-page-header h1,
+.app-shell .mail-page-header h1 {
+  color: var(--warm-ink);
+  text-shadow: none;
+}
+
+.app-shell .spatial-page-header p,
+.app-shell .mail-page-header p {
+  color: var(--warm-ink-2);
+  text-shadow: none;
+}
+
+.app-shell .spatial-page-header a[aria-label="戻る"],
+.app-shell .spatial-page-header button[aria-label="戻る"],
+.app-shell .mail-page-header a[aria-label="戻る"],
+.app-shell .mail-page-header button[aria-label="戻る"],
+.app-shell .spatial-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .spatial-page-header a:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)),
+.app-shell .mail-page-header span:not(:where(.glass-row *)),
+.app-shell .mail-page-header button:not(:where(.glass-row, .glass-row *, .app-button, .app-button *)) {
+  color: var(--warm-ink-2);
+  filter: none;
+}
+
+.app-shell .label-on-photo {
+  color: var(--warm-ink-2);
+  text-shadow: none;
+}
+
+/* ホームのヘッダーは、以前は全画面の写真の上に透過で乗っていたので文字が白
+   だった。地がクリームになった今は白だと読めないので、他の画面と同じ扱いに戻す。 */
+.app-header--home {
+  border-bottom-color: var(--warm-line);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.app-header--home .app-header__mobile-brand,
+.app-header--home [aria-label="ホーム"],
+.app-header--home [aria-label="通知"],
+.app-header--home [aria-label="設定"] {
+  color: var(--warm-ink-2);
+  filter: none;
+}
+
+.app-header--home .app-header__mobile-brand { color: var(--warm-ink); }
+
+.app-shell:has(.warm-home) .sidebar-link:not(.sidebar-link--active) { color: var(--warm-ink-2); }
+.app-shell:has(.warm-home) .sidebar-account__avatar { color: var(--warm-ink-2); }
+.app-shell:has(.warm-home) .glass-nav a > span:not(.absolute) { color: var(--warm-ink-2); }
+
+/* ---- 角丸・影のならし -------------------------------------------------- */
+
+/* 旧デザインの「小さい角丸＋強い縁」を、大きめの角丸と薄い縁に寄せる。
+   2026-10-12（UI/UX 調査メモ 第4弾 B-3）: 角丸の4段（layout-teal.css の --r-*）に合わせた。
+   tailwind.config.js の borderRadius も同じ対応にしてある。 */
+.app-shell .rounded-xl { border-radius: var(--r-control); }
+.app-shell .rounded-2xl { border-radius: var(--r-card); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    border-color: var(--warm-line-strong);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+/* ##########################################################################
+   ホームの並び(もと home-warm.css)
+   ########################################################################## */
+
+/* ============================================================================
+   ホーム（暖色・写真ベース） — 2026-08-30
+
+   参考デザイン（docs/requests/screenshots/デザイン参考_LIFEHUB案.png）の組み方に
+   合わせたホーム専用のCSS。共通の色・角丸・影は pages-warm.css のトークンを使う。
+
+   モバイル1列 → 1024px 以上で 3列（ヒーロー／ハイライト／旅行）＋
+   4分割のリストカード、という2段階だけの素直な組み方にしている。
+   ========================================================================= */
+
+.warm-home {
+  --warm-gap: 0.9rem;
+  /* 左右の余白。ヒーローだけはこのぶん外へ広げて画面の端まで届かせる（下の
+     「スマホでは一番上をカードにしない」を参照）ので、数値ではなく変数で持つ。 */
+  --warm-pad: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--warm-gap);
+  padding: 0.5rem var(--warm-pad) 1.5rem;
+  color: var(--warm-ink);
+}
+
+/* 出現アニメーション（useHubMotion が [data-reveal] に is-revealed を付ける）。
+   2026-10-18(「寂しくないホーム」3本目): 下から 8px・240ms・40ms ずつずらす(ずらしは useHubMotion 側)。 */
+.warm-home [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
+.warm-home [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), transform 240ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+/* ---- 共通のカード ------------------------------------------------------ */
+
+.warm-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--warm-r-xl);
+  background: var(--warm-surface);
+  box-shadow: var(--shadow-rest);
+  padding: 1.05rem 1.1rem;
+  min-width: 0;
+}
+
+a.warm-card {
+  color: inherit;
+  transition: transform 240ms var(--hub-ease, ease), box-shadow 240ms ease;
+}
+
+.warm-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.warm-card__title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--warm-ink);
+}
+
+.warm-card__go {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.warm-card__badge {
+  flex: 0 1 auto;
+  overflow: hidden;
+  margin-left: auto;
+  border-radius: var(--r-pill);
+  padding: 0.16rem 0.55rem;
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warm-card__foot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  font-size: 0.76rem;
+}
+
+/* ---- 旅行（写真つき） -------------------------------------------------- */
+
+.warm-trip {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 11rem;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--warm-r-xl);
+  box-shadow: var(--shadow-rest);
+  padding: 1.1rem;
+  color: #ffffff;
+}
+
+.warm-trip__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: saturate(0.96);
+}
+
+.warm-trip__veil {
+  position: absolute;
+  inset: 0;
+  /* 第6弾 D-5(2026-10-16): 上 40% は写真をそのまま見せ、文字の下だけ暗く。 */
+  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 40%, rgba(8, 16, 28, 0.72) 100%);
+}
+
+.warm-trip__kicker,
+.warm-trip__place,
+.warm-trip__when {
+  position: relative;
+  margin: 0;
+}
+
+.warm-trip__kicker {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+}
+
+.warm-trip__place {
+  margin-top: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.warm-trip__when {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  opacity: 0.88;
+}
+
+/* 2026-08-31: 色分けされた丸アイコンの行（.warm-quick）は本人の指示で削除した。
+   同じ行き先へは下の追従ナビと各画面のヘッダーから行ける。 */
+
+/* ---- 4分割のリストカード ----------------------------------------------- */
+
+.warm-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.warm-list__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  color: inherit;
+}
+
+.warm-list__copy { min-width: 0; flex: 1; }
+
+.warm-list__copy strong {
+  display: block;
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--warm-ink);
+}
+
+.warm-list__copy small {
+  display: block;
+  overflow: hidden;
+  margin-top: 0.1rem;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--warm-ink-3);
+}
+
+.warm-list__row.is-past { opacity: 0.5; }
+
+.warm-list__row.is-done .warm-list__copy strong {
+  color: var(--warm-ink-3);
+  text-decoration: line-through;
+}
+
+/* お金カードの数字 */
+.warm-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12rem;
+  margin: 0;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--warm-ink);
+}
+
+.warm-amount small { font-size: 0.52em; font-weight: 700; color: var(--warm-ink-2); }
+.warm-amount.is-negative { color: var(--tone-gmail); }
+
+.warm-amount__note {
+  margin: 0.3rem 0 0;
+  font-size: 0.73rem;
+  color: var(--warm-ink-3);
+}
+
+/* 何も無いときの見せ方 */
+.warm-empty {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: var(--warm-r-md);
+  background: var(--warm-surface-sunk);
+  padding: 0.75rem 0.85rem;
+  min-width: 0;
+}
+
+.warm-empty__icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--warm-surface);
+  color: var(--warm-ink-3);
+}
+
+.warm-empty strong {
+  display: block;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--warm-ink);
+}
+
+.warm-empty p {
+  margin: 0.1rem 0 0;
+  font-size: 0.7rem;
+  color: var(--warm-ink-3);
+}
+
+/* 使われなくなった機能のお知らせ（2026-09-13）。お知らせがある月だけ出る1枚。
+   ボタンは1つの溝に詰めず、1つずつ分けて並べる（本人の好み）。 */
+.warm-usage__icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--warm-surface-sunk);
+  color: var(--warm-ink-2);
+}
+
+.warm-usage__more {
+  margin: 0.55rem 0 0;
+  font-size: 0.7rem;
+  color: var(--warm-ink-3);
+}
+
+.warm-usage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.warm-usage__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--warm-line);
+  border-radius: var(--r-pill);
+  background: var(--warm-surface);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--warm-ink-2);
+}
+
+.warm-usage__button.is-primary {
+  background: var(--warm-surface-sunk);
+  color: var(--warm-ink);
+}
+
+/* 今日のまとめ（2026-09-16）。ホームのいちばん上で、今日の予定・重要な未読・返信待ちを
+   1枚に並べる。3つは1つずつ別の箱にして、それぞれ押せる（ボタンを1つの溝に詰めない、
+   本人の好み）。Gmail 未連携の日は予定の1つだけになるので、列の数は中身に任せる。 */
+.warm-brief__grid {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem;
+}
+
+.warm-brief__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  border-radius: var(--warm-r-lg, 0.85rem);
+  padding: 0.6rem 0.7rem 0.65rem;
+  color: inherit;
+}
+
+.warm-brief__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.warm-brief__count {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.warm-brief__count small {
+  margin-left: 0.12rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* 重要な未読・返信待ちがある時だけ、数字を Tailwind の danger と同じ色にする。 */
+.warm-brief__item.is-alert .warm-brief__count { color: #dc6355; }
+
+.warm-brief__note {
+  overflow: hidden;
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 2026-08-31: 一番下にあった「写真つきの機能カード」6枚（予定・タスク／お金管理／
+   メモ・リスト／Gmail／旅行計画／設定）は本人の指示で削除した。同じ行き先へは
+   下の追従ナビから行ける。
+
+   ---- 広い画面 ---------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+  .warm-home {
+    --warm-gap: 1.1rem;
+    --warm-pad: 2rem;
+    padding: 0.75rem var(--warm-pad) 2.5rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.warm-card:hover,
+  .warm-trip:hover {
+    box-shadow: var(--shadow-float);
+    transform: translateY(-2px);
+  }
+
+  .warm-trip { transition: transform 240ms ease, box-shadow 240ms ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-home [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ##########################################################################
+   ホーム以外の画面(もと pages-warm.css)
+   ########################################################################## */
+
 /* ============================================================================
    残り8画面（暖色・写真ベース） — 2026-08-30 / 第2段
 
-   第1段（theme-warm.css + home-warm.css）で「面・色・角丸・影」の土台とホームを
+   第1段（pages-warm.css + pages-warm.css）で「面・色・角丸・影」の土台とホームを
    置き換えた。この層はその続きで、ホーム以外の8画面
    （予定・タスク／お金管理／メモ・リスト／Gmail／旅行／ふりかえり／設定／アカウント）
    の“組み方”を参考デザイン（docs/requests/screenshots/デザイン参考_LIFEHUB案.png）へ
@@ -29,28 +677,9 @@
    3. 画面ごとの色（--page-tone） … 参考デザインの機能別の色を、その画面の
       帯・選択中のタブ・見出しの小物に通す。
 
-   読み込み順は main.tsx で home-warm.css の後。index.css / hub.css 側の
+   読み込み順は main.tsx で pages-warm.css の後。index.css / hub.css 側の
    旧デザインの青は詳細度で勝てるところまで .spatial-page を頭に付けて上書きする。
    ========================================================================= */
-
-/* ---------------------------------------------------------------------------
-   1. --spatial-* トークンの読み替え
-
-   8画面のモジュールは index.css の `--spatial-*`（青いガラス前提の面・影・インク）
-   を参照している。theme-warm.css が --hub-* でやったのと同じことをここでやると、
-   個々の規則を書き換えなくても面と文字が一度に暖色へ乗る。
-   ------------------------------------------------------------------------ */
-
-:root {
-  --spatial-workspace: var(--warm-surface);
-  --spatial-module-blue: var(--warm-surface);
-  --spatial-module-slate: var(--warm-surface);
-  --spatial-module-warm: var(--warm-surface);
-  --spatial-control: var(--warm-surface-sunk);
-  --spatial-edge: var(--warm-line);
-  --spatial-shadow: var(--warm-shadow);
-  --spatial-muted: var(--warm-ink-2);
-}
 
 /* ---------------------------------------------------------------------------
    2. 画面ごとの色
@@ -59,7 +688,7 @@
    --page-tint  … 同じ色のごく薄い面（チップやアイコンの下敷き）。
 
    予定=青／タスク=緑／お金=紫／メモ=橙／Gmail=赤／旅行=青緑 は参考デザインの指定
-   （theme-warm.css の --tone-*）。ふりかえり・設定・アカウントは指定が無いので、
+   （pages-warm.css の --tone-*）。ふりかえり・設定・アカウントは指定が無いので、
    こちらで暖色の家族から選んだ（琥珀／灰茶／砂）。
 
    2026-08-31: ここには画面ごとの写真（--page-photo）もあったが、それを敷いていた
@@ -198,14 +827,6 @@
     font-size: 0.6875rem;
   }
 }
-
-/* ---------------------------------------------------------------------------
-   5. 面と行のならし
-
-   index.css の重ね書き層（1085行〜）が既に --hub-* 経由で白い面にはしているが、
-   角丸だけ小さい方（--hub-r-md = 16px）で止まっている。参考デザインのカードは
-   もう一段大きいので、ページの中の「大きい面」を --warm-r-xl に揃える。
-   ------------------------------------------------------------------------ */
 
 .spatial-page .glass-card,
 .spatial-page .spatial-module,
@@ -1361,7 +1982,7 @@ button.week-view__bar:hover {
    10. 旅行
 
    旅行だけは「写真そのものが中身」の画面なので、ヒーローは白抜き文字のまま
-   残す（home-warm.css の .warm-trip と同じ扱い）。ただし膜の色は青黒から
+   残す（pages-warm.css の .warm-trip と同じ扱い）。ただし膜の色は青黒から
    暖色の焦茶へ替えて、他の画面と同じ family に入れる。
    ------------------------------------------------------------------------ */
 

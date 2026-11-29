@@ -13,7 +13,7 @@ export default {
         },
         navy: "var(--color-navy)",
         // 意味を持つ3色。暖色・写真ベースの新デザインの機能別の色
-        // （src/styles/theme-warm.css の --tone-task / --tone-gmail）と同じ濃さに
+        // （src/styles/pages-warm.css の --tone-task / --tone-gmail）と同じ濃さに
         // 揃えてある。元は Tailwind 既定の蛍光寄りの3色で、生成りの地に置くと
         // ここだけ浮いていた（達成率のバーや「優先度 高」の赤が典型）。
         // CSS変数ではなく数値のままにしているのは、bg-success/70 のような
@@ -38,7 +38,7 @@ export default {
         extrabold: "700",
         black: "700",
       },
-      // 角丸は4段（B-3）。値は src/styles/theme-teal.css の --r-* と同じもの。
+      // 角丸は4段（B-3）。値は src/styles/layout-teal.css の --r-* と同じもの。
       // 小さい札＝8px（sm〜lg）、入力欄・ボタン＝14px（xl）、カード＝22px（2xl・3xl）、丸＝999px。
       borderRadius: {
         sm: "var(--r-tag)",
