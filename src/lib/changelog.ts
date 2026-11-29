@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-225",
+    date: "2026-11-29",
+    area: "デザイン",
+    title: "スマホの小さすぎる字を読みやすく",
+    description:
+      "スマホで 10px より小さかった字(メモの「1/3 完了」、今日のタスクの「完了 1 / 全体 3」、サブスクの「次の請求まで」など)を、読める大きさに上げました。PC の見た目は変わりません。",
+  },
+  {
     id: "2026-11-29-224",
     date: "2026-11-29",
     area: "デザイン",
