@@ -59,7 +59,10 @@ function NoteSummary({ note }: { note: Note }) {
     const items = note.checklistItems ?? [];
     const checkedCount = items.filter((i) => i.checked).length;
     return (
-      <div className="note-widget__progress"><span><i style={{ width: `${items.length ? (checkedCount / items.length) * 100 : 0}%` }} /></span><small>{items.length === 0 ? "項目がありません" : `${checkedCount}/${items.length} 完了`}</small></div>
+      <>
+        <div className="note-widget__progress"><span><i style={{ width: `${items.length ? (checkedCount / items.length) * 100 : 0}%` }} /></span><small>{items.length === 0 ? "項目がありません" : `${checkedCount}/${items.length} 完了`}</small></div>
+        <ItemPreview names={items.filter((i) => !i.checked).map((i) => i.title)} />
+      </>
     );
   }
 
@@ -67,13 +70,43 @@ function NoteSummary({ note }: { note: Note }) {
     const items = note.shoppingItems ?? [];
     const planned = items.reduce((sum, i) => sum + (i.price ?? 0), 0);
     const purchased = items.filter((i) => i.purchased).reduce((sum, i) => sum + (i.price ?? 0), 0);
+    const remaining = items.filter((i) => !i.purchased);
+    // 大きい数字は「まだ買っていない品の数」。以前は「3件」とだけ出ていて、何の数か分からなかった(2026-11-30)。
     return (
-      <div className="note-widget__shopping"><strong>{items.length}</strong><span>件</span><small>{items.length === 0 ? "商品がありません" : planned === 0 ? `${items.filter((i) => i.purchased).length}/${items.length} 購入済み` : `${yen(purchased)} / ${yen(planned)}`}</small></div>
+      <>
+        <div className="note-widget__shopping">
+          {items.length > 0 && (
+            <>
+              <span>あと</span>
+              <strong>{remaining.length}</strong>
+              <span>品</span>
+            </>
+          )}
+          <small>{items.length === 0 ? "商品がありません" : planned === 0 ? `${items.length - remaining.length}/${items.length} 購入済み` : `${yen(purchased)} / ${yen(planned)}`}</small>
+        </div>
+        <ItemPreview names={remaining.map((i) => i.name)} />
+      </>
     );
   }
 
   // 本文は3行で切り、行間 1.7(第8弾 N-1)。
   return note.body ? <p className="note-widget__body mt-1 line-clamp-3 text-xs text-slate-500">{note.body}</p> : null;
+}
+
+/** まだ済んでいない項目を3つまで(PC 幅だけ)。カードの下半分が空いて、何が入っているかは開くまで分からなかった(2026-11-30)。
+ *  スマホは1列で縦に長くなるので出さない。 */
+function ItemPreview({ names }: { names: string[] }) {
+  const shown = names.filter((name) => name.trim()).slice(0, 3);
+  if (shown.length === 0) return null;
+  const rest = names.length - shown.length;
+  return (
+    <ul className="note-widget__preview hidden md:block">
+      {shown.map((name, i) => (
+        <li key={`${name}-${i}`}>{name}</li>
+      ))}
+      {rest > 0 && <li className="note-widget__preview-more">ほか{rest}件</li>}
+    </ul>
+  );
 }
 
 export function NoteCard({ note, photos = [], onEdit, onDelete }: Props) {
@@ -90,7 +123,7 @@ export function NoteCard({ note, photos = [], onEdit, onDelete }: Props) {
 
   return (
     <>
-    <ListRow interactive className={`note-widget note-widget--${type} h-full p-0 md:min-h-[190px]`}>
+    <ListRow interactive className={`note-widget note-widget--${type} h-full p-0`}>
       <button
         type="button"
         onClick={() => onEdit(note)}

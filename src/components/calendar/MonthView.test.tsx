@@ -87,6 +87,21 @@ describe("マスの中の帯(予定名)", () => {
     expect(dotColorsOn("10")).toEqual([]);
   });
 
+  it("スマホ幅で使う印(色の点と件数)も持つ。点は3つまで、件数は全部を数える", () => {
+    const many = new Map([
+      [
+        "2026-09-10",
+        ["a", "b", "c", "d"].map((key) => ({ key, label: `予定${key}`, color: "#5e8bbc", kind: "event" as const })),
+      ],
+    ]);
+    renderMonth({ dayChips: many });
+    const cell = screen.getByText("10").closest("button");
+    expect(cell?.querySelectorAll(".spatial-calendar__mark").length).toBe(3);
+    expect(cell?.querySelector(".spatial-calendar__count")?.textContent).toBe("4件");
+    // 予定の無い日には印を出さない。
+    expect(screen.getByText("11").closest("button")?.querySelector(".spatial-calendar__marks")).toBeNull();
+  });
+
   it("帯を渡さない画面は、今までどおり点だけになる", () => {
     renderMonth({ eventDates: new Set(["2026-09-10"]) });
     expect(screen.queryByText("打ち合わせ")).toBeNull();

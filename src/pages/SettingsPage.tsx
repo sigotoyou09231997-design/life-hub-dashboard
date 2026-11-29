@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import type { Session } from "@supabase/auth-js";
 import { Link, useSearchParams } from "react-router-dom";
-import { CalendarArrowUp, CalendarDays, Database, Image as ImageIcon, LayoutGrid, Mail, PiggyBank, Plus, Sparkles, Wallet } from "lucide-react";
+import { CalendarArrowUp, CalendarDays, Database, Image as ImageIcon, LayoutGrid, Mail, Pencil, PiggyBank, Plus, Sparkles, Trash2, Wallet } from "lucide-react";
 import { db, ensureDefaultSettings } from "../db/schema";
 import type { CategoryBudget, GmailAccount, SavingsGoal } from "../types";
 import { sortSavingsGoals } from "../lib/savingsGoal";
@@ -489,18 +489,22 @@ export default function SettingsPage() {
                         <p className="truncate text-sm text-slate-700">{goal.name}</p>
                         <p className="text-[11px] tabular-nums text-slate-500">¥{goal.monthlyAmount.toLocaleString()} / 月</p>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-1">
                         <button
+                          type="button"
                           onClick={() => setGoalDraft({ id: goal.id, name: goal.name, amount: String(goal.monthlyAmount) })}
-                          className="text-xs font-medium text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                          aria-label={`${goal.name}を編集`}
+                          className="settings-row-action"
                         >
-                          編集
+                          <Pencil size={16} aria-hidden="true" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDeleteGoal(goal)}
-                          className="text-xs font-medium text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+                          aria-label={`${goal.name}を削除`}
+                          className="settings-row-action is-danger"
                         >
-                          削除
+                          <Trash2 size={16} aria-hidden="true" />
                         </button>
                       </div>
                     </ListRow>
@@ -574,20 +578,24 @@ export default function SettingsPage() {
                         <p className="truncate text-sm text-slate-700">{budget.category}</p>
                         <p className="text-[11px] tabular-nums text-slate-500">¥{budget.monthlyAmount.toLocaleString()} / 月</p>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-1">
                         <button
+                          type="button"
                           onClick={() =>
                             setBudgetDraft({ id: budget.id, category: budget.category, amount: String(budget.monthlyAmount) })
                           }
-                          className="text-xs font-medium text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                          aria-label={`${budget.category}の予算を編集`}
+                          className="settings-row-action"
                         >
-                          編集
+                          <Pencil size={16} aria-hidden="true" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleDeleteBudget(budget)}
-                          className="text-xs font-medium text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+                          aria-label={`${budget.category}の予算を削除`}
+                          className="settings-row-action is-danger"
                         >
-                          削除
+                          <Trash2 size={16} aria-hidden="true" />
                         </button>
                       </div>
                     </ListRow>
@@ -674,8 +682,10 @@ export default function SettingsPage() {
                       <div className="flex items-center justify-between gap-3">
                         <span className="truncate text-sm text-slate-700">{account.email}</span>
                         <button
+                          type="button"
                           onClick={() => handleDisconnectGmail(account)}
-                          className="shrink-0 text-xs font-medium text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+                          aria-label={`${account.email}の連携を解除`}
+                          className="settings-row-action is-danger is-text"
                         >
                           解除
                         </button>

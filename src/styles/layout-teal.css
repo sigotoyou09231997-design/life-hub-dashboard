@@ -1807,15 +1807,13 @@ button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
 /* 第8弾 3本目 お金 M-3: 記録0件の黒いカードの1行。 */
 .finance-trend-empty { margin: 0; padding: 1.2rem 0; color: rgba(244, 247, 247, 0.62); font-size: var(--fs-body); }
 
-/* 第8弾 3本目 メモ N-1/N-2: 上の橙の線をやめる。本文は行間 1.7。「タスク化・予定化」は PC では乗せた時だけ。 */
+/* 第8弾 3本目 メモ N-1/N-2: 上の橙の線をやめる。本文は行間 1.7。
+   「タスク化・予定化」を PC では乗せた時だけ出していたのは 2026-11-30 にやめた。見えない
+   ボタンの行がカードの下に場所だけ取り、PC のカードの下半分が空いて見えていたため。
+   (行ごと半透明にもしない。文字の濃さが 4.5:1 に届かなくなるため。) */
 .spatial-page .note-widget::before,
 .spatial-page .note-widget--checklist::before { display: none; }
 .note-widget__body { line-height: 1.7; }
-@media (hover: hover) and (pointer: fine) {
-  .note-widget .note-widget__actions > button:not(:last-child) { opacity: 0; transition: opacity 160ms ease; }
-  .note-widget:hover .note-widget__actions > button,
-  .note-widget:focus-within .note-widget__actions > button { opacity: 1; }
-}
 
 /* 第8弾 3本目 Gmail G-2/G-3: PC の行は 1行目＝差出人＋印＋日付、2行目＝件名、3行目＝抜粋(1行で切る)。絞り込みのチップは 13px・高さ 32px、件数は外側に小さく。 */
 .mail-compact {

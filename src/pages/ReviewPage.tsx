@@ -54,28 +54,60 @@ function MetricCard({ icon: Icon, label, value, note }: { icon: LucideIcon; labe
 }
 
 /** 日別の支出を細い棒で並べる。目盛りは付けない — 金額そのものは上の数字で
- * 読めるので、ここは「どの日に寄っていたか」だけが分かればいい。 */
-function DailyBars({ summary }: { summary: ReviewSummary }) {
-  const max = Math.max(...summary.dailyExpenses.map((day) => day.amount), 1);
+ * 読めるので、ここは「どの日に寄っていたか」だけが分かればいい。
+ * 週ごとの時は、前の週の同じ曜日を細い灰色の棒で隣に置く(2026-11-30)。週の始めは
+ * 棒が1本しか無く、何と比べて多いのか少ないのかが分からなかったため。月ごとは日数が
+ * 月で違って曜日もずれるので、比べる棒は出さない(下の月ごとの棒グラフで比べる)。 */
+function DailyBars({ summary, previous }: { summary: ReviewSummary; previous: ReviewSummary | null }) {
   // 月の31本は日ごとのラベルを入れると潰れるので、週だけ曜日を出す。
   const showLabels = summary.period.span === "week";
+  const prev =
+    showLabels && previous && previous.dailyExpenses.length === summary.dailyExpenses.length && previous.dailyExpenses.some((day) => day.amount > 0)
+      ? previous.dailyExpenses
+      : null;
+  const max = Math.max(...summary.dailyExpenses.map((day) => day.amount), ...(prev ?? []).map((day) => day.amount), 1);
+  const heightOf = (amount: number) => `${amount > 0 ? Math.max(4, (amount / max) * 100) : 3}%`;
   return (
-    <div className="review-bars flex items-end gap-1" style={{ height: 96 }}>
-      {summary.dailyExpenses.map((day) => (
-        <div key={day.date} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1" style={{ height: "100%" }}>
-          {/* 色に bg-accent/70 のような不透明度は付けない。--color-accent はCSS変数なので、
-              Tailwindが不透明度を混ぜられず background-color が透明になり、棒が消える。 */}
-          <div
-            className={`w-full rounded-t-[3px] ${day.amount > 0 ? "bg-accent" : "bg-white/45"}`}
-            style={{ height: `${day.amount > 0 ? Math.max(4, (day.amount / max) * 100) : 3}%` }}
-            title={`${day.date} ${yen(day.amount)}`}
-          />
-          {showLabels && (
-            <span className="text-[10px] text-slate-400">{format(parseISO(day.date), "E", { locale: ja })}</span>
-          )}
+    <>
+      {prev && (
+        <div className="review-bars__legend mb-2 flex justify-end gap-3 text-[11px] text-slate-500" aria-hidden="true">
+          <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-[2px] bg-accent" />この週</span>
+          <span className="inline-flex items-center gap-1.5"><i className="review-bars__prev h-2 w-2 rounded-[2px]" />前の週</span>
         </div>
-      ))}
-    </div>
+      )}
+      <div className="review-bars flex items-end gap-1" style={{ height: 96 }}>
+        {summary.dailyExpenses.map((day, i) => {
+          // 色に bg-accent/70 のような不透明度は付けない。--color-accent はCSS変数なので、
+          // Tailwindが不透明度を混ぜられず background-color が透明になり、棒が消える。
+          const bar = (
+            <div
+              className={`w-full rounded-t-[3px] ${day.amount > 0 ? "bg-accent" : "bg-white/45"}`}
+              style={{ height: heightOf(day.amount) }}
+              title={`${day.date} ${yen(day.amount)}`}
+            />
+          );
+          return (
+            <div key={day.date} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-1" style={{ height: "100%" }}>
+              {prev ? (
+                <div className="flex h-full w-full items-end justify-center gap-[3px]">
+                  <div
+                    className="review-bars__prev w-[34%] rounded-t-[3px]"
+                    style={{ height: prev[i].amount > 0 ? heightOf(prev[i].amount) : "0%" }}
+                    title={`前の週 ${prev[i].date} ${yen(prev[i].amount)}`}
+                  />
+                  <div className="flex h-full w-[46%] flex-col justify-end">{bar}</div>
+                </div>
+              ) : (
+                bar
+              )}
+              {showLabels && (
+                <span className="text-[10px] text-slate-400">{format(parseISO(day.date), "E", { locale: ja })}</span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
@@ -373,7 +405,7 @@ export default function ReviewPage() {
                 )}
               </div>
               <div className="mt-5">
-                <DailyBars summary={summary} />
+                <DailyBars summary={summary} previous={previous} />
               </div>
               <div className="mt-3 flex items-center justify-between border-t border-white/35 pt-3 text-xs text-slate-500">
                 <span>1日あたり {yen(summary.expensePerDay)}</span>

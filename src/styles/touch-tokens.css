@@ -75,3 +75,47 @@ svg.lucide:not([stroke-width^="3"]) {
 ) svg.lucide:not([stroke-width^="3"]) {
   stroke-width: 2.25;
 }
+
+/* 設定の一覧の行についた「編集」「削除」「解除」(貯金目標・カテゴリの予算・Gmail)。
+   以前は 29×21px の文字だけのリンクで、押せる所が小さかった(axe の目安は 24×24 以上)。
+   メモのカードと同じく、1つずつ分けた 32px の四角のボタンにする(1本の溝には詰めない)。
+   「解除」は消すのではなく連携を外すので、アイコンにせず文字のまま、同じ高さに揃える。 */
+.settings-row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: #64748b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.settings-row-action.is-danger {
+  color: #94a3b8;
+}
+
+.settings-row-action.is-text {
+  width: auto;
+  padding-inline: 0.625rem;
+  color: #b42318;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.settings-row-action:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.settings-row-action.is-danger:hover,
+.settings-row-action.is-danger:active {
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.settings-row-action:focus-visible {
+  outline: 2px solid var(--brand-700);
+  outline-offset: 1px;
+}
