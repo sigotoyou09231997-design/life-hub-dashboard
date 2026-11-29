@@ -17,7 +17,9 @@ describe("ページの見出しの下の「いまの状態」", () => {
 
   it("メモ・リスト: 種類ごとの数。1つも無ければ「まだ何もありません」", () => {
     expect(notesStatusText({ memo: 0, checklist: 0, shopping: 0 })).toBe("まだ何もありません");
-    expect(notesStatusText({ memo: 2, checklist: 1, shopping: 0 })).toBe("メモ 2・チェックリスト 1・買い物リスト 0");
+    expect(notesStatusText({ memo: 2, checklist: 1, shopping: 0 })).toBe("メモ2件・チェックリスト1件");
+    expect(notesStatusText({ memo: 2, checklist: 1, shopping: 1 })).toBe("メモ2件・チェックリスト1件・買い物リスト1件");
+    expect(notesStatusText({ memo: 0, checklist: 0, shopping: 3 })).toBe("買い物リスト3件");
   });
 
   it("旅行計画: 状態ごとの件数(0件の状態は出さない)。1つも無ければ「まだ旅行はありません」", () => {

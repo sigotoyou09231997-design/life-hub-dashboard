@@ -296,6 +296,78 @@
   white-space: nowrap;
 }
 
+/* スマホ幅の月表示だけで使う印(色の点＋件数)。ふだんは隠し、pages-warm.css の
+   639px 以下で出す。点は帯と同じ人の色、固定費は帯と同じく点線の輪にして見分ける。 */
+.spatial-calendar__marks {
+  display: none;
+}
+
+.spatial-calendar__mark-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 6px;
+}
+
+.spatial-calendar__mark {
+  --chip-color: #5e8bbc;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--chip-color);
+}
+
+.spatial-calendar__mark.is-fixed-cost {
+  border: 1.5px solid var(--chip-color);
+  background: transparent;
+}
+
+.spatial-calendar__mark.is-task {
+  background: #cf9448;
+}
+
+.spatial-calendar__mark.is-trip {
+  background: #ea580c;
+}
+
+.spatial-calendar__count {
+  color: #5b6472;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* カレンダーの下の「その日の支払い」。スマホ幅だけで出す(マスの印は件数だけなので、
+   名前と金額をここで読む)。PC 幅はマスの帯で読めるので出さない。 */
+.calendar-day-payments {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .calendar-day-payments {
+    display: block;
+  }
+}
+
+.calendar-day-payments__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-day-payments__item {
+  --chip-color: #9a7bb8;
+  padding: 0.55rem 0.75rem;
+  border-left: 2px dotted var(--chip-color);
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--chip-color) 8%, #fff);
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
 /* 固定費の支払日は予定ではないので、同じ形のまま一段控えめにする。 */
 .spatial-calendar__chip.is-fixed-cost {
   border-left-style: dotted;

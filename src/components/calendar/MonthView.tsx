@@ -191,6 +191,26 @@ export function MonthView({
                       ))}
                     </span>
                   )}
+                  {/* スマホ幅の月表示だけで使う、小さな印(色の点＋件数)。マスが狭いと帯の予定名は
+                      「家賃 ¥7…」のように切れて読めないので、スマホでは帯を隠してこちらを出し、
+                      予定そのものはカレンダーの下の「その日の予定」で読む(pages-warm.css の 639px 以下)。
+                      PC 幅では出さない(帯で読めるため)。 */}
+                  {(chips.length > 0 || hasTask || hasTrip) && (
+                    <span className="spatial-calendar__marks">
+                      <span className="spatial-calendar__mark-dots" aria-hidden="true">
+                        {chips.slice(0, 3).map((chip) => (
+                          <span
+                            key={chip.key}
+                            className={`spatial-calendar__mark${chip.kind === "fixedCost" ? " is-fixed-cost" : ""}`}
+                            style={{ "--chip-color": chip.color } as CSSProperties}
+                          />
+                        ))}
+                        {hasTask && <span className="spatial-calendar__mark is-task" />}
+                        {hasTrip && <span className="spatial-calendar__mark is-trip" />}
+                      </span>
+                      {chips.length > 0 && <span className="spatial-calendar__count">{chips.length}件</span>}
+                    </span>
+                  )}
                 </>
               ) : (
                 <span className="block h-[28px] w-full overflow-hidden px-0.5 text-center text-[10px] font-semibold leading-[13px] text-red-500">

@@ -21,10 +21,19 @@ export function expenseStatusText(spent: number, daysUntilPayday: number | null,
   return `${name} ¥${Math.round(spent).toLocaleString()}・給料日まで${daysUntilPayday}日`;
 }
 
-/** メモ・リスト: 「メモ 2・チェックリスト 1・買い物リスト 0」。1つも無ければ「まだ何もありません」。 */
+/** メモ・リスト: 「メモ2件・チェックリスト1件」(0件の種類は省く)。1つも無ければ「まだ何もありません」。 */
 export function notesStatusText(counts: { memo: number; checklist: number; shopping: number }): string {
   if (counts.memo + counts.checklist + counts.shopping === 0) return "まだ何もありません";
-  return `メモ ${counts.memo}・チェックリスト ${counts.checklist}・買い物リスト ${counts.shopping}`;
+  // 単位を付けて「メモ2件」の形に(予定・タスクの「予定2件」とそろえる)。0件の種類は、旅行と同じく省く。
+  const parts: [string, number][] = [
+    ["メモ", counts.memo],
+    ["チェックリスト", counts.checklist],
+    ["買い物リスト", counts.shopping],
+  ];
+  return parts
+    .filter(([, n]) => n > 0)
+    .map(([label, n]) => `${label}${n}件`)
+    .join("・");
 }
 
 /** 旅行計画: 「旅行中 1件・計画中 2件・完了 3件」(0件の状態は省く)。1つも無ければ「まだ旅行はありません」。 */

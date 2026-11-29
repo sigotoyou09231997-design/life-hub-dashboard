@@ -1728,6 +1728,48 @@ button.week-view__bar:hover {
   color: var(--warm-ink-3);
 }
 
+/* 買い物リストの「あと 2 品」。「あと」と数字の間を少し空ける。 */
+.spatial-page .note-widget__shopping > span:first-child {
+  margin-right: 0.25em;
+  margin-left: 0;
+}
+
+/* チェックリスト・買い物リストの、まだ済んでいない項目(3つまで・PC 幅だけ)。 */
+.spatial-page .note-widget__preview {
+  margin-top: 0.6rem;
+  color: var(--warm-ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.spatial-page .note-widget__preview li {
+  position: relative;
+  overflow: hidden;
+  padding-left: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spatial-page .note-widget__preview li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0.1rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.125rem;
+  opacity: 0.55;
+}
+
+.spatial-page .note-widget__preview .note-widget__preview-more {
+  color: var(--warm-ink-3);
+}
+
+.spatial-page .note-widget__preview .note-widget__preview-more::before {
+  content: none;
+}
+
 /* .spatial-page .notes-toolbar の角丸を「丸いボタン(--r-pill)」にしていたのをやめた(2026-10-13、本人「角丸にしすぎて、
    ボタンが飛び出たりしてる」)。検索欄と絞り込みのボタンが入った高さ約110pxの箱が半円の角になり、中身が角からはみ出していた。
    ほかのカードと同じ角丸(上の .spatial-page .notes-toolbar のまとまりの --warm-r-lg)に戻す。 */
@@ -2262,11 +2304,12 @@ button.week-view__bar:hover {
     gap: 0;
   }
 
-  /* 1行の高さも実測に合わせる。TimeTree は 428px 幅の端末で1行120px ＝ マスの幅の
-     約1.96倍だったので、画面幅に対する比（28vw）で持たせて、どの端末でも同じ
-     縦横の比になるようにする（幅の広い端末で伸びすぎないよう上限だけ付ける）。 */
+  /* 1行の高さ。以前は TimeTree に合わせて帯が3本入る高さ（28vw）にしていたが、
+     スマホのマスでは帯の予定名が「家賃 ¥7…」のように切れて読めず、行の下半分も空いていた。
+     2026-11-30 から、マスには色の点と件数だけを出し（下の .spatial-calendar__marks）、
+     予定はカレンダーの下の「その日の予定」で読む形にしたので、行は日付と印が入る高さまで詰める。 */
   .spatial-page .calendar-workspace__month .spatial-calendar__cell {
-    min-height: min(28vw, 8.5rem);
+    min-height: 3.5rem;
     border-top: 1px solid var(--warm-line);
     border-radius: 0;
   }
@@ -2315,23 +2358,38 @@ button.week-view__bar:hover {
     padding-block: 3px 2px;
   }
 
-  /* 日付の文字は TimeTree の実測どおり10px（丸は14px）。ここが2割大きいだけで、
-     マスの上のほうだけ文字が詰まって見えていた。丸の位置も実測に合わせてあり、
-     区切り線から数字の上端まで6.3px、数字の下端から帯まで8.4px になる。 */
+  /* 日付の文字は12px（丸は22px）。帯をやめて行に余裕ができたので、以前の10px から
+     読める大きさへ戻した。 */
   .spatial-page .calendar-workspace__month .spatial-calendar__cell > span:nth-child(1) {
-    width: 0.875rem;
-    height: 0.875rem;
-    font-size: 0.625rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    font-size: 0.75rem;
   }
 
+  /* タスク・旅行の点の行は、下の印（.spatial-calendar__marks）にまとめて出すので隠す。 */
   .spatial-page .calendar-workspace__month .spatial-calendar__cell > span:nth-child(2) {
-    height: 0.3rem;
+    display: none;
   }
 
-  /* 曜日の見出しも同じ理由で小さくする（TimeTree の実測は約9.6px）。 */
+  /* 曜日の見出しは11px（以前の約9.6px は小さすぎた）。 */
   .spatial-page .calendar-workspace__month .spatial-calendar__weekdays > div {
     padding-block: 0.35rem 0.5rem;
-    font-size: 0.6rem;
+    font-size: 0.6875rem;
+  }
+
+  /* マスの中は、予定名の帯と祝日名の帯を隠して、色の点（3つまで）と件数だけにする。
+     祝日は日付の赤い文字で分かり、名前は下の「その日の予定」の見出しに出る。 */
+  .spatial-page .calendar-workspace__month .spatial-calendar__chips,
+  .spatial-page .calendar-workspace__month .spatial-calendar__holiday {
+    display: none;
+  }
+
+  .spatial-page .calendar-workspace__month .spatial-calendar__marks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 3px;
   }
 
   /* 今日の印は、マスの下端に浮かせた点をやめて、日付を黒丸で囲む（TimeTree と同じ）。
@@ -2387,4 +2445,9 @@ button.week-view__bar:hover {
   .spatial-page .note-widget:hover {
     transform: none;
   }
+}
+
+/* ふりかえり(週ごと): 前の週の同じ曜日の棒。この週の青緑の棒より一段控えめな灰色。 */
+.review-bars__prev {
+  background: #cfd8d6;
 }

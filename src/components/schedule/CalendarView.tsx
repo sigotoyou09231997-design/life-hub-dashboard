@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { startOfMonth, endOfMonth, startOfWeek, endOfWeek } from "date-fns";
 import { Plus } from "lucide-react";
@@ -150,6 +150,7 @@ export function CalendarView({
   const tripDates = collectSpanDates(tripAgenda);
 
   const dayEvents = occurringOn(shownEvents, selectedDate);
+  const dayFixedCostChips = (dayChips.get(selectedDate) ?? []).filter((chip) => chip.kind === "fixedCost");
   const dayTasks = tasks.filter((t) => t.dueDate === selectedDate && !t.parentTaskId);
   const dayTripAgenda = occurringOn(tripAgenda, selectedDate);
   const selectedHoliday = getHolidayMapForYear(Number(selectedDate.slice(0, 4))).get(selectedDate);
@@ -264,6 +265,25 @@ export function CalendarView({
             </div>
             <EventList events={dayEvents} onEdit={onEditEvent} onDelete={onDeleteEvent} onDate={selectedDate} />
           </div>
+
+          {/* 固定費の支払日。PC はマスの帯で名前と金額まで読めるが、スマホのマスは点と件数だけなので、
+              ここで読めるようにする(PC 幅では出さない。pages-warm.css)。予定ではないので、予定の一覧とは分ける。 */}
+          {dayFixedCostChips.length > 0 && (
+            <div className="calendar-day-payments">
+              <p className="mb-2 text-sm font-medium text-slate-600">{formatDisplayDate(selectedDate)}の支払い</p>
+              <ul className="calendar-day-payments__list">
+                {dayFixedCostChips.map((chip) => (
+                  <li
+                    key={chip.key}
+                    className="calendar-day-payments__item"
+                    style={{ "--chip-color": chip.color } as CSSProperties}
+                  >
+                    {chip.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {dayTripAgenda.length > 0 && (
             <div>
