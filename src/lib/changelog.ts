@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-30-228",
+    date: "2026-11-30",
+    area: "全体",
+    title: "読み上げと文字の濃さを整えました",
+    description:
+      "画面の読み上げで、ボタンの名前が見えている字と食い違っていた所(サブスク・固定費の行、タスクの行、左のメニューの「アカウント」、ホームの週の日付など)を、見えている字がそのまま名前になるようにしました。カレンダーの祝日・固定費の帯、済んだタスクの札、注意・完了の札の字を、白地で読みやすい濃さにしました。",
+  },
+  {
     id: "2026-11-30-227",
     date: "2026-11-30",
     area: "全体",
