@@ -86,15 +86,21 @@ export function EventList({ events, onEdit, onDelete, emptyMessage = "予定は�
                     </span>
                   )}
                   {soccer ? (
-                    <>
+                    // サッカーの試合は、リーグ名・U-NEXT の札を必ず時刻・場所の次の行から始める(2026-11-30 本人)。
+                    // 場所の長さしだいで札が場所の横に入り込んだり、U-NEXT だけ次の行へ落ちたりしてそろわなかったため。
+                    <span className="flex basis-full flex-wrap items-center gap-x-2.5 gap-y-1">
                       {soccer.competition && <Badge tone="accent">{soccer.competition}</Badge>}
                       {soccer.unext && <span className="soccer-unext">U-NEXT</span>}
-                    </>
+                      <PersonTags event={ev} people={people} />
+                      {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
+                    </span>
                   ) : (
-                    <Badge tone={category.tone}>{category.label}</Badge>
+                    <>
+                      <Badge tone={category.tone}>{category.label}</Badge>
+                      <PersonTags event={ev} people={people} />
+                      {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
+                    </>
                   )}
-                  <PersonTags event={ev} people={people} />
-                  {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
                 </div>
               </div>
               {/* オンライン会議のリンクがあれば、編集を開かずにそのまま入れるボタン(2026-11-26)。 */}
