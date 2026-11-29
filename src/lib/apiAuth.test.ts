@@ -42,7 +42,8 @@ describe("AI の窓口へのログインの証明", () => {
     await extractReceiptFromImage("aGVsbG8=", "image/jpeg", "2026-11-26");
     await extractFixedCostFromImage("aGVsbG8=", "image/jpeg", "2026-11-26");
     await extractTripPlanFromSources({ text: "1日目 清水寺", today: "2026-11-26" });
-    await generateDraft({ subject: "件名", body: "本文", from: "a@example.com" } as Parameters<typeof generateDraft>[0]);
+    // 名乗りは渡しておく(省くと設定の値をログイン情報から読みに行き、AI の窓口以外の通信が1回増える)。
+    await generateDraft({ subject: "件名", body: "本文", from: "a@example.com", senderName: "" } as Parameters<typeof generateDraft>[0]);
 
     expect(sentHeaders).toHaveLength(4);
     for (const headers of sentHeaders) {

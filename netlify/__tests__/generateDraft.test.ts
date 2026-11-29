@@ -5,6 +5,7 @@ import {
   formatBusySlots,
   formatCandidateLabel,
   parseModelOutput,
+  cleanSenderName,
   stripKnownGreetingAndClosing,
 } from "../functions/generateDraft";
 
@@ -141,7 +142,7 @@ describe("formatCandidateLabel", () => {
 
 describe("stripKnownGreetingAndClosing", () => {
   it("removes a leading greeting+self-introduction the model echoed despite instructions", () => {
-    const result = stripKnownGreetingAndClosing("お世話になっております。\n船田です。\n\nご連絡ありがとうございます。");
+    const result = stripKnownGreetingAndClosing("お世話になっております。\n山田です。\n\nご連絡ありがとうございます。", "山田");
     expect(result).toBe("ご連絡ありがとうございます。");
   });
 
@@ -156,21 +157,22 @@ describe("stripKnownGreetingAndClosing", () => {
   });
 
   // 実際に出た不具合(2026-08-24): お礼の次の行で改めて名乗るため、固定で足す
-  // 「お世話になっております。船田です。」と合わせて名乗りが2回続いて見えていた。
+  // 「お世話になっております。〇〇です。」と合わせて名乗りが2回続いて見えていた。
   it("removes a second self-introduction that follows a thanks line", () => {
     const result = stripKnownGreetingAndClosing(
-      "ご連絡いただきありがとうございます。\n船田です。\n\n履歴書の再提出につきまして、承知いたしました。",
+      "ご連絡いただきありがとうございます。\n山田です。\n\n履歴書の再提出につきまして、承知いたしました。",
+      "山田",
     );
     expect(result).toBe("ご連絡いただきありがとうございます。\n\n履歴書の再提出につきまして、承知いたしました。");
   });
 
   it("removes a greeting sentence that shares a line with real content, keeping the content", () => {
-    const result = stripKnownGreetingAndClosing("お世話になっております。船田です。ご連絡ありがとうございます。");
+    const result = stripKnownGreetingAndClosing("お世話になっております。山田です。ご連絡ありがとうございます。", "山田");
     expect(result).toBe("ご連絡ありがとうございます。");
   });
 
   it("removes a company-prefixed self-introduction", () => {
-    const result = stripKnownGreetingAndClosing("いつもお世話になっております。\n株式会社サンプルの船田でございます。\n\n承知いたしました。");
+    const result = stripKnownGreetingAndClosing("いつもお世話になっております。\n株式会社サンプルの山田でございます。\n\n承知いたしました。", "山田");
     expect(result).toBe("承知いたしました。");
   });
 
@@ -182,6 +184,29 @@ describe("stripKnownGreetingAndClosing", () => {
   it("keeps a sentence that merely mentions the name without being a self-introduction", () => {
     const result = stripKnownGreetingAndClosing("採用担当の田中様にお伝えください。");
     expect(result).toBe("採用担当の田中様にお伝えください。");
+  });
+
+  // 名乗りの名前はコードに持たず、設定から渡す(2026-11-29、公開リポジトリから本名を外した)。
+  it("does not strip a self-introduction line when no sender name is configured", () => {
+    expect(stripKnownGreetingAndClosing("お世話になっております。\n山田です。\n\n承知いたしました。")).toBe("山田です。\n\n承知いたしました。");
+  });
+
+  it("strips only the configured name, not someone else's", () => {
+    expect(stripKnownGreetingAndClosing("鈴木です。\n承知いたしました。", "山田")).toBe("鈴木です。\n承知いたしました。");
+  });
+
+  it("treats regex characters in the sender name literally", () => {
+    expect(stripKnownGreetingAndClosing("山.田です。\n承知いたしました。", "山.田")).toBe("承知いたしました。");
+    expect(stripKnownGreetingAndClosing("山x田です。\n承知いたしました。", "山.田")).toBe("山x田です。\n承知いたしました。");
+  });
+});
+
+describe("cleanSenderName", () => {
+  it("trims, keeps one line and caps the length", () => {
+    expect(cleanSenderName("  山田\n太郎 ")).toBe("山田 太郎");
+    expect(cleanSenderName("あ".repeat(30))).toHaveLength(20);
+    expect(cleanSenderName(undefined)).toBe("");
+    expect(cleanSenderName(42)).toBe("");
   });
 });
 

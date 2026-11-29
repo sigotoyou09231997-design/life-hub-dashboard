@@ -50,7 +50,7 @@ let lifecycleListenersAttached = false;
  * Dexie は削除対象のテーブルに1つでもフックが登録済みだと table.clear() を
  * 1行ずつ削除する経路に切り替え、'deleting' フックを毎回発火させる。これを
  * 素通りさせると、ローカルの安全な空っぽ化のはずが「全行削除」としてsyncQueueに
- * 積まれ、次の同期でサーバー側まで消してしまう(2026-09-28、実際に船田悦司さんの
+ * 積まれ、次の同期でサーバー側まで消してしまう(2026-09-28、実際に本人の
  * 端末内データが空になった事故で発覚。幸いサーバー側は無事だった)。 */
 export async function withSyncSuppressed<T>(fn: () => Promise<T>): Promise<T> {
   applyingRemoteChange = true;
