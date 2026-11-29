@@ -2,14 +2,14 @@ import type { ExtractedTripItem } from "./mailPlanImport";
 import type { ScannedImage } from "./imageDownscale";
 import { authorizationHeader } from "./apiAuth";
 
-/** 写真・文章から旅行の日程を読み取る(netlify/functions/extractTripPlan.ts,
+/** 写真・文章から旅行の日程を読み取る(api/extractTripPlan.ts,
  * api/extractTripPlan.ts)。読み取りはGmailの取り込みと同じ関数を呼ぶ — 同じ
  * 「日程を取り出す」判断を2か所に分けて持つと、片方だけ良くなってしまうため。
  *
  * Anthropicの鍵をブラウザに出さないためサーバー経由にする点は、レシートの
  * 読み取り(src/lib/receiptScan.ts)やAI下書き(src/lib/gmail.ts)と同じ。 */
 
-/** サーバーが受け取れる画像形式(netlify/functions/extractTripPlan.ts の ALLOWED_MEDIA_TYPES)。 */
+/** サーバーが受け取れる画像形式(api/extractTripPlan.ts の ALLOWED_MEDIA_TYPES)。 */
 export const SUPPORTED_SCAN_MEDIA_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 /** 一度に渡せる写真の枚数(サーバー側の MAX_IMAGES と揃える)。 */

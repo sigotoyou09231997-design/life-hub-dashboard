@@ -17,8 +17,8 @@ export interface NotificationSignals {
   gmailUnprocessed: SyncedEmail[];
   overdueTasks: Task[];
   /** まだ超えていないが、今のペースだと給料日までに超えそうなカテゴリ予算。
-   * 2026-09-05 に category_budgets を同期の対象にしたので、同じ内容は
-   * サーバーからの Web Push でも届く(netlify/functions/checkBudgetAndNotify.ts)。
+   * 2026-09-05 に category_budgets を同期の対象にし、同じ内容をサーバーからの Web Push でも
+   * 送っていた(Netlify の checkBudgetAndNotify。2026-10-21 に終了)。
    * 式も足切りも src/lib/categoryBudget.ts の forecastFor に揃えてあり、
    * ここで見える警告と届く通知は食い違わない。 */
   budgetForecasts: CategoryBudgetForecast[];

@@ -116,7 +116,7 @@ description: 旅行の日程を一緒に作り、ユーザーが望めば LIFE H
 
 ## サーバーを直す時の注意
 
-- **相対 import には `.js` を付ける**(`api/` と `netlify/functions/` の中)。package.json が `type: module` で、
+- **相対 import には `.js` を付ける**(`api/` の中)。package.json が `type: module` で、
   拡張子が無いと Vercel 上で関数ごと落ちる(2026-10-07 に `api/mcp.ts` で実際に落ちた)。
-  手元のテストと型チェックは通ってしまうので、`netlify/__tests__/mcp.test.ts` が止める。
-- `api/mcp.ts` と `netlify/functions/mcp.ts` は、中核が完全に同一(テストが確かめる)。直す時は両方。
+  手元のテストと型チェックは通ってしまうので、`api/__tests__/mcp.test.ts` が止める。
+- サーバー関数は `api/mcp.ts` だけ(以前あった Netlify 版 `netlify/functions/mcp.ts` は 2026-11-30 に消した)。

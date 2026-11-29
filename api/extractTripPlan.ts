@@ -3,15 +3,12 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 // 確かめ方は場所の提案と同じ。api/ どうしの読み込みは .js を付ける(付けないと Vercel で落ちる)。
 import { verifySession } from "./suggestPlaces.js";
 
-/** Vercel向けの入り口。このリポジトリはNetlifyとVercelの両方に配信されており、
- * サーバー関数は netlify/functions/ と api/ に別々に置く決まり(generateDraft・
- * tokenExchange も同じ)。
+/** 写真・文章・メールから日程を読み取るサーバー関数(Vercel)。
  *
- * 判断のロジックは netlify/functions/extractTripPlan.ts と同じものを写してある。
- * netlify側から読み込む形にしたところ、Vercelのバンドルに含まれず
- * FUNCTION_INVOCATION_FAILED で落ちたため(2026-08-25)。片方だけ直して食い違わない
- * よう、netlify/__tests__/extractTripPlan.test.ts で両者が同じ結果を返すことを
- * 突き合わせている。 */
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * api/ の外から読み込む形にしたところ、Vercelのバンドルに含まれず
+ * FUNCTION_INVOCATION_FAILED で落ちたため(2026-08-25)、要る決まりはこのファイルの中に書く。
+ * テストは api/__tests__/extractTripPlan.test.ts。 */
 
 const ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages";
 const MODEL = "claude-sonnet-5";

@@ -11,7 +11,7 @@ import { todayStr } from "./date";
  *
  * 時刻の扱いは「浮動時間」— TZID もUTCの Z も付けない。このアプリは日付も時刻も
  * タイムゾーンを持たない文字列(YYYY-MM-DD / HH:mm)のまま保存していて、書いた本人の
- * 手元の時計がそのまま正しい(netlify/functions/checkBudgetAndNotify.ts と同じ割り切り)。
+ * 手元の時計がそのまま正しい(以前の Netlify の定期通知 checkBudgetAndNotify と同じ割り切り)。
  * 浮動時間は取り込んだ端末のローカル時刻として読まれるので、この持ち方と食い違わない。
  */
 

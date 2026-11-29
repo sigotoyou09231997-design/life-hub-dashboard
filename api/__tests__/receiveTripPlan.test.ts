@@ -1,22 +1,13 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
+import handler, {
   MAX_ITEMS,
-  handler as netlifyHandler,
   interpretRpcResult,
   normalizeCode,
   normalizeDate,
   normalizeTime,
   parseReceivedPlan,
-} from "../functions/receiveTripPlan";
-import vercelHandler, {
-  MAX_ITEMS as VERCEL_MAX_ITEMS,
-  interpretRpcResult as vercelInterpretRpcResult,
-  normalizeCode as vercelNormalizeCode,
-  normalizeDate as vercelNormalizeDate,
-  normalizeTime as vercelNormalizeTime,
-  parseReceivedPlan as vercelParseReceivedPlan,
-} from "../../api/receiveTripPlan";
+} from "../receiveTripPlan";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -186,39 +177,7 @@ describe("interpretRpcResult", () => {
   });
 });
 
-describe("Netlify版とVercel版のずれ", () => {
-  const bodies: unknown[] = [
-    okBody(),
-    okBody({ code: "" }),
-    okBody({ items: [] }),
-    okBody({ items: [{ date: "2026-9-3", startTime: "9:00", endTime: "8:00", title: "x", type: "transport", endLocation: "y", amount: 1 }, { title: "a" }] }),
-    { code: CODE, items: [{ date: "2026-02-30", title: "実在しない日" }] },
-    null,
-    "text",
-  ];
-
-  it("同じ入力から同じ結果を作る", () => {
-    for (const body of bodies) expect(vercelParseReceivedPlan(body)).toEqual(parseReceivedPlan(body));
-    expect(VERCEL_MAX_ITEMS).toBe(MAX_ITEMS);
-    for (const value of ["LH-ab cd", undefined, 5]) expect(vercelNormalizeCode(value)).toBe(normalizeCode(value));
-    for (const value of ["2026-9-3", "2026-02-30", "x"]) expect(vercelNormalizeDate(value)).toBe(normalizeDate(value));
-    for (const value of ["9:00", "24:00", "x"]) expect(vercelNormalizeTime(value)).toBe(normalizeTime(value));
-  });
-
-  it("同じ応答から同じ返事を作る", () => {
-    const plan = { code: "X", items: [{ date: "2026-12-27", title: "a", type: "other" as const }], skipped: 1 };
-    const rpcs: [number, unknown][] = [
-      [200, { ok: true }],
-      [200, { ok: false, reason: "invalid_code" }],
-      [200, { ok: false, reason: "invalid_items" }],
-      [404, {}],
-      [500, null],
-    ];
-    for (const [status, data] of rpcs) expect(vercelInterpretRpcResult(status, data, plan)).toEqual(interpretRpcResult(status, data, plan));
-  });
-});
-
-/** 実際に Supabase へ送る内容と、返事の形を、Vercel版・Netlify版の両方で確かめる。 */
+/** 実際に Supabase へ送る内容と、返事の形を確かめる。 */
 describe("受け口(handler)", () => {
   function stubSupabase(rpc: { status: number; body: unknown }) {
     const fetchMock = vi.fn(async () => ({ status: rpc.status, json: async () => rpc.body }));
@@ -228,7 +187,7 @@ describe("受け口(handler)", () => {
     return fetchMock;
   }
 
-  async function callVercel(method: string, body: unknown) {
+  async function call(method: string, body: unknown) {
     let status = 0;
     let json: unknown;
     const res = {
@@ -241,60 +200,48 @@ describe("受け口(handler)", () => {
         return res;
       },
     };
-    await vercelHandler({ method, body } as never, res as never);
+    await handler({ method, body } as never, res as never);
     return { status, json: json as Record<string, unknown> };
   }
 
-  async function callNetlify(method: string, body: unknown) {
-    const result = (await netlifyHandler({ httpMethod: method, body: JSON.stringify(body) } as never, {} as never)) as {
-      statusCode: number;
-      body: string;
-    };
-    return { status: result.statusCode, json: JSON.parse(result.body) as Record<string, unknown> };
-  }
+  it("正規化したコードと検証済みの予定を、Supabase の関数へ渡す", async () => {
+    const fetchMock = stubSupabase({ status: 200, body: { ok: true, received: 2 } });
+    const reply = await call("POST", okBody({ items: [{ date: "2026-12-27", title: "昼食", amount: 3000 }] }));
+    expect(reply.status).toBe(200);
+    expect(reply.json).toMatchObject({ ok: true, received: 1 });
 
-  for (const [name, call] of [["Vercel版", callVercel], ["Netlify版", callNetlify]] as const) {
-    describe(name, () => {
-      it("正規化したコードと検証済みの予定を、Supabase の関数へ渡す", async () => {
-        const fetchMock = stubSupabase({ status: 200, body: { ok: true, received: 2 } });
-        const reply = await call("POST", okBody({ items: [{ date: "2026-12-27", title: "昼食", amount: 3000 }] }));
-        expect(reply.status).toBe(200);
-        expect(reply.json).toMatchObject({ ok: true, received: 1 });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://example.supabase.co/rest/v1/rpc/receive_chatgpt_trip");
+    expect((init.headers as Record<string, string>).apikey).toBe("anon-key");
+    const sent = JSON.parse(init.body as string);
+    expect(sent).toMatchObject({ p_code: "LHABCDEFGHJKLMNPQRSTUV", p_trip_name: "四国旅行", p_start_date: "2026-12-27" });
+    expect(sent.p_items).toEqual([{ date: "2026-12-27", title: "昼食", type: "other" }]);
+    expect(JSON.stringify(sent)).not.toContain("3000");
+  });
 
-        const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-        expect(url).toBe("https://example.supabase.co/rest/v1/rpc/receive_chatgpt_trip");
-        expect((init.headers as Record<string, string>).apikey).toBe("anon-key");
-        const sent = JSON.parse(init.body as string);
-        expect(sent).toMatchObject({ p_code: "LHABCDEFGHJKLMNPQRSTUV", p_trip_name: "四国旅行", p_start_date: "2026-12-27" });
-        expect(sent.p_items).toEqual([{ date: "2026-12-27", title: "昼食", type: "other" }]);
-        expect(JSON.stringify(sent)).not.toContain("3000");
-      });
+  it("コードが違えば 401、内容が駄目なら Supabase を呼ばずに 400", async () => {
+    const fetchMock = stubSupabase({ status: 200, body: { ok: false, reason: "invalid_code" } });
+    expect((await call("POST", okBody())).status).toBe(401);
+    fetchMock.mockClear();
+    expect((await call("POST", okBody({ items: [] }))).status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 
-      it("コードが違えば 401、内容が駄目なら Supabase を呼ばずに 400", async () => {
-        const fetchMock = stubSupabase({ status: 200, body: { ok: false, reason: "invalid_code" } });
-        expect((await call("POST", okBody())).status).toBe(401);
-        fetchMock.mockClear();
-        expect((await call("POST", okBody({ items: [] }))).status).toBe(400);
-        expect(fetchMock).not.toHaveBeenCalled();
-      });
+  it("POST 以外は断る。Supabase に届かなければ 502", async () => {
+    stubSupabase({ status: 200, body: { ok: true } });
+    expect((await call("GET", okBody())).status).toBe(405);
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      throw new Error("network");
+    }));
+    expect((await call("POST", okBody())).status).toBe(502);
+  });
 
-      it("POST 以外は断る。Supabase に届かなければ 502", async () => {
-        stubSupabase({ status: 200, body: { ok: true } });
-        expect((await call("GET", okBody())).status).toBe(405);
-        vi.stubGlobal("fetch", vi.fn(async () => {
-          throw new Error("network");
-        }));
-        expect((await call("POST", okBody())).status).toBe(502);
-      });
-
-      it("接続設定が無ければ 503", async () => {
-        vi.stubGlobal("fetch", vi.fn());
-        vi.stubEnv("VITE_SUPABASE_URL", "");
-        vi.stubEnv("VITE_SUPABASE_ANON_KEY", "");
-        expect((await call("POST", okBody())).status).toBe(503);
-      });
-    });
-  }
+  it("接続設定が無ければ 503", async () => {
+    vi.stubGlobal("fetch", vi.fn());
+    vi.stubEnv("VITE_SUPABASE_URL", "");
+    vi.stubEnv("VITE_SUPABASE_ANON_KEY", "");
+    expect((await call("POST", okBody())).status).toBe(503);
+  });
 });
 
 /** ChatGPT に読み込ませる接続の定義(public/chatgpt/openapi.json)が、受け口と食い違っていないこと。 */

@@ -7,15 +7,8 @@ import {
   parseReceiptResponse,
   pickResponseText,
   SYSTEM_PROMPT,
-} from "../functions/extractReceipt";
+} from "../extractReceipt";
 import { FIXED_EXPENSE_CATEGORIES } from "../../src/lib/fixedCosts";
-import {
-  FIXED_COST_SYSTEM_PROMPT as VERCEL_FIXED_COST_SYSTEM_PROMPT,
-  parseFixedCostResponse as vercelParseFixedCostResponse,
-  parseReceiptResponse as vercelParseReceiptResponse,
-  pickResponseText as vercelPickResponseText,
-  SYSTEM_PROMPT as VERCEL_SYSTEM_PROMPT,
-} from "../../api/extractReceipt";
 
 describe("parseReceiptResponse", () => {
   it("店名・日付・金額・カテゴリを読み取る", () => {
@@ -96,42 +89,9 @@ describe("pickResponseText", () => {
   });
 });
 
-describe("Netlify版とVercel版のずれ", () => {
-  const cases = [
-    JSON.stringify({ receipt: { storeName: "いつものスーパー", date: "2026-08-20", amount: 1234, category: "食費" } }),
-    JSON.stringify({ receipt: { amount: 500, category: "そんざいしない" } }),
-    JSON.stringify({ receipt: null }),
-    "読み取れませんでした",
-    '{"receipt":{"amount":500',
-  ];
-
-  it("応答の読み取りが、どちらも同じ結果になる", () => {
-    for (const text of cases) {
-      expect(vercelParseReceiptResponse(text)).toEqual(parseReceiptResponse(text));
-    }
-  });
-
-  it("AIへの指示も同じ", () => {
-    expect(VERCEL_SYSTEM_PROMPT).toBe(SYSTEM_PROMPT);
-  });
-
-  it("応答から本文を取り出すところも同じ", () => {
-    const thinking = { type: "thinking" } as unknown as { type: string; text?: string };
-    const contents = [
-      [{ type: "text", text: '{"receipt":{"amount":500}}' }],
-      [thinking, { type: "text", text: '{"receipt":{"amount":500}}' }],
-      [thinking],
-      [],
-    ];
-    for (const content of contents) {
-      expect(vercelPickResponseText(content)).toBe(pickResponseText(content));
-    }
-  });
-});
-
 describe("選択肢の一致", () => {
   // カテゴリ・支払い方法はsrc/lib/categories.tsから読み取り関数側へ複製してある
-  // (netlify functionsはsrc/からimportできないため)。ずれると、AIが選べる選択肢と
+  // (api/ のサーバー関数は src/ から import できないため)。ずれると、AIが選べる選択肢と
   // 支出フォームの選択肢が食い違う。
   it("AIに提示するカテゴリ・支払い方法が、実際のフォームの選択肢と一致する", () => {
     expect(SYSTEM_PROMPT).toContain(EXPENSE_CATEGORIES.join("、"));
@@ -158,12 +118,6 @@ describe("固定費の写真の読み取り(kind: fixedCost、2026-10-20)", () =
   it("名前も金額も読めない・fixedCost:null は null", () => {
     expect(parseFixedCostResponse(JSON.stringify({ fixedCost: { category: "家賃" } }))).toBeNull();
     expect(parseFixedCostResponse(JSON.stringify({ fixedCost: null }))).toBeNull();
-  });
-
-  it("Vercel 側と Netlify 側で、指示も読み取りも同じ", () => {
-    expect(VERCEL_FIXED_COST_SYSTEM_PROMPT).toBe(FIXED_COST_SYSTEM_PROMPT);
-    const text = JSON.stringify({ fixedCost: { title: "家賃", category: "家賃", amount: 70000, dueDay: 27 } });
-    expect(vercelParseFixedCostResponse(text)).toEqual(parseFixedCostResponse(text));
   });
 
   it("AI に出す固定費の種類が、固定費のフォームの種類と同じ", () => {

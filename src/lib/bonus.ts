@@ -10,7 +10,7 @@ import type { Transaction } from "../types";
  * 表せる(カテゴリ「ボーナス」は src/lib/categories.ts に元からある)。
  *
  * 残額の計算には、その期に入った賞与を給与に足して入れる
- * (src/hooks/usePayPeriodBudget.ts と netlify/functions/checkBudgetAndNotify.ts)。
+ * (src/hooks/usePayPeriodBudget.ts。以前は Netlify の定期通知 checkBudgetAndNotify も同じ計算をしていた)。
  * 賞与以外の収入は今までどおり残額には入れない — 臨時収入まで「使えるお金」に
  * するとその月の予算が読めなくなるため、賞与だけを対象にしている。
  */

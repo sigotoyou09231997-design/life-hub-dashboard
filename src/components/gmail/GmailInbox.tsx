@@ -167,8 +167,8 @@ export function GmailInbox({ account, compact = false, selectedMailId = null, ma
 
   // blockSenderRemote() is fire-and-forget (see src/lib/blockedSenders.ts) — if that
   // one push fails (offline, Supabase session not ready yet, transient error), the
-  // sender stays blocked locally forever but never reaches checkGmailAndNotify.ts's
-  // server-side filter, so background push notifications keep arriving for a sender
+  // sender stays blocked locally forever but never reaches the server-side filter of the
+  // former Netlify checkGmailAndNotify poll (retired 2026-10-21 with the Netlify site), so background push notifications keep arriving for a sender
   // the app already shows as blocked. Retrying the push each time this list loads is
   // a cheap, idempotent self-heal for that gap.
   //

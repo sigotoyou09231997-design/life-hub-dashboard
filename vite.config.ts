@@ -3,25 +3,23 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { fileURLToPath, URL } from "node:url";
 
-/** Emits dist/version.json with an id unique to this deploy — Netlify's COMMIT_REF
- * (falling back to Vercel's equivalent, then a timestamp for a plain local build).
- * netlify/functions/checkAppUpdate.ts polls this file on the live site and compares
- * it to the last-seen value to detect a new deploy and push an "アップデートしました"
- * notification, independent of (and a background counterpart to) the in-tab update
- * check in src/main.tsx/UpdateBanner.tsx, which only fires while a tab is open. Only
- * meaningful for `vite build` — dev has no deploys to detect. */
+/** dist/version.json に、この公開ごとに違う値を書き出す — Vercel の VERCEL_GIT_COMMIT_SHA
+ * (手元の普通のビルドでは時刻)。src/lib/pwaUpdate.ts(設定の「最新版にする」)と scripts/ship.sh
+ * (公開されたかの確認)が、公開中のサイトのこのファイルを読んで、いま動いている版と見比べる。
+ * 以前は Netlify の定期実行(checkAppUpdate)もこれを見て「アップデートしました」をプッシュしていたが、
+ * 2026-10-21 に Netlify のサイトごとやめた。`vite build` の時だけ意味がある(dev には公開が無い)。 */
 function writeVersionFile(): Plugin {
   return {
     name: "write-version-file",
     generateBundle() {
-      const version = process.env.COMMIT_REF || process.env.VERCEL_GIT_COMMIT_SHA || process.env.BUILD_ID || String(Date.now());
+      const version = process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now());
       this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version }) });
     },
   };
 }
 
 /** 動いているアプリの版。要望の受信箱(src/lib/appFeedback.ts)に「どの版で見て書いたか」を添える。 */
-const APP_COMMIT = process.env.COMMIT_REF || process.env.VERCEL_GIT_COMMIT_SHA || "dev";
+const APP_COMMIT = process.env.VERCEL_GIT_COMMIT_SHA || "dev";
 
 export default defineConfig({
   // shadcn/ui・Magic UI の部品が使う「@/…」の書き方(src を指す)。2026-11-28 に部品の土台を入れた時に足した。

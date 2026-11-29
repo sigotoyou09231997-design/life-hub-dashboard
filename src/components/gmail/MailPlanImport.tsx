@@ -68,7 +68,7 @@ interface Props {
 
 /** メールの内容を、旅行の日程・旅行のルート・予定・タスクのどれかに入れる画面。
  *
- * 読み取りはAI(netlify/functions/extractTripPlan.ts)だが、結果をそのまま保存はしない —
+ * 読み取りはAI(api/extractTripPlan.ts)だが、結果をそのまま保存はしない —
  * 日付や時刻の読み違いがそのまま入ると、当日それを信じて動いてしまうため、必ずここで
  * 確認・修正してから入れる。 */
 export function MailPlanImport({ email, account, open, onClose }: Props) {

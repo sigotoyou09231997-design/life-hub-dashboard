@@ -22,8 +22,8 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, parseItems } from "./receive
  *
  * 応答はステートレスなので、メッセージの中身とヘッダーだけで答えが決まる。サーバーからの通知は無いので GET は 405。
  *
- * 反対側のフォルダ(api/ ↔ netlify/functions/)の同名ファイルと、中核の部分は完全に同一
- * (scripts/gen-netlify-functions.mjs が api/ から netlify/functions/ を作り直す)。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/mcp.test.ts。
  * 同じフォルダの receiveTripPlan は、拡張子 .js を付けて import する。package.json が type: module なので、
  * Node の ESM は拡張子の無い相対 import を読み込めず、Vercel 上で関数ごと落ちる(FUNCTION_INVOCATION_FAILED。
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
@@ -685,7 +685,6 @@ export function bearerToken(header: unknown): string | undefined {
   return match ? match[1].trim() : undefined;
 }
 
-// @vercel-handler
 export default async (req: VercelRequest, res: VercelResponse) => {
   if (req.method !== "POST") {
     // 通知を流すための GET の待ち受けは持たない(ステートレスのため)。仕様が認める 405。

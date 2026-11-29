@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  SYSTEM_PROMPT,
   describePlacesShortfall,
   fallbackPlaceQuery,
   firstPlaceId,
@@ -8,17 +7,7 @@ import {
   isPlacePhotoName,
   parsePlaceQueryResponse,
   parsePlacesResponse,
-} from "../functions/tripCover";
-import {
-  SYSTEM_PROMPT as VERCEL_SYSTEM_PROMPT,
-  describePlacesShortfall as vercelDescribePlacesShortfall,
-  fallbackPlaceQuery as vercelFallbackPlaceQuery,
-  firstPlaceId as vercelFirstPlaceId,
-  parsePlaceDetailsResponse as vercelParsePlaceDetailsResponse,
-  isPlacePhotoName as vercelIsPlacePhotoName,
-  parsePlaceQueryResponse as vercelParsePlaceQueryResponse,
-  parsePlacesResponse as vercelParsePlacesResponse,
-} from "../../api/tripCover";
+} from "../tripCover";
 
 describe("isPlacePhotoName", () => {
   it("Places APIが返す形だけを通す", () => {
@@ -93,22 +82,6 @@ describe("parsePlacesResponse", () => {
   it("1枚も無ければ null（同梱の写真のままにする）", () => {
     expect(parsePlacesResponse({ places: [] })).toBeNull();
     expect(parsePlacesResponse(null)).toBeNull();
-  });
-});
-
-describe("Netlify版とVercel版が食い違っていないこと", () => {
-  it("同じ入力に同じ答えを返す", () => {
-    expect(VERCEL_SYSTEM_PROMPT).toBe(SYSTEM_PROMPT);
-    expect(vercelIsPlacePhotoName("places/a_b-1/photos/c-2")).toBe(isPlacePhotoName("places/a_b-1/photos/c-2"));
-    expect(vercelIsPlacePhotoName("../etc/passwd")).toBe(isPlacePhotoName("../etc/passwd"));
-    expect(vercelParsePlaceQueryResponse('{"query":"鎌倉"}')).toBe(parsePlaceQueryResponse('{"query":"鎌倉"}'));
-    expect(vercelFallbackPlaceQuery("神奈川旅行", "")).toBe(fallbackPlaceQuery("神奈川旅行", ""));
-    const sample = { places: [{ photos: [{ name: "places/x/photos/y", authorAttributions: [{ displayName: "A" }] }] }] };
-    expect(vercelParsePlacesResponse(sample)).toEqual(parsePlacesResponse(sample));
-    expect(vercelDescribePlacesShortfall({ places: [] })).toBe(describePlacesShortfall({ places: [] }));
-    expect(vercelFirstPlaceId({ places: [{ id: "ChIJabc" }] })).toBe(firstPlaceId({ places: [{ id: "ChIJabc" }] }));
-    const details = { photos: [{ name: "places/x/photos/y" }] };
-    expect(vercelParsePlaceDetailsResponse(details)).toEqual(parsePlaceDetailsResponse(details));
   });
 });
 

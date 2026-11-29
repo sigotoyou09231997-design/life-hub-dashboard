@@ -147,7 +147,7 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 
 ```
 .
-├── api/                Vercel Functions（AI の読み取り、地図、MCP サーバーなど）
+├── api/                Vercel Functions（AI の読み取り、地図、MCP サーバーなど。テストは api/__tests__）
 ├── src/
 │   ├── pages/          画面（ホーム、予定、旅行、Gmail、設定 …）
 │   ├── components/     画面ごとの部品と共通 UI（components/ui）
@@ -157,7 +157,6 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 │   └── styles/         テーマと画面ごとのスタイル
 ├── supabase/sql/       テーブル・RLS の定義（番号順）
 ├── scripts/            開発用ツール（画面の確認、本番の列チェック、リリース）
-├── netlify/            以前の定期通知用の関数（現在は使っていない）
 └── docs/screenshots/   この README の画像
 ```
 

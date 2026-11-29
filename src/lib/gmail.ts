@@ -116,13 +116,13 @@ export interface AuthorizationCodeResult {
 
 /** 連携の失敗理由を、次にやることまで含めた日本語にする。
  *
- * サーバー側(netlify/functions/tokenExchange.ts)は理由を返しているのに、画面は
+ * サーバー側(api/tokenExchange.ts)は理由を返しているのに、画面は
  * 「Gmail連携に失敗しました」としか出しておらず、設定を直しようがなかった
  * (2026-08-25)。同期側の describeSyncError と同じ考え方。 */
 export function describeGmailConnectError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err);
   if (/not configured on the server/i.test(raw)) {
-    return "サーバー側にGoogleの接続情報が設定されていません。Netlifyの環境変数 GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET を確認してください";
+    return "サーバー側にGoogleの接続情報が設定されていません。Vercelの環境変数 GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET を確認してください";
   }
   if (/redirect_uri_mismatch/i.test(raw)) {
     return `Googleに登録したリダイレクトURIと、いま開いているアプリのURLが一致していません。Google Cloud Consoleの「クライアント」で ${typeof window !== "undefined" ? getRedirectUri() : "/gmail/callback"} が登録されているか確認してください`;
@@ -131,7 +131,7 @@ export function describeGmailConnectError(err: unknown): string {
     return "認証コードが期限切れか、すでに使われています。設定画面からもう一度やり直してください";
   }
   if (/invalid_client|unauthorized_client/i.test(raw)) {
-    return `GoogleのクライアントIDかシークレットが合っていません。Netlifyの環境変数とGoogle Cloud Consoleの値を突き合わせてください (${raw})`;
+    return `GoogleのクライアントIDかシークレットが合っていません。Vercelの環境変数とGoogle Cloud Consoleの値を突き合わせてください (${raw})`;
   }
   if (/access_denied|403/i.test(raw)) {
     return `Googleにアクセスを断られました。OAuth同意画面の「テストユーザー」にこのアドレスが入っているか確認してください (${raw})`;
@@ -147,7 +147,7 @@ export async function exchangeAuthorizationCode(code: string): Promise<Authoriza
   });
 }
 
-/** メールから、予定として書き留める項目を読み取る(netlify/functions/extractTripPlan.ts)。
+/** メールから、予定として書き留める項目を読み取る(api/extractTripPlan.ts)。
  * 面接・面談・打ち合わせの案内も、航空券・ホテルなどの予約確認も同じ入口で読む。
  *
  * 本文はここで取りに行く — 一覧が持っているのは抜粋(snippet)だけで、日時や会場、便名や
@@ -248,8 +248,7 @@ export async function generateDraft(input: GenerateDraftInput): Promise<Generate
 
 const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];
 
-/** Mirrors api/generateDraft.ts's formatCandidateLabel exactly (also duplicated,
- * unused now, in netlify/functions/generateDraft.ts) — used
+/** Mirrors api/generateDraft.ts's formatCandidateLabel exactly — used
  * when the user edits a candidate date, so the newly-computed label matches the
  * format the AI was instructed to use in the draft body (needed for the
  * find-and-replace in DraftReview.tsx to locate the right text). */
@@ -627,7 +626,7 @@ export async function getMessageMeta(accessToken: string, id: string): Promise<G
  *
  * タグを空白に置き換えるだけだと、<style>の中のCSSや、配信元が仕込んだ見えない印まで
  * 本文として残る。サーバー側は本文の先頭12,000文字しかAIに渡さない
- * (netlify/functions/extractTripPlan.ts の MAX_BODY_CHARS)ので、CSSで先頭が埋まると
+ * (api/extractTripPlan.ts の MAX_BODY_CHARS)ので、CSSで先頭が埋まると
  * 肝心の日時がAIまで届かず、日時が書いてあるのに「見つかりませんでした」になっていた。
  * 改行になるタグを改行に直すのも同じ理由で、表組みの日時が1行に潰れると読み違えやすい。 */
 export function htmlToText(html: string): string {

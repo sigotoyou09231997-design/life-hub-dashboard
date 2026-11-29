@@ -15,8 +15,8 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
  * - 1回に渡せる場所は MAX_PLACES まで。超えた分は捨てて truncated で知らせる。
  * - 使ったトークン数を返す(画面に費用の目安を出すため)。
  *
- * このファイルのうち、Vercel 専用の入り口(下の方にある印の行)より前が中核で、netlify/functions/suggestPlaces.ts は
- * scripts/gen-netlify-functions.mjs が写して作る(手で直さない)。
+ * 本番は Vercel だけ(以前は Netlify にも同じ中身の写しがあったが、2026-11-30 に消した)。
+ * テストは api/__tests__/suggestPlaces.test.ts。
  */
 
 const ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages";
@@ -207,7 +207,7 @@ export async function verifySession(authorization: string | undefined): Promise<
   return null;
 }
 
-/** HTTP の受け口(Vercel・Netlify)が、どちらもこれを呼ぶ。 */
+/** HTTP の受け口(下の default export)が、これを呼ぶ。 */
 export async function suggestPlaces(method: string | undefined, rawBody: unknown, authorization: string | undefined): Promise<SuggestReply> {
   if (method !== "POST") return { status: 405, body: { error: "Method not allowed" } };
 
@@ -271,7 +271,6 @@ export async function suggestPlaces(method: string | undefined, rawBody: unknown
   return { status: 200, body: { suggestions: parseSuggestions(text, input.places), truncated: input.truncated, usage } };
 }
 
-// @vercel-handler
 export default async (req: VercelRequest, res: VercelResponse) => {
   const reply = await suggestPlaces(req.method, req.body, typeof req.headers.authorization === "string" ? req.headers.authorization : undefined);
   res.status(reply.status).json(reply.body);

@@ -1,21 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
+import handler, {
   MAX_CANDIDATES,
   MAX_PLACES,
   buildUserMessage,
   cleanText,
-  handler as netlifyHandler,
   parseSuggestions,
   readBody,
   suggestPlaces,
   SYSTEM_PROMPT,
-} from "../functions/suggestPlaces";
-import vercelHandler, {
-  parseSuggestions as vercelParseSuggestions,
-  readBody as vercelReadBody,
-  suggestPlaces as vercelSuggestPlaces,
-  SYSTEM_PROMPT as VERCEL_SYSTEM_PROMPT,
-} from "../../api/suggestPlaces";
+} from "../suggestPlaces";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -176,31 +169,22 @@ describe("suggestPlaces(受け口)", () => {
   });
 });
 
-describe("Vercel 版と Netlify 版は同じ", () => {
-  it("中核の関数・指示文が同じ結果を返す", async () => {
-    expect(VERCEL_SYSTEM_PROMPT).toBe(SYSTEM_PROMPT);
-    const text = JSON.stringify({ items: [{ from: "霊山寺", candidates: [{ to: "霊山寺 徳島県鳴門市" }], sure: true }] });
-    expect(vercelParseSuggestions(text, ASKED)).toEqual(parseSuggestions(text, ASKED));
-    expect(vercelReadBody(goodBody)).toEqual(readBody(goodBody));
+describe("受け口(handler)", () => {
+  it("req/res から中核の suggestPlaces を呼び、結果をそのまま返す", async () => {
     stubNetwork({ ai: aiReply([{ from: "霊山寺", candidates: [{ to: "霊山寺 徳島県鳴門市" }], sure: true }]) });
-    expect(await vercelSuggestPlaces("POST", goodBody, "Bearer t")).toEqual(await suggestPlaces("POST", goodBody, "Bearer t"));
-  });
-
-  it("入り口: Netlify は event から、Vercel は req/res から、同じ受け口を呼ぶ", async () => {
-    stubNetwork({ ai: aiReply([{ from: "霊山寺", candidates: [{ to: "霊山寺 徳島県鳴門市" }], sure: true }]) });
-    const netlify = await netlifyHandler({ httpMethod: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify(goodBody) } as never, {} as never);
-    expect(netlify).toMatchObject({ statusCode: 200, headers: { "content-type": "application/json" } });
-    expect(JSON.parse((netlify as { body: string }).body).suggestions[0].from).toBe("霊山寺");
-
     let status = 0;
     let json: unknown;
     const res = { status: (code: number) => ({ json: (value: unknown) => ((status = code), (json = value)) }) };
-    await vercelHandler({ method: "POST", headers: { authorization: "Bearer t" }, body: goodBody } as never, res as never);
+    await handler({ method: "POST", headers: { authorization: "Bearer t" }, body: goodBody } as never, res as never);
     expect(status).toBe(200);
-    expect(json).toEqual(JSON.parse((netlify as { body: string }).body));
+    expect((json as { suggestions: { from: string }[] }).suggestions[0].from).toBe("霊山寺");
+  });
 
-    // ログインなしは Netlify でも Vercel でも 401。
+  it("ログインなしは 401", async () => {
     stubNetwork({ session: false });
-    expect(((await netlifyHandler({ httpMethod: "POST", headers: {}, body: JSON.stringify(goodBody) } as never, {} as never)) as { statusCode: number }).statusCode).toBe(401);
+    let status = 0;
+    const res = { status: (code: number) => ({ json: () => (status = code) }) };
+    await handler({ method: "POST", headers: {}, body: goodBody } as never, res as never);
+    expect(status).toBe(401);
   });
 });

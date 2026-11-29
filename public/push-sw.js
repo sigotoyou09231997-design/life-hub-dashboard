@@ -1,8 +1,8 @@
 // vite.config.ts の workbox.importScripts 経由で、既存の(generateSWモードで自動生成される)
 // Service Workerに importScripts() で読み込ませる素のJS。プリキャッシュ・更新まわりのロジックには
 // 一切触れず、push / notificationclick の2イベントだけを追加する。
-// ペイロードの形は netlify/functions/checkGmailAndNotify.ts と checkAppUpdate.ts の
-// buildNotificationPayload / buildUpdateNotificationPayload と対になる(どちらも title/body/url)。
+// ペイロードの形は title/body/url。送っていたのは以前の Netlify の定期通知(Gmail・アップデートなど)で、
+// 2026-10-21 にサイトごとやめた(いまサーバーから送るものは無い)。受け手として残してある。
 
 // --- 「あとで」(スヌーズ) --------------------------------------------------
 // 押された通知を、一定時間後に出し直す。DB名・ストア名・行の形・action名は

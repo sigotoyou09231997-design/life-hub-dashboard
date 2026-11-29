@@ -39,14 +39,12 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",
-    "@netlify/functions": "^5.3.0",
     "@storybook/react-vite": "^10.6.9",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.4",
     "@types/node": "^26.2.0",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
-    "@types/web-push": "^3.6.4",
     "@vercel/node": "^5.10.1",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
@@ -58,8 +56,7 @@
     "typescript": "^5.7.3",
     "vite": "^6.0.7",
     "vite-plugin-pwa": "^0.21.1",
-    "vitest": "^2.1.8",
-    "web-push": "^3.6.7"
+    "vitest": "^2.1.8"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
