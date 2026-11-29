@@ -24,12 +24,6 @@ body,
 .ambient-background > * { display: none !important; }
 .app-shell::before,
 .app-shell::after { background: none; }
-body {
-  font-family: var(--font-sans);
-  color: var(--ink);
-  font-feature-settings: "palt";
-}
-::selection { background: #dcebe8; color: var(--ink); }
 
 .app-shell .text-slate-400,
 .app-shell .text-slate-400:not(:where(.app-header--home *)) { color: var(--ink-2); }

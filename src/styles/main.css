@@ -9,81 +9,95 @@
      look/        見た目の層。base(面・文字の土台)→ palette(白＋青緑)→ current(いまの「静かな白」とロゴの青緑)の順に重ねる
      refinements/ 画面を見直した回ごとの細かい直し(どの役目にもまたがる物)
 
-   並びの決まり: ここに書いた順に読み、同じ強さ(詳細度)なら後ろが勝つ。見た目は前の層の上に後の層を重ねて
+   カスケードレイヤー(弱い順。下の @layer の1行で決めている):
+     reset … Tailwind の preflight(ブラウザの既定を消す)
+     defaults … デザイントークン(base/tokens.css)と、要素そのものの既定(base/elements.css。html・body・p・button など)
+     app   … Tailwind のユーティリティと、部品・画面・見た目のすべて
+   レイヤーが違えば、詳細度や読む順に関係なく後のレイヤーが勝つ。defaults の要素の指定が、どのクラスの指定にも
+   負けることを、詳細度ではなくレイヤーで決めている(前は読む順と詳細度の組み合わせで、たまたまそうなっていた)。
+
+   app の中の並びの決まり: ここに書いた順に読み、同じ強さ(詳細度)なら後ろが勝つ。見た目は前の層の上に後の層を重ねて
    作ってきたので、この順番そのものが「どれが上書きするか」を決めている。並びを入れ替える・ファイルを足す時は、
    前後で scripts/visual-diff.mjs(画素)・scripts/style-diff.mjs(計算後のスタイル)・scripts/cascade-audit.mjs
-   (どの宣言が勝つか)を比べて、変わっていないことを確かめる。 */
+   (どの宣言が勝つか)を比べて、変わっていないことを確かめる。
 
-@import "./base/tokens.css";
+   レイヤーの名前に base / components / utilities は使わない。Tailwind が自分の書き方(@layer base { … } など)と
+   取り違えて、中身を Tailwind の出力の場所へ移してしまう(2026-11-30 に一度起きた)。 */
+
+@layer reset, defaults, app;
+
+@import "./base/tokens.css" layer(defaults);
+@import "./base/elements.css" layer(defaults);
+@import "./base/properties.css";
 @import "./tailwind.css";
-@import "./foundation/document.css";
-@import "./foundation/navigation.css";
-@import "./foundation/workspaces.css";
-@import "./foundation/materials.css";
-@import "./foundation/density.css";
-@import "./foundation/labels.css";
-@import "./foundation/row-actions.css";
-@import "./foundation/type-scale.css";
-@import "./foundation/motion.css";
-@import "./foundation/accent.css";
-@import "./foundation/empty-states.css";
-@import "./foundation/surfaces.css";
-@import "./tailwind-variants.css";
-@import "./pages/home-hub.css";
-@import "./pages/trips.css";
-@import "./pages/diary.css";
-@import "./components/forms.css";
-@import "./components/photos.css";
-@import "./look/base/surfaces.css";
-@import "./pages/home-layout.css";
-@import "./look/base/page-frame.css";
-@import "./look/base/tabs.css";
-@import "./look/base/ink.css";
-@import "./pages/schedule.css";
-@import "./pages/notes.css";
-@import "./pages/gmail.css";
-@import "./pages/trips-look.css";
-@import "./pages/settings.css";
-@import "./look/base/fab.css";
-@import "./look/base/sheets.css";
-@import "./look/base/responsive.css";
-@import "./components/person-tags.css";
-@import "./look/palette/cards.css";
-@import "./look/palette/controls.css";
-@import "./components/search-palette.css";
-@import "./look/palette/navigation.css";
-@import "./look/palette/shared-parts.css";
-@import "./pages/home-money-layout.css";
-@import "./refinements/review-2026-10.css";
-@import "./pages/home.css";
-@import "./pages/money-import.css";
-@import "./pages/money-subscriptions.css";
-@import "./pages/money-fixed-costs.css";
-@import "./pages/settings-soccer.css";
-@import "./pages/ai-news.css";
-@import "./components/press-and-icons.css";
-@import "./components/numbers-and-empty.css";
-@import "./components/gestures.css";
-@import "./components/undo-toast.css";
-@import "./refinements/reference-ui.css";
-@import "./look/current/page.css";
-@import "./look/current/frame.css";
-@import "./look/current/cards.css";
-@import "./look/current/buttons.css";
-@import "./look/current/tabs.css";
-@import "./look/current/bottom-nav.css";
-@import "./look/current/sheets-and-fields.css";
-@import "./look/current/home.css";
-@import "./look/current/money.css";
-@import "./look/current/trips.css";
-@import "./look/current/empty-states.css";
-@import "./refinements/polish-2026-11.css";
-@import "./look/current/icons.css";
-@import "./refinements/quality-2026-11-27.css";
-@import "./look/current/reduced-motion.css";
-@import "./components/meeting-join.css";
-@import "./look/current/finish.css";
-@import "./look/current/brand-accents.css";
-@import "./look/current/numbers-and-nav.css";
-@import "./refinements/finish-2026-11-29.css";
-@import "./components/demo-banner.css";
+@import "./foundation/document.css" layer(app);
+@import "./foundation/navigation.css" layer(app);
+@import "./foundation/workspaces.css" layer(app);
+@import "./foundation/materials.css" layer(app);
+@import "./foundation/density.css" layer(app);
+@import "./foundation/labels.css" layer(app);
+@import "./foundation/row-actions.css" layer(app);
+@import "./foundation/type-scale.css" layer(app);
+@import "./foundation/motion.css" layer(app);
+@import "./foundation/accent.css" layer(app);
+@import "./foundation/empty-states.css" layer(app);
+@import "./foundation/surfaces.css" layer(app);
+@import "./tailwind-variants.css" layer(app);
+@import "./pages/home-hub.css" layer(app);
+@import "./pages/trips.css" layer(app);
+@import "./pages/diary.css" layer(app);
+@import "./components/forms.css" layer(app);
+@import "./components/photos.css" layer(app);
+@import "./look/base/surfaces.css" layer(app);
+@import "./pages/home-layout.css" layer(app);
+@import "./look/base/page-frame.css" layer(app);
+@import "./look/base/tabs.css" layer(app);
+@import "./look/base/ink.css" layer(app);
+@import "./pages/schedule.css" layer(app);
+@import "./pages/notes.css" layer(app);
+@import "./pages/gmail.css" layer(app);
+@import "./pages/trips-look.css" layer(app);
+@import "./pages/settings.css" layer(app);
+@import "./look/base/fab.css" layer(app);
+@import "./look/base/sheets.css" layer(app);
+@import "./look/base/responsive.css" layer(app);
+@import "./components/person-tags.css" layer(app);
+@import "./look/palette/cards.css" layer(app);
+@import "./look/palette/controls.css" layer(app);
+@import "./components/search-palette.css" layer(app);
+@import "./look/palette/navigation.css" layer(app);
+@import "./look/palette/shared-parts.css" layer(app);
+@import "./pages/home-money-layout.css" layer(app);
+@import "./refinements/review-2026-10.css" layer(app);
+@import "./pages/home.css" layer(app);
+@import "./pages/money-import.css" layer(app);
+@import "./pages/money-subscriptions.css" layer(app);
+@import "./pages/money-fixed-costs.css" layer(app);
+@import "./pages/settings-soccer.css" layer(app);
+@import "./pages/ai-news.css" layer(app);
+@import "./components/press-and-icons.css" layer(app);
+@import "./components/numbers-and-empty.css" layer(app);
+@import "./components/gestures.css" layer(app);
+@import "./components/undo-toast.css" layer(app);
+@import "./refinements/reference-ui.css" layer(app);
+@import "./look/current/page.css" layer(app);
+@import "./look/current/frame.css" layer(app);
+@import "./look/current/cards.css" layer(app);
+@import "./look/current/buttons.css" layer(app);
+@import "./look/current/tabs.css" layer(app);
+@import "./look/current/bottom-nav.css" layer(app);
+@import "./look/current/sheets-and-fields.css" layer(app);
+@import "./look/current/home.css" layer(app);
+@import "./look/current/money.css" layer(app);
+@import "./look/current/trips.css" layer(app);
+@import "./look/current/empty-states.css" layer(app);
+@import "./refinements/polish-2026-11.css" layer(app);
+@import "./look/current/icons.css" layer(app);
+@import "./refinements/quality-2026-11-27.css" layer(app);
+@import "./look/current/reduced-motion.css" layer(app);
+@import "./components/meeting-join.css" layer(app);
+@import "./look/current/finish.css" layer(app);
+@import "./look/current/brand-accents.css" layer(app);
+@import "./look/current/numbers-and-nav.css" layer(app);
+@import "./refinements/finish-2026-11-29.css" layer(app);
+@import "./components/demo-banner.css" layer(app);

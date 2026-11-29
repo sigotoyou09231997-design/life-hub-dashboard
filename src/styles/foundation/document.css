@@ -8,51 +8,10 @@ body,
   min-height: 100%;
 }
 
-html {
-  /* Everything in this codebase is sized in rem, so the root size moves text,
-     spacing and controls together rather than leaving 11px labels next to 16px
-     ones. 一度17pxまで上げたが、スマホでタスクが1.5件・明細が3行しか入らない
-     ほど密度が落ちたため16pxに戻した。読みやすさは字の大きさではなく、面の
-     コントラスト(--surface)と3段のインクで担保する。 */
-  font-size: 16px;
-}
-
-body {
-  /* 前は @apply text-slate-900 antialiased。CSS を1枚(main.css)にまとめた後は、@apply が別のファイルの
-     「.app-shell .text-slate-900」などの上書きまで body に写してしまうので、書き出した結果をそのまま書く。 */
-  --tw-text-opacity: 1;
-  color: rgb(15 23 42 / var(--tw-text-opacity, 1));
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-width: 320px;
-  margin: 0;
-  background: transparent;
-  -webkit-tap-highlight-color: transparent;
-}
-
 #root {
   position: relative;
   isolation: isolate;
   background: transparent;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
 }
 
 .ambient-background {
@@ -341,8 +300,6 @@ body .text-\[11px\] { font-size: .8rem; }
 body .text-xs { font-size: .84rem; }
 body .text-sm { font-size: .95rem; }
 body .text-base { font-size: 1.05rem; }
-
-::-webkit-scrollbar { width: 0; height: 0; }
 
 /* HOME sits directly on photography, so it darkens the top of the ambient wash
    and floats a transparent header over it — the only route that does either. */

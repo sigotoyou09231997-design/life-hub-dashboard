@@ -1,8 +1,18 @@
-/* Tailwind の出力。どこに何が入るかは main.css の説明のとおり。
-   ここに書いた @layer utilities は Tailwind の書き方(使われているクラスだけ出力に入る)で、CSS のカスケードレイヤーとは別物。 */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind の出力。
+   - preflight(ブラウザの既定を消す土台)はレイヤー reset(いちばん弱い)。
+   - ユーティリティ(p-4・text-slate-500 など)はレイヤー app の先頭。app の中では後ろのファイルが
+     同じ詳細度なら勝つので、部品・画面の CSS は前から変わらずユーティリティを上書きできる。
+   下の「@layer utilities」は Tailwind の書き方(使われているクラスだけ出力に入る)で、カスケードレイヤーの
+   名前ではない(Tailwind が @tailwind utilities の場所 = レイヤー app の中へ移す)。そのため、カスケード
+   レイヤーには base / components / utilities という名前を使わない(Tailwind の書き方と取り違えられる)。 */
+@layer reset {
+  @tailwind base;
+}
+
+@layer app {
+  @tailwind components;
+  @tailwind utilities;
+}
 
 @layer utilities {
   .glass-shell { border-radius: 0 !important; }

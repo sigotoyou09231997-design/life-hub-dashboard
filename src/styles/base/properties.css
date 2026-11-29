@@ -1,0 +1,10 @@
+/* 型を登録するカスタムプロパティ(@property)。@property はカスケードレイヤーの中には置けないので、
+   レイヤーの外のこの1枚にまとめる(main.css で layer() を付けずに読む)。 */
+
+/* 今日の輪(予定・タスクの「今日」)。進み具合が変わる時に輪がその位置まで回るよう、角度として登録する
+   (登録できないブラウザでは、今までどおり跳ぶだけ)。使う所は components/gestures.css。 */
+@property --planning-progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}

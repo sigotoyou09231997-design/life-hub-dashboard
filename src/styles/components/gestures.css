@@ -111,11 +111,8 @@
 
 /* 今日の輪（予定・タスクの「今日」）。進み具合が変わる時は、輪がその位置まで回る。
    角度を動かせるよう、変数を「角度」として登録する（登録できないブラウザでは、今までどおり跳ぶだけ）。 */
-@property --planning-progress {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
+/* 変数 --planning-progress を「角度」として登録する @property は base/properties.css にある
+   (@property はカスケードレイヤーの中に置けないので、レイヤーの外の1枚に分けた)。 */
 .planning-progress-ring {
   transition: --planning-progress 560ms cubic-bezier(0.16, 1, 0.3, 1);
 }

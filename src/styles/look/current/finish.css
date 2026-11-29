@@ -2,22 +2,16 @@
    17. 仕上げ(2026-11-29): 触った感じ・日本語の組み方・キーボードの印
    ------------------------------------------------------------------------ */
 /* スマホで押した時: ダブルタップの拡大を待たずにすぐ反応させる。長押しでボタンの文字が選ばれて
-   青く塗られたり、リンクの吹き出しが出たりしないようにする(本文・メモの文字は選べるまま)。 */
-:where(button, a, [role="button"], [role="tab"], summary, label, select) { touch-action: manipulation; }
-:where(button, [role="button"], [role="tab"], .glass-nav nav a, .sidebar-link) {
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
-}
+   青く塗られたり、リンクの吹き出しが出たりしないようにする(本文・メモの文字は選べるまま)。
+   要素の指定(:where(button …))は base/elements.css にある。 */
 
 /* 日本語の組み方。
    - 行頭に「、」「ょ」などが来ないようにする(strict)。長い英単語・URL は枠の中で折り返す。
    - 見出し・名前は、文節の切れ目で折り返し(auto-phrase。対応しているブラウザだけ)、行の長さをそろえる(balance)。
      「電通が「Geminiを使いこなすFDE」ら3000人育成…」のような見出しが、言葉の途中で割れていた。
-   - 段落は最後の行に1〜2文字だけ残さない(pretty)。 */
-body { line-break: strict; overflow-wrap: break-word; }
+   - 段落は最後の行に1〜2文字だけ残さない(pretty)。
+   body と p の指定は base/elements.css にある。 */
 :is(h1, h2, h3, h4, [class*="__title"], [class*="__name"]) { word-break: auto-phrase; text-wrap: balance; }
-p { text-wrap: pretty; }
 
 /* ページの見出しの「戻る」: 矢印を画面の端の余白へ寄せ、見出しの文字が本文から大きく右へずれないようにする
    (前は見出しが本文より約35px右から始まり、浮いて見えた)。押せる大きさ(高さ40px)はそのまま。 */
