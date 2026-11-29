@@ -32,6 +32,19 @@ interface GenerateDraftBody {
    * few-shot examples so the AI's tone/wording matches how the user actually
    * writes without requiring the user to describe their own style. */
   styleExamples?: string[];
+  /** 下書きの頭に「〇〇です。」と名乗る名前(設定の「返信の名乗り」)。空なら名乗りの行を付けない。
+   * 以前は本人の名字をコードに直に書いていた(公開リポジトリに本名が載るため 2026-11-29 にやめた)。 */
+  senderName?: string;
+}
+
+/** 名乗りに使う名前を、1行・20文字までの安全な形にする。文字列でなければ空。 */
+export function cleanSenderName(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  return raw.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 20);
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function jsonResponse(statusCode: number, body: unknown) {
@@ -180,38 +193,46 @@ export function buildComposeUserMessage(payload: GenerateDraftBody): string {
   return sections.join("\n\n");
 }
 
-/** 呼び出し側が固定で足す挨拶(「お世話になっております」)・名乗り(「船田です」)と
+/** 呼び出し側が固定で足す挨拶(「お世話になっております」)・名乗り(「〇〇です」)と
  * 同じものを、システムプロンプトの指示に反してモデルが本文にも書いてしまった時の取り除き。
  *
  * 以前は本文の先頭だけを見ていたため、
  *   ご連絡いただきありがとうございます。
- *   船田です。            ← 2つ目の名乗り
+ *   〇〇です。            ← 2つ目の名乗り
  * のように、お礼の次の行で改めて名乗るパターンを取りこぼし、画面上では
- * 「お世話になっております。船田です。」が2回続いて見えていた(2026-08-24に発生)。
+ * 「お世話になっております。〇〇です。」が2回続いて見えていた(2026-08-24に発生)。
  *
  * そこで、挨拶・名乗りの決まり文句だけで出来ている行は、本文のどこにあっても落とす。
  * 要件部分の本文にこの1行だけが単独で現れることは無いので、消しすぎる心配はない。
  * 決まり文句と他の文が同じ行に入っている場合(「お世話になっております。ご連絡ありがとう
  * ございます。」)は、決まり文句の側だけを取り除いて残りは活かす。 */
-const LEADING_BOILERPLATE =
-  /^(?:(?:いつも|平素より|平素は|大変)?(?:大変)?お世話になって(?:おります|います)[。.]|お世話になります[。.]|(?:.{0,14}の)?船田(?:です|でございます)[。.])\s*/;
+const GREETING_PATTERN =
+  "(?:(?:いつも|平素より|平素は|大変)?(?:大変)?お世話になって(?:おります|います)[。.]|お世話になります[。.]";
+
+/** 挨拶と、名乗り(名前が分かっている時だけ。「株式会社サンプルの〇〇でございます」も含む)の決まり文句。 */
+function leadingBoilerplate(senderName: string): RegExp {
+  const name = cleanSenderName(senderName);
+  const intro = name ? `|(?:.{0,14}の)?${escapeRegExp(name)}(?:です|でございます)[。.]` : "";
+  return new RegExp(`^${GREETING_PATTERN}${intro})\\s*`);
+}
 
 /** 行頭に並んでいる決まり文句だけを、無くなるまで繰り返し落とす。行の途中は触らない —
  * 「当日はお世話になります。」のような、要件の一部として書かれた一文まで削ると、
  * 「当日は」だけが残って文章が壊れてしまうため。 */
-function stripLeadingBoilerplate(line: string): string {
+function stripLeadingBoilerplate(line: string, pattern: RegExp): string {
   let rest = line.trim();
   for (;;) {
-    const next = rest.replace(LEADING_BOILERPLATE, "").trim();
+    const next = rest.replace(pattern, "").trim();
     if (next === rest) return rest;
     rest = next;
   }
 }
 
-export function stripKnownGreetingAndClosing(body: string): string {
+export function stripKnownGreetingAndClosing(body: string, senderName = ""): string {
+  const pattern = leadingBoilerplate(senderName);
   const kept = body
     .split("\n")
-    .map((line) => ({ original: line.trim(), cleaned: stripLeadingBoilerplate(line) }))
+    .map((line) => ({ original: line.trim(), cleaned: stripLeadingBoilerplate(line, pattern) }))
     // 決まり文句しか無かった行は落とす。元から空だった行(段落の区切り)はそのまま残す。
     .filter((line) => line.cleaned !== "" || line.original === "")
     .map((line) => line.cleaned)
@@ -239,10 +260,10 @@ ${SUBJECT_MARKER}
 
 ${BODY_MARKER}
 受信メールへの返信文の、要件部分の本文のみ(そのメールと同じ言語)。件名は含めない。
-冒頭の挨拶(「お世話になっております」等)・名乗り(「船田です」等)・結びの言葉(「よろしくお願いします」等)は
+冒頭の挨拶(「お世話になっております」等)・名乗り(「〇〇です」等)・結びの言葉(「よろしくお願いします」等)は
 呼び出し側で別途付け足すので、${BODY_MARKER}にはそれらを一切含めず、要件そのものから書き始めること。
 お礼(「ご連絡いただきありがとうございます」等)から書き始めるのは構わないが、そのあとに改めて名乗らないこと。
-名乗りは冒頭に限らず本文中のどこにも書いてはならない(お礼の直後の行に「船田です。」と書くのも不可)。
+名乗りは冒頭に限らず本文中のどこにも書いてはならない(お礼の直後の行に「〇〇です。」と書くのも不可)。
 日程を提案する場合、本文中でその日付は必ず「M/D(曜) HH:mm〜HH:mm」の形式で書き(例: 8/20(木) 14:00〜15:00、時刻未定なら「8/20(木)」のみ)、
 ${CANDIDATES_MARKER}に書いた内容と表記を完全に一致させること(この表記が一致しないと、ユーザーが日付を後から変更できなくなる)。
 
@@ -277,10 +298,10 @@ ${SUBJECT_MARKER}
 
 ${BODY_MARKER}
 メールの要件部分の本文のみ(ユーザーの指示と同じ言語)。件名は含めない。
-冒頭の挨拶(「お世話になっております」等)・名乗り(「船田です」等)・結びの言葉(「よろしくお願いします」等)は
+冒頭の挨拶(「お世話になっております」等)・名乗り(「〇〇です」等)・結びの言葉(「よろしくお願いします」等)は
 呼び出し側で別途付け足すので、${BODY_MARKER}にはそれらを一切含めず、要件そのものから書き始めること。
 お礼(「ご連絡いただきありがとうございます」等)から書き始めるのは構わないが、そのあとに改めて名乗らないこと。
-名乗りは冒頭に限らず本文中のどこにも書いてはならない(お礼の直後の行に「船田です。」と書くのも不可)。
+名乗りは冒頭に限らず本文中のどこにも書いてはならない(お礼の直後の行に「〇〇です。」と書くのも不可)。
 日程を提案する場合、本文中でその日付は必ず「M/D(曜) HH:mm〜HH:mm」の形式で書き(例: 8/20(木) 14:00〜15:00、時刻未定なら「8/20(木)」のみ)、
 ${CANDIDATES_MARKER}に書いた内容と表記を完全に一致させること(この表記が一致しないと、ユーザーが日付を後から変更できなくなる)。
 
@@ -354,7 +375,8 @@ export const handler: Handler = async (event) => {
   const data = (await res.json()) as { content: { type: string; text?: string }[]; stop_reason?: string };
   const generated = data.content.find((block) => block.type === "text")?.text ?? "";
   const { keyPoints, candidateDates, earliestDate, subject, body: generatedBody } = parseModelOutput(generated);
-  const cleanedBody = stripKnownGreetingAndClosing(generatedBody);
+  const senderName = cleanSenderName(payload.senderName);
+  const cleanedBody = stripKnownGreetingAndClosing(generatedBody, senderName);
   if (!cleanedBody) {
     // 4096に上げても万一起きた場合、空の下書きを黙って保存させるより、はっきり
     // 失敗として返してユーザーに再試行してもらう方がまだよい。
@@ -365,7 +387,8 @@ export const handler: Handler = async (event) => {
           : "AIから本文を取得できませんでした。もう一度お試しください",
     });
   }
-  const draft = `お世話になっております。\n船田です。\n\n${cleanedBody}\n\n以上、よろしくお願いします。`;
+  const opening = senderName ? `お世話になっております。\n${senderName}です。` : "お世話になっております。";
+  const draft = `${opening}\n\n${cleanedBody}\n\n以上、よろしくお願いします。`;
   const candidateDatesWithLabel = candidateDates.map((c) => ({ ...c, label: formatCandidateLabel(c) }));
   // 返信モードでモデルが件名を返さなかった場合は元の件名を踏襲する(候補日と違い、件名は常に
   // 必要なフィールドのため)。元の件名が既に"Re:"始まりだったり、モデルが指示に反して自分で

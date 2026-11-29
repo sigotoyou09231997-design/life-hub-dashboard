@@ -6,6 +6,7 @@ import { toDateStr, todayStr } from "./date";
 import { overlapsRange, spanDates, spanDayIndex, spanDays } from "./eventSpan";
 import type { ExtractedTripItem } from "./mailPlanImport";
 import { authorizationHeader } from "./apiAuth";
+import { getDraftSenderName } from "./draftSenderName";
 
 /** Googleカレンダーの予定の読み書き(src/lib/googleCalendar.ts)。取り込み(第1段)だけなら
  * 読むだけで足りるが、書き出し(第2段)のためにもう一度つなぎ直してもらわずに済むよう、
@@ -218,6 +219,8 @@ export interface GenerateDraftInput {
   userNotes?: string;
   currentDraft?: string;
   styleExamples?: string[];
+  /** 下書きの「〇〇です。」に入れる名前。省くと設定(src/lib/draftSenderName.ts)の値を使う。 */
+  senderName?: string;
 }
 
 export interface CandidateDate {
@@ -239,7 +242,8 @@ export interface GenerateDraftResult {
 
 export async function generateDraft(input: GenerateDraftInput): Promise<GenerateDraftResult> {
   // 下書きは AI を使うので、ログインの証明を付ける(src/lib/apiAuth.ts)。
-  return callFunction<GenerateDraftResult>("generateDraft", input, await authorizationHeader());
+  const senderName = input.senderName ?? (await getDraftSenderName());
+  return callFunction<GenerateDraftResult>("generateDraft", { ...input, senderName }, await authorizationHeader());
 }
 
 const WEEKDAY_JA = ["日", "月", "火", "水", "木", "金", "土"];

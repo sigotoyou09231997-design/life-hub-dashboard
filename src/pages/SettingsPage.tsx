@@ -8,6 +8,7 @@ import type { CategoryBudget, GmailAccount, SavingsGoal } from "../types";
 import { sortSavingsGoals } from "../lib/savingsGoal";
 import { AutoEventToggle } from "../components/settings/AutoEventToggle";
 import { AutoTriageToggle } from "../components/settings/AutoTriageToggle";
+import { DraftSenderNameSetting } from "../components/settings/DraftSenderNameSetting";
 import { DiagnosticsCopyButton } from "../components/settings/DiagnosticsCopyButton";
 import { EventPeopleManager } from "../components/settings/EventPeopleManager";
 import { FeedbackInbox } from "../components/feedback/FeedbackInbox";
@@ -665,6 +666,7 @@ export default function SettingsPage() {
               </div>
               {gmailAccounts && gmailAccounts.length > 0 && <AutoEventToggle />}
               {gmailAccounts && gmailAccounts.length > 0 && <AutoTriageToggle />}
+              {gmailAccounts && gmailAccounts.length > 0 && <DraftSenderNameSetting />}
               {gmailAccounts && gmailAccounts.length > 0 && (
                 <div className="system-account-list space-y-2">
                   {gmailAccounts.map((account) => (
