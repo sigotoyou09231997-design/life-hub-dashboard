@@ -22,7 +22,8 @@ import { ListSkeleton } from "../ui/ListSkeleton";
 import { CashBalanceCard } from "./CashBalanceCard";
 import { CategoryIcon } from "./CategoryIcon";
 import { CountingAmount } from "../ui/CountingAmount";
-import { formatYen } from "../../lib/yen";
+import { formatYen, formatYenDigits, yenSign } from "../../lib/yen";
+import { YenFigure } from "../ui/YenFigure";
 
 const yen = formatYen;
 
@@ -167,8 +168,11 @@ export function ExpenseSummary({ onAddSalary }: Props) {
             {/* 支出を記録すると、前の残りから新しい残りへ数え下がる(UI/UX 調査メモ 第4弾 A-5)。
                 前は key={remaining} で描き直して薄く出し直していたが、描き直すと前の値を
                 覚えておけないので、数え上げに置き換えた。数字は数字用の文字(B-1 の .num)。 */}
-            <p className={`num mt-3 text-4xl font-medium tabular-nums tracking-[-0.05em] lg:text-6xl ${remaining < 0 ? "text-danger" : "text-navy"}`}>
-              <CountingAmount value={remaining} format={yen} resetKey={periodStartStr ?? undefined} />
+            <p className={`num yen-figure mt-3 text-4xl font-medium tabular-nums tracking-[-0.05em] lg:text-6xl ${remaining < 0 ? "text-danger" : "text-navy"}`}>
+              {/* ¥ は小さく上にそろえ、数字だけを大きく(2026-11-29、X の参考 @saifgeeky・@marcelkargul。src/styles/theme-xref.css)。 */}
+              {yenSign(remaining) && <span className="yen-figure__sign">{yenSign(remaining)}</span>}
+              <span className="yen-figure__mark">¥</span>
+              <CountingAmount value={remaining} format={formatYenDigits} resetKey={periodStartStr ?? undefined} />
             </p>
           </div>
           {!period.hasSalaryForPeriod && (
@@ -199,7 +203,8 @@ export function ExpenseSummary({ onAddSalary }: Props) {
           </div>
           <div>
             <dt>給料日まで</dt>
-            <dd>{period.daysUntilNextPayday}日</dd>
+            {/* 単位は数字より小さく(2026-11-29、X の参考 @marcelkargul の「5 days」)。 */}
+            <dd>{period.daysUntilNextPayday}<small className="stat-unit">日</small></dd>
           </div>
           <div>
             <dt>次の給料日</dt>
@@ -239,7 +244,7 @@ export function ExpenseSummary({ onAddSalary }: Props) {
           <Card className="finance-savings-module lh-savings p-5 lg:p-6">
             <p className="lh-savings__kicker">このままいけば残せる額</p>
             <p className="lh-savings__amount mb-3 tabular-nums">
-              {yen(savingsPlan.overall.projected)}
+              <YenFigure amount={savingsPlan.overall.projected} />
             </p>
             <ProgressBar value={savingsPlan.overall.ratio} colorClass={savingsPlan.overall.onTrack ? "bg-success" : "bg-accent"} />
             <p className="mt-2 text-xs text-slate-500">

@@ -95,12 +95,14 @@ describe("お金管理のサブスクタブ", () => {
   it("合計は請求が続いているものだけ。年払いは月あたりに直し、年額に切り替えられる", async () => {
     renderTab();
     // 1,590 + 1,080 + 6,000/12 = 3,170
-    expect(await screen.findByText("¥3,170")).toBeTruthy();
+    // 合計は ¥ を小さく組むため ¥ と数字が別の要素(YenFigure、2026-11-29)。並んだ文字全体で確かめる。
+    const total = (text: string) => (_: string, el: Element | null) => Boolean(el?.classList.contains("yen-figure") && el.textContent === text);
+    expect(await screen.findByText(total("¥3,170"))).toBeTruthy();
     expect(screen.getByText(/年払い1件は月あたりに直して合計/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "年額" }));
     // (1,590 + 1,080) × 12 + 6,000 = 38,040
-    expect(screen.getByText("¥38,040")).toBeTruthy();
+    expect(screen.getByText(total("¥38,040"))).toBeTruthy();
   });
 
   it("契約中は次の請求が近い順で、残り日数が出る。無料体験と解約済みは別に並ぶ", async () => {
