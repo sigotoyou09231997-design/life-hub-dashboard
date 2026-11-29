@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-226",
+    date: "2026-11-29",
+    area: "設定",
+    title: "設定のカードの幅と見出しをそろえた",
+    description:
+      "PC の設定で半分の幅だった「誰の予定か」「カレンダーへ書き出す」を、ほかのカードと同じ全幅にしました。「海外サッカー」の見出しも、ほかのカードと同じ形(アイコン・見出し・右上の件数)にそろえました。",
+  },
+  {
     id: "2026-11-29-225",
     date: "2026-11-29",
     area: "デザイン",
