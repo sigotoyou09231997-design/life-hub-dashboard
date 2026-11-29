@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- LIFE HUB のロゴ(2026-11-29 決定 v14「屋根の下の時計」= 家×時間)。白いタイル＋青緑 #00A493 の印。
+     原本は ~/Documents/LIFEHUBロゴ/V4.svg。印だけの部品は src/components/ui/BrandMark.tsx。 -->
+<rect x="0.5" y="0.5" width="511" height="511" rx="111.5" fill="#FFFFFF" stroke="#E8ECEB" stroke-width="1"/>
+<path d="M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z" fill="#00A493"/><circle cx="256" cy="308" r="100" fill="#00A493"/><path d="M256 240 L273 308 L256 326 L239 308Z" fill="#FFFFFF"/><path d="M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z" fill="#FFFFFF"/>
+</svg>
