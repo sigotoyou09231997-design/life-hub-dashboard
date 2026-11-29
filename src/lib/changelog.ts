@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-30-233",
+    date: "2026-11-30",
+    area: "予定・タスク",
+    title: "サッカーの試合は、リーグ名と U-NEXT を次の行にそろえました",
+    description:
+      "予定の一覧で、リーグ名と U-NEXT の札が、場所の長さによって場所の横に入ったり次の行に落ちたりしていました。いつも時刻・場所の次の行に並ぶようにしました。",
+  },
+  {
     id: "2026-11-30-232",
     date: "2026-11-30",
     area: "設定",
