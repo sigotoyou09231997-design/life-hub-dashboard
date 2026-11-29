@@ -46,6 +46,8 @@ import "./styles/theme-simple.css";
 import "./styles/theme-brand.css";
 // X のシンプルなアプリ画面から取り入れた形(2026-11-29。金額の ¥・数字のタイル・下のナビ・上の帯の丸い台)。この1行を外せば前の見た目に戻る。
 import "./styles/theme-xref.css";
+// 仕上げ(2026-11-29。長い金額のタイル・押せる大きさ・小さすぎる字・設定の幅)。この1行を外せば前の見た目に戻る。
+import "./styles/theme-polish.css";
 // デモ(/demo)の時だけ出す上の帯(src/components/layout/DemoBanner.tsx)。
 import "./styles/demo.css";
 
