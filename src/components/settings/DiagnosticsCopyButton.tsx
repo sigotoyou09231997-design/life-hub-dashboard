@@ -27,7 +27,7 @@ export function DiagnosticsCopyButton() {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    let lastCrash: string | null = null;
+    let lastCrash: string | null;
     try {
       lastCrash = window.localStorage.getItem(CRASH_LOG_KEY);
     } catch {

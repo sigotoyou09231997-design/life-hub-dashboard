@@ -236,7 +236,6 @@ export function useSwipeAction({ left, right, disabled = false }: SwipeActionCon
       const pending = pendingCommitRef.current;
       if (pending) runCommit(pending);
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 

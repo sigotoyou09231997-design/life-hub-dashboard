@@ -71,7 +71,7 @@ let snapshot: { raw: string | null; value: readonly HideableFeature[] } | null =
 
 /** 画面用。覚えている内容が変わっていない間は同じ配列を返す(useSyncExternalStore は、毎回違う値だと描き直しを繰り返す)。 */
 export function getHiddenFeaturesSnapshot(): readonly HideableFeature[] {
-  let raw: string | null = null;
+  let raw: string | null;
   try {
     raw = window.localStorage.getItem(storageKey());
   } catch {

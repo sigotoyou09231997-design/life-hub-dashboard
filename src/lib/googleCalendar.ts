@@ -395,7 +395,7 @@ export class GoogleCalendarError extends Error {
   }
 }
 
-async function calendarFetch(accessToken: string, query: URLSearchParams): Promise<any> {
+async function calendarFetch(accessToken: string, query: URLSearchParams): Promise<unknown> {
   const res = await fetch(`${CALENDAR_API_BASE}/events?${query.toString()}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
   });

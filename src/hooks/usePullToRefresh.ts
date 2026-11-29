@@ -176,7 +176,6 @@ export function usePullToRefresh(onRefresh: () => unknown, { disabled = false }:
         show(0);
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [container, disabled]);
 
   return { containerRef, indicatorRef, phase };

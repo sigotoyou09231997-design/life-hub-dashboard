@@ -86,3 +86,14 @@
 .app-main:focus {
   outline: none;
 }
+
+/* ---------------------------------------------------------------------------
+   5. 済んだタスク(2026-11-30)。前は行ごと 60% に透かしていて、札の字が 2.5:1 まで薄くなっていた(axe の文字の濃さ)。
+      透かさずに、題名と札を落ち着いた灰(白地で 4.5:1 以上)にして「済んだ」ことを見せる。
+   ------------------------------------------------------------------------ */
+.task-completion--done .task-meta > * {
+  background: #f1f4f3 !important;
+  color: #5f6b6a !important;
+  font-weight: 400 !important;
+}
+.task-completion--done .task-meta > *::before { display: none !important; }

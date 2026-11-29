@@ -77,7 +77,7 @@ export function DesktopSidebar() {
       {/* 参考デザインではサイドバーの一番下が「プロフィールカード」になっている。
           プラン名などこのアプリに無い情報は出さず、見た目だけカードに寄せる
           （丸いアバター＋名前＋行き先を示す山かっこ）。 */}
-      <NavLink to="/account" className="sidebar-account" aria-label="アカウント" data-label="アカウント">
+      <NavLink to="/account" className="sidebar-account" data-label="アカウント">
         <span className="sidebar-account__avatar"><UserRound size={22} strokeWidth={1.6} /></span>
         <span className="sidebar-account__text">
           <span className="sidebar-account__name">アカウント</span>

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    name: Type check, tests and build
+    name: Type check, lint, tests, build and accessibility
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -39,6 +39,9 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
+      - name: Lint (ESLint)
+        run: npx eslint .
+
       - name: Unit tests
         run: npm test
 
@@ -47,3 +50,10 @@ jobs:
         run: npm run build
         env:
           SKIP_BUILD_TSC: "1"
+
+      - name: Install Chromium for the accessibility check
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility (axe-core on /demo, PC and phone widths)
+        # 本番用のビルド(dist/)を vite preview で開き、/demo の主な画面を axe-core で調べる。違反が1件でもあれば失敗する。
+        run: npm run test:a11y

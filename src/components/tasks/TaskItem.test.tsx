@@ -134,7 +134,7 @@ describe("タスクの完了の演出(A-4)", () => {
 
 describe("タスクのスワイプ(A-3)", () => {
   function row() {
-    return screen.getByRole("button", { name: "タスク「牛乳を買う」を編集" });
+    return screen.getByRole("button", { name: /^牛乳を買う/ });
   }
 
   it("右へ払うと完了(演出のあとに書き込む)", () => {

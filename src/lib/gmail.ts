@@ -390,7 +390,30 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function gmailFetch(accessToken: string, path: string, init?: RequestInit): Promise<any> {
+/** Gmail API のメールの部分(payload とその子)。使う所だけを型にしている。 */
+export interface GmailMessagePart {
+  mimeType?: string;
+  filename?: string;
+  headers?: { name: string; value: string }[];
+  body?: { data?: string; attachmentId?: string; size?: number };
+  parts?: GmailMessagePart[];
+}
+
+/** Gmail API の返事(一覧・1通・スレッド・添付)。どれも使う所だけを型にしている。 */
+interface GmailListResponse {
+  messages?: { id: string; threadId?: string }[];
+  nextPageToken?: string;
+}
+interface GmailMessageResponse {
+  id?: string;
+  threadId: string;
+  snippet?: string;
+  internalDate?: string;
+  labelIds?: string[];
+  payload?: GmailMessagePart;
+}
+
+async function gmailFetch<T>(accessToken: string, path: string, init?: RequestInit): Promise<T> {
   // デモ(/demo)では Gmail と通信しない(見本のトークンを Google へ送らない。src/lib/demoMail.ts)。
   if (IS_DEMO) throw new Error(DEMO_MAIL_MESSAGE);
   for (let attempt = 0; ; attempt++) {
@@ -398,7 +421,7 @@ async function gmailFetch(accessToken: string, path: string, init?: RequestInit)
       ...init,
       headers: { ...(init?.headers ?? {}), Authorization: `Bearer ${accessToken}` },
     });
-    if (res.ok) return res.json();
+    if (res.ok) return (await res.json()) as T;
 
     const text = await res.text().catch(() => "");
     if (attempt < RATE_LIMIT_RETRIES && isRateLimited(res.status, text)) {
@@ -448,9 +471,9 @@ export async function listRecentMessageIds(accessToken: string, sinceEpochSec: n
   for (let page = 0; page < MESSAGE_ID_PAGE_LIMIT; page++) {
     const params = new URLSearchParams({ q: `in:inbox after:${sinceEpochSec}`, maxResults: String(MESSAGE_ID_PAGE_SIZE) });
     if (pageToken) params.set("pageToken", pageToken);
-    const data = await gmailFetch(accessToken, `/messages?${params.toString()}`);
-    for (const m of (data.messages ?? []) as { id: string }[]) ids.push(m.id);
-    pageToken = data.nextPageToken as string | undefined;
+    const data = await gmailFetch<GmailListResponse>(accessToken, `/messages?${params.toString()}`);
+    for (const m of data.messages ?? []) ids.push(m.id);
+    pageToken = data.nextPageToken;
     if (!pageToken) return { ids, complete: true };
   }
   return { ids, complete: false };
@@ -459,14 +482,14 @@ export async function listRecentMessageIds(accessToken: string, sinceEpochSec: n
 /** 検索の式に当たるメールの id(新しい順)。領収書のように、決まった差出人のメールだけを拾う時に使う。 */
 export async function listMessageIdsByQuery(accessToken: string, query: string, limit = 50): Promise<string[]> {
   const params = new URLSearchParams({ q: query, maxResults: String(Math.min(limit, 100)) });
-  const data = await gmailFetch(accessToken, `/messages?${params.toString()}`);
-  return ((data.messages ?? []) as { id: string }[]).map((m) => m.id).slice(0, limit);
+  const data = await gmailFetch<GmailListResponse>(accessToken, `/messages?${params.toString()}`);
+  return (data.messages ?? []).map((m) => m.id).slice(0, limit);
 }
 
 async function listRecentSentMessageIds(accessToken: string, limit: number): Promise<string[]> {
   const params = new URLSearchParams({ q: "in:sent", maxResults: String(limit) });
-  const data = await gmailFetch(accessToken, `/messages?${params.toString()}`);
-  return ((data.messages ?? []) as { id: string }[]).map((m) => m.id);
+  const data = await gmailFetch<GmailListResponse>(accessToken, `/messages?${params.toString()}`);
+  return (data.messages ?? []).map((m) => m.id);
 }
 
 /** Cuts off Gmail's own quoted-reply header and everything after it, so a sent message's
@@ -611,7 +634,7 @@ export async function getMessageMeta(accessToken: string, id: string): Promise<G
   const params = new URLSearchParams({ format: "metadata" });
   params.append("metadataHeaders", "From");
   params.append("metadataHeaders", "Subject");
-  const data = await gmailFetch(accessToken, `/messages/${id}?${params.toString()}`);
+  const data = await gmailFetch<GmailMessageResponse>(accessToken, `/messages/${id}?${params.toString()}`);
   const headers = data.payload?.headers ?? [];
   return {
     threadId: data.threadId,
@@ -715,7 +738,7 @@ export interface MessageContent {
  * 平文が「HTMLで見てください」の案内だけの時は、HTMLの方を使う。人が書いた短い平文を
  * 案内と取り違えても、HTMLの部分は同じ文面を飾っただけのものなので、読める中身は変わらない。
  * 画像だけのメルマガでHTMLを文章に直すと何も残らない時は、文章は案内のまま残す(空よりは状況が分かる)。 */
-export function extractMessageContent(payload: any): MessageContent {
+export function extractMessageContent(payload: GmailMessagePart | undefined): MessageContent {
   const plain = readPart(payload, "text/plain");
   const rawHtml = readPart(payload, "text/html");
   const html = rawHtml.trim() ? rawHtml : "";
@@ -729,7 +752,7 @@ export function extractMessageContent(payload: any): MessageContent {
 
 /** メールの本文(文章)。text/plain があればそれを、無ければHTMLを文章に直したものを返す
  * (詳しくは extractMessageContent)。AIの下書き・予定の読み取りはこちらを使う。 */
-export function extractPlainText(payload: any): string {
+export function extractPlainText(payload: GmailMessagePart | undefined): string {
   return extractMessageContent(payload).text;
 }
 
@@ -745,9 +768,9 @@ export interface InlineImagePart {
 }
 
 /** 同封画像(Content-ID の付いた image/*)を木全体から集める。 */
-export function findInlineImageParts(payload: any): InlineImagePart[] {
+export function findInlineImageParts(payload: GmailMessagePart | undefined): InlineImagePart[] {
   const found: InlineImagePart[] = [];
-  const walk = (part: any) => {
+  const walk = (part: GmailMessagePart | undefined) => {
     if (!part) return;
     const mimeType = String(part.mimeType ?? "").toLowerCase();
     const contentId = findHeader(part.headers ?? [], "Content-ID").trim().replace(/^<|>$/g, "");
@@ -785,7 +808,7 @@ export async function getMessageContent(
   accessToken: string,
   id: string,
 ): Promise<MessageContent & { inlineImages: Record<string, string> }> {
-  const data = await gmailFetch(accessToken, `/messages/${id}?format=full`);
+  const data = await gmailFetch<GmailMessageResponse>(accessToken, `/messages/${id}?format=full`);
   const content = extractMessageContent(data.payload);
   const inlineImages: Record<string, string> = {};
   if (content.html && /cid:/i.test(content.html)) {
@@ -794,7 +817,7 @@ export async function getMessageContent(
       .slice(0, INLINE_IMAGE_LIMIT);
     await mapWithConcurrency(parts, 3, async (part) => {
       try {
-        const raw = part.data ?? (await gmailFetch(accessToken, `/messages/${id}/attachments/${part.attachmentId}`)).data;
+        const raw = part.data ?? (await gmailFetch<{ data?: string }>(accessToken, `/messages/${id}/attachments/${part.attachmentId}`)).data;
         if (raw) inlineImages[part.contentId] = `data:${part.mimeType};base64,${base64UrlToBase64(raw)}`;
       } catch {
         // 1枚取れなくても本文は出す。その画像の所が空くだけ。
@@ -804,7 +827,7 @@ export async function getMessageContent(
   return { ...content, text: content.text.trim(), inlineImages };
 }
 
-function readPart(payload: any, mimeType: string): string {
+function readPart(payload: GmailMessagePart | undefined, mimeType: string): string {
   if (!payload) return "";
   if (payload.mimeType === mimeType && payload.body?.data) {
     return base64UrlDecode(payload.body.data);
@@ -817,7 +840,7 @@ function readPart(payload: any, mimeType: string): string {
 }
 
 export async function getMessageBody(accessToken: string, id: string): Promise<string> {
-  const data = await gmailFetch(accessToken, `/messages/${id}?format=full`);
+  const data = await gmailFetch<GmailMessageResponse>(accessToken, `/messages/${id}?format=full`);
   return extractPlainText(data.payload).trim();
 }
 
@@ -901,7 +924,7 @@ export interface SendReplyInput {
 export async function sendReply(accessToken: string, input: SendReplyInput): Promise<void> {
   const subject = input.subject.startsWith("Re:") ? input.subject : `Re: ${input.subject}`;
   const raw = buildRawMessage({ to: input.to, subject }, input.body, input.attachments ?? []);
-  await gmailFetch(accessToken, "/messages/send", {
+  await gmailFetch<unknown>(accessToken, "/messages/send", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ raw: base64UrlEncode(raw), threadId: input.threadId }),
@@ -919,7 +942,7 @@ export interface SendNewMailInput {
  * which replies within an existing synced email's thread. Used by the Gmail compose FAB. */
 export async function sendNewMail(accessToken: string, input: SendNewMailInput): Promise<void> {
   const raw = buildRawMessage({ to: input.to, subject: input.subject }, input.body, input.attachments ?? []);
-  await gmailFetch(accessToken, "/messages/send", {
+  await gmailFetch<unknown>(accessToken, "/messages/send", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ raw: base64UrlEncode(raw) }),
@@ -936,7 +959,7 @@ export async function sendNewMail(accessToken: string, input: SendNewMailInput):
  * so that's checked instead of comparing From-header addresses. format=minimal is enough:
  * labelIds/internalDate are core message fields returned at every format level. */
 export async function threadHasSentReplyAfter(accessToken: string, threadId: string, afterEpochMs: number): Promise<boolean> {
-  const data = await gmailFetch(accessToken, `/threads/${threadId}?format=minimal`);
-  const messages = (data.messages ?? []) as { internalDate?: string; labelIds?: string[] }[];
+  const data = await gmailFetch<{ messages?: { internalDate?: string; labelIds?: string[] }[] }>(accessToken, `/threads/${threadId}?format=minimal`);
+  const messages = data.messages ?? [];
   return messages.some((m) => (m.labelIds ?? []).includes("SENT") && Number(m.internalDate ?? 0) >= afterEpochMs);
 }

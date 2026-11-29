@@ -765,10 +765,13 @@ a.trip-leg-mode--link {
   font-variant-numeric: tabular-nums;
 }
 
-.trip-day__head h3 {
+.trip-day__head h2 {
   flex: 1;
   min-width: 0;
   margin: 0;
+  /* h3 から h2 にした時(2026-11-30)に、見出しの土台(index.css の .app-shell h2)の書体と字間が乗らないように。 */
+  font-family: inherit;
+  letter-spacing: inherit;
   overflow: hidden;
   color: var(--hub-ink);
   font-size: 0.95rem;
@@ -777,7 +780,7 @@ a.trip-leg-mode--link {
   white-space: nowrap;
 }
 
-.trip-day__head h3 span {
+.trip-day__head h2 span {
   color: var(--hub-ink-2);
   font-weight: 400;
 }

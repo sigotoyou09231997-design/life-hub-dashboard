@@ -294,7 +294,6 @@ export function GlobalSearch({ open, onClose }: Props) {
   const recentKey = recentEntries.map((entry) => `${entry.kind}:${entry.id}`).join("|");
   const recentRows = useLiveQuery(
     () => (open && !searching && recentEntries.length > 0 ? loadRecentRows(recentEntries) : emptyRecentRows()),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [open, searching, recentKey],
   );
 

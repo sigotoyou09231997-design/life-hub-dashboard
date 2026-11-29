@@ -211,7 +211,7 @@ async function placeDetailsPhotos(apiKey: string, id: string) {
 async function searchPlacePhoto(apiKey: string, query: string, diagnose = false): Promise<PlaceSearchOutcome> {
   const first = await placesTextSearch(apiKey, query, "places.id,places.displayName,places.photos");
   if (!first.ok) throw new Error(`${first.status} ${first.text.slice(0, 200)}`);
-  let data: unknown = null;
+  let data: unknown;
   try {
     data = JSON.parse(first.text);
   } catch {

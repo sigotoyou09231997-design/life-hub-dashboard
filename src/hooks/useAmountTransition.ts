@@ -91,6 +91,7 @@ export function useAmountTransition(
     frame = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(frame);
     // elementRef は ref なので依存に入れない(中身が替わっても描き直しは要らない)。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, resetKey]);
 
   useEffect(() => () => window.clearTimeout(floatTimer.current), []);

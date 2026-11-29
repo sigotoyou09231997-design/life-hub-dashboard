@@ -111,9 +111,11 @@ afterEach(() => {
 describe("お金管理の固定費タブ", () => {
   it("家賃・光熱費・保険だけを、毎月のものは支払日の順、年に1回のものはその後に並べる(サブスクは出さない)", async () => {
     renderTab();
-    const rows = await screen.findAllByRole("button", { name: /を開く$/ });
-    expect(rows.map((row) => row.getAttribute("aria-label"))).toEqual(["電気代を開く", "家賃を開く", "自動車保険を開く"]);
-    expect(screen.queryByRole("button", { name: "Netflixを開く" })).toBeNull();
+    // 行の名前は見えている中身(名前・種類・金額)から付く。並びは名前の文字で確かめる。
+    await waitFor(() => expect(document.querySelectorAll("button.fx-row").length).toBe(3));
+    const titles = [...document.querySelectorAll("button.fx-row")].map((row) => row.querySelector("strong")?.textContent);
+    expect(titles).toEqual(["電気代", "家賃", "自動車保険"]);
+    expect(titles).not.toContain("Netflix");
     // 毎月の固定費: 8,000 + 70,000 + 年36,000/12
     expect(screen.getByText("毎月の固定費").parentElement?.textContent).toContain("¥81,000");
   });

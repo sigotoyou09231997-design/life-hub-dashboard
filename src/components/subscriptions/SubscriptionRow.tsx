@@ -66,7 +66,6 @@ export function SubscriptionRow({ item, today, unit, onOpen }: Props) {
       type="button"
       className={`lh-row subs-row is-${status}`}
       onClick={() => onOpen(item)}
-      aria-label={`${cost.title}を開く`}
     >
       <ServiceIcon title={cost.title} serviceKey={detail?.serviceKey} />
       <span className="lh-row__copy">

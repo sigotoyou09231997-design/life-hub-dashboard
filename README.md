@@ -77,7 +77,7 @@
 | サーバー関数 | Vercel Functions（`api/`, Node.js） |
 | PWA | vite-plugin-pwa（Workbox） |
 | 外部 API | Anthropic API（読み取り・提案）, Google（Gmail / Calendar / Maps）, Open-Meteo（天気） |
-| テスト・品質 | Vitest, Testing Library, jsdom, axe-core, Storybook 10, PGlite（SQL のテスト） |
+| テスト・品質 | Vitest, Testing Library, jsdom, Playwright + axe-core, ESLint（typescript-eslint・react-hooks）, Storybook 10, PGlite（SQL のテスト） |
 
 ## アーキテクチャ
 
@@ -105,10 +105,10 @@ flowchart LR
 
 ## 設計・品質で工夫したこと
 
-- **テスト 3,400 件以上**: Vitest で 298 ファイル・3,441 件（2026-11-29 時点）。同期・お金の計算・日付・旅行のルートなどのロジックから、画面の描画、SQL（PGlite で実際に流す）まで。
+- **テスト 3,300 件以上**: Vitest で 294 ファイル・3,303 件（2026-11-30 時点）。同期・お金の計算・日付・旅行のルートなどのロジックから、画面の描画、SQL（PGlite で実際に流す）まで。
 - **同期の失敗を局所化**: 1件がサーバーに弾かれてもキュー全体を止めず、その行に印を付けて他を送り続けます。通信切れ・トークン切れの時だけ止めて、あとでまとめて再送します。
 - **本番の列チェック**: アプリが送る列が本番の DB に揃っているかをビルド前に確かめ（`scripts/check-prod-schema.mjs`）、マイグレーションの流し忘れのままデプロイされるのを防ぎます。
-- **アクセシビリティ**: axe-core を Vitest から実行して部品の違反を検出。文字のコントラストは実ブラウザで測るスクリプト（`scripts/probe.mjs --contrast`）で確認しています。
+- **アクセシビリティ**: `/demo` の主な16画面を PC 幅（1440px）とスマホ幅（390px）で開き、axe-core（WCAG 2.2 A/AA ＋ best-practice）にかけるテスト（`e2e/axe-demo.mjs`）を CI で毎回実行しています。違反は 0 件で、1件でも出れば CI が落ちます。部品単位でも axe-core を Vitest から実行しています。
 - **デザインシステム**: 白地＋柔らかい影の「静かな白」テーマ（`src/styles/theme-simple.css`）。色・文字の4段階・アイコンの太さと大きさをトークンとして決め、全画面に当てています。共通部品は Storybook で確認できます（Button から順に追加中）。
 - **デモモード**: `/demo` は別の IndexedDB と別のログイン枠を使い、Supabase を無効化して起動します。本物のデータ・セッション・同期には触れず、AI の窓口も画面側で止めます。
 - **AI の窓口を保護**: 料金のかかる AI の読み取り・下書き・提案の4つのサーバー関数は、ログイン中のユーザーのトークンを検証してから動きます（未ログインは 401）。
@@ -138,10 +138,12 @@ npm run dev            # http://localhost:5173
 npx tsc --noEmit        # 型チェック
 npm test                # 全テスト（Vitest）
 npm run test:changed    # main から変えた所に関係するテストだけ
+npm run lint            # 型チェック＋ESLint
+npm run build && npm run test:a11y   # /demo を axe-core で調べる（Playwright の Chromium が必要）
 npm run storybook       # 部品のカタログ（http://localhost:6006）
 ```
 
-GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull request ごとに型チェック・全テスト・本番用ビルドを実行します。秘密の値は使いません。
+GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull request ごとに型チェック・ESLint・全テスト・本番用ビルド・`/demo` のアクセシビリティ検査（axe-core）を実行します。秘密の値は使いません。
 
 ## ディレクトリ構成
 
@@ -169,5 +171,5 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 - **Live demo (no sign-in, sample data):** https://life-hub-dashboard.vercel.app/demo
 - **Stack:** React 18 + TypeScript + Vite + Tailwind CSS, Dexie (IndexedDB), Supabase (Postgres with RLS, Realtime, Auth), Vercel Functions, vite-plugin-pwa.
 - **Offline-first sync:** the UI reads and writes only IndexedDB. Dexie hooks enqueue changes, which are pushed to Supabase when online. Pulls are incremental on a server-assigned `server_updated_at` cursor, Realtime applies remote changes live, and conflicts resolve last-write-wins on `updatedAt`.
-- **Quality:** 3,400+ Vitest tests (298 files), axe-core accessibility checks, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
+- **Quality:** 3,300+ Vitest tests, ESLint (typescript-eslint, react-hooks), an axe-core check of 16 `/demo` screens at desktop and phone widths that runs in CI with zero violations, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
 - **Demo mode:** `/demo` boots against a separate IndexedDB with Supabase disabled, so visitors never touch real data.

@@ -1,3 +1,4 @@
+import { subscribeDexieHook } from "./dexieHook";
 import type { EntityTable } from "dexie";
 import type { RealtimeChannel, SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseDataClient } from "./supabaseData";
@@ -556,7 +557,8 @@ export function registerSyncedTable<T extends SyncableRow>(table: EntityTable<T,
   const reg: RegisteredTable = { table: table as unknown as EntityTable<SyncableRow, "id">, tableName };
   registered.push(reg);
 
-  (table.hook as any)(
+  subscribeDexieHook(
+    table,
     "creating",
     function (this: { onsuccess?: (primKey: string) => void }, _primKey: string, obj: SyncableRow) {
       if (applyingRemoteChange) return;
@@ -566,7 +568,8 @@ export function registerSyncedTable<T extends SyncableRow>(table: EntityTable<T,
     },
   );
 
-  (table.hook as any)(
+  subscribeDexieHook(
+    table,
     "updating",
     function (this: { onsuccess?: () => void }, _modifications: Partial<SyncableRow>, primKey: string) {
       if (applyingRemoteChange) return undefined;
@@ -575,7 +578,7 @@ export function registerSyncedTable<T extends SyncableRow>(table: EntityTable<T,
     },
   );
 
-  (table.hook as any)("deleting", function (this: { onsuccess?: () => void }, primKey: string) {
+  subscribeDexieHook(table, "deleting", function (this: { onsuccess?: () => void }, primKey: string) {
     if (applyingRemoteChange) return;
     this.onsuccess = () => enqueueAfterCommit(tableName, primKey, "delete");
   });

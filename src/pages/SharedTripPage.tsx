@@ -69,6 +69,8 @@ export default function SharedTripPage() {
     return () => {
       document.title = "LIFE HUB";
     };
+    // 題名に使うのは旅行の名前だけなので、名前が変わった時だけ書き直す。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.trip.name]);
 
   // 日程は日にちごとにまとめる。またがる日程(2泊の宿泊など)は、その間の日すべてに出す

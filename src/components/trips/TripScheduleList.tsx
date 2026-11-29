@@ -205,9 +205,10 @@ export function TripScheduleList({ dayList, items, photosBySchedule, expenseBySc
               <span className="trip-day__index" aria-hidden="true">
                 {i + 1}
               </span>
-              <h3>
+              {/* 見出しの段は h2(ページの h1 = 旅行の名前のすぐ下。h3 だと1段飛ばしていた。axe heading-order)。 */}
+              <h2>
                 {i + 1}日目<span>・{formatDisplayDate(date)}</span>
-              </h3>
+              </h2>
               {forecast && <TripDayWeather forecast={forecast} />}
               {dayItems.length > 0 && <b>{dayItems.length}件</b>}
               {/* 「並べ替え」は見出しと同じ行の右端(2026-11-26 仕上げ①。前は見出しの下の1行をまるごと使っていた)。

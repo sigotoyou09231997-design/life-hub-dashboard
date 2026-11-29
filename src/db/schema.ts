@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable, type Transaction as DexieTransaction } from "dexie";
 import { BOOT_DB_NAME, DEFAULT_DB_NAME } from "../lib/accounts";
 import { legacySavingsGoalFrom } from "../lib/savingsGoal";
+import { subscribeDexieHook } from "../lib/dexieHook";
 import type {
   Transaction,
   FixedCost,
@@ -483,7 +484,8 @@ export class LifeHubDB extends Dexie {
       this.table(schema.name).hook("creating", (_primKey, obj: { updatedAt?: number }) => {
         if (obj.updatedAt === undefined) obj.updatedAt = Date.now();
       });
-      (this.table(schema.name).hook as any)(
+      subscribeDexieHook(
+        this.table(schema.name),
         "updating",
         function (modifications: Record<string, unknown>, _primKey: unknown, _obj: unknown, _transaction: unknown) {
           if (modifications.updatedAt === undefined) return { updatedAt: Date.now() };

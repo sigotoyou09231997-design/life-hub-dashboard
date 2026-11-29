@@ -206,6 +206,8 @@ export default function App() {
       stopSync();
       listener.subscription.unsubscribe();
     };
+    // 起動時に1回だけ(共有リンクかどうかは、開いたページで決まり、同じ画面の中では変わらない)。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const isAuthCallbackRoute = location.pathname === "/auth/callback";
   // 起動の待ち(ログインの確認 → 同期の準備)。この間は下で白い待ち画面を出す。終わらない時の立て直しは src/lib/bootStall.ts。
@@ -229,6 +231,8 @@ export default function App() {
       await clearShownPushNotifications();
       await flushDueSnoozedNotifications();
     })();
+    // 起動時に1回だけ(共有リンクかどうかは、開いたページで決まり、同じ画面の中では変わらない)。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ログインできた端末だと覚える。次にログイン画面を出す時は「ログイン」から開く
@@ -272,7 +276,7 @@ export default function App() {
     } else {
       window.setTimeout(prefetch, 1000);
     }
-  }, [isSharedTripRoute, isSupabaseConfigured, session, syncReady]);
+  }, [isSharedTripRoute, session, syncReady]);
 
   // 「削除しました・元に戻す」を待っている間にアプリが閉じられた削除を、ここで消し切る
   // (UI/UX 調査メモ 第4弾 A-2、src/lib/deferredDelete.ts の控え)。同期の準備ができてから —
@@ -281,7 +285,7 @@ export default function App() {
     if (isSharedTripRoute) return;
     if (isSupabaseConfigured && !(session && syncReady)) return;
     if (hasInterruptedDeletes()) void replayInterruptedDeletes();
-  }, [isSharedTripRoute, isSupabaseConfigured, session, syncReady]);
+  }, [isSharedTripRoute, session, syncReady]);
 
   // 共有リンク。アプリの外枠(ヘッダー・サイドバー・追従ナビ)も、ログインの確認も
   // 通さずに、しおり1枚だけを出す(src/pages/SharedTripPage.tsx)。

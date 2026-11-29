@@ -99,7 +99,7 @@ const SCAN_PARALLEL = 4;
 const HEADING_MARKERS = "■□●○◆◇▼▽▲△▶◎★☆【［[";
 const WEEKDAY = /^(?:\(\s*[月火水木金土日祝]\s*曜?日?\s*\)|[月火水木金土日]曜日?)/;
 /** 行頭の絵文字(「🚗」「📅」「⛩️」)。異体字セレクタや結合子が付いたものもまとめて外す。 */
-const LEADING_EMOJI = /^(?:[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]+\s*)+/u;
+const LEADING_EMOJI = /^(?:(?:\p{Extended_Pictographic}|\u{FE0F}|\u{200D}|\u{20E3})+\s*)+/u;
 const NTH_DAY = /^(?:第?\d{1,2}日目|Day\s*\d{1,2}|初日|最終日)/i;
 const DATE_AT_START = /^(?:\d{4}\s*[/.年-]\s*)?\d{1,2}\s*[/月.]\s*\d{1,2}\s*日?/;
 
