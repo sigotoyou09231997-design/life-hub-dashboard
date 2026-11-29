@@ -7,7 +7,7 @@
 [![CI](https://github.com/sigotoyou09231997-design/life-hub-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/sigotoyou09231997-design/life-hub-dashboard/actions/workflows/ci.yml)
 ![React 18](https://img.shields.io/badge/React-18-149eca)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
-![PWA](https://img.shields.io/badge/PWA-offline--first-1b5e57)
+![PWA](https://img.shields.io/badge/PWA-offline--first-00796d)
 
 **▶ デモ（ログイン不要・見本データ）: https://life-hub-dashboard.vercel.app/demo**
 　本番: https://life-hub-dashboard.vercel.app/
