@@ -64,8 +64,7 @@ export function EventList({ events, onEdit, onDelete, emptyMessage = "予定は�
                 <p className="line-clamp-2 text-sm font-medium text-slate-900" title={ev.title}>
                   {soccer ? <SoccerMatchTitle match={soccer} size={22} /> : ev.title}
                 </p>
-                {/* 時刻・場所・カテゴリを1行にまとめる(以前はカテゴリだけ独立した行に
-                    置いていて、1件あたり1行ぶん余計に高さを使っていた)。 */}
+                {/* 1行目に時刻・場所、2行目に札(下の basis-full の箱)。 */}
                 <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-400">
                   <span className="flex items-center gap-1">
                     <Clock size={12} />
@@ -85,22 +84,21 @@ export function EventList({ events, onEdit, onDelete, emptyMessage = "予定は�
                       <span className="line-clamp-2 min-w-0 [overflow-wrap:anywhere]">{ev.location}</span>
                     </span>
                   )}
-                  {soccer ? (
-                    // サッカーの試合は、リーグ名・U-NEXT の札を必ず時刻・場所の次の行から始める(2026-11-30 本人)。
-                    // 場所の長さしだいで札が場所の横に入り込んだり、U-NEXT だけ次の行へ落ちたりしてそろわなかったため。
-                    <span className="flex basis-full flex-wrap items-center gap-x-2.5 gap-y-1">
-                      {soccer.competition && <Badge tone="accent">{soccer.competition}</Badge>}
-                      {soccer.unext && <span className="soccer-unext">U-NEXT</span>}
-                      <PersonTags event={ev} people={people} />
-                      {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
-                    </span>
-                  ) : (
-                    <>
+                  {/* 札(カテゴリ・リーグ名・U-NEXT・誰の予定か・繰り返し)は、必ず時刻・場所の次の行から始める
+                      (2026-11-30 本人。最初はサッカーだけ、同じ日に全部の予定へ)。場所の長さしだいで札が場所の横に
+                      入り込んだり、次の行へ落ちたりして、予定ごとに並びがそろわなかったため。 */}
+                  <span className="flex basis-full flex-wrap items-center gap-x-2.5 gap-y-1">
+                    {soccer ? (
+                      <>
+                        {soccer.competition && <Badge tone="accent">{soccer.competition}</Badge>}
+                        {soccer.unext && <span className="soccer-unext">U-NEXT</span>}
+                      </>
+                    ) : (
                       <Badge tone={category.tone}>{category.label}</Badge>
-                      <PersonTags event={ev} people={people} />
-                      {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
-                    </>
-                  )}
+                    )}
+                    <PersonTags event={ev} people={people} />
+                    {isRepeating(ev.repeat) && <Badge tone="accent">{repeatLabel(ev.repeat)}</Badge>}
+                  </span>
                 </div>
               </div>
               {/* オンライン会議のリンクがあれば、編集を開かずにそのまま入れるボタン(2026-11-26)。 */}
