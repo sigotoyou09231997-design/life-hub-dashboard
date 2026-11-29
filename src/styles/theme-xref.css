@@ -7,6 +7,11 @@
         @lnkiai の設定の「99.27 GB」)。部品は src/components/ui/YenFigure.tsx。
      2. 小さな数字(1日あたり・給料日まで…)は、薄い灰の小さなタイルに分けて置き、単位は数字より小さく
         (@marcelkargul の習慣アプリ「Current streak 4 days」・fintech の 2×2 のタイル)。
+     3. 下のナビは、選んでいる所のアイコンの後ろに薄い青緑のカプセル(@lnkiai の Material 3 Expressive・
+        @saifgeeky / @marcelkargul の「選んでいる所だけ札」の下のバー)。
+     4. 上の帯の検索・通知・設定と「戻る」を、薄い灰の丸い台に(@marcelkargul の Watchtower・健康アプリの
+        丸いボタン)。見出しは字の間を少し詰める(@Hartdrawss「すべての見出しにマイナスの字間」)。
+     5. お金管理の履歴の行の頭に、カテゴリの絵を丸い台で(@saifgeeky の「Recent activity」)。
 
    守ること: 地は白・色はロゴの青緑(theme-brand.css)・ダーク無し・ボタンは1つずつ・空の表示は伸ばさない。
    main.tsx で theme-brand.css の後(demo.css の前)に読む。この1行を外せば前の見た目に戻る
@@ -127,3 +132,83 @@
 @media (max-width: 359px) {
   .subs-total__stats > div { padding-inline: 0.5rem; }
 }
+
+/* ---------------------------------------------------------------------------
+   3. 下のナビ(スマホ): 選んでいる所は、アイコンの後ろに薄い青緑のカプセル(56×30)。字は青緑 700 の太字。
+      ほかの項目は今までどおり灰のアイコン＋字。カプセルは絵の台なので、アイコンは濃い 800(面の上で 6.3:1)。
+   ------------------------------------------------------------------------ */
+.glass-nav nav :is(a, button) > svg {
+  box-sizing: content-box;
+  padding: 0.25rem 1.125rem;
+  border-radius: 999px;
+  transition: background-color 200ms ease;
+}
+.glass-nav nav :is(a, button).is-active > svg {
+  background: var(--brand-100);
+  color: var(--brand-800) !important;
+}
+.glass-nav nav :is(a, button) { gap: 0.125rem !important; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav nav :is(a, button) > svg { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   4. 上の帯の丸い台・「戻る」の丸い台・見出しの字間
+   ------------------------------------------------------------------------ */
+.app-header__actions { gap: 0.5rem !important; }
+.app-header__actions > :is(button, a).h-9 {
+  width: 2.375rem !important;
+  height: 2.375rem !important;
+  background: var(--s-fill) !important;
+  color: var(--s-ink) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .app-header__actions > :is(button, a).h-9:hover { background: #e9edec !important; }
+}
+.app-header__actions > :is(button, a).h-9:active { background: #e3e8e7 !important; }
+/* 通知の点は、丸い台の右上の縁に乗せる(台の中だと点がアイコンに重なって見えた)。白い縁で台から切り離す。 */
+.app-header__actions > button.h-9 > span.absolute {
+  top: 0.3125rem !important;
+  right: 0.3125rem !important;
+  box-shadow: 0 0 0 2px var(--s-fill);
+}
+/* ページの見出しの「戻る」: 左に食い込ませていた負の余白をやめ、36px の薄い灰の丸に。 */
+.app-shell .spatial-page-header a[aria-label="戻る"],
+.app-shell .spatial-page-header button[aria-label="戻る"] {
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  margin-left: 0 !important;
+  margin-right: 0.25rem;
+  background: var(--s-fill) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
+  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: #e9edec !important; }
+}
+
+/* 見出しの字間: 大きい見出しほど少し詰める(28px は −0.02em・17px の区切りは −0.01em)。本文は 0 のまま。 */
+.app-shell .spatial-page-header__title,
+.spatial-page-header__title,
+.spatial-page-header h1,
+.app-shell .mail-page-title,
+.lh-home .lh-today__date { letter-spacing: -0.02em !important; }
+.lh-section__title,
+.app-shell .lh-section__title,
+.app-shell .warm-card__title { letter-spacing: -0.01em !important; }
+
+/* ---------------------------------------------------------------------------
+   5. お金管理の履歴: 行の頭にカテゴリの絵(丸 36px・薄い灰)。収入は薄い青緑の台に青緑の絵。
+   ------------------------------------------------------------------------ */
+.expense-list__icon {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--s-fill);
+  color: var(--s-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.expense-list__icon.is-income { background: var(--brand-100); color: var(--brand-800); }
