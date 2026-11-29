@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-29-223",
+    date: "2026-11-29",
+    area: "デザイン",
+    title: "青緑の使い方をそろえた・旅行の表紙の印を小さく",
+    description:
+      "真ん中の「＋」を、ほかの主ボタンと同じ青緑にそろえました(押す物の色を1つに)。旅行の表紙の大きな時計の印は、右下の小さな透かしにしました。ボタンの影を控えめにし、上の帯の丸いボタンを「戻る」と同じ大きさにそろえました。",
+  },
+  {
     id: "2026-11-29-222",
     date: "2026-11-29",
     area: "デザイン",

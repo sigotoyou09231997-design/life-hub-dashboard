@@ -35,8 +35,10 @@
   /* 前の層の名前を読み替える。--s-accent は文字にも使われているので、白地で 4.5:1 を超える 700。 */
   --s-accent: var(--brand-700);
   --s-accent-ink: var(--brand-900);
-  --brand-shadow: 0 6px 16px rgba(0, 121, 109, 0.26);
-  --brand-shadow-soft: 0 4px 12px rgba(0, 121, 109, 0.2);
+  /* 影は控えめに(2026-11-29 夕、就活向けの採点で「青緑の光る影がどこにでもあってテンプレートっぽい」を直した。
+     前は 0 6px 16px .26 / 0 4px 12px .2)。 */
+  --brand-shadow: 0 3px 10px rgba(0, 121, 109, 0.18);
+  --brand-shadow-soft: 0 2px 6px rgba(0, 121, 109, 0.14);
   --ref-100: var(--brand-100);
   --ref-50: var(--brand-50);
   --teal-100: var(--brand-100);
@@ -81,8 +83,20 @@ p.subs-empty::before {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='100 94 312 314'%3E%3Cmask id='m' maskUnits='userSpaceOnUse' x='100' y='94' width='312' height='314'%3E%3Crect x='100' y='94' width='312' height='314' fill='white'/%3E%3Cpath d='M256 240 L273 308 L256 326 L239 308Z'/%3E%3Cpath d='M321.82 346 L247.5 322.72 L240.41 299 L264.5 293.28Z'/%3E%3C/mask%3E%3Cpath d='M256 94 L412 203.2 L412 254.47 L256 145.27 L100 254.47 L100 203.2Z'/%3E%3Ccircle cx='256' cy='308' r='100' mask='url(%23m)'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
-/* 旅行の表紙の大きな印は、葉より面が大きいので少しだけ薄く。 */
+/* 旅行の表紙の印: 屋根の下の時計は葉より面が大きく、大きく切って置くと「時計の絵の表紙」に見えた
+   (2026-11-29 夕の採点で気づいた。旅行に時計は関係がない)。大きな表紙では、右下に小さく・切らずに置く透かしに。 */
 .trip-cover-art__leaf { opacity: 0.1 !important; transform: none !important; }
+.trip-cover-art.trip-cover-art--hero .trip-cover-art__leaf.trip-cover-art__leaf {
+  top: auto !important;
+  right: 1rem !important;
+  bottom: 1rem !important;
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+  opacity: 0.14 !important;
+}
+@media (min-width: 1024px) {
+  .trip-cover-art.trip-cover-art--hero .trip-cover-art__leaf.trip-cover-art__leaf { right: 1.5rem !important; bottom: 1.5rem !important; width: 4.5rem !important; height: 4.5rem !important; }
+}
 
 /* ---------------------------------------------------------------------------
    2. 主ボタン: 黒 → 青緑 700 の塗り＋白い字(5.31:1)＋青緑の影
@@ -163,10 +177,11 @@ input[type="range"] { accent-color: var(--brand-700); }
 /* 選んでいる所: アイコンはロゴの色(絵なので 3:1 で足りる。白地で 3.12:1)、字は青緑 700 の太字。 */
 .glass-nav nav :is(a, button).is-active svg { color: var(--brand-500) !important; }
 .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-700) !important; }
-/* 真ん中の「＋」はロゴと同じ色の丸(白いアイコンは絵なので 3:1 で足りる。3.12:1)。 */
+/* 真ん中の「＋」: 主ボタンと同じ青緑 700 の丸(2026-11-29 夕。前はロゴの 500 で、同じ画面の「予定を追加」などの
+   700 の主ボタンと青緑が2種類に見えた。押す物の塗りは 700 に一本化し、500 は絵(ロゴ・グラフ・点)だけに)。 */
 .glass-nav nav .nav-add .nav-add__circle {
-  background: var(--brand-500);
-  box-shadow: 0 6px 16px rgba(0, 164, 147, 0.32);
+  background: var(--brand-700);
+  box-shadow: var(--brand-shadow);
 }
 .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--brand-700); }
 

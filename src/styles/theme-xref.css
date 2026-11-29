@@ -139,7 +139,8 @@
    ------------------------------------------------------------------------ */
 .glass-nav nav :is(a, button) > svg {
   box-sizing: content-box;
-  padding: 0.25rem 1.125rem;
+  /* 24 + 16×2 = 56px(端の「すべて」が画面の端に付かないよう、60px から詰めた)。 */
+  padding: 0.25rem 1rem;
   border-radius: 999px;
   transition: background-color 200ms ease;
 }
@@ -157,8 +158,9 @@
    ------------------------------------------------------------------------ */
 .app-header__actions { gap: 0.5rem !important; }
 .app-header__actions > :is(button, a).h-9 {
-  width: 2.375rem !important;
-  height: 2.375rem !important;
+  /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
+  width: 2.25rem !important;
+  height: 2.25rem !important;
   background: var(--s-fill) !important;
   color: var(--s-ink) !important;
 }
