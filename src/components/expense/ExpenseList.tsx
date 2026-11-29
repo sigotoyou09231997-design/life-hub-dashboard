@@ -3,6 +3,7 @@ import { formatDisplayDate } from "../../lib/date";
 import { Badge } from "../ui/Badge";
 import { ListRow } from "../ui/ListRow";
 import { EmptyState } from "../ui/EmptyState";
+import { CategoryIcon } from "./CategoryIcon";
 import { Receipt, Trash2 } from "lucide-react";
 
 interface Props {
@@ -45,7 +46,12 @@ export function ExpenseList({ transactions, onEdit, onDelete }: Props) {
                   className="absolute inset-0 z-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                 />
                 <div className="pointer-events-none relative z-10 flex items-center justify-between gap-3 py-3 pl-1 pr-0.5">
-                  <div className="min-w-0">
+                  {/* カテゴリの絵を丸い台に入れて行の頭に(2026-11-29、X の参考 @saifgeeky の「Recent activity」)。
+                      目で追う時に、文字を読む前に種類が分かる。収入は青緑の台。 */}
+                  <span className={`expense-list__icon${t.type === "income" ? " is-income" : ""}`} aria-hidden="true">
+                    <CategoryIcon category={t.category} />
+                  </span>
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="truncate text-sm font-medium text-slate-900">{t.category}</span>
                       {t.isFixed && <Badge tone="neutral">固定費</Badge>}
