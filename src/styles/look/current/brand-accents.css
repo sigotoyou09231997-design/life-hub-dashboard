@@ -176,6 +176,7 @@ input[type="range"] { accent-color: var(--action); }
 /* ふりかえりの棒(日ごと・月ごと)・上の帯のベルの点・月のカレンダーの予定の点・要望の目安のゲージ。
    どれも bg-accent(= 700)で塗っていた絵なので、ロゴの色に。 */
 .review-bars .bg-accent,
+.review-bars__legend .bg-accent,
 .review-trend .bg-accent,
 .app-header .bg-accent,
 .spatial-calendar .bg-accent,
