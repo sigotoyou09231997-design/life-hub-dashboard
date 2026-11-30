@@ -23,16 +23,16 @@
      地は白(本人「背景だけは白がいい」)。カードは白＋ごく細い縁＋長く薄い影(--shadow-card)で地から分ける。
      押す物(主ボタン・選んでいるタブ)は黒に近い墨。ロゴの青緑は「ロゴ・大事な数字・グラフ」だけ。 */
   --canvas: #ffffff;
-  /* カードではない帯(デモの帯など)の面。--ink-2 の字で 5.8:1。 */
-  --canvas-deep: #f1f0ec;
+  /* カードではない帯(デモの帯など)の面(ごく薄い青緑)。--ink-2 の字で 6.3:1。 */
+  --canvas-deep: #eaf4f1;
   --action: #151515;
-  --action-hover: #2e2d2a;
+  --action-hover: #2a302f;
   --on-action: #ffffff;
   --selected: var(--action);
   --on-selected: var(--on-action);
   /* 選んでいる行・押した時・指を乗せた時の薄い面(検索の選んだ行・カレンダーの選んだ日・Gmail の開いている行・
-     PC の左メニューの選んでいる所…)。前は場所ごとに薄い青緑(--brand-50/100)だった。--ink-2 の字で 5.6:1。 */
-  --selected-soft: #edece7;
+     PC の左メニューの選んでいる所…)。前は場所ごとに薄い青緑(--brand-50/100)だった。--ink-2 の字で 6.1:1。2026-11-30 夜に黄みの灰→ごく薄い青緑。 */
+  --selected-soft: #e3f1ed;
   /* 今日の印(7日の帯・予定のカレンダー・サブスクのカレンダー・週の表示)。どこも墨の塗り＋白い字。 */
   --today: var(--selected);
   --on-today: var(--on-selected);
@@ -49,23 +49,23 @@
   --color-accent: var(--accent);
   --color-accent-light: var(--accent-light);
 
-  /* 文字の色(墨)。暖かい灰に合わせて、少しだけ黄みに寄せた。
-     --ink-2 は白で 6.6:1・--fill-strong の上で 5.7:1、--ink-3 は白で 5.4:1・--fill の上で 4.9:1(どちらも文字の目安 4.5:1 以上)。 */
+  /* 文字の色(墨)。2026-11-30 夜: 面を黄みの灰→ごく薄い青緑に変えた(本人「グレーがおかしい」)のに合わせ、少しだけ青緑に寄せた。
+     --ink-2 は白で 7.1:1・--fill-strong の上で 6.2:1、--ink-3 は白で 5.5:1・--fill の上で 5.2:1(どちらも文字の目安 4.5:1 以上)。 */
   --ink: #151515;
-  --ink-2: #5e5d58;
-  --ink-3: #6b6a65;
-  --ink-black-2: #2e2d2a;
+  --ink-2: #4f5b58;
+  --ink-3: #5f6b68;
+  --ink-black-2: #2a302f;
 
   /* 面と線。--fill は白いカードの中の小さな面(タイル・丸い台)。
      線の決まり(2026-11-30): 線は「まとまりの外側」だけに使う — カードの縁(--shadow-card の細い縁)・押せる物の縁
      (--shadow-soft)・中身の中のタブの下線。カードの中の行どうし・見出しと中身の間には引かず、余白(行の高さ)で分ける。
      例外は「合計」の行だけ(上に --line の1本。足し算の結果だと分かるように)。 */
   --surface: #ffffff;
-  --fill: #f5f4f0;
-  --fill-strong: #efeee9;
-  --line: #ebe9e3;
-  --line-soft: #f0eee9;
-  --line-strong: #dedbd3;
+  --fill: #f1f8f6;
+  --fill-strong: #e6f2ef;
+  --line: #e1ece9;
+  --line-soft: #eaf3f0;
+  --line-strong: #cde0db;
   /* 前のガラスの見た目のなごり。いまはどれも「無し」(枠は透明・ぼかし無し・内側の影無し)。 */
   --surface-edge: transparent;
   --surface-blur: none;
@@ -74,14 +74,14 @@
 
   /* 影: 白い地の上でカードが白く飛ばないよう、ごく細い縁(1px・影で描くので枠の幅を取らない)＋長く薄く広がる影。
      押せる物(副ボタン・選んでいないタブ・丸い台)は --shadow-soft(細い縁＋小さな影)。 */
-  --hairline: rgba(31, 28, 20, 0.08);
-  --shadow-card: 0 0 0 1px var(--hairline), 0 1px 2px rgba(31, 28, 20, 0.03), 0 12px 32px -10px rgba(31, 28, 20, 0.08), 0 30px 60px -24px rgba(31, 28, 20, 0.1);
-  --shadow-card-hover: 0 0 0 1px var(--hairline), 0 1px 2px rgba(31, 28, 20, 0.04), 0 16px 38px -10px rgba(31, 28, 20, 0.11), 0 36px 70px -24px rgba(31, 28, 20, 0.14);
-  --shadow-soft: 0 0 0 1px var(--hairline), 0 1px 2px rgba(31, 28, 20, 0.05), 0 4px 12px -4px rgba(31, 28, 20, 0.08);
+  --hairline: rgba(16, 38, 34, 0.08);
+  --shadow-card: 0 0 0 1px var(--hairline), 0 1px 2px rgba(16, 38, 34, 0.03), 0 12px 32px -10px rgba(16, 38, 34, 0.08), 0 30px 60px -24px rgba(16, 38, 34, 0.1);
+  --shadow-card-hover: 0 0 0 1px var(--hairline), 0 1px 2px rgba(16, 38, 34, 0.04), 0 16px 38px -10px rgba(16, 38, 34, 0.11), 0 36px 70px -24px rgba(16, 38, 34, 0.14);
+  --shadow-soft: 0 0 0 1px var(--hairline), 0 1px 2px rgba(16, 38, 34, 0.05), 0 4px 12px -4px rgba(16, 38, 34, 0.08);
   --shadow-button: 0 1px 2px rgba(21, 21, 21, 0.12), 0 10px 22px -8px rgba(21, 21, 21, 0.45);
-  --shadow-float: 0 2px 6px rgba(31, 28, 20, 0.05), 0 24px 56px -12px rgba(31, 28, 20, 0.18);
-  --shadow-press: 0 1px 2px rgba(31, 28, 20, 0.05), 0 2px 8px rgba(31, 28, 20, 0.06);
-  --shadow-nav: 0 -1px 0 rgba(31, 28, 20, 0.04), 0 -10px 30px -12px rgba(31, 28, 20, 0.12);
+  --shadow-float: 0 2px 6px rgba(16, 38, 34, 0.05), 0 24px 56px -12px rgba(16, 38, 34, 0.18);
+  --shadow-press: 0 1px 2px rgba(16, 38, 34, 0.05), 0 2px 8px rgba(16, 38, 34, 0.06);
+  --shadow-nav: 0 -1px 0 rgba(16, 38, 34, 0.04), 0 -10px 30px -12px rgba(16, 38, 34, 0.12);
 
   /* 文字の大きさと書体。書体は端末のゴシック1つだけ(見出し・数字も同じ。役目ごとに名前だけ分けてある) */
   --fs-display: 2.75rem;

@@ -9,7 +9,7 @@
   padding: 10px 14px;
   border-radius: 14px;
   background: var(--selected-soft);
-  border: 1px solid var(--line, #ebe9e3);
+  border: 1px solid var(--line, #e1ece9);
   color: var(--accent-ink, #0f3b36);
   font-size: 13px;
   line-height: 1.5;
