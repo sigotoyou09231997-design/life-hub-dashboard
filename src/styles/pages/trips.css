@@ -1151,8 +1151,8 @@ a.trip-leg-mode--link {
 .trip-day__weather-rain {
   padding: 0.05rem 0.3rem;
   border-radius: var(--r-pill);
-  background: var(--fill);
-  color: var(--accent);
+  background: var(--status-surface);
+  color: var(--status-ink);
   font-weight: 700;
 }
 
@@ -2895,7 +2895,7 @@ a.trip-leg-mode--link {
 .trip-day-forecast__rain {
   padding: 0.15rem 0.5rem;
   border-radius: var(--r-pill);
-  background: var(--fill);
+  background: var(--status-surface);
   color: var(--ink-2);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2904,7 +2904,7 @@ a.trip-leg-mode--link {
 
 /* 傘を持つか迷う確率(30%以上)の時だけ、色を1段強くする(見出しの天気と同じ決まり)。 */
 .trip-day-forecast__rain.is-high {
-  color: var(--accent);
+  color: var(--status-ink);
 }
 
 .trip-day-forecast__place {
@@ -3025,7 +3025,7 @@ a.trip-leg-mode--link {
     justify-content: center;
     gap: 0.9rem;
     padding: 1.6rem 1.4rem;
-    background: linear-gradient(180deg, var(--brand-50, var(--fill)) 0%, var(--surface) 78%);
+    background: linear-gradient(180deg, var(--selected-soft)) 0%, var(--surface) 78%);
     text-align: center;
   }
 

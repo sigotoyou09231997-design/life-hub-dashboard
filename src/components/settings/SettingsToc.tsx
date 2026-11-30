@@ -139,7 +139,7 @@ export function SettingsToc({ items }: { items: SettingsTocItem[] }) {
                 aria-current={active ? "location" : undefined}
                 className={`flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   active
-                    ? "bg-[var(--brand-50)] font-semibold text-[var(--ink,#14181a)]"
+                    ? "bg-[var(--selected-soft)] font-semibold text-[var(--ink,#14181a)]"
                     : "text-[var(--ink-2)] hover:bg-[var(--fill-strong)] hover:text-[var(--ink)]"
                 }`}
               >

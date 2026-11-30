@@ -32,7 +32,7 @@
 .warm-card__go svg { transition: transform 300ms var(--spring); }
 .warm-card__go:hover svg { transform: translateX(3px); }
 .warm-card__badge {
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-weight: 700;
 }
@@ -42,15 +42,15 @@
 a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
 
 /* ---------------------------------------------------------------------------
-   2. 今日のまとめ — 参考の「節約実績」の、青緑の薄い面＋大きな青緑の数字
+   2. 今日のまとめ — 薄い面(--fill)だけ。縁・青緑の重ね塗りは無し(2026-11-30「静かな地」)
    ------------------------------------------------------------------------ */
 .warm-brief__item {
-  border: 1px solid rgba(27, 94, 87, 0.16);
-  background: linear-gradient(135deg, var(--brand-50), #f5fbfa 70%);
+  border: 0;
+  background: var(--fill);
   transition: transform 360ms var(--spring), box-shadow 300ms ease, border-color 300ms ease;
 }
 .warm-brief__item:hover {
-  border-color: rgba(27, 94, 87, 0.32);
+  border-color: transparent;
   box-shadow: var(--shadow-float);
   transform: translateY(-2px);
 }

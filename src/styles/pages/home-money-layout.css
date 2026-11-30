@@ -393,9 +393,9 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   padding: 0.7rem 1rem 0.2rem;
 }
 .lh-group__divider {
-  margin: 0.3rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0.75rem 1rem 0.1rem;
-  border-top: 1px solid var(--line);
+  border-top: 0;
   color: var(--ink-2);
   font-size: 0.7rem;
   font-weight: 600;
@@ -413,7 +413,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   border: 1px solid rgba(27, 94, 87, 0.18);
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.16), transparent 60%),
-    linear-gradient(160deg, #ffffff, var(--brand-50));
+    linear-gradient(160deg, #ffffff, var(--selected-soft));
 }
 .lh-savings__kicker {
   margin: 0;

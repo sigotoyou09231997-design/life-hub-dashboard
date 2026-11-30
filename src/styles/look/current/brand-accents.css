@@ -1,5 +1,8 @@
 /* ##########################################################################
-   ロゴの青緑を主ボタン・選んでいるタブ・グラフへ(2026-11-29。もと theme-brand.css)
+   色の役目(2026-11-30「静かな地」。もと theme-brand.css)
+   青緑(--brand-*)はロゴ・大事な数字・グラフだけ。押す物・選んでいるタブ・ナビ・今日の印は墨(--action /
+   --selected / --today)、選んでいる行や押した時の薄い面は --selected-soft。値はすべて base/tokens.css。
+   (X の @AmenaiSabuwala の「白黒＋差し色1つ」)
    ########################################################################## */
 
 /* ---------------------------------------------------------------------------
@@ -40,7 +43,7 @@ p.subs-empty::before {
 }
 
 /* ---------------------------------------------------------------------------
-   2. 主ボタン: 黒 → 青緑 700 の塗り＋白い字(5.31:1)＋青緑の影
+   2. 主ボタン: 墨の塗り＋白い字(18:1)＋下に長い影。形は丸い札(look/current/buttons.css)
    ------------------------------------------------------------------------ */
 .app-button.bg-accent,
 .app-shell .app-button.bg-accent,
@@ -53,23 +56,23 @@ p.subs-empty::before {
 .app-header__add:hover,
 .lh-home .lh-add-pill.is-primary,
 .lh-home .lh-add-pill.is-primary:hover {
-  background: var(--brand-700);
-  color: #ffffff;
-  box-shadow: var(--brand-shadow);
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: var(--shadow-button);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-button.bg-accent:hover:not(:disabled),
   .app-header__add:hover,
-  .lh-home .lh-add-pill.is-primary:hover { background: var(--brand-800); }
+  .lh-home .lh-add-pill.is-primary:hover { background: var(--action-hover); }
 }
-.app-button.bg-accent:active:not(:disabled) { background: var(--brand-800); }
+.app-button.bg-accent:active:not(:disabled) { background: var(--action-hover); }
 .app-button.bg-accent:disabled { box-shadow: none !important; }
 
 /* 会議の「参加」も主ボタンと同じ扱い。 */
-.lh-join { background: var(--brand-700); box-shadow: var(--brand-shadow-soft); }
+.lh-join { background: var(--action); box-shadow: var(--shadow-button); }
 
 /* ---------------------------------------------------------------------------
-   3. 選んでいるタブ・選ぶボタン: 黒 → 青緑 700 の塗り＋白い字。ボタンは1つずつ離したまま。
+   3. 選んでいるタブ・選ぶボタン: 墨の塗り＋白い字。ボタンは1つずつ離したまま。
    ------------------------------------------------------------------------ */
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
 .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
@@ -82,75 +85,77 @@ p.subs-empty::before {
 .calendar-mode__btn.is-on,
 .person-filter .person-chip--all.is-on,
 .subs-unit button[aria-pressed="true"] {
-  background: var(--brand-700) !important;
-  color: #ffffff !important;
-  box-shadow: var(--brand-shadow-soft);
+  background: var(--selected) !important;
+  color: var(--on-selected) !important;
+  box-shadow: var(--shadow-button);
 }
-.trip-day__head .trip-day__sort.is-active { background: var(--brand-700); color: #ffffff; }
-/* 旅行の日付の札は2段目なので塗らない(上のタブより弱く)。選んだ日は青緑の枠＋青緑の字(5.31:1)。 */
+.trip-day__head .trip-day__sort.is-active { background: var(--selected); color: var(--on-selected); }
+/* 旅行の日付の札は2段目なので塗らない(上のタブより弱く)。選んだ日は墨の枠＋墨の字。 */
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
-  border-color: var(--brand-700) !important;
-  color: var(--brand-700) !important;
+  border-color: var(--selected) !important;
+  color: var(--ink) !important;
 }
 .trip-route__day.is-active small {
-  background: var(--brand-100);
-  color: var(--brand-900);
+  background: var(--fill-strong);
+  color: var(--ink);
 }
 
-/* 中身の中の下線のタブ: 線はロゴの色(絵)、字は青緑 700(5.31:1)。 */
+/* 中身の中の下線のタブ: 線も字も墨。 */
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected {
-  color: var(--brand-700);
+  color: var(--ink);
 }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected::after {
-  background: var(--brand-500);
+  background: var(--selected);
   height: 3px;
   border-radius: 2px;
 }
 
 input[type="checkbox"],
 input[type="radio"],
-input[type="range"] { accent-color: var(--brand-700); }
+input[type="range"] { accent-color: var(--action); }
 
 /* ---------------------------------------------------------------------------
    4. 下のナビ(スマホ)・PC の左のメニュー
    ------------------------------------------------------------------------ */
-/* 選んでいる所: アイコンはロゴの色(絵なので 3:1 で足りる。白地で 3.12:1)、字は青緑 700 の太字。 */
-.glass-nav nav :is(a, button).is-active svg { color: var(--brand-500); }
-.glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-700) !important; }
+/* 選んでいる所: アイコンも字も墨(字は太字)。後ろの台は look/current/numbers-and-nav.css。 */
+.glass-nav nav :is(a, button).is-active svg { color: var(--ink); }
+.glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--ink) !important; }
 /* 真ん中の「＋」: 主ボタンと同じ青緑 700 の丸(2026-11-29 夕。前はロゴの 500 で、同じ画面の「予定を追加」などの
    700 の主ボタンと青緑が2種類に見えた。押す物の塗りは 700 に一本化し、500 は絵(ロゴ・グラフ・点)だけに)。 */
 .glass-nav nav .nav-add .nav-add__circle {
-  background: var(--brand-700);
-  box-shadow: var(--brand-shadow);
+  background: var(--action);
+  box-shadow: var(--shadow-button);
 }
-.glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--brand-700); }
+.glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
 
-/* PC: 選んでいる行はごく薄い青緑の面＋濃い青緑の太字。アイコンは 700(面の上で 4.94:1)。 */
+/* PC: 選んでいる行は、薄い面(--selected-soft)＋墨の太字(スマホの下のナビのカプセルと同じ決まり)。 */
 .sidebar-link--active,
 .sidebar-link--active:hover {
-  background: var(--brand-50);
-  color: var(--brand-900) !important;
+  background: var(--selected-soft);
+  box-shadow: none;
+  color: var(--ink) !important;
 }
-.sidebar-link--active svg { color: var(--brand-700); }
+.sidebar-link--active svg { color: var(--ink); }
 
 /* ---------------------------------------------------------------------------
-   5. 今日・選んだ日(カレンダー・7日の帯)
+   5. 今日・選んだ日(カレンダー・7日の帯)。今日の印はどこも墨(--today)。スマホの月のカレンダーは TimeTree と同じ
+      「日付を丸で囲む」形のまま(look/base/responsive.css)で、色だけここで同じ墨になる。
    ------------------------------------------------------------------------ */
 .lh-home .lh-week__day.is-today {
-  background: var(--brand-700);
-  box-shadow: var(--brand-shadow-soft);
+  background: var(--today);
+  box-shadow: var(--shadow-button);
 }
 .subs-calendar__cell.is-today .subs-calendar__day,
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child,
 .week-view__day-head.is-today .week-view__date {
-  background: var(--brand-700);
-  color: #ffffff;
+  background: var(--today);
+  color: var(--on-today);
 }
 .spatial-page .spatial-calendar__cell.is-selected,
-.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--brand-50); }
-.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--brand-500) !important; }
+.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--selected-soft); }
+.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--today) !important; }
 .lh-week__dot.is-task { background: var(--brand-500); }
 
 /* ---------------------------------------------------------------------------
@@ -171,6 +176,7 @@ input[type="range"] { accent-color: var(--brand-700); }
 /* ふりかえりの棒(日ごと・月ごと)・上の帯のベルの点・月のカレンダーの予定の点・要望の目安のゲージ。
    どれも bg-accent(= 700)で塗っていた絵なので、ロゴの色に。 */
 .review-bars .bg-accent,
+.review-bars__legend .bg-accent,
 .review-trend .bg-accent,
 .app-header .bg-accent,
 .spatial-calendar .bg-accent,
@@ -178,7 +184,8 @@ input[type="range"] { accent-color: var(--brand-700); }
 .finance-balance-module svg .chart-line { stroke-width: 2.25; }
 
 /* ---------------------------------------------------------------------------
-   7. 大事な数字: ホームの「今月、あと使える」とお金管理の「使えるお金」だけ青緑 700(5.31:1)。
+   7. 大事な数字: ホームの「今月、あと使える」・お金管理の「使えるお金」・サブスクの「月あたりの支払い」(look/current/trips.css)
+      だけ青緑 700(5.31:1)。
       ほかの数字は黒のまま(全部に色を付けると、どれが大事か分からなくなる)。マイナスは赤のまま。
    ------------------------------------------------------------------------ */
 .lh-home > .lh-money .warm-amount:not(.is-negative),
@@ -187,11 +194,11 @@ input[type="range"] { accent-color: var(--brand-700); }
 .lh-home > .lh-money.is-unset .warm-amount { color: var(--ink) !important; }
 
 /* ---------------------------------------------------------------------------
-   8. キーボードで来た時の印: 青緑 700 の 2px 線(白地 5.31:1・薄い灰の上 4.85:1。3:1 の目安を超える)
+   8. キーボードで来た時の印: 墨の 2px 線(--accent。白地 18:1・地の灰の上 16:1)
    ------------------------------------------------------------------------ */
 /* 各部品の印は var(--accent) / var(--accent) / var(--accent) を使っていて、どれも 700 に読み替わる。
    色を直に書いていた AI の記事のカードだけ、ここで合わせる。 */
-.ai-news-card:focus-visible { outline-color: var(--brand-700); }
+.ai-news-card:focus-visible { outline-color: var(--accent); }
 
-/* デモの帯の「デモ」の札(白い字 5.31:1)。「デモを終える」の枠と字は components/demo-banner.css が --accent(= 700)で塗る。 */
-.app-shell .demo-banner__label { background: var(--brand-700); }
+/* デモの帯の「デモ」の札(墨に白い字)。「デモを終える」の枠と字は components/demo-banner.css が --accent で塗る。 */
+.app-shell .demo-banner__label { background: var(--action); }

@@ -100,7 +100,7 @@
 .soccer-crest--blank {
   display: inline-grid;
   place-items: center;
-  background: var(--brand-100);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-size: 0.7rem;
   font-weight: 700;
@@ -172,7 +172,7 @@
 }
 .soccer__tile.is-picked {
   border-color: var(--accent);
-  background: var(--brand-50);
+  background: var(--selected-soft);
 }
 .soccer__tile.is-picked .soccer__tile-name {
   font-weight: 600;
@@ -246,7 +246,7 @@
 .soccer-vs__blank {
   display: inline-grid;
   place-items: center;
-  background: var(--brand-50);
+  background: var(--selected-soft);
 }
 .soccer-vs__v {
   flex: none;

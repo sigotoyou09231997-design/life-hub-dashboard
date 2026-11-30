@@ -5,7 +5,7 @@
 /* ---------------------------------------------------------------------------
    ホーム: 見出し（あいさつ → 日付 → 一言）
    ------------------------------------------------------------------------ */
-.lh-home { gap: 1.5rem; }
+.lh-home { gap: var(--space-section); }
 .lh-today { display: flex; flex-direction: column; padding-top: 0.25rem; }
 .lh-home .lh-today__date {
   margin: 0;
@@ -70,9 +70,9 @@
 }
 .lh-row + .lh-row::before { background: rgba(15, 59, 54, 0.05); }
 .lh-row__icon { border-radius: 12px; }
-.lh-tone--neutral { background: var(--brand-50); color: var(--accent); }
+.lh-tone--neutral { background: var(--selected-soft); color: var(--accent); }
 .lh-home .lh-row__copy strong { font-weight: 700; }
-.lh-row__icon--initial { background: var(--brand-50); color: var(--accent); font-weight: 700; }
+.lh-row__icon--initial { background: var(--selected-soft); color: var(--accent); font-weight: 700; }
 
 /* 7日の帯: 今日だけ深い青緑で塗る（参考の日付チップ）。 */
 .lh-home .lh-week__day.is-today {
@@ -97,7 +97,7 @@
 
 /* Gmail 未接続: 点線の箱をやめ、アイコンの台＋文の1行に。 */
 .lh-home .warm-empty { border: 0; background: transparent; padding: 0.4rem 0.2rem; }
-.lh-home .warm-empty__icon { border-radius: 12px; background: var(--brand-50); color: var(--accent); }
+.lh-home .warm-empty__icon { border-radius: 12px; background: var(--selected-soft); color: var(--accent); }
 
 /* ---------------------------------------------------------------------------
    お金管理: 「使えるお金」もホームと同じ深い青緑の面に（第2弾・一貫性）
@@ -204,7 +204,7 @@
   .sidebar-brand { padding-left: 0.95rem; }
 }
 .sidebar-link--active {
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-weight: 700;
 }
@@ -221,14 +221,14 @@
   box-sizing: content-box;
   padding: 1.1rem;
   border-radius: 50%;
-  background: var(--brand-50);
+  background: var(--selected-soft);
 }
 .lh-empty.empty-state.spatial-empty > .empty-state-icon,
 .lh-empty .empty-state-icon {
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent);
   box-shadow: none;
 }

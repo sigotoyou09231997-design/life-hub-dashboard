@@ -115,8 +115,9 @@
   text-align: left;
   cursor: pointer;
 }
-.action-row + .action-row { box-shadow: inset 0 1px 0 var(--line-soft); }
-@media (hover: hover) and (pointer: fine) { .action-row:hover { background: #fafbfb; } }
+/* 設定などの行の間も線は引かない(行の高さで分ける。base/tokens.css の「面と線」)。 */
+.action-row + .action-row { box-shadow: none; }
+@media (hover: hover) and (pointer: fine) { .action-row:hover { background: var(--fill); } }
 .action-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .action-row__icon { display: flex; }
 .action-row__label { flex: 1 1 auto; min-width: 0; }
@@ -128,7 +129,7 @@
 .subs-total {
   border: 0;
   border-radius: var(--r-hero);
-  background: #ffffff;
+  background: var(--surface);
   background-image: none;
   box-shadow: var(--shadow-card);
   color: var(--ink);
@@ -136,10 +137,12 @@
 .subs-total::after,
 .subs-total::before { display: none; }
 /* 見出しは小さく字間を空け、数字1つを大きく(2026-11-30、X の参考 @AmenaiSabuwala の「SPENT / MONTH」)。
-   見出しの組み方は、サマリーの「使えるお金」(11px・600・0.08em)とそろえる。 */
-.subs-total__label { color: var(--ink-2); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; }
-.app-shell .subs-total__amount { color: var(--ink); font-size: 3rem; letter-spacing: -0.01em; }
-@media (min-width: 1024px) { .app-shell .subs-total__amount { font-size: 3.5rem; } }
+   見出しの組み方は、サマリーの「使えるお金」(--fs-label・600・--tracking-label)とそろえる。
+   数字はお金の画面の主役の大きさ(--fs-hero-num)で、色はホーム・サマリーの主役の数字と同じ青緑 700(白地で 5.31:1)。
+   PC は 380px の列に収まるよう --fs-key-num-pc。 */
+.subs-total__label { color: var(--ink-2); font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tracking-label); }
+.app-shell .subs-total__amount { color: var(--brand-700); font-size: var(--fs-hero-num); letter-spacing: var(--tracking-display); }
+@media (min-width: 1024px) { .app-shell .subs-total__amount { font-size: var(--fs-key-num-pc); } }
 .subs-total__amount small { color: var(--ink-2); }
 .subs-total__note { color: var(--ink-2); font-size: 0.75rem; }
 .subs-total__stats dt { color: var(--ink-2); font-size: 0.75rem; }
@@ -151,15 +154,15 @@
 .subs-total .subs-icon { box-shadow: none; }
 .subs-unit button {
   border: 0;
-  background: #ffffff;
-  color: var(--ink);
-  box-shadow: var(--shadow-soft);
-  font-weight: 500;
+  background: var(--fill);
+  color: var(--ink-2);
+  box-shadow: none;
+  font-weight: 600;
   animation: none !important;
 }
 .subs-unit button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--selected);
+  color: var(--on-selected);
   font-weight: 700;
   box-shadow: var(--shadow-button);
 }

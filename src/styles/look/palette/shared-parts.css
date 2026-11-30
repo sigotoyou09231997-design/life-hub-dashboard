@@ -23,7 +23,7 @@
   .spatial-page .mail-row:hover,
   .spatial-page .glass-row.is-pressable:hover,
   .spatial-page .planning-list-module .spatial-control:hover {
-    background-color: color-mix(in srgb, var(--brand-50) 60%, #fff);
+    background-color: color-mix(in srgb, var(--selected-soft) 60%, #fff);
   }
 }
 .spatial-page .mail-inbox-workspace,
@@ -50,7 +50,7 @@
     font-weight: 700;
     box-shadow: none;
   }
-  .app-button.lh-add-end:hover { background: var(--brand-50); }
+  .app-button.lh-add-end:hover { background: var(--selected-soft); }
   .app-button.lh-add-second {
     min-height: 2.25rem;
     padding: 0 0.4rem;
@@ -85,7 +85,7 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 8px;
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   box-shadow: none;
 }
@@ -116,7 +116,7 @@
     font-weight: 700;
   }
   .system-section__actions .app-button:hover,
-  .profile-module__actions .app-button:hover { background: var(--brand-50); }
+  .profile-module__actions .app-button:hover { background: var(--selected-soft); }
 }
 
 /* ============================================================================

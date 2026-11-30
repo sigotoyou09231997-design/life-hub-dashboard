@@ -49,22 +49,22 @@
   /* 前は flex の baseline 並びで、¥ を上にそろえられなかった(flex の中では vertical-align が効かない)。
      1行の文字の並びに戻す(折り返しは white-space: nowrap のまま)。 */
   display: block;
-  font-size: clamp(2rem, 10.4vw, 2.625rem);
-  line-height: 1.1;
+  font-size: var(--fs-key-num);
+  line-height: 1.05;
 }
 @media (min-width: 1024px) {
-  .lh-home > .lh-money .warm-amount { font-size: 3rem; }
+  .lh-home > .lh-money .warm-amount { font-size: var(--fs-key-num-pc); }
 }
 
 /* お金管理「使えるお金」: 細い字(500)だと大きな数字が薄く見えるので 700 に。 */
 .finance-control-center > .finance-balance-module p.num.yen-figure {
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
 }
 /* サブスク「月あたりの支払い」・貯金「このままいけば残せる額」も同じ組み方。 */
 .subs-total__amount .yen-figure,
-.lh-savings__amount .yen-figure { letter-spacing: -0.03em; }
+.lh-savings__amount .yen-figure { letter-spacing: var(--tracking-display); }
 
 /* ---------------------------------------------------------------------------
    2. 小さな数字のタイル: 白いカードの中に、薄い灰の角丸の面を1つずつ。名前は上・小さな灰、数字は下・太字。
@@ -78,16 +78,17 @@
 .lh-money__stats--home > div,
 .lh-finance__stats > div {
   min-width: 0;
-  padding: 0.625rem 0.75rem 0.6875rem;
+  padding: 0.75rem 0.875rem 0.8125rem;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-nested);
   background: var(--fill);
 }
 .lh-money__stats--home dt,
 .lh-finance__stats dt {
   color: var(--ink-2);
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.35;
 }
 .lh-money__stats--home dd,
@@ -124,8 +125,8 @@
 }
 .subs-total__stats > div {
   min-width: 0;
-  padding: 0.625rem 0.75rem 0.6875rem;
-  border-radius: 14px;
+  padding: 0.75rem 0.875rem 0.8125rem;
+  border-radius: var(--r-nested);
   background: var(--fill);
 }
 /* タイルにして内側の余白が増えたので、長い名前(「11月中の引き落とし」)は省略せず折り返す。数字は下にそろえる。 */
@@ -138,8 +139,8 @@
 }
 
 /* ---------------------------------------------------------------------------
-   3. 下のナビ(スマホ): 選んでいる所は、アイコンの後ろに薄い青緑のカプセル(56×30)。字は青緑 700 の太字。
-      ほかの項目は今までどおり灰のアイコン＋字。カプセルは絵の台なので、アイコンは濃い 800(面の上で 6.3:1)。
+   3. 下のナビ(スマホ): 選んでいる所は、アイコンの後ろに薄い灰のカプセル(56×30)。アイコンと字は墨の太字。
+      ほかの項目は今までどおり灰のアイコン＋字(2026-11-30「静かな地」で青緑のカプセルから墨へ)。
    ------------------------------------------------------------------------ */
 .glass-nav nav :is(a, button) > svg {
   box-sizing: content-box;
@@ -149,8 +150,8 @@
   transition: background-color 200ms ease;
 }
 .glass-nav nav :is(a, button).is-active > svg {
-  background: var(--brand-100);
-  color: var(--brand-800);
+  background: var(--selected-soft);
+  color: var(--ink);
 }
 .glass-nav nav :is(a, button) { gap: 0.125rem; }
 @media (prefers-reduced-motion: reduce) {
@@ -165,18 +166,26 @@
   /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
   width: 2.25rem;
   height: 2.25rem;
-  background: var(--fill);
+  /* 丸い台は白＋細い縁(--shadow-soft)。白い地の上でも押せる物だと分かる。 */
+  background: var(--surface);
   color: var(--ink);
+  box-shadow: var(--shadow-soft);
 }
 @media (hover: hover) and (pointer: fine) {
-  .app-header__actions > :is(button, a).h-9:hover { background: #e9edec; }
+  .app-header__actions > :is(button, a).h-9:hover { background: var(--fill); }
 }
-.app-header__actions > :is(button, a).h-9:active { background: #e3e8e7; }
+.app-header__actions > :is(button, a).h-9:active { background: var(--fill-strong); }
+/* 白い台に影を付けたので、Tailwind の focus-visible:ring(影で描く輪)が消える。キーボードの印は線で出す。 */
+.app-header__actions > :is(button, a).h-9:focus-visible,
+.app-shell .spatial-page-header :is(a, button)[aria-label="戻る"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 /* 通知の点は、丸い台の右上の縁に乗せる(台の中だと点がアイコンに重なって見えた)。白い縁で台から切り離す。 */
 .app-header__actions > button.h-9 > span.absolute {
   top: 0.3125rem;
   right: 0.3125rem;
-  box-shadow: 0 0 0 2px var(--fill);
+  box-shadow: 0 0 0 2px var(--surface);
 }
 /* ページの見出しの「戻る」: 左に食い込ませていた負の余白をやめ、36px の薄い灰の丸に。 */
 .app-shell .spatial-page-header a[aria-label="戻る"],
@@ -185,22 +194,23 @@
   height: 2.25rem;
   margin-left: 0;
   margin-right: 0.25rem;
-  background: var(--fill);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
-  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: #e9edec; }
+  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: var(--fill); }
 }
 
-/* 見出しの字間: 大きい見出しほど少し詰める(28px は −0.02em・17px の区切りは −0.01em)。本文は 0 のまま。 */
+/* 見出しの字間: 大きい見出しほど詰める(ページの見出しは --tracking-title・17px の区切りは −0.01em)。本文は 0 のまま。 */
 .app-shell .spatial-page-header__title,
 .spatial-page-header__title,
 .spatial-page-header h1,
 .app-shell .mail-page-title,
-.lh-home .lh-today__date { letter-spacing: -0.02em !important; }
+.lh-home .lh-today__date { letter-spacing: var(--tracking-title) !important; }
 .lh-section__title,
 .app-shell .lh-section__title,
-.app-shell .warm-card__title { letter-spacing: -0.01em; }
+.app-shell .warm-card__title { letter-spacing: -0.02em; }
 
 /* ---------------------------------------------------------------------------
    5. お金管理の履歴: 行の頭にカテゴリの絵(丸 36px・薄い灰)。収入は薄い青緑の台に青緑の絵。
@@ -217,4 +227,4 @@
   font-size: 0.8125rem;
   font-weight: 700;
 }
-.expense-list__icon.is-income { background: var(--brand-100); color: var(--brand-800); }
+.expense-list__icon.is-income { background: var(--status-surface); color: var(--status-ink); }

@@ -26,7 +26,7 @@
   border: 0 !important;
   border-color: transparent !important;
   border-radius: var(--r-card) !important;
-  background: #ffffff;
+  background: var(--surface);
   background-image: none;
   box-shadow: var(--shadow-card);
   backdrop-filter: none;
@@ -49,7 +49,7 @@
   a.glass-card:hover { box-shadow: var(--shadow-card-hover); }
 }
 
-/* 箱の中の行: 灰色の面をやめ、白のまま 1px の線で区切る。 */
+/* 箱の中の行: 薄い面(--fill)。区切り線は使わず余白で分ける。 */
 .glass-row:not(.note-widget),
 .spatial-control:not(.note-widget),
 .mail-row,
@@ -66,8 +66,9 @@
   -webkit-backdrop-filter: none;
   border-radius: var(--r-control);
 }
+/* 行の間の線は使わない(行の高さと余白で分ける)。 */
 .lh-row + .lh-row::before,
-.lh-row--plain + .lh-row--plain::before { background: var(--line-soft); }
+.lh-row--plain + .lh-row--plain::before { background: transparent; }
 .lh-row__icon,
 .lh-row__icon--initial,
 .lh-tone--neutral {
@@ -77,4 +78,4 @@
 }
 .lh-row__label { color: var(--ink); }
 .lh-row__value { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; }
-.lh-row__chev { color: #9aa4a2; }
+.lh-row__chev { color: var(--ink-3); }

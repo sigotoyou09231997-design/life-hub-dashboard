@@ -129,7 +129,7 @@
   transition: background-color 160ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.cmd-row:active { background: var(--brand-50); }
+.cmd-row:active { background: var(--selected-soft); }
 .cmd-row__icon {
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
 /* 「選んでいる行」の色は、キーやマウスで動かす端末だけ。指の端末では最初の行が
    いつも塗られて「押したことになっている」ように見えるため。 */
 @media (hover: hover) and (pointer: fine) {
-  .cmd-row.is-active { background: var(--brand-50); }
+  .cmd-row.is-active { background: var(--selected-soft); }
   .cmd-row.is-active .cmd-row__enter { opacity: 1; }
 }
 

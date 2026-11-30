@@ -4,34 +4,38 @@
 /* 見出し: 2色の2行(2026-11-30、X の参考 @AmenaiSabuwala)。あいさつ(灰)と日付(黒)を同じ大きさ・太さで並べ、
    色だけで主従を付ける。灰は --ink-3(白地で 4.7:1。文字の目安 4.5:1 を割らない一番薄い灰)。
    右に点描のロゴの絵(src/components/ui/DotMatrix.tsx・components/dot-matrix.css)を、文字の高さに合わせて置く。 */
+/* 2026-11-30「静かな地」: 見出しを大きく(スマホ 32px 前後・PC 44px)。点描の絵は見出しの右に、少し小さく
+   (390px 幅で「おはようございます。」の右に 56px が収まる)。 */
 .lh-today {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0 1rem;
+  gap: 0 0.75rem;
+  padding-block: 0.75rem 0.25rem;
 }
-.lh-today__text { display: flex; min-width: 0; flex-direction: column; gap: 0.5rem; }
+.lh-today__text { display: flex; min-width: 0; flex-direction: column; gap: 0.75rem; }
 /* .app-shell h1(明朝の頃の 600・字間 +0.02em)より強く。 */
 .lh-home .lh-today__headline {
   margin: 0;
   color: var(--ink);
   /* 一番長いあいさつ(おはようございます。)が、横の絵と並んでも 375px 幅で1行に収まる大きさ。 */
-  font-size: clamp(1.5rem, 6.8vw, var(--fs-page));
+  font-size: var(--fs-greeting);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-title);
 }
 .lh-home .lh-today__hello,
 .lh-home .lh-today__date { display: block; font-size: inherit; font-weight: inherit; line-height: inherit; }
 .lh-home .lh-today__hello { margin: 0; color: var(--ink-3); }
 .lh-home .lh-today__date { color: var(--ink); }
 .lh-home .lh-today__status { color: var(--ink-2); font-size: var(--fs-caption); }
-.lh-today__art { width: 3.75rem; }
+.lh-today__art { width: 3.5rem; }
 /* 320px 幅などでは、絵を出すとあいさつが2行に割れるので、絵を出さない。 */
 @media (max-width: 359px) { .lh-today__art { display: none; } }
 @media (min-width: 1024px) {
-  .lh-home .lh-today__headline { font-size: var(--fs-display); }
+  .lh-today { padding-block: 1rem 0.5rem; }
   .lh-today__art { width: 5.5rem; }
+  .lh-home .lh-today__headline { font-size: var(--fs-display); }
 }
 
 /* 今月のお金: 白い主役のカード(角20)。大きな数字・細い線・小さな数字3つ。 */
@@ -41,11 +45,11 @@
   overflow: visible;
   border: 0 !important;
   border-radius: var(--r-hero) !important;
-  background: #ffffff;
+  background: var(--surface);
   background-image: none;
   box-shadow: var(--shadow-card);
   color: var(--ink);
-  padding: 1.25rem;
+  padding: 1.5rem 1.375rem 1.375rem;
   transform: none;
 }
 .lh-home > .lh-money::before,
@@ -59,12 +63,13 @@
   justify-content: space-between;
   gap: 0.75rem;
 }
+/* 数字の上の小さな名前(「今月、あと使える」): お金管理の「使えるお金」と同じ組み方。 */
 .lh-home .lh-money__label,
 .lh-home > .lh-money .warm-card__title {
   color: var(--ink-2);
-  font-size: var(--fs-caption);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
 }
 .lh-home > .lh-money .warm-card__foot {
   align-self: auto;
@@ -74,7 +79,11 @@
   background: none;
   color: var(--accent);
   font-size: var(--fs-caption);
-  font-weight: 500;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--line-strong);
 }
 .lh-home > .lh-money .warm-card__foot svg { display: none; }
 .lh-home > .lh-money .warm-amount {
@@ -137,11 +146,11 @@
     grid-template-columns: minmax(0, 1fr) 15rem;
     column-gap: 2.5rem;
     align-items: end;
-    padding: 1.5rem 1.75rem;
+    padding: 2rem 2.25rem;
   }
   .lh-home .lh-money__side { display: flex; padding-bottom: 0; }
   .lh-money__side-label { color: var(--ink-2) !important; font-size: 0.75rem; font-weight: 400; }
-  .lh-money__col i { background: #dfe4e3 !important; opacity: 1; }
+  .lh-money__col i { background: var(--line-strong) !important; opacity: 1; }
   .lh-money__col small { color: var(--ink-2); font-size: 0.6875rem; }
   .lh-money__col.is-today small { color: var(--ink); font-weight: 700; }
   .lh-money__chart-note { color: var(--ink-2) !important; }
@@ -153,7 +162,7 @@
   .lh-money__breakdown li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.25rem; align-items: baseline; }
   .lh-money__breakdown-name { overflow: hidden; color: var(--ink); font-size: 0.8125rem; text-overflow: ellipsis; white-space: nowrap; }
   .lh-money__breakdown-amount { color: var(--ink); font-family: var(--font-num); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .lh-money__breakdown-bar { grid-column: 1 / -1; display: block; height: 4px; overflow: hidden; border-radius: 999px; background: #eef1f0; }
+  .lh-money__breakdown-bar { grid-column: 1 / -1; display: block; height: 4px; overflow: hidden; border-radius: 999px; background: var(--fill-strong); }
   .lh-money__breakdown-bar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-500); }
 }
 /* 給与がまだ無い時の「今月の支出」・すぐ記録する欄も同じ白い面に。 */
@@ -162,7 +171,7 @@
 .lh-home > .lh-money.is-unset .lh-money__line b { color: var(--ink) !important; }
 .lh-home > .lh-money.is-unset :is(input, select) {
   border: 1px solid var(--line) !important;
-  background: #ffffff !important;
+  background: var(--surface) !important;
   color: var(--ink) !important;
 }
 .lh-money__line { color: var(--ink-2) !important; }
@@ -179,7 +188,7 @@
   background: none;
   color: var(--accent);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* 7日の帯: 今日だけ黒い四角(影つき)。点は青緑。 */
@@ -188,7 +197,7 @@
   background: transparent;
   box-shadow: none;
   color: var(--ink);
-  border-radius: 14px;
+  border-radius: var(--r-nested);
 }
 .lh-home .lh-week__day small { color: var(--ink-2); }
 .lh-home .lh-week__day.is-today {
@@ -202,21 +211,23 @@
 .lh-week__time { font-weight: 500; }
 .lh-week__row strong { color: var(--ink); font-weight: 500; }
 .lh-week__row small { color: var(--ink-2); }
+/* 行の区切り線は余白で代える(線は消し、行の高さで分ける)。 */
 .lh-week__rows > * + *,
-.lh-week__row + .lh-week__row { border-color: var(--line-soft); }
+.lh-week__row + .lh-week__row { border-color: transparent; }
 
 /* 「＋予定」(主=黒)、「＋タスク」(白＋影) */
 .lh-home .lh-add-pill {
   border: 0 !important;
-  background: #ffffff;
+  border-radius: var(--r-button);
+  background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-soft);
   font-weight: 600;
 }
 .lh-home .lh-add-pill.is-primary,
 .lh-home .lh-add-pill.is-primary:hover {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--action);
+  color: var(--on-action);
   box-shadow: var(--shadow-button);
 }
 
@@ -236,10 +247,10 @@
   align-items: baseline;
   column-gap: 0;
   min-height: 0;
-  padding: 0.75rem;
+  padding: 0.875rem;
   border: 0;
   border-radius: var(--r-card);
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   color: var(--ink);
   transform: none;
@@ -252,7 +263,7 @@
   height: 4.5rem;
   align-self: center;
   margin-right: 0.875rem;
-  border-radius: 12px;
+  border-radius: var(--r-nested);
   filter: none;
 }
 .lh-home .warm-trip__photo:not([style]):not(.trip-cover-art) { background: var(--fill) !important; }

@@ -56,7 +56,7 @@
   left: calc(100% + 0.45rem);
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-family: var(--font-num);
   font-size: 0.86rem;

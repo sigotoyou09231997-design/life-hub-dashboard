@@ -1,5 +1,6 @@
 /* ---------------------------------------------------------------------------
-   5. タブ・切り替え — 1つずつ離した丸いボタン。選んだ物=黒、ほか=白＋影。
+   5. タブ・切り替え — 1つずつ離した丸いボタン。選んだ物=墨、ほか=白＋細い縁(--shadow-soft)・灰の字。
+      白い地の上でも押せる物だと分かるように、選んでいない方にも縁を付ける。
    ------------------------------------------------------------------------ */
 /* ページの上のタブ(.spatial-page-tabs)とログイン画面の切り替え(.tabs-primary)。並びの余白は look/palette/ のまま。 */
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab,
@@ -7,24 +8,31 @@
   min-height: 2.5rem;
   padding: 0.5rem 1.05rem;
   border: 0 !important;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink-2);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   box-shadow: var(--shadow-soft);
   animation: none !important;
 }
-@media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { background: #fafbfb; } }
+@media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { color: var(--ink); background: var(--selected-soft); } }
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
 .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--selected);
+  color: var(--on-selected);
   font-weight: 700;
   box-shadow: var(--shadow-button);
 }
 @media (min-width: 1024px) {
   .spatial-page-tabs .spatial-tabs .spatial-tabs__tab { flex-grow: 0; }
+}
+/* キーボードの印: 影の輪は上の box-shadow に消されるので、墨の線で出す(選んでいる黒い札の上でも外側に離して見える)。 */
+.spatial-page-tabs .spatial-tabs .spatial-tabs__tab:focus-visible,
+.tabs-primary .spatial-tabs .spatial-tabs__tab:focus-visible,
+.subs-unit button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 /* 中身の中のタブ(サブスクの「一覧・カレンダー・分析」・シートの中の切り替え)は、1段下の階層なので
    下線の形のまま(look/palette/ の P-4)。線と色だけ新しい決まりに。 */
@@ -55,7 +63,7 @@
 .trip-route__day,
 .trip-day-pick__chip {
   border: 0 !important;
-  background: #ffffff !important;
+  background: var(--surface) !important;
   color: var(--ink) !important;
   box-shadow: var(--shadow-soft);
 }
@@ -69,8 +77,13 @@
 .person-filter .person-chip--all.is-on,
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--selected);
+  color: var(--on-selected);
   box-shadow: var(--shadow-button);
 }
 .segmented__option[aria-pressed="true"] svg { color: #ffffff !important; }
+/* 形はボタンと同じ丸い札(シートの「時間を決める／終日」「繰り返し」など)。絵を上に積む形だけは、背が高く幅が狭いので
+   入力欄と同じ角(--r-control)のまま。 */
+.segmented__option:not(.segmented__option--stacked),
+.segmented--separate .segmented__option:not(.segmented__option--stacked) { border-radius: var(--r-button); }
+.segmented__option--stacked { border-radius: var(--r-control); }
