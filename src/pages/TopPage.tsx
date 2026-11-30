@@ -35,6 +35,7 @@ import { useHiddenFeatures } from "../hooks/useHiddenFeatures";
 import { aheadDates, buildConcerns, homeStatusLine, homeSubscriptions, topSpendCategories, tripCardSize, tripCountdown, upcomingRows, weekSpendBars, weekStrip } from "../lib/homeLayout";
 import { TripCoverArt } from "../components/trips/TripCoverArt";
 import { DotMatrix } from "../components/ui/DotMatrix";
+import { homePhotoFor } from "../lib/homePhoto";
 import { formatYenDigits, yenSign } from "../lib/yen";
 
 const TRIP_STATUS_LABEL: Record<string, string> = { ongoing: "旅行中", planning: "計画中", completed: "完了済み" };
@@ -225,11 +226,16 @@ export default function TopPage() {
   const strip = weekStrip(dates, eventsResult ?? [], tasks, today);
   const upcoming = upcomingRows(eventsResult ?? [], tasks, dates);
 
+  const homePhoto = homePhotoFor(new Date().getHours());
+
   return (
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>
       {/* 1. 今日の見出し。2色の2行(2026-11-30、X の参考 @AmenaiSabuwala の「Sunlight in. / Bills down.」):
           あいさつを灰、日付を黒で、同じ大きさ・太さに並べる。右に点描のロゴの絵(src/components/ui/DotMatrix.tsx)。 */}
-      <header className="lh-today">
+      {/* 2026-11-30: 見出しの後ろに、朝・昼・夕・夜で替わる風景写真(src/lib/homePhoto.ts)。文字は白にして、左を暗くする幕で読ませる。 */}
+      <header className="lh-today lh-today--photo" data-photo={homePhoto.part}>
+        <div className="lh-today__photo" style={{ backgroundImage: `url('${homePhoto.src}')` }} aria-hidden="true" />
+        <div className="lh-today__veil" aria-hidden="true" />
         <div className="lh-today__text">
           <h1 className="lh-today__headline">
             <span className="lh-today__hello">{greeting(new Date().getHours())}。</span>

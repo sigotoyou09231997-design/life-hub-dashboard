@@ -1,0 +1,71 @@
+/* ==========================================================================
+   ホームの見出しを写真のカードに(2026-11-30)
+
+   参考: X の uixalamin「Roamora」の、写真を大きく使った見出し。朝・昼・夕・夜で替わる風景
+   (src/lib/homePhoto.ts)の上に、あいさつと日付を白で載せる。左を暗くする幕で文字を読ませ、
+   右は写真をそのまま見せる。画面の地は白のまま(写真はこのカードの中だけ)。
+   ========================================================================== */
+
+.lh-home .lh-today.lh-today--photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  min-height: 11.5rem;
+  padding: 1.25rem 1.25rem 1.15rem;
+  border-radius: 1.75rem;
+  background: var(--brand-900, #18463f);
+  box-shadow: var(--shadow-card);
+}
+
+.lh-today--photo .lh-today__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  transform-origin: 70% 40%;
+  animation: lh-today-photo-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 写真ごとの見せる位置。PC の横長の枠でも、富士山の頂・夕日・雲海の稜線が切れないように。 */
+.lh-today--photo[data-photo="morning"] .lh-today__photo { background-position: center 26%; }
+.lh-today--photo[data-photo="evening"] .lh-today__photo { background-position: center 62%; }
+.lh-today--photo[data-photo="night"] .lh-today__photo { background-position: center 78%; }
+
+/* 左下ほど暗く。白い文字(大きい見出し)が写真のどの色の上でも読めるように。 */
+.lh-today--photo .lh-today__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(8 26 24 / 0.62) 0%, rgb(8 26 24 / 0.38) 45%, rgb(8 26 24 / 0.08) 100%),
+    linear-gradient(0deg, rgb(8 26 24 / 0.45) 0%, rgb(8 26 24 / 0) 60%);
+}
+
+.lh-home .lh-today--photo .lh-today__text { gap: 0.5rem; }
+.lh-home .lh-today--photo .lh-today__hello { color: rgb(255 255 255 / 0.82); }
+.lh-home .lh-today--photo .lh-today__date { color: #fff; }
+.lh-home .lh-today--photo .lh-today__status { color: rgb(255 255 255 / 0.9); }
+.lh-home .lh-today--photo .lh-today__headline { text-shadow: 0 1px 12px rgb(0 0 0 / 0.18); }
+
+/* 点描のロゴの絵は、写真の上では写真とぶつかるので出さない。 */
+.lh-today--photo .lh-today__art { display: none; }
+
+@keyframes lh-today-photo-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (min-width: 1024px) {
+  .lh-home .lh-today.lh-today--photo {
+    min-height: 14rem;
+    padding: 2rem 2.25rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-today--photo .lh-today__photo { animation: none; }
+}
