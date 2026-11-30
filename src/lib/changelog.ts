@@ -35,14 +35,6 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    id: "2026-11-30-239",
-    date: "2026-11-30",
-    area: "ホーム",
-    title: "ホームの見出しに、時間で替わる風景写真",
-    description:
-      "あいさつと日付の後ろに、朝(朝霧の湖と富士山)・昼(青緑の海辺)・夕(海の夕焼け)・夜(雲海と星空)の写真を敷きました。写真は無料で使える Unsplash のもので、アプリの中に入れてあるのでオフラインでも出ます。",
-  },
-  {
     id: "2026-11-30-238",
     date: "2026-11-30",
     area: "旅行",
