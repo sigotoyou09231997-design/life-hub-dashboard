@@ -142,7 +142,7 @@ export class AppErrorBoundary extends Component<Props, State> {
         <button
           type="button"
           className="boot-stall__button"
-          style={{ background: "transparent", color: "var(--ink, #151515)", boxShadow: "inset 0 0 0 1px var(--line-strong, #dedbd3)" }}
+          style={{ background: "transparent", color: "var(--ink, #151515)", boxShadow: "inset 0 0 0 1px var(--line-strong, #cde0db)" }}
           onClick={this.goHome}
         >
           ホームに戻る
