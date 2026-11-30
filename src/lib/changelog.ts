@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-30-237",
+    date: "2026-11-30",
+    area: "旅行",
+    title: "旅行の表紙に、47都道府県の写真",
+    description:
+      "行き先から都道府県を読み取り(「草津」→群馬、「金沢」→石川など)、その土地の写真を表紙に出すようにしました。写真はすべて無料で使える Unsplash のもので、その都道府県で撮られたものを1枚ずつ選んでいます。",
+  },
+  {
     id: "2026-11-30-236",
     date: "2026-11-30",
     area: "全体",
