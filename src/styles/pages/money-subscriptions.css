@@ -303,7 +303,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 
   transform-origin: left center;
   transition: transform 900ms var(--ease-out-expo);
 }
-.subs-row__fill.is-calm { background: var(--accent); }
+.subs-row__fill.is-calm { background: var(--brand-500); } /* 棒は絵なのでロゴの色(押す物・リンクの墨とは分ける) */
 .subs-row__fill.is-soon { background: #f08c2e; }
 .subs-row__fill.is-urgent { background: #e0483b; }
 

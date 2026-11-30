@@ -1,16 +1,16 @@
 /* ---------------------------------------------------------------------------
-   6. 下のナビ(スマホ) — 白い帯＋上向きの薄い影。真ん中の「＋」は黒い丸。
+   6. 下のナビ(スマホ) — 地の上に浮く白い帯＋上向きの長い薄い影。真ん中の「＋」は墨の丸。
    ------------------------------------------------------------------------ */
 .quick-nav__inner {
   max-width: none;
   padding: 0 0 env(safe-area-inset-bottom);
-  background: #ffffff;
-  box-shadow: 0 -4px 20px rgba(20, 24, 26, 0.06);
+  background: var(--surface);
+  box-shadow: var(--shadow-nav);
 }
 .glass-nav {
   border: 0;
   border-radius: 0;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -55,7 +55,7 @@
 /* 「修正」(要望を送る): 白い丸い札＋柔らかい影。スマホはナビの上の右端(FeedbackButton.tsx)。 */
 .feedback-button {
   border: 0 !important;
-  background: #ffffff !important;
+  background: var(--surface) !important;
   box-shadow: var(--shadow-card) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;

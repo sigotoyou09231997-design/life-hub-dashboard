@@ -16,10 +16,11 @@
 /* ---------------------------------------------------------------------------
    1. 地・書体・文字の色
    ------------------------------------------------------------------------ */
+/* 地は暖かい薄い灰(--canvas)。白いカードを影で浮かせる(2026-11-30「静かな地」)。 */
 html,
 body,
 .ambient-background {
-  background: #ffffff;
+  background: var(--canvas);
 }
 .ambient-background > * { display: none !important; }
 .app-shell::before,

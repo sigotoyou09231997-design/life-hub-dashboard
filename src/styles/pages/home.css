@@ -156,7 +156,7 @@
 .lh-week__empty { padding: 0.6rem 1rem 0; }
 .lh-week__empty p { margin: 0 0 0.5rem; color: var(--ink-2); font-size: var(--fs-body); }
 .lh-week__add { display: flex; gap: 0.5rem; padding: 0.6rem 1rem 0; }
-.lh-week__rows + .lh-week__add { border-top: 1px solid var(--line); }
+.lh-week__rows + .lh-week__add { padding-top: 0.875rem; border-top: 0; }
 
 /* 旅行の写真カード: 30日より先は高さを控えめに。大きな文字は「あと◯日」。 */
 .warm-trip.is-compact { min-height: 9.4rem; }

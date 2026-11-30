@@ -34,7 +34,11 @@ import type { CSSProperties } from "react";
  * 2026-11-29: ロゴ(#00A493)と同じ色みの青緑 #00796d へ(src/styles/base/tokens.css の --brand-700 と同じ値。
  * 変えるときは両方を直すこと)。白い字を載せて 5.31:1、白地の文字として 5.31:1。
  */
-const TEAL_ACCENT = { "--color-accent": "#00796d", "--color-accent-light": "#f2f8f7" } as CSSProperties;
+/**
+ * 2026-11-30: 押す物・リンクの差し色を墨にした(「静かな地」の試作。ロゴの青緑は大事な数字・グラフだけ)。
+ * 値を直に書かず、src/styles/base/tokens.css の --accent / --accent-light を読む(2か所で食い違わないように)。
+ */
+const TEAL_ACCENT = { "--color-accent": "var(--accent)", "--color-accent-light": "var(--accent-light)" } as CSSProperties;
 
 export const AREA_ACCENT_STYLE: Record<"money" | "schedule" | "notes" | "trips" | "gmail", CSSProperties> = {
   money: TEAL_ACCENT,

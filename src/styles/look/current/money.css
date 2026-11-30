@@ -5,11 +5,16 @@
 .finance-balance-module {
   border: 0 !important;
   border-radius: var(--r-hero) !important;
-  background: #ffffff;
+  background: var(--surface);
   background-image: none;
   box-shadow: var(--shadow-card);
   color: var(--ink);
   --color-accent: var(--accent);
+}
+/* 主役のカードは余白を広く(角 28px に見合う内側)。 */
+.finance-control-center > .finance-balance-module { padding: 1.5rem 1.375rem 1.375rem; }
+@media (min-width: 1024px) {
+  .finance-control-center > .finance-balance-module { padding: 2rem 2.25rem; }
 }
 .finance-control-center > .finance-balance-module::before,
 .finance-control-center > .finance-balance-module::after { display: none; }
@@ -17,19 +22,26 @@
 .finance-control-center > .finance-balance-module :is(.text-slate-400, .text-slate-500, .text-slate-600, .text-slate-700) { color: var(--ink-2); }
 .finance-control-center > .finance-balance-module .text-danger { color: #b42318 !important; }
 .finance-control-center > .finance-balance-module :is(button, a):not(.app-button) { color: var(--accent) !important; }
+/* 主役の数字1つ(2026-11-30「静かな地」)。画面でいちばん大きな字にする。 */
 .finance-control-center > .finance-balance-module .num,
 .finance-control-center > .finance-balance-module p.tabular-nums {
-  font-size: 2.5rem;
+  font-size: var(--fs-hero-num);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-display);
 }
+@media (min-width: 1024px) {
+  .finance-control-center > .finance-balance-module .num,
+  .finance-control-center > .finance-balance-module p.tabular-nums { font-size: var(--fs-hero-num-pc); }
+}
+/* 数字の上の小さな名前(「使えるお金」): 小さく・字間を開けて・灰。 */
 .finance-control-center > .finance-balance-module p.whitespace-nowrap {
-  font-size: var(--fs-caption);
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
   color: var(--ink-2);
 }
-.finance-control-center > .finance-balance-module .border-t { border-color: var(--line-soft); }
+/* 区切り線は余白で代える。 */
+.finance-control-center > .finance-balance-module .border-t { border-color: transparent; }
 .lh-finance__stats {
   border-color: var(--line-soft);
 }
@@ -37,15 +49,18 @@
 .lh-finance__stats dt { color: var(--ink-2); font-weight: 400; letter-spacing: 0; }
 .lh-finance__stats dd { color: var(--ink); font-weight: 700; }
 
+/* 区切りどうしの間は、ホームと同じ広さ(線の代わりに余白で分ける)。 */
+.finance-control-center.lh-finance { row-gap: var(--space-section); }
+
 /* 「今期のまとめ」は2列のタイルをやめ、1つの箱に行を並べる(小さなカードを細かく積まない)。 */
 .lh-finance .finance-summary-module.lh-group {
   flex: none;
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding: 0 1rem;
+  padding: 0.5rem 1.25rem;
   border-radius: var(--r-card);
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow-card);
 }
 .lh-finance .finance-summary-module > .lh-row--plain {
@@ -58,9 +73,11 @@
   background: transparent;
   box-shadow: none;
 }
-.lh-finance .finance-summary-module > .lh-row--plain + .lh-row--plain { border-top: 1px solid var(--line-soft); }
+/* 行の区切り線はやめ、行の高さ(余白)で分ける。 */
+.lh-finance .finance-summary-module > .lh-row--plain + .lh-row--plain { border-top: 0; }
+.lh-finance .finance-summary-module .lh-row--plain::before { display: none; }
 .lh-finance .finance-summary-module .lh-row__label {
-  color: var(--ink);
+  color: var(--ink-2);
   font-size: var(--fs-body);
   font-weight: 400;
 }

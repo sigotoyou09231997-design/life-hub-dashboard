@@ -5,7 +5,7 @@
 /* ---------------------------------------------------------------------------
    ホーム: 見出し（あいさつ → 日付 → 一言）
    ------------------------------------------------------------------------ */
-.lh-home { gap: 1.5rem; }
+.lh-home { gap: var(--space-section); }
 .lh-today { display: flex; flex-direction: column; padding-top: 0.25rem; }
 .lh-home .lh-today__date {
   margin: 0;
