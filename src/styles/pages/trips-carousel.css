@@ -1,0 +1,384 @@
+/* 旅行一覧「これから行く」の写真カードの横すべり(src/components/trips/TripCarousel.tsx)。
+   2026-11-30。X の旅行アプリ「Roamora」の作りへ寄せた: 白い地に、写真を大きく使った背の高いカードを
+   横に並べ、真ん中のカードを大きく、両隣を少し小さく見せる。写真の下に、すりガラスの帯と黒い丸の →。
+
+   app レイヤーの最後の方で読む(src/styles/main.css)。前のカード(.trip-lead / .trip-plan)とは
+   クラス名を分けたので、古い見た目の層と取り合わない。 */
+
+.trip-carousel-section {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* 見出しの行: 「これから行く」＋件数。右端に前後のボタン。 */
+.trip-carousel-section .trips-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.trip-carousel-section .trips-head h2 {
+  color: var(--ink);
+  font-size: 1.18rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.trip-carousel-section .trips-head > span {
+  display: inline-grid;
+  min-width: 1.6rem;
+  height: 1.5rem;
+  place-items: center;
+  padding-inline: 0.42rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--fill-strong);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.trip-carousel__nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.trip-carousel__step {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  transition: transform 120ms ease-out, background-color 150ms ease-out;
+}
+
+.trip-carousel__step:active { transform: scale(0.94); }
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-carousel__step:hover { background: var(--selected-soft); }
+}
+
+.trip-carousel__step:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* --- 横すべりの帯 ----------------------------------------------------------
+   幅は --slide-w。スマホは画面の 78%(両隣が端から少し覗く)、PC は固定幅で左から並べる。
+   スナップは真ん中(スマホ)・左端(PC)。帯の左右の余白で、最初と最後のカードも真ん中に止まれる。 */
+.trip-carousel {
+  --slide-w: min(78vw, 22rem);
+  display: flex;
+  gap: 0.9rem;
+  margin-inline: -1.25rem;
+  padding: 0.6rem calc((100% + 2.5rem - var(--slide-w)) / 2) 1.4rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.trip-carousel::-webkit-scrollbar { display: none; }
+
+.trip-carousel__item {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+@media (min-width: 1024px) {
+  /* PC は3枚ぶんで帯の幅を割る(旅行2件＋「新しい旅行」でちょうど埋まる)。それ以上は横に送る。 */
+  .trip-carousel {
+    --slide-w: max(17rem, calc((100% - 1.8rem) / 3));
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+  .trip-carousel__item { scroll-snap-align: start; }
+}
+
+/* --- 写真カード ------------------------------------------------------------- */
+.trip-slide {
+  position: relative;
+  display: flex;
+  min-height: 27rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--fill-strong);
+  color: #ffffff;
+  box-shadow: var(--shadow-card);
+  isolation: isolate;
+  transition: transform 120ms ease-out, box-shadow 200ms ease-out;
+}
+
+.trip-slide:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-slide:hover { box-shadow: var(--shadow-card-hover); }
+  .trip-slide:hover .trip-remove { opacity: 1; }
+}
+
+.trip-slide:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.trip-slide__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-slide:hover .trip-slide__photo { transform: scale(1.04); }
+}
+
+/* 写真が無い旅行(TripCoverArt)。一覧の他の所では白に近い面だが、ここは白い字を重ねるので、ロゴの青緑を
+   深くした面＋等高線にする。地名はカードの本文に出すので、表紙の中の地名と線は出さない。 */
+.trip-slide > .trip-slide__photo.trip-cover-art {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--brand-800);
+  background-image:
+    url("../../assets/trip-contours.svg"),
+    linear-gradient(160deg, var(--brand-700) 0%, var(--brand-800) 55%, var(--brand-900) 100%);
+  background-position: right -9rem top -3rem, center;
+  background-size: auto 135%, cover;
+}
+
+.trip-slide > .trip-slide__photo.trip-cover-art > * { display: none; }
+
+/* 文字を読ませるための影。上は薄く(バッジ用)、下は濃く(名前と帯用)。 */
+.trip-slide__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 18, 0.32) 0%, rgba(8, 20, 18, 0) 26%),
+    linear-gradient(180deg, rgba(8, 20, 18, 0) 38%, rgba(8, 20, 18, 0.5) 62%, rgba(8, 20, 18, 0.84) 100%);
+}
+
+.trip-slide__top {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1.1rem 4.25rem 0 1.1rem;
+}
+
+.trip-slide__kicker,
+.trip-slide__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.9rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.trip-slide__kicker {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.trip-slide__countdown {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* 右上の丸(削除・共有の印)は、参考の ♡ と同じ位置・同じすりガラスの丸に。 */
+.trip-slide .trip-remove {
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: none;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.trip-slide .trip-remove:focus-visible,
+.trip-slide .trip-remove:hover {
+  background: #fdecea;
+  color: #b42318;
+}
+
+.trip-slide__body {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding: 0 1rem 1rem;
+}
+
+.trip-slide__place,
+.trip-slide__dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.trip-slide__name {
+  overflow-wrap: anywhere;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.trip-slide__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* すりガラスの帯＋黒い丸の →(カード全体がリンクなので、ここは見た目だけ)。 */
+.trip-slide__cta {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.trip-slide__go {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--on-action);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-slide:hover .trip-slide__go { transform: translateX(3px); }
+}
+
+/* 帯の最後の「新しい旅行」。写真カードと同じ高さ・角丸で、ごく薄い青緑の面＋等高線。 */
+.trip-slide--new {
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 1.25rem;
+  border: 1.5px dashed var(--line-strong);
+  background-color: var(--fill);
+  background-image: url("../../assets/trip-contours.svg");
+  background-repeat: no-repeat;
+  background-position: right -10rem top -4rem;
+  background-size: auto 120%;
+  box-shadow: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.trip-slide--new strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.trip-slide--new small {
+  max-width: 18rem;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.trip-slide__new-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: auto;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--on-action);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip-slide--new:hover { background-color: var(--selected-soft); }
+}
+
+/* --- スクロールに合わせた大きさ・濃さ ------------------------------------------
+   帯の中でカードが真ん中にあるほど 1、端へ行くほど 0.9 倍・少し薄く。スクロール連動アニメーション
+   (view(inline))なので、指の動きにそのまま付いてくる。使えない環境(古い Safari など)では変えない。 */
+@supports (animation-timeline: view()) {
+  .trip-carousel__item > .trip-slide {
+    animation: trip-carousel-focus linear both;
+    animation-timeline: view(inline);
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes trip-carousel-focus {
+  0% { opacity: 0.72; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.72; transform: scale(0.9); }
+}
+
+/* PC は3枚ほど並んで見えるので、大きさは変えない(並べて見比べる画面にする)。 */
+@media (min-width: 1024px) {
+  .trip-carousel__item > .trip-slide {
+    animation: none;
+  }
+}
+
+/* 動きを減らす設定: 大きさ・濃さの変化と、押した時・写真の拡大を止める。スナップのスクロールだけ残す。 */
+@media (prefers-reduced-motion: reduce) {
+  .trip-carousel { scroll-behavior: auto; }
+  .trip-carousel__item > .trip-slide { animation: none; }
+  .trip-slide,
+  .trip-slide__photo,
+  .trip-slide__go,
+  .trip-carousel__step { transition: none; }
+  .trip-slide:active,
+  .trip-carousel__step:active { transform: none; }
+  .trip-slide:hover .trip-slide__photo,
+  .trip-slide:hover .trip-slide__go { transform: none; }
+}

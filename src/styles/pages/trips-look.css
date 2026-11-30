@@ -55,18 +55,6 @@
 
 /* 旅行カードの写真はヒーローと同じ膜の掛け方に揃える。
    2026-08-31（2回目）: ここに掛けていた sepia(0.16) は外した（写真が黄色く転ぶ）。 */
-.spatial-page .trip-lead__photo,
-.spatial-page .trip-plan__photo {
-  filter: saturate(0.98) brightness(1.02);
-}
-
-.spatial-page .trip-lead__veil {
-  background: linear-gradient(180deg, rgba(18, 22, 30, 0.22) 0%, rgba(18, 22, 30, 0.3) 34%, rgba(16, 20, 27, 0.74) 66%, rgba(14, 18, 24, 0.92) 100%);
-}
-
-.spatial-page .trip-plan__veil {
-  background: linear-gradient(180deg, rgba(18, 22, 30, 0.18) 0%, rgba(18, 22, 30, 0.32) 40%, rgba(16, 20, 27, 0.76) 72%, rgba(14, 18, 24, 0.92) 100%);
-}
 
 .spatial-page .destination-empty-control__visual {
   border-color: var(--line-strong);

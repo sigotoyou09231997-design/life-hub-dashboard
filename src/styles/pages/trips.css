@@ -6,9 +6,8 @@
    割ると1枚が小さくなり、写真が主役になれない。さらに旅行中が1件しか無いと
    その列だけが空のまま縦に伸びて、画面の3分の1が意味の無い余白になっていた。
 
-   代わりに「今の1つ」を最優先する骨格にする:
-     .trip-lead        いま行っている(無ければ次に行く)旅行1件。全幅の大きな写真。
-     .trip-plan-grid   これから行く旅行。2列の中カード。
+   いまの骨格(2026-11-30):
+     これから行く旅行  写真カードの横すべり(src/styles/pages/trips-carousel.css)。
      .trip-archive     終わった旅行。写真は小さなサムネにして行で積む。
 
    面・角丸・影・インクは pages/home-hub.css の --hub-* をそのまま使う。この画面のために
@@ -65,230 +64,6 @@
   font-variant-numeric: tabular-nums;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-}
-
-/* --- 1. いま/次の旅行 ---------------------------------------------------- */
-.trip-lead {
-  position: relative;
-  display: flex;
-  min-height: 20rem;
-  overflow: hidden;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: var(--r-card);
-  background: #3d5063;
-  box-shadow: var(--shadow-card);
-  color: #fff;
-  text-decoration: none;
-}
-
-.trip-lead__photo {
-  position: absolute;
-  inset: 0;
-  background-position: center 52%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  transform: scale(1.04);
-  transition: transform 900ms var(--ease-standard);
-}
-
-.trip-lead__veil {
-  position: absolute;
-  inset: 0;
-  /* 第6弾 D-5(2026-10-16): 写真全体にかかる暗さを外し、文字の下だけ暗くする。読みやすさは text-shadow と組で。
-     次の旅行のカードは題名が中ほど(上から約45%)にあるので、小さなカード(45%〜)より少し上の 28% から暗くし始める。 */
-  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 0%, rgba(8, 16, 28, 0) 28%, rgba(8, 16, 28, 0.5) 55%, rgba(8, 16, 28, 0.85) 100%);
-}
-
-/* 中身を写真とベールの上に出す。削除ボタンだけは除く — このセレクタは
-   .trip-remove より詳細度が高いので、含めると position:absolute を打ち消して
-   ボタンが本文の流れに落ち、「次の旅行」バッジの上に重なって出てしまう。 */
-.trip-lead > *:not(.trip-lead__photo):not(.trip-lead__veil):not(.trip-remove):not(.trip-shared-chip) {
-  position: relative;
-  z-index: 1;
-}
-
-.trip-lead__top {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.trip-lead__kicker,
-.trip-lead__countdown {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.34rem;
-  padding: 0.32rem 0.7rem;
-  border-radius: var(--r-pill);
-  font-size: 0.88rem;
-  font-weight: 700;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* 白い文字を半透明の白に乗せると、明るい写真の上で消える(過去に同じ形で
-   「文字が見にくい」と言われている)。キッカーは必ず暗い面を敷く。 */
-.trip-lead__kicker {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(9, 19, 33, 0.52);
-}
-
-/* 出発までの残り日数は、旅行中は「日目」に変わる。どちらもこのチップ1つで表す。 */
-.trip-lead__countdown {
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.trip-lead__name {
-  margin: 0.85rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1.18;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.42);
-  /* 旅行詳細の表紙(.trip-detail-hero__title)と同じく、言葉の切れ目で折って行の長さをそろえる。
-     PCで「…スケジュー／ル」と1文字だけ次の行に落ちていた(UI/UX 調査メモ 第3弾 N-4)。 */
-  text-wrap: balance;
-  word-break: auto-phrase;
-  overflow-wrap: anywhere;
-}
-
-.trip-lead__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.85rem;
-  margin: 0.45rem 0 0;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.98rem;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
-}
-
-.trip-lead__meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  min-width: 0;
-}
-
-/* 中身の3つ(予定・費用・持ち物)。旅行カードが「絵だけ」で終わらないように、
-   カードの中で実データを名乗らせる。数字は必ず全部出す(万で丸めない)。 */
-.trip-lead__stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.trip-lead__stat {
-  min-width: 0;
-}
-
-.trip-lead__stat small {
-  display: block;
-}
-
-.trip-lead__stat strong {
-  display: block;
-  margin-top: 0.14rem;
-  overflow: hidden;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* 予算は金額と同じ行に置かない。スマホの3列だと「¥61,400…」で切れる。 */
-.trip-lead__stat b {
-  display: block;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-}
-
-/* --- 2. これから行く旅行 -------------------------------------------------- */
-.trip-plan-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.8rem;
-}
-
-.trip-plan {
-  position: relative;
-  display: flex;
-  min-height: 12.5rem;
-  overflow: hidden;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.05rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: #44576b;
-  box-shadow: var(--shadow-card);
-  color: #fff;
-  text-decoration: none;
-}
-
-.trip-plan__photo {
-  position: absolute;
-  inset: 0;
-  background-position: center 52%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  transform: scale(1.03);
-  transition: transform 900ms var(--ease-standard);
-}
-
-.trip-plan__veil {
-  position: absolute;
-  inset: 0;
-  /* 第6弾 D-5(2026-10-16): 一覧のカードと同じく、下 45% だけ暗くする。 */
-  background: linear-gradient(180deg, rgba(8, 16, 28, 0) 0%, rgba(8, 16, 28, 0) 45%, rgba(8, 16, 28, 0.55) 75%, rgba(8, 16, 28, 0.85) 100%);
-}
-
-/* .trip-lead 側と同じ理由で、削除ボタンは除く。 */
-.trip-plan > *:not(.trip-plan__photo):not(.trip-plan__veil):not(.trip-remove):not(.trip-shared-chip) {
-  position: relative;
-  z-index: 1;
-}
-
-.trip-plan__countdown {
-  align-self: flex-start;
-  padding: 0.28rem 0.66rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.94);
-  color: var(--ink);
-  font-size: 0.84rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.trip-plan__name {
-  margin: 0.7rem 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.22;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
-}
-
-.trip-plan__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.7rem;
-  margin: 0.34rem 0 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.92rem;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
-}
-
-.trip-plan__meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  min-width: 0;
 }
 
 /* --- 3. 終わった旅行 ------------------------------------------------------
@@ -382,8 +157,6 @@
   color: #fff;
 }
 
-.trip-lead:hover .trip-remove,
-.trip-plan:hover .trip-remove,
 .trip-remove:focus-visible {
   opacity: 1;
 }
@@ -441,8 +214,6 @@
   color: var(--tone-gmail);
 }
 
-.trip-lead:focus-visible,
-.trip-plan:focus-visible,
 .trip-archive__row:focus-visible,
 .trip-remove:focus-visible,
 .trip-archive__remove:focus-visible {
@@ -454,35 +225,10 @@
    画面幅
    -------------------------------------------------------------------------- */
 
-@media (min-width: 768px) {
-  .trip-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (min-width: 1024px) {
   .trips-board { gap: 1.4rem; }
-  .trip-lead { min-height: 24rem; padding: 1.7rem; }
-  .trip-plan { min-height: 14rem; }
+
   .trips-head h2 { font-size: 1.3rem; }
-}
-
-/* PCでも2列で止める。以前は1440px以上で3列にしていたが、1件あたりの写真が
-   小さくなるうえ、旅行が2件しか無いと3列目だけが空いて列が揃わない。広い画面
-   では列を増やさず、2列のまま1枚を大きく見せる。 */
-
-@media (max-width: 400px) {
-  /* 行き先と「3泊4日」を1行目、日付を2行目に。以前は日付が長くて「3泊4日」だけが
-     3行目にぽつんと落ちていた(2026-11-10)。 */
-  .trip-lead__meta > span { white-space: nowrap; }
-  .trip-lead__meta > .trip-lead__dates { order: 3; flex-basis: 100%; }
-  .trip-lead__meta > .trip-lead__nights { order: 2; }
-  .trip-lead { min-height: 17.5rem; padding: 1.1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trip-lead__photo,
-  .trip-plan__photo {
-    transition: none !important;
-  }
 }
 
 /* ==========================================================================
@@ -3004,53 +2750,6 @@ a.trip-leg-mode--link {
 }
 
 @media (min-width: 1024px) {
-  .trips-board--lead {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    align-items: start;
-  }
-
-  .trips-board--lead > .trip-lead {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  /* 先頭の旅行と同じ高さのタイル。中身は縦に積んで真ん中に寄せる。白一色だと大きな空き箱に見えるので、
-     上から薄い青緑を敷いて「ここから足す」所だと分かるようにする。 */
-  .trips-board--lead > .trip-new {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: stretch;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.9rem;
-    padding: 1.6rem 1.4rem;
-    background: linear-gradient(180deg, var(--selected-soft)) 0%, var(--surface) 78%);
-    text-align: center;
-  }
-
-  .trips-board--lead > .trip-new .trip-new__icon {
-    width: 3.4rem;
-    height: 3.4rem;
-  }
-
-  .trips-board--lead > .trip-new .trip-new__copy {
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
-  .trips-board--lead > .trip-new .trip-new__copy strong {
-    font-size: 1.2rem;
-  }
-
-  .trips-board--lead > .trip-new .trip-new__go {
-    display: none;
-  }
-
-  .trips-board--lead > .trips-board__section {
-    grid-column: 1 / -1;
-  }
 
   /* 過去の旅行は横幅いっぱいを2列の行で使う。右の細い列に積むと、日付が2行に折れて読みにくかった。
      1件だけの時は1列(面の右半分が空いたままにならないように)。 */

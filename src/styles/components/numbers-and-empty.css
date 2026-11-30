@@ -25,9 +25,6 @@
 :root .subs-total__value,
 :root .subs-row__amount,
 :root .subs-legend__amount,
-/* 旅行: 先頭のカードの数字・日ごとの費用 */
-:root .trip-lead__countdown,
-:root .trip-lead__stat strong,
 :root .trip-day-panel__expense-amount,
 /* 予定: 今日のタスクの進み具合 */
 :root .planning-progress-ring span,

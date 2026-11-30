@@ -102,3 +102,4 @@
 @import "./look/current/numbers-and-nav.css" layer(app);
 @import "./refinements/finish-2026-11-29.css" layer(app);
 @import "./components/demo-banner.css" layer(app);
+@import "./pages/trips-carousel.css" layer(app);
