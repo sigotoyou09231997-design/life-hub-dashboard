@@ -14,8 +14,7 @@ import { PageFab } from "../components/ui/PageFab";
 import { Card } from "../components/ui/Card";
 import { EmptyIllustration } from "../components/ui/EmptyIllustration";
 import { TripForm } from "../components/trips/TripForm";
-import { TripLeadCard } from "../components/trips/TripLeadCard";
-import { TripPlanCard } from "../components/trips/TripPlanCard";
+import { TripCarousel } from "../components/trips/TripCarousel";
 import { TripArchiveList } from "../components/trips/TripArchiveList";
 import { TripNewCard } from "../components/trips/TripNewCard";
 import { TripInviteBanner } from "../components/trips/TripInviteBanner";
@@ -89,6 +88,7 @@ export default function TripsPage() {
   const showSkeleton = useDelayedFlag(tripsResult === undefined);
 
   const { lead, upcoming, past } = splitTrips(trips, todayStr());
+  const current = lead ? [lead, ...upcoming] : [];
 
   function handleDelete(id: string) {
     deleteTripCascade(id);
@@ -129,27 +129,13 @@ export default function TripsPage() {
             </div>
           </Card>
         ) : (
-          // PCでは、先頭の旅行の右に「新しい旅行」を同じ高さのタイルで並べる(src/styles/pages/trips.css)。
-          // 先頭に立てる旅行が無い時は、「次の旅行を計画する」が横幅いっぱいで先頭に立つ。
-          <div className={`trips-board${lead ? " trips-board--lead" : ""}`}>
-            {lead ? <TripLeadCard trip={lead} onDelete={handleDelete} /> : <TripNewCard first onClick={() => setCreating(true)} />}
-            {/* 右下の「＋」とは別に、一覧の中にも入り口を置く。スマホでは先頭の旅行のすぐ下。 */}
-            {lead && <TripNewCard onClick={() => setCreating(true)} />}
-
-            {upcoming.length > 0 && (
-              <section className="trips-board__section trips-board__upcoming">
-                <div data-page-block>
-                  <div className="trips-head">
-                    <h2>これから行く</h2>
-                    <span>{upcoming.length}</span>
-                  </div>
-                </div>
-                <div className="trip-plan-grid mt-2.5">
-                  {upcoming.map((trip) => (
-                    <TripPlanCard key={trip.id} trip={trip} onDelete={handleDelete} />
-                  ))}
-                </div>
-              </section>
+          // これから行く旅行は、写真カードの横すべり(src/components/trips/TripCarousel.tsx)。帯の最後に「新しい旅行」。
+          // これから行く旅行が無い時は「次の旅行を計画する」が先頭に立つ。
+          <div className="trips-board">
+            {current.length > 0 ? (
+              <TripCarousel trips={current} onDelete={handleDelete} onCreate={() => setCreating(true)} />
+            ) : (
+              <TripNewCard first onClick={() => setCreating(true)} />
             )}
 
             {past.length > 0 && (
