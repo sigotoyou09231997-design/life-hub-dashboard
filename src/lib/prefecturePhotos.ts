@@ -55,7 +55,8 @@ export const PREFECTURE_PHOTOS: Record<string, PrefecturePhoto> = {
   "広島県": { photo: "photo-1504109586057-7a2ae83d1338", by: "Nicki Eliza Schinow", what: "厳島神社の大鳥居" },
   "山口県": { photo: "photo-1571191716473-96283d82f429", by: "ken chan3", what: "錦帯橋" },
   "徳島県": { photo: "photo-1754068693972-647cf32949da", by: "Tuan P.", what: "鳴門の渦潮と大鳴門橋" },
-  "香川県": { photo: "photo-1732234009493-aec357977329", by: "Rebecca Lam", what: "直島の南瓜" },
+  // 2026-11-30: 直島の南瓜から替えた(本人「四国の画像変えて／よくわからん」。「四国・小豆島」の旅行に直島の南瓜が出ていた)。
+  "香川県": { photo: "photo-1696329200234-e7d9f03d1287", by: "H C", what: "高松の栗林公園" },
   "愛媛県": { photo: "photo-1754685725795-77b5305e74bd", by: "Tuan P.", what: "松山城" },
   "高知県": { photo: "photo-1714823335514-48c110c5ea96", by: "よしひで いちかわ", what: "高知城" },
   "福岡県": { photo: "photo-1605088298038-2876387a80c1", by: "Alexander Schimmeck", what: "中洲の夕暮れ" },
@@ -68,6 +69,19 @@ export const PREFECTURE_PHOTOS: Record<string, PrefecturePhoto> = {
   "沖縄県": { photo: "photo-1645610115316-dc38e31a1e9b", by: "Roméo A.", what: "石垣島の川平湾" },
 };
 
+/**
+ * 島や名所の名前が行き先に書いてある時は、都道府県の写真より先にこちらを出す(2026-11-30)。
+ * 「四国・小豆島」に香川県の1枚(別の島)を出すと、どこの写真か分からなかったため。
+ */
+export const SPOT_PHOTOS: (PrefecturePhoto & { word: string })[] = [
+  { word: "小豆島", photo: "photo-1617182324534-968d3f92e5cb", by: "Yu", what: "小豆島オリーブ公園と海" },
+  { word: "直島", photo: "photo-1732234009493-aec357977329", by: "Rebecca Lam", what: "直島の南瓜" },
+];
+
+function spotIn(text: string): (PrefecturePhoto & { word: string }) | null {
+  return SPOT_PHOTOS.find((spot) => text.includes(spot.word)) ?? null;
+}
+
 /** 表紙に使う大きさ。旅行の詳しい画面の表紙(PC幅)でも粗く見えない幅。 */
 const COVER_WIDTH = 1400;
 
@@ -79,6 +93,8 @@ export function prefecturePhotoUrl(photo: string, width = COVER_WIDTH): string {
 export function prefecturePhotoFor(name: string, destination: string): { url: string; attribution: string; prefecture: string } | null {
   const place = prefectureOf(name, destination);
   if (!place) return null;
+  const spot = spotIn(destination || "") ?? spotIn(name || "");
+  if (spot) return { url: prefecturePhotoUrl(spot.photo), attribution: `${spot.by} / Unsplash`, prefecture: place.name };
   const entry = PREFECTURE_PHOTOS[place.name];
   if (!entry) return null;
   return { url: prefecturePhotoUrl(entry.photo), attribution: `${entry.by} / Unsplash`, prefecture: place.name };
