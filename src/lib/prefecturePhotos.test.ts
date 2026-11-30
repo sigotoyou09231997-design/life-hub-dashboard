@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PREFECTURE_PHOTOS, prefecturePhotoFor, prefecturePhotoUrl } from "./prefecturePhotos";
+import { PREFECTURE_PHOTOS, SPOT_PHOTOS, prefecturePhotoFor, prefecturePhotoUrl } from "./prefecturePhotos";
 import { PREFECTURE_PLACES } from "./prefecturePlaces";
 
 describe("prefecturePhotos", () => {
@@ -21,5 +21,17 @@ describe("prefecturePhotos", () => {
 
   it("都道府県が分からない行き先では写真を出さない", () => {
     expect(prefecturePhotoFor("ハワイ", "ホノルル")).toBeNull();
+  });
+
+  it("島の名前があれば、県の写真よりその島の写真(「四国・小豆島」に直島の南瓜を出さない)", () => {
+    const shodo = SPOT_PHOTOS.find((spot) => spot.word === "小豆島")!;
+    expect(prefecturePhotoFor("四国・小豆島旅行", "四国・小豆島")?.url).toBe(prefecturePhotoUrl(shodo.photo));
+    expect(prefecturePhotoFor("四国・小豆島旅行", "四国・小豆島")?.prefecture).toBe("香川県");
+    expect(prefecturePhotoFor("", "高松")?.url).toBe(prefecturePhotoUrl(PREFECTURE_PHOTOS["香川県"].photo));
+  });
+
+  it("名所の写真は県の写真と重ならない", () => {
+    const prefPhotos = new Set(Object.values(PREFECTURE_PHOTOS).map((entry) => entry.photo));
+    for (const spot of SPOT_PHOTOS) expect(prefPhotos.has(spot.photo), spot.word).toBe(false);
   });
 });

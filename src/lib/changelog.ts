@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-11-30-238",
+    date: "2026-11-30",
+    area: "旅行",
+    title: "小豆島・直島の旅行は、その島の写真に",
+    description:
+      "「四国・小豆島」の旅行に香川県の写真(直島の南瓜)が出て、どこの写真か分かりにくかったので直しました。行き先に小豆島・直島とあれば、その島の写真を出します。香川県の写真は高松の栗林公園にしました。",
+  },
+  {
     id: "2026-11-30-237",
     date: "2026-11-30",
     area: "旅行",
