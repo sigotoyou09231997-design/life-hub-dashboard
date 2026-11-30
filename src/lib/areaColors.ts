@@ -38,12 +38,12 @@ import type { CSSProperties } from "react";
  * 2026-11-30: 押す物・リンクの差し色を墨にした(「静かな地」の試作。ロゴの青緑は大事な数字・グラフだけ)。
  * 値を直に書かず、src/styles/base/tokens.css の --accent / --accent-light を読む(2か所で食い違わないように)。
  */
-const TEAL_ACCENT = { "--color-accent": "var(--accent)", "--color-accent-light": "var(--accent-light)" } as CSSProperties;
+const AREA_ACCENT = { "--color-accent": "var(--accent)", "--color-accent-light": "var(--accent-light)" } as CSSProperties;
 
 export const AREA_ACCENT_STYLE: Record<"money" | "schedule" | "notes" | "trips" | "gmail", CSSProperties> = {
-  money: TEAL_ACCENT,
-  schedule: TEAL_ACCENT,
-  notes: TEAL_ACCENT,
-  trips: TEAL_ACCENT,
-  gmail: TEAL_ACCENT,
+  money: AREA_ACCENT,
+  schedule: AREA_ACCENT,
+  notes: AREA_ACCENT,
+  trips: AREA_ACCENT,
+  gmail: AREA_ACCENT,
 };

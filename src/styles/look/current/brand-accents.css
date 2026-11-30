@@ -1,7 +1,8 @@
 /* ##########################################################################
-   ロゴの青緑をロゴ・グラフ・大事な数字へ(2026-11-29。もと theme-brand.css)
-   2026-11-30「静かな地」の試作: 主ボタン・選んでいるタブ・ナビは墨(--action / --selected)へ戻した。
-   青緑はロゴ・大事な数字・グラフだけ(X の @AmenaiSabuwala の「白黒＋差し色1つ」)。値は base/tokens.css。
+   色の役目(2026-11-30「静かな地」。もと theme-brand.css)
+   青緑(--brand-*)はロゴ・大事な数字・グラフだけ。押す物・選んでいるタブ・ナビ・今日の印は墨(--action /
+   --selected / --today)、選んでいる行や押した時の薄い面は --selected-soft。値はすべて base/tokens.css。
+   (X の @AmenaiSabuwala の「白黒＋差し色1つ」)
    ########################################################################## */
 
 /* ---------------------------------------------------------------------------
@@ -128,32 +129,33 @@ input[type="range"] { accent-color: var(--action); }
 }
 .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
 
-/* PC: 選んでいる行は、地の上に浮く白い札＋墨の太字(カードと同じ「白を浮かせる」決まり)。 */
+/* PC: 選んでいる行は、薄い面(--selected-soft)＋墨の太字(スマホの下のナビのカプセルと同じ決まり)。 */
 .sidebar-link--active,
 .sidebar-link--active:hover {
-  background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  background: var(--selected-soft);
+  box-shadow: none;
   color: var(--ink) !important;
 }
 .sidebar-link--active svg { color: var(--ink); }
 
 /* ---------------------------------------------------------------------------
-   5. 今日・選んだ日(カレンダー・7日の帯)
+   5. 今日・選んだ日(カレンダー・7日の帯)。今日の印はどこも墨(--today)。スマホの月のカレンダーは TimeTree と同じ
+      「日付を丸で囲む」形のまま(look/base/responsive.css)で、色だけここで同じ墨になる。
    ------------------------------------------------------------------------ */
 .lh-home .lh-week__day.is-today {
-  background: var(--selected);
+  background: var(--today);
   box-shadow: var(--shadow-button);
 }
 .subs-calendar__cell.is-today .subs-calendar__day,
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child,
 .week-view__day-head.is-today .week-view__date {
-  background: var(--brand-700);
-  color: #ffffff;
+  background: var(--today);
+  color: var(--on-today);
 }
 .spatial-page .spatial-calendar__cell.is-selected,
-.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--brand-50); }
-.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--brand-500) !important; }
+.spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--selected-soft); }
+.spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--today) !important; }
 .lh-week__dot.is-task { background: var(--brand-500); }
 
 /* ---------------------------------------------------------------------------
@@ -181,7 +183,8 @@ input[type="range"] { accent-color: var(--action); }
 .finance-balance-module svg .chart-line { stroke-width: 2.25; }
 
 /* ---------------------------------------------------------------------------
-   7. 大事な数字: ホームの「今月、あと使える」とお金管理の「使えるお金」だけ青緑 700(5.31:1)。
+   7. 大事な数字: ホームの「今月、あと使える」・お金管理の「使えるお金」・サブスクの「月あたりの支払い」(look/current/trips.css)
+      だけ青緑 700(5.31:1)。
       ほかの数字は黒のまま(全部に色を付けると、どれが大事か分からなくなる)。マイナスは赤のまま。
    ------------------------------------------------------------------------ */
 .lh-home > .lh-money .warm-amount:not(.is-negative),

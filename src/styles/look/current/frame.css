@@ -45,7 +45,7 @@
   box-shadow: var(--shadow-button);
 }
 
-/* PC の左のメニュー: 地と同じ灰・枠なし(本文と地続き)。選んでいる所は白い札＋墨の太字(brand-accents.css)。 */
+/* PC の左のメニュー: 地と同じ白・枠なし(本文と地続き)。選んでいる所は薄い面＋墨の太字(brand-accents.css)。 */
 .desktop-sidebar {
   border: 0;
   background: var(--canvas);
@@ -69,7 +69,7 @@
   background: transparent;
 }
 .sidebar-link svg { color: var(--ink-2); }
-.sidebar-link:hover { background: var(--fill-strong); color: var(--ink) !important; }
+.sidebar-link:hover { background: var(--fill); color: var(--ink) !important; }
 .sidebar-link:hover svg { color: var(--ink); }
 .sidebar-link--active,
 .sidebar-link--active:hover {
@@ -94,8 +94,6 @@
   letter-spacing: var(--tracking-title);
   line-height: 1.15;
 }
-/* 見出しの前半(灰)。ホームのあいさつと同じ「灰＋墨」の2色の見出し(PageHeader の lead)。 */
-.spatial-page-header__lead { color: var(--ink-3); }
 .spatial-page-header p { color: var(--ink-2); font-size: var(--fs-caption); }
 .spatial-page-header,
 .mail-page-header {

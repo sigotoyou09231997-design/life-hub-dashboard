@@ -133,7 +133,7 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
-.lh-week__day.is-today { background: var(--brand-50); color: var(--accent-ink); }
+.lh-week__day.is-today { background: var(--selected-soft); color: var(--accent-ink); }
 .lh-week__day.is-today small { color: var(--accent-ink); }
 .lh-week__dots { display: inline-flex; align-items: center; gap: 0.2rem; min-height: 0.5rem; }
 .lh-week__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; }
@@ -200,7 +200,7 @@
   height: 1.75rem;
   place-items: center;
   border-radius: 8px;
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
 }
 .lh-money__bar {
@@ -221,7 +221,7 @@
 .lh-week__day.is-today { border-color: rgba(27, 94, 87, 0.3); }
 @media (hover: hover) and (pointer: fine) {
   .lh-week__day:hover { transform: translateY(-2px); background: var(--fill); }
-  .lh-week__day.is-today:hover { background: var(--brand-50); }
+  .lh-week__day.is-today:hover { background: var(--selected-soft); }
 }
 .lh-subs__initial {
   display: grid;
@@ -294,12 +294,12 @@
 
 /* 第8弾 3本目 予定・タスク S-2/S-3 */
 .week-view__rolling { margin-left: 0.4rem; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); padding: 0.25rem 0.7rem; color: var(--ink-2); font-size: var(--fs-caption); font-weight: 600; }
-.week-view__rolling.is-on { border-color: var(--accent); background: var(--brand-50); color: var(--accent-ink); }
+.week-view__rolling.is-on { border-color: var(--accent); background: var(--selected-soft); color: var(--accent-ink); }
 .week-view__bar.is-group { cursor: pointer; font-weight: 700; }
 .trip-agenda-groups { display: flex; flex-direction: column; gap: 0.5rem; }
 .trip-agenda-group { border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); overflow: hidden; }
 .trip-agenda-group__head { display: flex; width: 100%; align-items: center; gap: 0.7rem; min-height: 2.75rem; border: 0; background: transparent; padding: 0.55rem 0.85rem; text-align: left; color: var(--ink); }
-.trip-agenda-group__icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: var(--r-control); background: var(--brand-50); color: var(--accent-ink); }
+.trip-agenda-group__icon { display: grid; flex: 0 0 auto; width: 2rem; height: 2rem; place-items: center; border-radius: var(--r-control); background: var(--selected-soft); color: var(--accent-ink); }
 .trip-agenda-group__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
 .trip-agenda-group__copy strong { font-size: var(--fs-body); font-weight: 700; }
 .trip-agenda-group__copy small { color: var(--ink-2); font-size: var(--fs-caption); }

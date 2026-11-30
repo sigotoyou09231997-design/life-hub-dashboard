@@ -19,7 +19,7 @@
   margin: 0;
   color: var(--ink);
   /* 一番長いあいさつ(おはようございます。)が、横の絵と並んでも 375px 幅で1行に収まる大きさ。 */
-  font-size: clamp(1.75rem, 8.2vw, 2.25rem);
+  font-size: var(--fs-greeting);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: var(--tracking-title);

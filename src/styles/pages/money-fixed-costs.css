@@ -195,8 +195,8 @@
   background: transparent;
   text-align: left;
 }
-.fx-row:hover { background: color-mix(in srgb, var(--brand-50) 55%, #fff); }
-.fx-row:active { background: var(--brand-50); }
+.fx-row:hover { background: color-mix(in srgb, var(--selected-soft) 55%, #fff); }
+.fx-row:active { background: var(--selected-soft); }
 .fx-row.is-stopped { opacity: 0.6; }
 .fx-day {
   display: grid;
@@ -315,7 +315,7 @@
   font-weight: 600;
 }
 .fx-photo__btn:disabled { opacity: 0.6; }
-.fx-photo__btn:active { background: var(--brand-50); }
+.fx-photo__btn:active { background: var(--selected-soft); }
 .fx-photo__note {
   margin: 0;
   color: var(--accent-ink);

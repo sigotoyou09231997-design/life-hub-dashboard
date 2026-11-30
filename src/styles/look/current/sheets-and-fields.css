@@ -32,7 +32,7 @@
   padding: 8px 8px 8px 12px;
   border: 0;
   border-radius: var(--r-pill);
-  /* 地(--canvas)より一段沈んだ灰。カード(白・影)とは見分けがつく。 */
+  /* カードではない帯の面(--canvas-deep)。白いカード(縁・影)とは見分けがつく。 */
   background: var(--canvas-deep);
   box-shadow: none;
   color: var(--ink);

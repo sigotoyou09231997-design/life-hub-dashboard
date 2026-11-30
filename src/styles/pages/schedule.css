@@ -136,7 +136,7 @@
 .planning-week__date em {
   padding: 0.05rem 0.45rem;
   border-radius: var(--r-pill);
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-size: 0.6875rem;
   font-style: normal;

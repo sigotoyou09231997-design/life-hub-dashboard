@@ -8,8 +8,8 @@
   margin: 12px 16px 0;
   padding: 10px 14px;
   border-radius: 14px;
-  background: var(--brand-50, #eef6f4);
-  border: 1px solid var(--brand-100, #dcebe8);
+  background: var(--selected-soft);
+  border: 1px solid var(--line, #ebe9e3);
   color: var(--accent-ink, #0f3b36);
   font-size: 13px;
   line-height: 1.5;

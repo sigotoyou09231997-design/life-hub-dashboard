@@ -139,7 +139,7 @@
   font-size: var(--fs-body);
   font-weight: 600;
 }
-.salary-slip-cta__btn:active { background: var(--brand-50); }
+.salary-slip-cta__btn:active { background: var(--selected-soft); }
 
 /* スマホ: お金管理の一番下のボタン(給与を追加・明細から取込 など)が、右下の「＋」と下のメニューに隠れないよう、下に余白を足す。 */
 @media (max-width: 1023px) {

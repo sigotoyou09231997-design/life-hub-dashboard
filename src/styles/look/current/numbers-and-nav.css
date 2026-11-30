@@ -49,11 +49,11 @@
   /* 前は flex の baseline 並びで、¥ を上にそろえられなかった(flex の中では vertical-align が効かない)。
      1行の文字の並びに戻す(折り返しは white-space: nowrap のまま)。 */
   display: block;
-  font-size: clamp(2.25rem, 12vw, 3.25rem);
+  font-size: var(--fs-key-num);
   line-height: 1.05;
 }
 @media (min-width: 1024px) {
-  .lh-home > .lh-money .warm-amount { font-size: 4rem; }
+  .lh-home > .lh-money .warm-amount { font-size: var(--fs-key-num-pc); }
 }
 
 /* お金管理「使えるお金」: 細い字(500)だと大きな数字が薄く見えるので 700 に。 */
@@ -150,7 +150,7 @@
   transition: background-color 200ms ease;
 }
 .glass-nav nav :is(a, button).is-active > svg {
-  background: var(--fill-strong);
+  background: var(--selected-soft);
   color: var(--ink);
 }
 .glass-nav nav :is(a, button) { gap: 0.125rem; }
@@ -166,7 +166,7 @@
   /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
   width: 2.25rem;
   height: 2.25rem;
-  /* 上の帯は地(--canvas)の色なので、丸い台は白で浮かせる。 */
+  /* 丸い台は白＋細い縁(--shadow-soft)。白い地の上でも押せる物だと分かる。 */
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-soft);
@@ -227,4 +227,4 @@
   font-size: 0.8125rem;
   font-weight: 700;
 }
-.expense-list__icon.is-income { background: var(--brand-100); color: var(--brand-800); }
+.expense-list__icon.is-income { background: var(--status-surface); color: var(--status-ink); }

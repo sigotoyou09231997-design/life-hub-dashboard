@@ -70,7 +70,8 @@
   font-variant-numeric: tabular-nums;
 }
 .lh-subs__days { color: var(--ink-2); font-size: 0.75rem; font-weight: 500; }
-.lh-subs__total { padding: 0.75rem 1rem; border-top-color: var(--line-soft); color: var(--ink-2); }
+/* 合計の行だけは上に線を1本(base/tokens.css の「面と線」の例外)。 */
+.lh-subs__total { padding: 0.75rem 1rem; border-top-color: var(--line); color: var(--ink-2); }
 
 /* ホーム「今月、あと使える」: 線の下に「使った額」と「残り◯%」(何の線か分かるように)。 */
 .lh-home .lh-money__bar-note {

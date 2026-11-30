@@ -32,7 +32,7 @@
 .warm-card__go svg { transition: transform 300ms var(--spring); }
 .warm-card__go:hover svg { transform: translateX(3px); }
 .warm-card__badge {
-  background: var(--brand-50);
+  background: var(--selected-soft);
   color: var(--accent-ink);
   font-weight: 700;
 }
@@ -46,7 +46,7 @@ a.warm-card:hover .warm-card__foot svg { transform: translateX(4px); }
    ------------------------------------------------------------------------ */
 .warm-brief__item {
   border: 1px solid rgba(27, 94, 87, 0.16);
-  background: linear-gradient(135deg, var(--brand-50), #f5fbfa 70%);
+  background: linear-gradient(135deg, var(--selected-soft), #f5fbfa 70%);
   transition: transform 360ms var(--spring), box-shadow 300ms ease, border-color 300ms ease;
 }
 .warm-brief__item:hover {

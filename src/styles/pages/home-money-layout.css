@@ -413,7 +413,7 @@ a.lh-row:hover .lh-row__chev { transform: translateX(3px); }
   border: 1px solid rgba(27, 94, 87, 0.18);
   background:
     radial-gradient(420px circle at 100% 0%, rgba(124, 194, 184, 0.16), transparent 60%),
-    linear-gradient(160deg, #ffffff, var(--brand-50));
+    linear-gradient(160deg, #ffffff, var(--selected-soft));
 }
 .lh-savings__kicker {
   margin: 0;

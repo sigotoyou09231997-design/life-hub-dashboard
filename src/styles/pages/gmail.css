@@ -100,7 +100,7 @@
 
 /* 右に開いているメールの行。未読の印(左の縁)より後に書いて、選んでいる方を優先する。 */
 .spatial-page .mail-row.is-selected {
-  background-color: var(--brand-50);
+  background-color: var(--selected-soft);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
@@ -162,7 +162,7 @@
 .mail-reading-pane__close:hover,
 .mail-reading-pane__close:active {
   border-color: var(--accent);
-  background: var(--brand-50);
+  background: var(--selected-soft);
 }
 /* 末尾の余白は、右下の新規作成ボタンに「送信する」が隠れないための逃げ(一覧の lg:pb-14 と同じ)。 */
 .mail-reading-pane__scroll {
@@ -213,12 +213,12 @@
 
 .mail-body-tool:active {
   border-color: var(--accent);
-  background: var(--brand-50);
+  background: var(--selected-soft);
 }
 
 .mail-body-tool:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px var(--brand-100);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .mail-body-note {
