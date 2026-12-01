@@ -1,0 +1,277 @@
+/* 2026-12-02「海外アプリ風」第3弾(本人「背景画像はカードではなくアプリ全体の背景・各ページに」「ボタンやナビの黒が気になる」)。
+   - 地: 画面ごとの写真(src/lib/pageBackground.ts → public/page-bg/)。上に暗い薄膜を1枚。
+   - 写真の上に直接のる字(画面の題名・区切りの見出し・「すべて見る」・ホームのあいさつ)は白＋薄い影。
+   - カードはほぼ不透明の白のまま(中の字の色は今までどおり)。8月の「写真の上の黒い字が読めない」を繰り返さないため。
+   - 押す物・選んでいる物は墨 → ロゴの青緑 700。下のナビは墨のカプセル → すりガラスの白。
+   main.css の最後の1行を外せば、前(白い地)に戻る。 */
+
+:root {
+  --action: var(--brand-700);
+  --action-hover: var(--brand-800);
+  --shadow-button: 0 1px 2px rgba(0, 77, 69, 0.18), 0 10px 22px -8px rgba(0, 77, 69, 0.5);
+  /* 写真の上の字。白 / 少し落とした白(どちらも薄膜の上で 4.5:1 以上になる濃さに薄膜を決めてある)。 */
+  --on-photo: #ffffff;
+  --on-photo-2: rgba(255, 255, 255, 0.86);
+  --on-photo-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 0, 0, 0.25);
+  /* カードは不透明の白のまま(0.96 にすると暗い写真の上で #f2f3f3 になり、橙の注意の字が 4.39:1 に落ちた。axe で確認)。 */
+}
+
+/* ---------------------------------------------------------------------------
+   1. 地の写真
+   ------------------------------------------------------------------------ */
+.ambient-background[data-bg] { background: #1d2b33; }
+.ambient-background[data-bg] > .ambient-photo {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: ambient-photo-in 700ms var(--ease-standard) both;
+}
+/* 暗い薄膜: 上はやや濃く(題名とあいさつが乗る)、真ん中は写真を見せ、下はナビのために少し濃く。
+   一番明るい写真の一番白い所でも、白い字が 4.5:1 を下回らない濃さ(0.5 以上)を全体に敷いてある。 */
+.ambient-background[data-bg]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 20, 24, 0.62) 0%, rgba(10, 20, 24, 0.5) 35%, rgba(10, 20, 24, 0.5) 70%, rgba(10, 20, 24, 0.6) 100%);
+}
+@keyframes ambient-photo-in {
+  from { opacity: 0; scale: 1.06; }
+  to { opacity: 1; scale: 1; }
+}
+.ambient-background[data-bg="home-morning"] > .ambient-photo { background-image: url("/page-bg/home-morning-m.webp"); }
+.ambient-background[data-bg="home-day"] > .ambient-photo { background-image: url("/page-bg/home-day-m.webp"); }
+.ambient-background[data-bg="home-night"] > .ambient-photo { background-image: url("/page-bg/home-night-m.webp"); }
+.ambient-background[data-bg="schedule"] > .ambient-photo { background-image: url("/page-bg/schedule-m.webp"); }
+.ambient-background[data-bg="money"] > .ambient-photo { background-image: url("/page-bg/money-m.webp"); }
+.ambient-background[data-bg="notes"] > .ambient-photo { background-image: url("/page-bg/notes-m.webp"); }
+.ambient-background[data-bg="review"] > .ambient-photo { background-image: url("/page-bg/review-m.webp"); }
+.ambient-background[data-bg="gmail"] > .ambient-photo { background-image: url("/page-bg/gmail-m.webp"); }
+.ambient-background[data-bg="trips"] > .ambient-photo { background-image: url("/page-bg/trips-m.webp"); }
+.ambient-background[data-bg="other"] > .ambient-photo { background-image: url("/page-bg/other-m.webp"); }
+@media (min-width: 1024px) {
+  .ambient-background[data-bg="home-morning"] > .ambient-photo { background-image: url("/page-bg/home-morning-pc.webp"); }
+  .ambient-background[data-bg="home-day"] > .ambient-photo { background-image: url("/page-bg/home-day-pc.webp"); }
+  .ambient-background[data-bg="home-night"] > .ambient-photo { background-image: url("/page-bg/home-night-pc.webp"); }
+  .ambient-background[data-bg="schedule"] > .ambient-photo { background-image: url("/page-bg/schedule-pc.webp"); }
+  .ambient-background[data-bg="money"] > .ambient-photo { background-image: url("/page-bg/money-pc.webp"); }
+  .ambient-background[data-bg="notes"] > .ambient-photo { background-image: url("/page-bg/notes-pc.webp"); }
+  .ambient-background[data-bg="review"] > .ambient-photo { background-image: url("/page-bg/review-pc.webp"); }
+  .ambient-background[data-bg="gmail"] > .ambient-photo { background-image: url("/page-bg/gmail-pc.webp"); }
+  .ambient-background[data-bg="trips"] > .ambient-photo { background-image: url("/page-bg/trips-pc.webp"); }
+  .ambient-background[data-bg="other"] > .ambient-photo { background-image: url("/page-bg/other-pc.webp"); }
+}
+/* 地の上の入れ物は透明に(白く塗ると写真が隠れる)。 */
+html:has(.ambient-background[data-bg]),
+html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
+.app-viewport:has(~ *),
+.app-shell,
+.app-workspace,
+.app-main { background: transparent !important; }
+
+/* ---------------------------------------------------------------------------
+   2. 写真の上に直接のる字は白
+   ------------------------------------------------------------------------ */
+.app-shell .spatial-page-header :is(.spatial-page-header__title, h1),
+.app-shell .mail-page-title,
+.lh-home .lh-today__date,
+.app-shell .lh-section__title,
+.app-shell .lh-section__head > h2 {
+  color: var(--on-photo) !important;
+  text-shadow: var(--on-photo-shadow);
+}
+.app-shell .spatial-page-header h1 + p,
+.lh-home .lh-today__hello,
+.lh-home .lh-today__status {
+  color: var(--on-photo-2) !important;
+  text-shadow: var(--on-photo-shadow);
+}
+.app-shell .lh-section__head .warm-card__go {
+  color: var(--on-photo) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  text-shadow: var(--on-photo-shadow);
+}
+.lh-section__icon { background: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; }
+.lh-today__art { display: none; }
+/* 「戻る」は写真の上のすりガラスの丸。 */
+.app-shell .spatial-page-header a[aria-label="戻る"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.app-shell .spatial-page-header a[aria-label="戻る"] svg { color: #ffffff !important; }
+
+/* 上の帯(スマホ): ロゴの字を白に。右の丸い台は白い面のまま。 */
+.app-header .app-header__brand,
+.app-header .app-header__brand * { color: #ffffff !important; }
+/* 上の帯は暗いすりガラス: 下をカード(白)が通っても、白いロゴが読める。
+   古い層(foundation/・look/base/)に !important と強い指定が重なっているので、.app-shell を噛ませて上げる。 */
+.app-shell .app-header.glass-header {
+  background: rgba(10, 20, 24, 0.42) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.3) !important;
+  backdrop-filter: blur(18px) saturate(1.3) !important;
+}
+@media (min-width: 1024px) {
+  /* PC の上の帯(検索・追加)は板を敷かない(検索欄・ボタン・丸い台がそれぞれ白い面を持つ)。 */
+  .app-shell .app-header.glass-header { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   3. 下のナビ(スマホ): すりガラスの白いカプセル。選んでいる所は青緑の丸、＋は青緑の丸。
+   ------------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset, 0 18px 40px -12px rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    backdrop-filter: blur(22px) saturate(1.4);
+  }
+  .glass-nav nav :is(a, button) svg,
+  .glass-nav nav :is(a, button) span:not(.absolute) { color: var(--ink-2) !important; }
+  .glass-nav nav :is(a, button).is-active > svg {
+    background: var(--action);
+    color: #ffffff !important;
+  }
+  .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-800) !important; }
+  .glass-nav nav .nav-add .nav-add__circle {
+    background: var(--action);
+    box-shadow: var(--shadow-button);
+  }
+  .glass-nav nav .nav-add svg { color: #ffffff !important; }
+  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
+  .glass-nav nav :is(a, button):focus-visible { box-shadow: inset 0 0 0 2px var(--action); }
+}
+
+/* ---------------------------------------------------------------------------
+   4. PC の左のメニュー: 写真の上に白いすりガラスの板。選んでいる行は青緑。
+   ------------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .desktop-sidebar {
+    margin: 0.75rem;
+    height: calc(100dvh - 1.5rem) !important;
+    border-radius: var(--r-hero);
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
+    backdrop-filter: blur(22px) saturate(1.3);
+  }
+}
+.sidebar-link--active,
+.sidebar-link--active:hover { background: var(--action) !important; }
+
+/* ---------------------------------------------------------------------------
+   5. Gmail のタイル(ホーム): 大きな数字の四角(1枚目は青緑、2枚目は淡い青緑)
+   ------------------------------------------------------------------------ */
+.lh-section--gmail .warm-card.lh-group:has(.lh-gmail-tiles) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.lh-section--gmail .warm-card.lh-group:has(.lh-gmail-tiles) > .lh-row--foot { display: none; }
+.lh-gmail-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.lh-tile {
+  display: flex;
+  min-height: 8.75rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--r-card);
+  background: var(--hero-surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 220ms var(--press-ease), box-shadow 220ms ease;
+}
+.lh-tile--ink {
+  background: var(--action);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
+}
+.lh-tile__icon { opacity: 0.85; }
+.lh-tile__num {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.lh-tile__num small {
+  margin-left: 0.15em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lh-tile__label { font-size: var(--fs-caption); font-weight: 600; }
+.lh-tile--ink .lh-tile__label { color: rgba(255, 255, 255, 0.9); }
+.lh-tile:not(.lh-tile--ink) .lh-tile__label { color: var(--ink-2); }
+.lh-tile:active { transform: scale(0.97); }
+.lh-tile:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .lh-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
+}
+
+/* ---------------------------------------------------------------------------
+   動きを減らす設定: 写真は切り替えの動きなし。
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background[data-bg] > .ambient-photo { animation: none; }
+  .lh-tile { transition: none; }
+  .lh-tile:active, .lh-tile:hover { transform: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   6. 写真の上にのる、残りの字(probe.mjs --contrast --list で洗い出した所)
+   ------------------------------------------------------------------------ */
+.app-header .app-header__mobile-brand { color: var(--on-photo) !important; text-shadow: var(--on-photo-shadow); }
+.app-shell .lh-section__note,
+.app-shell .mail-page-header .text-emerald-600 { color: var(--on-photo-2) !important; text-shadow: var(--on-photo-shadow); }
+.app-shell .mail-page-header .text-danger { color: #ffd2cc !important; text-shadow: var(--on-photo-shadow); }
+.app-shell .trips-head h2,
+.app-shell .action-list__title,
+.app-shell nav[aria-label="設定の目次"] ~ * section > p.lg\:block,
+.app-shell section > p.hidden.lg\:col-span-2 { color: var(--on-photo) !important; text-shadow: var(--on-photo-shadow); }
+/* PC の設定の目次: 写真の上に白い板を敷く(中の字は今までどおり)。 */
+@media (min-width: 1024px) {
+  .app-shell nav[aria-label="設定の目次"] {
+    padding: 0.75rem 0.5rem;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+}
+/* 中身の中のタブ(下線の形。サブスクの「一覧・カレンダー・分析」・予定の「すべて・予定・タスク」・AI の絞り込み):
+   画面の上に直接置かれると写真の上に灰の字がのるので、帯そのものに白い板を敷く(カードの中なら白の上の白で変わらない)。 */
+.app-main .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs):not([role="dialog"] *) {
+  padding-inline: 0.375rem;
+  border-radius: var(--r-control) var(--r-control) 0 0;
+  background: var(--surface);
+}
+/* 旅行の詳しい画面: 表紙の写真の下の名前・日付は地の写真の上。 */
+.app-shell .trip-detail-hero__content,
+.app-shell .trip-detail-hero__content :is(h1, p, span):not([class*="bg-"]) {
+  color: var(--on-photo) !important;
+  text-shadow: var(--on-photo-shadow);
+}
+.app-shell .trip-detail-hero__content p { color: var(--on-photo-2) !important; }
+/* 更新履歴の日付・説明、アカウントの一言、AI の最新情報の注記、ルートの「まだ入っていない」。 */
+.app-shell .changelog-date h2,
+.app-shell .account-footer-tagline,
+.app-shell .ai-news-foot,
+.app-shell .ai-news-note,
+.app-shell .spatial-page-content > p.text-xs.text-slate-500 {
+  color: var(--on-photo-2) !important;
+  text-shadow: var(--on-photo-shadow);
+}
+.app-shell .changelog-date h2 { color: var(--on-photo) !important; }
+/* ルートの「まだ入っていない」の箱は半透明の白だった → 写真の上では不透明の白に(中の灰の字はそのまま)。 */
+.app-shell .trip-route__day-empty { background: var(--surface); }
