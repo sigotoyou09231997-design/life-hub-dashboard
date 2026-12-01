@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-244",
+    date: "2026-12-02",
+    area: "その他",
+    title: "開いてから表示されるまでを速くしました",
+    description:
+      "スマホで開いてから画面が出るまでが、約7秒から約4秒になりました(Lighthouse の測定)。ログインの部品は使う時に読むようにし、ホームの旅行の写真は小さい大きさで読み、数字の書体の読み込みで表示が止まらないようにしました。",
+  },
+  {
     id: "2026-12-02-243",
     date: "2026-12-02",
     area: "デザイン",

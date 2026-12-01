@@ -26,11 +26,12 @@ export interface TripCoverResult {
  * 先に出す(本人「どこに旅行になってもいいように47都道府県」)。地図の写真が取れた時は、そちらの方が
  * その場所に近いので差し替える。都道府県が分からない時だけ、色の面＋地名になる。
  */
-export function useTripCover(name: string, destination: string): TripCoverResult {
+/** width: 都道府県の写真の横幅(px)。省くと表紙の大きさ(1400px)。 */
+export function useTripCover(name: string, destination: string, width?: number): TripCoverResult {
   const tone = tripCoverTone(destination || name);
   const place = tripCoverPlace(name, destination);
   const [photo, setPhoto] = useState<{ url: string; attribution?: string } | null>(null);
-  const prefecture = prefecturePhotoFor(name, destination);
+  const prefecture = prefecturePhotoFor(name, destination, width);
 
   useEffect(() => {
     if (IS_DEMO) return;
