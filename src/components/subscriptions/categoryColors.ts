@@ -1,3 +1,5 @@
+import { Brand300, Brand400, Brand500, Brand700, Brand800, Brand900 } from "../../styles/tokens.generated";
+
 /**
  * 分析の円グラフの色。色は**カテゴリに付ける**(金額の順位には付けない) — 増えたり
  * 減ったりしても、同じカテゴリはいつも同じ色のまま。
@@ -11,12 +13,12 @@
 // 派手な色で浮いていたため。切れ目は白い線で分かれ、一覧の行に名前と金額があるので、濃淡でも読み取れる。
 // 2026-11-29: ロゴの青緑(#00A493)の段に置き換えた(src/styles/base/tokens.css の --brand-900〜300)。
 export const CATEGORY_COLORS: Record<string, string> = {
-  動画: "#18463f",
-  "AI・仕事": "#0e645a",
-  音楽: "#00796d",
-  クラウド: "#00a493",
-  買い物: "#38c7b4",
-  ゲーム: "#71decc",
+  動画: Brand900,
+  "AI・仕事": Brand800,
+  音楽: Brand700,
+  クラウド: Brand500,
+  買い物: Brand400,
+  ゲーム: Brand300,
   "本・雑誌": "#5f6b6a",
   通信費: "#a9b3b1",
 };

@@ -11,10 +11,11 @@ import { getHolidayMapForYears } from "../../lib/holidays";
 import { groupDueTasks } from "../../lib/weekAhead";
 import { parseSoccerMatch } from "../../lib/soccerMatch";
 import { SoccerMatchTitle } from "./SoccerCrests";
+import { SignalWarning } from "../../styles/tokens.generated";
 import { assignLanes, blockBox, hourRangeFor, placeOverlapping, rollingWeekDatesOf, stripSegments, timedBlocksOn, weekDatesOf, weekTitle } from "../../lib/weekLayout";
 
 /** 期限のあるタスクの帯の色。月表示のタスクの点(bg-warning)と同じ色にそろえる。 */
-const TASK_CHIP_COLOR = "#CF9448";
+const TASK_CHIP_COLOR = SignalWarning;
 
 interface Props {
   /** 見ている週の中の1日(カレンダーで選んでいる日)。その日を含む月曜はじまりの週を出す。 */

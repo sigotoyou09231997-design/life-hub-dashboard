@@ -1,0 +1,17 @@
+/* 下から出るシートを指で下へ払って閉じる所(src/components/ui/Sheet.tsx の .sheet-drag-zone、src/lib/sheetDrag.ts)。
+   つかむ所の上では指の動きをページのスクロールに使わない。PC(真ん中のダイアログ)では何もしない。 */
+@media (max-width: 1023px) {
+  .sheet-drag-zone {
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .sheet-drag-zone:active { cursor: grabbing; }
+  /* つまみを少し大きく・濃く(つかめると分かるように)。 */
+  .sheet-drag-zone .sheet-grip span {
+    width: 2.5rem;
+    height: 0.3125rem;
+    background: rgba(16, 38, 34, 0.22);
+  }
+}

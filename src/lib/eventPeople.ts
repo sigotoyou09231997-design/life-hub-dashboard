@@ -13,6 +13,7 @@
  * DBごと入れ替わるので、1つのカレンダーに並べて色分けする用途には使えないため。
  */
 import type { CalendarEvent, EventPerson } from "../types";
+import { ToneGmail, ToneMoney, ToneNotes, ToneSchedule, ToneTrip } from "../styles/tokens.generated";
 import { occursOn } from "./eventSpan";
 import { toDateStr } from "./date";
 import { parseSoccerMatch, type SoccerMatchInfo } from "./soccerMatch";
@@ -34,19 +35,19 @@ export interface PersonColorDef {
  * 入っている行を書き換えずに追従させるため。
  */
 export const PERSON_COLORS: PersonColorDef[] = [
-  { value: "blue", label: "青", hex: "#5e8bbc" },
-  { value: "teal", label: "青緑", hex: "#4e9e9b" },
+  { value: "blue", label: "青", hex: ToneSchedule },
+  { value: "teal", label: "青緑", hex: ToneTrip },
   { value: "green", label: "緑", hex: "#6ba368" },
   { value: "amber", label: "黄", hex: "#d9a441" },
-  { value: "orange", label: "橙", hex: "#d08a55" },
-  { value: "red", label: "赤", hex: "#dc6355" },
+  { value: "orange", label: "橙", hex: ToneNotes },
+  { value: "red", label: "赤", hex: ToneGmail },
   { value: "pink", label: "桃", hex: "#cc7a9a" },
-  { value: "purple", label: "紫", hex: "#7b71c0" },
+  { value: "purple", label: "紫", hex: ToneMoney },
 ];
 
 /** 誰のとも決めていない予定の点。今までの「青＝予定」と同じ色にしてあるので、
  * 誰も登録していないうちはカレンダーの見た目がこれまでと変わらない。 */
-export const UNASSIGNED_DOT_COLOR = "#5e8bbc";
+export const UNASSIGNED_DOT_COLOR = ToneSchedule;
 
 /** 1日のマスに出す点の上限。増やすとマスの幅を越えるので、超えたぶんは出さない。 */
 export const MAX_DAY_DOTS = 3;
