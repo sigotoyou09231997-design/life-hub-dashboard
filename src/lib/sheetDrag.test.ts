@@ -24,3 +24,21 @@ describe("シートを下へ払って閉じる", () => {
     expect(shouldCloseSheet(-50, 50, 600)).toBe(false);
   });
 });
+
+describe("ばね(シートが元の位置へ戻る動き)", () => {
+  it("少し行き過ぎてから、目標に落ち着く", async () => {
+    const { stepSpring, springSettled } = await import("./sheetDrag");
+    let state = { value: 120, velocity: 0 };
+    let min = Infinity;
+    let steps = 0;
+    while (!springSettled(state, 0) && steps < 600) {
+      state = stepSpring(state, 0, 16);
+      min = Math.min(min, state.value);
+      steps++;
+    }
+    expect(springSettled(state, 0)).toBe(true);
+    expect(steps).toBeLessThan(120); // 2秒以内に止まる
+    expect(min).toBeLessThan(0); // ほんの少し行き過ぎる(ばねらしさ)
+    expect(min).toBeGreaterThan(-20); // ただし大きくは揺れない
+  });
+});

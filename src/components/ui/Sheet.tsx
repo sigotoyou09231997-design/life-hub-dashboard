@@ -1,7 +1,6 @@
 import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { X } from "lucide-react";
-import { animate } from "motion";
-import { sheetDragOffset, shouldCloseSheet } from "../../lib/sheetDrag";
+import { animateValue, sheetDragOffset, shouldCloseSheet } from "../../lib/sheetDrag";
 import { opensKeyboard, sheetMaxHeightPx, visibleAreaFrom, type VisibleArea } from "../../lib/viewport";
 
 interface Props {
@@ -419,13 +418,13 @@ export function Sheet({ open, onClose, title, children, reserveBottomBar = false
     }
     if (close) {
       // 指の勢いのまま下へ抜けてから閉じる(iOS のシートと同じ、最後は減速する曲線)。
-      void animate(drag.offset, height + 24, { duration: 0.24, ease: [0.32, 0.72, 0, 1], onUpdate: setDragVisual }).then(() => {
+      void animateValue(drag.offset, height + 24, setDragVisual, { durationMs: 240 }).then(() => {
         onClose();
       });
       return;
     }
-    // 閉じない時は、ばねで元の位置へ戻る(React Spring の役目。Motion のばねで代用)。
-    void animate(drag.offset, 0, { type: "spring", stiffness: 520, damping: 38, onUpdate: setDragVisual });
+    // 閉じない時は、ばねで元の位置へ戻る(React Spring と同じ考え方のばね。src/lib/sheetDrag.ts)。
+    void animateValue(drag.offset, 0, setDragVisual);
   };
 
   if (!open) return null;
