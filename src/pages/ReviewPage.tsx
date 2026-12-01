@@ -331,7 +331,7 @@ export default function ReviewPage() {
 
   return (
     <div className="spatial-page review-page micro-contrast mx-auto max-w-[1040px] pb-10 lg:pb-8">
-      <PageHeader title="ふりかえり" subtitle="お金・予定タスク・メモと、機能の使い方をまとめて見る" backTo="/" photo="review" />
+      <PageHeader title="ふりかえり" subtitle="お金・予定タスク・メモと、機能の使い方をまとめて見る" backTo="/" />
 
       <div className="spatial-page-tabs mx-5 mb-3 lg:mx-8 lg:mb-4 lg:max-w-[320px]">
         <Tabs
