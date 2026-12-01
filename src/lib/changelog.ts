@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-250",
+    date: "2026-12-02",
+    area: "旅行",
+    title: "大きな地図のカードをすっきりさせました",
+    description:
+      "大きな地図の場所のカードから、大きな番号の四角を外しました。名前・時刻と住所・「Googleマップで開く」だけになり、何か所目かは下の札に出ます。選んでいるカードは青緑の縁で分かります。",
+  },
+  {
     id: "2026-12-02-249",
     date: "2026-12-02",
     area: "旅行",
