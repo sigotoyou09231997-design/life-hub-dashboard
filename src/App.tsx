@@ -31,6 +31,7 @@ import { DesktopSidebar } from "./components/layout/DesktopSidebar";
 import { QuickActionBar } from "./components/layout/QuickActionBar";
 import { usePageMotion } from "./hooks/usePageMotion";
 import { useDesignMotion } from "./hooks/useDesignMotion";
+import { useExpandNavigation } from "./hooks/useExpandNavigation";
 import { usePlaceReminderWatch } from "./hooks/usePlaceReminderWatch";
 import { installCalendarExportWatcher } from "./lib/googleCalendarExportWatch";
 import { HiddenFeaturesSync } from "./components/layout/HiddenFeaturesSync";
@@ -85,6 +86,7 @@ export default function App() {
   // HOME以外の全ページに、HOMEと同じ出現アニメーションとスクロール連動を与える。
   const pageMotionRef = usePageMotion<HTMLDivElement>(location.pathname);
   useDesignMotion(location.pathname);
+  useExpandNavigation();
   // 場所リマインドの見張り。下の早期returnより前に置く(フックの数を変えないため)。
   // リマインドが1件も無いうちは位置情報に触らないので、使っていない人には何も起きない。
   usePlaceReminderWatch();

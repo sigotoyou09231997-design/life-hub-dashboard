@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-01-239",
+    date: "2026-12-01",
+    area: "全体",
+    title: "「＋」のメニューと、カードが広がって移る動き",
+    description:
+      "「＋」を押すと後ろが白くぼけ、四角いタイルが順に出るようにしました(海外のアプリデザインの参考から)。ホームのお金・旅行のカードや旅行の一覧のカードを押すと、カードが画面いっぱいに広がって次の画面になります。タブを選んだ時は、黒い塗りが少し膨らんで収まります。",
+  },
+  {
     id: "2026-11-30-238",
     date: "2026-11-30",
     area: "旅行",
