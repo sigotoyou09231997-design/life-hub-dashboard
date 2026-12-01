@@ -130,6 +130,25 @@ describe("detectConfirmedSchedule — 入れないもの", () => {
     expect(detectConfirmedSchedule(mail({ subject: "面接のご案内", snippet: "面接は 11月25日 19:30 です。日程が確定しましたらご連絡します" }), NOW)).toBeNull();
     expect(detectConfirmedSchedule(mail({ subject: "面接のご案内", snippet: "面接は 11月25日 19:30 です。確定次第お知らせします" }), NOW)).toBeNull();
   });
+  it("実際の BTM の案内(2026-11-30): 「ご返信をもって、最終確定とさせていただきます」は、まだ決まっていない", () => {
+    const found = detectConfirmedSchedule(
+      mail({
+        subject: "株式会社BTMから新着メッセージがあります",
+        snippet: "",
+        planText:
+          "株式会社BTM後藤です。日程についてご提示いただきありがとうございます。下記日程で調整いたしましたので、ご確認のうえ、ご返信をいただけますと幸いです。※ご返信をもって、最終確定とさせていただきます。【カジュアル面談詳細】日時：2026年11月25日(水) 19:00開始",
+      }),
+      NOW,
+    );
+    expect(found).toBeNull();
+    // 返事を求める言葉が無くても、「ご返信をもって確定」だけで確定とは読まない。
+    expect(detectConfirmedSchedule(mail({ subject: "面談のご案内", snippet: "面談は 11月25日 19:00 です。ご返信をもって確定とさせていただきます" }), NOW)).toBeNull();
+    expect(detectConfirmedSchedule(mail({ subject: "面談のご案内", snippet: "面談は 11月25日 19:00 です。ご回答いただいた時点で確定となります" }), NOW)).toBeNull();
+  });
+  it("返事を返した後の「確定しました」の連絡は、これまでどおり入れる", () => {
+    const found = detectConfirmedSchedule(mail({ subject: "面談日程確定のお知らせ", snippet: "ご返信ありがとうございます。面談の日時が確定しました。11月25日 20:30〜21:00" }), NOW);
+    expect(found?.startTime).toBe("20:30");
+  });
   it("候補を並べて選ばせるメール・日付が2日以上のメール", () => {
     expect(detectConfirmedSchedule(mail({ snippet: "面接の候補日 11月25日 19:30 / 11月26日 19:30 確定したらご連絡を" }), NOW)).toBeNull();
     expect(detectConfirmedSchedule(mail({ snippet: "面接が確定しました。11月25日 19:30 または 11月26日 19:30" }), NOW)).toBeNull();
