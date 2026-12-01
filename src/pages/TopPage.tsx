@@ -198,7 +198,8 @@ export default function TopPage() {
     [...(tripsResult ?? [])]
       .filter((trip) => trip.status === "planning")
       .sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
-  const tripCover = useTripCover(featuredTrip?.name ?? "", featuredTrip?.destination ?? "");
+  // ホームの写真は小さいカードなので 640px で足りる(表紙と同じ 1400px だと 257KB で、最初の表示を遅らせていた)。
+  const tripCover = useTripCover(featuredTrip?.name ?? "", featuredTrip?.destination ?? "", 640);
   const tripSize = featuredTrip ? tripCardSize(featuredTrip, today) : "compact";
   const tripCount = featuredTrip ? tripCountdown(featuredTrip, today) : "";
   const tripFacts = useLiveQuery(async () => {

@@ -93,10 +93,20 @@
          一度も読めていない時は display=swap で端末の文字のまま出るだけで、見た目は崩れない。 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- 2026-12-02: 表示を止めない読み方にした(Lighthouse で「表示を止めている物」0.9秒)。先に取りに行き、
+         読み終わったら効かせる。それまでは端末の文字で出る(display=swap と同じ見え方)。 -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap&amp;text=0123456789%C2%A5%2C.%3A%2B-%E2%88%92%25%2F%E2%80%94"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap&amp;text=0123456789%C2%A5%2C.%3A%2B-%E2%88%92%25%2F%E2%80%94"
+      />
+    </noscript>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

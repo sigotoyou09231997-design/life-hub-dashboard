@@ -90,12 +90,13 @@ export function prefecturePhotoUrl(photo: string, width = COVER_WIDTH): string {
 }
 
 /** 旅行の行き先(無ければ名前)から、その都道府県の表紙写真を返す。分からなければ null。 */
-export function prefecturePhotoFor(name: string, destination: string): { url: string; attribution: string; prefecture: string } | null {
+/** width: 写真の横幅(px)。小さく出す所(ホームの「次の旅行」)は小さい幅を渡す — 2026-12-02、ホームが表紙と同じ 1400px(257KB)を読んでいた。 */
+export function prefecturePhotoFor(name: string, destination: string, width = COVER_WIDTH): { url: string; attribution: string; prefecture: string } | null {
   const place = prefectureOf(name, destination);
   if (!place) return null;
   const spot = spotIn(destination || "") ?? spotIn(name || "");
-  if (spot) return { url: prefecturePhotoUrl(spot.photo), attribution: `${spot.by} / Unsplash`, prefecture: place.name };
+  if (spot) return { url: prefecturePhotoUrl(spot.photo, width), attribution: `${spot.by} / Unsplash`, prefecture: place.name };
   const entry = PREFECTURE_PHOTOS[place.name];
   if (!entry) return null;
-  return { url: prefecturePhotoUrl(entry.photo), attribution: `${entry.by} / Unsplash`, prefecture: place.name };
+  return { url: prefecturePhotoUrl(entry.photo, width), attribution: `${entry.by} / Unsplash`, prefecture: place.name };
 }
