@@ -94,11 +94,11 @@
   background: #ffffff;
   box-shadow: var(--shadow-float);
   scroll-snap-align: center;
-  opacity: 0.94;
+  /* 選んでいないカードは少し小さく(透けさせると中のボタンの字が 4.5:1 を切った。axe で確認)。 */
   transform: scale(0.96);
-  transition: transform 260ms var(--ease-out-expo), opacity 260ms ease;
+  transition: transform 260ms var(--ease-out-expo);
 }
-.trip-map__card.is-current { opacity: 1; transform: none; }
+.trip-map__card.is-current { transform: none; }
 .trip-map__pick {
   display: flex;
   width: 100%;

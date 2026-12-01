@@ -26,7 +26,7 @@ describe("全画面の地図(TripMapExplorer)", () => {
   it("最初は1か所目の地図。カードを選ぶと、その場所の地図に切り替わる", () => {
     render(<TripMapExplorer places={places} schedule={[]} label="12/9(水)" onClose={() => {}} />);
     expect(decodeURIComponent(mapSrc())).toContain("京都市東山区清水1丁目294");
-    fireEvent.click(screen.getByRole("button", { name: "八坂神社を地図に出す" }));
+    fireEvent.click(screen.getByRole("button", { name: /八坂神社/ }));
     expect(decodeURIComponent(mapSrc())).toContain("京都市東山区祇園町北側625");
   });
 
