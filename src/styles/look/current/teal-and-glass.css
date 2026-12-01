@@ -147,3 +147,5 @@
   letter-spacing: 0.02em;
 }
 .sidebar-nav__label:first-child { margin-top: 0.5rem; }
+/* 更新履歴の日付の横の件数(「7」件): 前から 3.3:1 で目安に届いていなかった(probe --contrast)。 */
+.app-shell .changelog-date span { color: var(--ink-3); }
