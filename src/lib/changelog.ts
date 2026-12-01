@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-243",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "入力の画面を指で下へ払って閉じられるようにしました",
+    description:
+      "下から出てくる入力の画面(予定・支出・メモの追加など)は、上のつまみや見出しのあたりを指で下へ払うと閉じます。少しだけ下げて離すと、ばねのように元の位置へ戻ります。あわせて、アプリの説明文を足し、色の決まりを1か所にまとめました(見た目は変わりません)。",
+  },
+  {
     id: "2026-12-02-242",
     date: "2026-12-02",
     area: "デザイン",
