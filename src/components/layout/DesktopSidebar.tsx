@@ -65,11 +65,13 @@ export function DesktopSidebar() {
       </NavLink>
 
       <nav className="sidebar-nav">
-        <div className="sidebar-nav__group sidebar-nav__group--secondary">
+        {/* 小見出しで2つのまとまりに分ける(2026-12-02、X @uiuxjosh「Main menu / Settings and news」の左メニュー)。 */}
+        <p className="sidebar-nav__label" id="sidebar-main">メイン</p>
+        <div className="sidebar-nav__group sidebar-nav__group--secondary" role="group" aria-labelledby="sidebar-main">
           {primary.map((item) => <SidebarLink key={item.to} {...item} />)}
         </div>
-        <div className="sidebar-nav__divider" />
-        <div className="sidebar-nav__group">
+        <p className="sidebar-nav__label" id="sidebar-more">そのほか</p>
+        <div className="sidebar-nav__group" role="group" aria-labelledby="sidebar-more">
           {secondary.map((item) => <SidebarLink key={item.to} {...item} />)}
         </div>
       </nav>

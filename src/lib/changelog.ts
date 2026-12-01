@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-247",
+    date: "2026-12-02",
+    area: "旅行",
+    title: "地図を画面いっぱいで見られるようにしました",
+    description:
+      "旅行のルートで「大きな地図で見る」を押すと、地図が画面いっぱいに開きます。下の場所のカードを横に送ると、地図がその場所へ切り替わります。右上のボタンで、その日の全体の経路と行き来できます。あわせて、カードの区切りを影から細い線にし、PCの左のメニューに見出しを付けました。",
+  },
+  {
     id: "2026-12-02-246",
     date: "2026-12-02",
     area: "デザイン",
