@@ -12,6 +12,7 @@ import {
   CalendarDays,
   CalendarPlus,
   ChevronDown,
+  ChevronRight,
   Clock,
   Search,
   Trash2,
@@ -36,6 +37,7 @@ import { dayModeFromTransports, hintFor, transportHints } from "../../lib/tripDa
 import { planAddressReflect } from "../../lib/tripRouteFollow";
 import { isRouteLinked, setRouteLinked } from "../../lib/routeLink";
 import { TripPlaceStation } from "./TripPlaceStation";
+import { TripMapExplorer } from "./TripMapExplorer";
 import { readHiddenPlaceIds, toggleHiddenPlace, writeHiddenPlaceIds } from "../../lib/tripRouteSelection";
 
 interface Props {
@@ -316,6 +318,8 @@ export function TripRouteView({
   /** 検索は絞り込まず、一致した場所を鎖の中で光らせるだけにする(src/styles/pages/trips.css
    * の.trip-route-card--match) — 間を抜くと区間(誰から誰まで)の意味が崩れるため。 */
   const [query, setQuery] = useState("");
+  /** 全画面の地図(src/components/trips/TripMapExplorer.tsx)を開いているか。 */
+  const [exploring, setExploring] = useState(false);
   /** 地図で見るか、時間で見るか。最後に選んだほうを、この端末では覚えておく。 */
   const [ownView, setView] = useState<RouteViewMode>(readStoredView);
   const view = viewProp ?? ownView;
@@ -698,6 +702,24 @@ export function TripRouteView({
               </button>
             </div>
           ) : (
+            <>
+            {/* 全画面の地図の入口(2026-12-02、本人「地図はダイナミックに」)。場所を横に送ると地図が付いてくる。 */}
+            <button type="button" className="trip-map-open" onClick={() => setExploring(true)}>
+              <span className="trip-map-open__icon" aria-hidden="true"><Map size={18} /></span>
+              <span className="trip-map-open__text">
+                <strong>大きな地図で見る</strong>
+                <small>場所を横に送ると、地図が切り替わります</small>
+              </span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+            {exploring && (
+              <TripMapExplorer
+                places={shown}
+                schedule={schedule}
+                label={day === ALL_DAYS || day === NO_DAY ? destination || "旅行" : formatShortDate(day)}
+                onClose={() => setExploring(false)}
+              />
+            )}
             <ol className="trip-route__chain">
               {/* 鎖の先頭は「いまいる場所」。ここから最初の目的地までをそのまま出す。 */}
               <li className="trip-route__node trip-route__node--here">
@@ -882,6 +904,7 @@ export function TripRouteView({
                 </button>
               </li>
             </ol>
+            </>
           )}
           {/* 全地点をGoogleマップで開く(前は一覧の上の1段をまるごと使っていた)。 */}
           {shown.length > 0 && (
