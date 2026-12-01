@@ -106,3 +106,4 @@
 @import "./components/quick-actions.css" layer(app);
 @import "./foundation/expand-and-press.css" layer(app);
 @import "./look/current/floating-nav-and-hero.css" layer(app);
+@import "./look/current/photo-header-and-tiles.css" layer(app);

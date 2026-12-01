@@ -46,6 +46,13 @@ function greeting(hour: number): string {
   return "こんばんは";
 }
 
+/** 見出しの写真(public/home-photos/。あいさつと同じ時間の区切りで、朝・昼・夜の富士山を出し分ける)。 */
+function timeOfDay(hour: number): "morning" | "day" | "night" {
+  if (hour >= 4 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 18) return "day";
+  return "night";
+}
+
 /** 区切りの見出し。見出しはカードの外（参考にしたアプリの形）。 */
 function SectionHead({ title, to, trailing, icon: Icon }: { title: string; to?: string; trailing?: ReactNode; icon?: LucideIcon }) {
   return (
@@ -81,6 +88,7 @@ export default function TopPage() {
   const motionRef = useHubMotion<HTMLDivElement>();
   const today = todayStr();
   const dates = aheadDates(today);
+  const tod = timeOfDay(new Date().getHours());
 
   // 何日かにまたがる予定(宿泊など)は初日の date しか索引に載らないので、全部見てから絞る(src/lib/eventSpan.ts)。
   // 「削除しました・元に戻す」の5秒間は、まだ本当には消していない(src/lib/deferredDelete.ts)ので、ホームでも除く。
@@ -229,7 +237,19 @@ export default function TopPage() {
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>
       {/* 1. 今日の見出し。2色の2行(2026-11-30、X の参考 @AmenaiSabuwala の「Sunlight in. / Bills down.」):
           あいさつを灰、日付を黒で、同じ大きさ・太さに並べる。右に点描のロゴの絵(src/components/ui/DotMatrix.tsx)。 */}
-      <header className="lh-today">
+      {/* 2026-12-02「海外アプリ風」: 見出しの後ろに時間帯の写真(飾りなので読み上げない)。文字は写真の上に白で、
+          下に濃い影の帯を敷いて読みやすさを保つ。お金のカードは写真の下の端に重ねる。 */}
+      <header className="lh-today lh-today--photo" data-time={tod}>
+        <img
+          className="lh-today__photo"
+          src={`/home-photos/${tod}-800.webp`}
+          srcSet={`/home-photos/${tod}-800.webp 800w, /home-photos/${tod}-1600.webp 1600w`}
+          sizes="(min-width: 1024px) 70vw, 100vw"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+        />
         <div className="lh-today__text">
           <h1 className="lh-today__headline">
             <span className="lh-today__hello">{greeting(new Date().getHours())}。</span>
@@ -460,32 +480,23 @@ export default function TopPage() {
                 // 0件の行は並べない。両方0なら1行だけ。
                 <p className="lh-gmail-clear">新着はありません</p>
               ) : (
-                <>
+                // 2026-12-02「海外アプリ風」: 2行の一覧 → 大きな数字の四角いタイル2枚(墨の1枚＋淡い1枚)。0件のタイルは出さない。
+                <div className="lh-gmail-tiles">
                   {gmailPreview.total > 0 && (
-                    <Link to="/gmail" className="lh-row">
-                      <span className="lh-row__icon lh-tone--neutral" aria-hidden="true">
-                        <Mail size={16} />
-                      </span>
-                      <span className="lh-row__copy">
-                        <strong>未処理 {gmailPreview.total}件</strong>
-                        <small>まだ手を付けていないメール</small>
-                      </span>
-                      <ChevronRight className="lh-row__chev" size={16} aria-hidden="true" />
+                    <Link to="/gmail" className="lh-tile lh-tile--ink" aria-label={`未処理 ${gmailPreview.total}件。まだ手を付けていないメール`}>
+                      <Mail className="lh-tile__icon" size={18} aria-hidden="true" />
+                      <span className="lh-tile__num">{gmailPreview.total}<small>件</small></span>
+                      <span className="lh-tile__label">未処理</span>
                     </Link>
                   )}
                   {gmailPreview.importantUnread > 0 && (
-                    <Link to="/gmail" className="lh-row">
-                      <span className="lh-row__icon lh-tone--danger" aria-hidden="true">
-                        <Mail size={16} />
-                      </span>
-                      <span className="lh-row__copy">
-                        <strong>重要な未読 {gmailPreview.importantUnread}件</strong>
-                        <small>「重要」を付けたまま、まだ読んでいないメール</small>
-                      </span>
-                      <ChevronRight className="lh-row__chev" size={16} aria-hidden="true" />
+                    <Link to="/gmail" className="lh-tile" aria-label={`重要な未読 ${gmailPreview.importantUnread}件。「重要」を付けたまま、まだ読んでいないメール`}>
+                      <Mail className="lh-tile__icon" size={18} aria-hidden="true" />
+                      <span className="lh-tile__num">{gmailPreview.importantUnread}<small>件</small></span>
+                      <span className="lh-tile__label">重要な未読</span>
                     </Link>
                   )}
-                </>
+                </div>
               )
             ) : (
               <div className="warm-empty">
