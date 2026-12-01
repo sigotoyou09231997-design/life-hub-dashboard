@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-246",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "背景の写真をやめて、明るい白の画面に戻しました",
+    description:
+      "背景の写真をやめて、白い画面に戻しました。ボタンや選んでいる所の青緑、すりガラスの下のナビはそのままです。PCの左のメニューは淡い色の板になり、いま開いている所は白い札で示します。",
+  },
+  {
     id: "2026-12-02-245",
     date: "2026-12-02",
     area: "デザイン",
