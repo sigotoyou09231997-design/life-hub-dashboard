@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSwipeDeck } from "../../hooks/useSwipeDeck";
 import { addMonths, eachDayOfInterval, endOfMonth, endOfWeek, startOfMonth, startOfWeek, subMonths } from "date-fns";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatDisplayDate, formatMonthTitle, toDateStr } from "../../lib/date";
@@ -27,12 +28,13 @@ interface Props {
 
 /**
  * 請求日のカレンダー(参考: サブスクBOX の「カレンダー」)。マスにはその日に請求される
- * サービスのアイコン、下にはその月の請求を日付順に並べる。マスを押すとその日だけに絞る。
+ * サービスのアイコン、下にはその月の請求を日付順のカードで横に並べる。
+ * 2026-12-02(本人「地図のダイナミックなイメージで、ほかの画面も」): カードとカレンダーを連動させた —
+ * カードを横に送るとその請求日のマスが光り、マスを押すとその日の請求のカードへ滑って移る(src/hooks/useSwipeDeck.ts)。
  * 予定・タスクの月表示(MonthView)とは別物 — あちらは予定の帯、こちらはお金だけ。
  */
 export function SubscriptionCalendar({ items, today, onOpen }: Props) {
   const [month, setMonth] = useState(() => startOfMonth(new Date(`${today}T00:00:00`)));
-  const [selected, setSelected] = useState<string | null>(null);
 
   const monthStart = toDateStr(startOfMonth(month));
   const monthEnd = toDateStr(endOfMonth(month));
@@ -52,11 +54,14 @@ export function SubscriptionCalendar({ items, today, onOpen }: Props) {
   const byDate = new Map<string, Charge[]>();
   for (const charge of charges) byDate.set(charge.date, [...(byDate.get(charge.date) ?? []), charge]);
   const monthTotal = charges.reduce((sum, charge) => sum + charge.item.cost.amount, 0);
-  const shown = selected ? (byDate.get(selected) ?? []) : charges;
+  // 月が替わったら、列は先頭(その月の最初の請求)へ戻す(key で作り直す)。
+  const { trackRef, index, scrollToIndex } = useSwipeDeck(charges.length);
+  const focusDate = charges[Math.min(index, charges.length - 1)]?.date ?? null;
 
   function moveMonth(next: Date) {
     setMonth(startOfMonth(next));
-    setSelected(null);
+    trackRef.current?.scrollTo?.({ left: 0 });
+    scrollToIndex(0, false);
   }
 
   return (
@@ -85,13 +90,13 @@ export function SubscriptionCalendar({ items, today, onOpen }: Props) {
             const date = toDateStr(day);
             const inMonth = date >= monthStart && date <= monthEnd;
             const dayCharges = inMonth ? (byDate.get(date) ?? []) : [];
-            const isSelected = selected === date;
+            const isSelected = focusDate === date;
             return (
               <button
                 key={date}
                 type="button"
                 disabled={!inMonth || dayCharges.length === 0}
-                onClick={() => setSelected(isSelected ? null : date)}
+                onClick={() => scrollToIndex(charges.findIndex((charge) => charge.date === date))}
                 aria-pressed={isSelected}
                 aria-label={
                   dayCharges.length > 0
@@ -124,37 +129,40 @@ export function SubscriptionCalendar({ items, today, onOpen }: Props) {
 
       <section className="lh-section">
         <div className="lh-section__head">
-          <h2 className="lh-section__title">{selected ? formatDisplayDate(selected) : "この月の請求"}</h2>
-          {selected && (
-            <button type="button" className="subs-link" onClick={() => setSelected(null)}>
-              月ぜんぶ
-            </button>
+          <h2 className="lh-section__title">この月の請求</h2>
+          {charges.length > 0 && (
+            <span className="lh-section__note">
+              {Math.min(index, charges.length - 1) + 1} / {charges.length}件
+            </span>
           )}
         </div>
-        <div className="warm-card lh-group">
-          {shown.length === 0 ? (
+        {charges.length === 0 ? (
+          <div className="warm-card lh-group">
             <p className="subs-empty">この月に請求はありません。</p>
-          ) : (
-            shown.map((charge) => (
+          </div>
+        ) : (
+          <div className="subs-deck" ref={trackRef} aria-label="この月の請求(横に送るとカレンダーの日が光ります)">
+            {charges.map((charge, at) => (
               <button
                 key={`${charge.item.cost.id}-${charge.date}`}
                 type="button"
-                className="lh-row subs-row"
+                data-deck-index={at}
+                className={`subs-deck__card${at === index ? " is-current" : ""}`}
                 onClick={() => onOpen(charge.item)}
               >
-                <ServiceIcon title={charge.item.cost.title} serviceKey={charge.item.detail?.serviceKey} />
-                <span className="lh-row__copy">
-                  <strong>{charge.item.cost.title}</strong>
-                  <small>
+                <span className="subs-deck__top">
+                  <ServiceIcon title={charge.item.cost.title} serviceKey={charge.item.detail?.serviceKey} />
+                  <span className="subs-deck__date">
                     {formatDisplayDate(charge.date)}
                     {charge.trialEnds ? " · 無料体験おわり" : ""}
-                  </small>
+                  </span>
                 </span>
-                <span className="subs-row__amount">{yen(charge.item.cost.amount)}</span>
+                <strong className="subs-deck__title">{charge.item.cost.title}</strong>
+                <span className="subs-deck__amount">{yen(charge.item.cost.amount)}</span>
               </button>
-            ))
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
