@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-01-240",
+    date: "2026-12-01",
+    area: "Gmail",
+    title: "「ご返信をもって確定」のメールを、確定した予定として入れない",
+    description:
+      "面談の案内に「※ご返信をもって、最終確定とさせていただきます」とあると、返事をする前の日時がカレンダーに自動で入っていました。返事を求めるメールは、まだ決まっていないものとして扱い、自動では入れないようにしました。",
+  },
+  {
     id: "2026-12-01-239",
     date: "2026-12-01",
     area: "全体",
