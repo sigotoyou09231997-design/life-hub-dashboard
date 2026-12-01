@@ -24,6 +24,7 @@ import { AddChooserHost } from "./components/layout/AddChooser";
 import { UpdateBanner } from "./components/ui/UpdateBanner";
 import { AmbientBackground } from "./components/layout/AmbientBackground";
 import { pageBackground } from "./lib/pageBackground";
+import { usePageSheet } from "./hooks/usePageSheet";
 import { PageSkeleton } from "./components/ui/PageSkeleton";
 import { AppHeader } from "./components/layout/AppHeader";
 import { DemoBanner } from "./components/layout/DemoBanner";
@@ -88,6 +89,8 @@ export default function App() {
   const pageMotionRef = usePageMotion<HTMLDivElement>(location.pathname);
   useDesignMotion(location.pathname);
   useExpandNavigation();
+  // 写真の上に乗る白いシートの始まりを、画面ごとの見出しの下端に合わせる(src/hooks/usePageSheet.ts)。
+  usePageSheet(location.pathname);
   // 場所リマインドの見張り。下の早期returnより前に置く(フックの数を変えないため)。
   // リマインドが1件も無いうちは位置情報に触らないので、使っていない人には何も起きない。
   usePlaceReminderWatch();
