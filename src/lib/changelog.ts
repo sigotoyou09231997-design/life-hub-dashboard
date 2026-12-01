@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-242",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "画面の背景に写真を入れ、ボタンとナビを青緑にしました",
+    description:
+      "どの画面も、後ろに日本の景色の写真が入ります(ホームは朝・昼・夜で富士山が替わり、予定は桜、お金管理は竹林、メモは海など)。写真の上の見出しは白い字です。ボタンや選んでいるタブ、下のナビの選んでいる所は、黒からロゴの青緑になりました。下のナビと上の帯はすりガラスです。ホームの Gmail は大きな数字のタイルになりました。",
+  },
+  {
     id: "2026-12-02-241",
     date: "2026-12-02",
     area: "デザイン",
