@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-251",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "ホームとサブスクのカレンダーを、横に送って見られるようにしました",
+    description:
+      "大きな地図と同じ動きを広げました。ホームの「今日と、この先」は日ごとのカードになり、横に送ると上の7日の帯の日が切り替わります。帯の日を押すと、その日のカードへ移ります。サブスクのカレンダーは請求がカードで並び、送るとその請求日のマスが光り、マスを押すとその請求のカードへ移ります。",
+  },
+  {
     id: "2026-12-02-250",
     date: "2026-12-02",
     area: "旅行",
