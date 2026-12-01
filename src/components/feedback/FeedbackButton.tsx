@@ -7,9 +7,10 @@ import { FeedbackForm } from "./FeedbackForm";
 import { FeedbackProgressList } from "./FeedbackProgressList";
 import { useFeedbackCounts } from "../../hooks/useFeedbackProgress";
 
-/** スマホは下のナビ(高さ約4.1rem)の上に0.75rem空けて、右端に置く。「＋」はナビの真ん中に入った(2026-11-26)ので、
+/** スマホは下のナビの上に約0.7rem空けて、右端に置く。ナビは 2026-12-02 から画面の端から浮かせたので、上端は下から 84px
+ * (＋安全領域)。前の 4.85rem のままだとナビに 6px 食い込んでいた(本人のスクショで発覚)。「＋」はナビの真ん中に入った(2026-11-26)ので、
  * もう「＋」とは重ならない。PC は右下の「＋」が無いので、右下の角に置く。 */
-const IN_APP_POSITION = "feedback-button--in-app bottom-[calc(env(safe-area-inset-bottom)+4.85rem-var(--viewport-gap,0px))] right-4 lg:bottom-8 lg:right-8";
+const IN_APP_POSITION = "feedback-button--in-app bottom-[calc(env(safe-area-inset-bottom)+5.875rem-var(--viewport-gap,0px))] right-4 lg:bottom-8 lg:right-8";
 
 /** 「対応中」の印(脈打つ点)。動きを減らす設定の人には、止めた点で出す。 */
 function WorkingDot() {
