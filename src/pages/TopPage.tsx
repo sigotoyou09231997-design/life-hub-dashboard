@@ -483,14 +483,14 @@ export default function TopPage() {
                 // 2026-12-02「海外アプリ風」: 2行の一覧 → 大きな数字の四角いタイル2枚(墨の1枚＋淡い1枚)。0件のタイルは出さない。
                 <div className="lh-gmail-tiles">
                   {gmailPreview.total > 0 && (
-                    <Link to="/gmail" className="lh-tile lh-tile--ink" aria-label={`未処理 ${gmailPreview.total}件。まだ手を付けていないメール`}>
+                    <Link to="/gmail" className="lh-tile lh-tile--ink">
                       <Mail className="lh-tile__icon" size={18} aria-hidden="true" />
                       <span className="lh-tile__num">{gmailPreview.total}<small>件</small></span>
                       <span className="lh-tile__label">未処理</span>
                     </Link>
                   )}
                   {gmailPreview.importantUnread > 0 && (
-                    <Link to="/gmail" className="lh-tile" aria-label={`重要な未読 ${gmailPreview.importantUnread}件。「重要」を付けたまま、まだ読んでいないメール`}>
+                    <Link to="/gmail" className="lh-tile">
                       <Mail className="lh-tile__icon" size={18} aria-hidden="true" />
                       <span className="lh-tile__num">{gmailPreview.importantUnread}<small>件</small></span>
                       <span className="lh-tile__label">重要な未読</span>
