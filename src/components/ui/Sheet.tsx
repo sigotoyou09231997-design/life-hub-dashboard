@@ -1,5 +1,7 @@
-import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
 import { X } from "lucide-react";
+import { animate } from "motion";
+import { sheetDragOffset, shouldCloseSheet } from "../../lib/sheetDrag";
 import { opensKeyboard, sheetMaxHeightPx, visibleAreaFrom, type VisibleArea } from "../../lib/viewport";
 
 interface Props {
@@ -92,6 +94,15 @@ function isTouchDevice(): boolean {
   return typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches;
 }
 
+/** 下へ払って閉じられるのは、下から出るシートの時だけ(スマホ幅)。PC は画面の真ん中のダイアログ。 */
+function canDragToClose(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1023px)").matches;
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function revealAboveActions(body: HTMLElement, field: HTMLElement): void {
   const actions = body.querySelector<HTMLElement>(".form-actions");
   if (!actions || actions.contains(field)) return;
@@ -125,6 +136,10 @@ export function Sheet({ open, onClose, title, children, reserveBottomBar = false
   const liftedRef = useRef(false);
   /** いまの指(ポインタ)を、シートの中で置いたか。外側(暗い所)のクリックで閉じてよいかの判断に使う。 */
   const pressedInPanelRef = useRef(false);
+  /** 暗い幕。下へ払っている間、シートが下がるほど薄くする。 */
+  const backdropRef = useRef<HTMLDivElement>(null);
+  /** つまみ・見出しを指で下へ払っている途中(src/lib/sheetDrag.ts)。 */
+  const dragRef = useRef<{ id: number; startY: number; startAt: number; offset: number } | null>(null);
 
   // Capture synchronously during render (before commit) rather than in an effect:
   // an autoFocus field inside the sheet's content steals focus during commit, which
@@ -366,6 +381,53 @@ export function Sheet({ open, onClose, title, children, reserveBottomBar = false
     };
   }, [open]);
 
+  // 下へ払って閉じる(Vaul の触り心地。src/lib/sheetDrag.ts)。つかめるのは、つまみと見出しの所だけ —
+  // 中身(.sheet-body)はスクロールと入力に使うので触らない(上のキーボード対策をそのまま残すため)。
+  const setDragVisual = (offset: number) => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    panel.style.transform = offset === 0 ? "" : `translateY(${offset}px)`;
+    const backdrop = backdropRef.current;
+    if (backdrop) {
+      const height = panel.getBoundingClientRect().height || 1;
+      backdrop.style.opacity = offset <= 0 ? "" : String(Math.max(0.15, 1 - offset / height));
+    }
+  };
+  const handleDragStart = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!canDragToClose() || event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest("button, a, input, textarea, select")) return;
+    dragRef.current = { id: event.pointerId, startY: event.clientY, startAt: performance.now(), offset: 0 };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+  const handleDragMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    drag.offset = sheetDragOffset(event.clientY - drag.startY);
+    setDragVisual(drag.offset);
+  };
+  const handleDragEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    dragRef.current = null;
+    const panel = panelRef.current;
+    const height = panel?.getBoundingClientRect().height ?? 0;
+    const close = shouldCloseSheet(drag.offset, performance.now() - drag.startAt, height);
+    if (prefersReducedMotion()) {
+      setDragVisual(0);
+      if (close) onClose();
+      return;
+    }
+    if (close) {
+      // 指の勢いのまま下へ抜けてから閉じる(iOS のシートと同じ、最後は減速する曲線)。
+      void animate(drag.offset, height + 24, { duration: 0.24, ease: [0.32, 0.72, 0, 1], onUpdate: setDragVisual }).then(() => {
+        onClose();
+      });
+      return;
+    }
+    // 閉じない時は、ばねで元の位置へ戻る(React Spring の役目。Motion のばねで代用)。
+    void animate(drag.offset, 0, { type: "spring", stiffness: 520, damping: 38, onUpdate: setDragVisual });
+  };
+
   if (!open) return null;
 
   return (
@@ -385,6 +447,7 @@ export function Sheet({ open, onClose, title, children, reserveBottomBar = false
       }}
     >
       <div
+        ref={backdropRef}
         className="spatial-sheet-backdrop absolute inset-0 animate-fade-in motion-reduce:animate-none"
         onClick={() => {
           // シートの中で触り始めた指が、離した時には外側(暗い所)の上にあっても閉じない。
@@ -410,14 +473,23 @@ export function Sheet({ open, onClose, title, children, reserveBottomBar = false
       >
         {/* つまみはスマホだけ。PCではダイアログとして画面の真ん中に置くので、
             下から引き上げる部品の名残を残さない(CSSで隠す)。 */}
-        <div className="sheet-grip shrink-0" aria-hidden="true">
-          <span />
-        </div>
-        <div className="sheet-head shrink-0">
-          <h2>{title}</h2>
-          <button type="button" onClick={onClose} aria-label="閉じる" className="sheet-close">
-            <X size={19} />
-          </button>
+        {/* つまみ＋見出しは、下へ払って閉じる時につかむ所(スマホだけ。上の handleDrag*)。 */}
+        <div
+          className="sheet-drag-zone shrink-0"
+          onPointerDown={handleDragStart}
+          onPointerMove={handleDragMove}
+          onPointerUp={handleDragEnd}
+          onPointerCancel={handleDragEnd}
+        >
+          <div className="sheet-grip shrink-0" aria-hidden="true">
+            <span />
+          </div>
+          <div className="sheet-head shrink-0">
+            <h2>{title}</h2>
+            <button type="button" onClick={onClose} aria-label="閉じる" className="sheet-close">
+              <X size={19} />
+            </button>
+          </div>
         </div>
         {readDebugFlag() && (
           <pre ref={debugRef} className="shrink-0 whitespace-pre-wrap px-4 pb-1 text-[10px] leading-tight text-slate-500" />
