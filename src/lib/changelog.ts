@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-241",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "下のナビと主役のカードの見た目を変えました",
+    description:
+      "スマホの下のナビを、画面の端から浮いた黒いカプセルにしました。ホーム・お金管理・サブスクのいちばん大きな数字のカードは、淡い青緑の面に黒い数字になります。PCの左のメニューは、いま開いている所が黒く塗られます。",
+  },
+  {
     id: "2026-12-01-240",
     date: "2026-12-01",
     area: "Gmail",
