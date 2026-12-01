@@ -85,10 +85,6 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
         <button ref={backRef} type="button" className="trip-map__round" onClick={onClose} aria-label="地図を閉じる">
           <ArrowLeft size={20} />
         </button>
-        <p className="trip-map__label">
-          {label}
-          <small>{places.length}か所</small>
-        </p>
         {places.length > 1 && (
           <button
             type="button"
@@ -105,8 +101,8 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
       <div className="trip-map__cards" ref={trackRef} aria-label="場所(横に送ると地図が切り替わります)">
         {stops.map((stop, at) => (
           <article key={stop.place.id ?? at} data-index={at} className={`trip-map__card${at === index && !showRoute ? " is-current" : ""}`}>
+            {/* 参考(X @jenidesignns)のカードと同じ並び: 左に文字とボタン、右に四角(参考は写真。場所の写真は無いので番号)。 */}
             <button type="button" className="trip-map__pick" onClick={() => select(at)}>
-              <span className="trip-map__no" aria-hidden="true">{at + 1}</span>
               <span className="trip-map__body">
                 <strong>{stop.place.name}</strong>
                 <small>
@@ -120,9 +116,20 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
               Googleマップで開く
               <ExternalLink size={13} aria-hidden="true" />
             </a>
+            <span className="trip-map__tile" aria-hidden="true">
+              {at + 1}
+              <small>/ {stops.length}</small>
+            </span>
           </article>
         ))}
       </div>
+
+      {/* 下の横長の札(参考の検索欄の位置)。どの日の何か所目を見ているか。 */}
+      <p className="trip-map__bar">
+        <MapPin size={17} aria-hidden="true" />
+        <span className="trip-map__bar-label">{label}</span>
+        <small>{showRoute ? `全体の経路・${places.length}か所` : `${Math.min(index, stops.length - 1) + 1} / ${stops.length}か所`}</small>
+      </p>
     </div>
   );
 }
