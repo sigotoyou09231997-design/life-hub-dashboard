@@ -275,7 +275,7 @@ export default function SchedulePage() {
 
       <Sheet open={addTypeOpen} onClose={() => setAddTypeOpen(false)} title="何を追加しますか?">
         {/* 選ぶだけの画面なので、入力欄と同じ面ではなく「押す的」として見せる。 */}
-        <div className="choice-grid choice-grid--three">
+        <div className="choice-grid choice-grid--three choice-grid--tiles">
           <button
             type="button"
             onClick={() => {

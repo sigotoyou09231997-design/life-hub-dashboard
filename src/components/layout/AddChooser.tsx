@@ -75,7 +75,7 @@ export function AddChooserHost() {
   return (
     <>
       <Sheet open={open} onClose={() => setOpen(false)} title="何を追加しますか?">
-        <div className="choice-grid">
+        <div className="choice-grid choice-grid--tiles">
           {choices.length === 0 && (
             <p className="col-span-full text-sm text-slate-500">追加できる機能がありません。設定の「使う機能」で、オンに戻せます。</p>
           )}

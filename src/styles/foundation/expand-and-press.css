@@ -1,0 +1,53 @@
+/* ==========================================================================
+   押したカードが広がって次の画面になる・タブを選んだ時の手応え(2026-12-01)
+
+   参考: X の uixalamin「Interactive Widgets」(カードが広がる)と、カードの「Premium / Basic」の切り替え。
+   広がる動きの仕組みは src/hooks/useExpandNavigation.ts(View Transitions)。
+   ========================================================================== */
+
+/* 次の画面の中身を、押したカードと同じ名前にして、カードの絵から伸ばす。 */
+html.is-expanding .page-transition { view-transition-name: lh-expand; }
+
+/* 広がる箱そのものを白いカードとして見せる(次の画面の中身は、出現の動きの前で透明なため、
+   これが無いと「広がる」形が見えず、前後の画面が重なって見えるだけだった)。 */
+::view-transition-group(lh-expand) {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-float);
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(lh-expand),
+::view-transition-new(lh-expand) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+::view-transition-old(lh-expand) { animation-duration: 220ms; }
+::view-transition-new(lh-expand) { animation-duration: 360ms; }
+/* 前の画面は先に消し、次の画面は少し遅れて出す(重なって二重に見える時間を短く)。 */
+::view-transition-old(root) { animation-duration: 160ms; }
+::view-transition-new(root) { animation-duration: 260ms; animation-delay: 120ms; }
+
+/* タブ(ページの上の丸いボタン)と、2〜4択の切り替え: 選んだ瞬間に墨の塗りが少し膨らんで収まる。 */
+.spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
+.tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
+.segmented .segmented__option[aria-pressed="true"] {
+  animation: lh-select-pop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.25) !important;
+}
+
+@keyframes lh-select-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.04); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
+  .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
+  .segmented .segmented__option[aria-pressed="true"] { animation: none !important; }
+}

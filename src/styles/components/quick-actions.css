@@ -1,0 +1,88 @@
+/* ==========================================================================
+   「何を追加しますか?」を、ぼかした幕の上の四角いタイルに(2026-12-01)
+
+   参考: X の @trymarked「Blurred quick-action menu」(本人「X でおすすめに上がってくる海外のアカウントの
+   アプリデザインが好き」)。後ろは暗くせず、白く霞ませてぼかす。選択肢は左上にアイコン・左下に2行の文字の
+   四角いタイルにして、開いた時に左から順にふわっと出す。押すと少し沈む。
+   対象は .choice-grid--tiles を付けた所だけ(ホームの「＋」・予定の「＋」)。
+   ========================================================================== */
+
+/* 後ろの幕: 黒く落とさず、白く霞ませてぼかす。 */
+div:has(> .spatial-sheet .choice-grid--tiles) > .spatial-sheet-backdrop {
+  background: rgb(246 250 249 / 0.55) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.choice-grid.choice-grid--tiles { gap: 0.6rem; }
+
+.choice-grid.choice-grid--tiles .choice-grid__option {
+  position: relative;
+  display: flex;
+  min-height: 7.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.15rem;
+  padding: 0.95rem 1rem 0.9rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--fill-strong);
+  box-shadow: none;
+  text-align: left;
+  animation: quick-tile-in 460ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+  transition: background-color 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard), transform 140ms var(--ease-standard);
+}
+
+/* アイコンは丸に入れず、左上にそのまま置く。 */
+.choice-grid.choice-grid--tiles .choice-grid__icon {
+  width: auto;
+  height: auto;
+  margin-bottom: auto;
+  background: transparent;
+  color: var(--ink);
+  place-items: start;
+}
+.choice-grid.choice-grid--tiles .choice-grid__icon svg { width: 1.25rem; height: 1.25rem; }
+
+.choice-grid.choice-grid--tiles .choice-grid__option strong {
+  margin-top: 1.4rem;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+.choice-grid.choice-grid--tiles .choice-grid__option small { font-size: 0.8rem; line-height: 1.35; }
+
+/* 指を乗せた・キーボードで選んだタイルだけ、白く浮かせる(参考の「New invoice」)。 */
+@media (hover: hover) and (pointer: fine) {
+  .choice-grid.choice-grid--tiles .choice-grid__option:hover {
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+  }
+}
+.choice-grid.choice-grid--tiles .choice-grid__option:focus-visible {
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+.choice-grid.choice-grid--tiles .choice-grid__option:active { transform: scale(0.96); }
+
+/* 左から順に出す(1枚 45ms ずつ)。 */
+.choice-grid--tiles .choice-grid__option:nth-child(1) { animation-delay: 40ms; }
+.choice-grid--tiles .choice-grid__option:nth-child(2) { animation-delay: 85ms; }
+.choice-grid--tiles .choice-grid__option:nth-child(3) { animation-delay: 130ms; }
+.choice-grid--tiles .choice-grid__option:nth-child(4) { animation-delay: 175ms; }
+.choice-grid--tiles .choice-grid__option:nth-child(5) { animation-delay: 220ms; }
+
+@keyframes quick-tile-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+/* PC は横1列に並べる(参考と同じ並び)。 */
+@media (min-width: 1024px) {
+  .choice-grid.choice-grid--tiles:not(.choice-grid--three) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-grid.choice-grid--tiles .choice-grid__option { animation: none; transition: none; }
+  .choice-grid.choice-grid--tiles .choice-grid__option:active { transform: none; }
+}
