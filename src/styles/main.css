@@ -26,6 +26,7 @@
 
 @layer reset, defaults, app;
 
+@import "./base/tokens.generated.css" layer(defaults);
 @import "./base/tokens.css" layer(defaults);
 @import "./base/elements.css" layer(defaults);
 @import "./base/properties.css";

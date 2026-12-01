@@ -1,0 +1,28 @@
+{
+  "brand": {
+    "$description": "ロゴの青緑。500 はロゴ・グラフ・線、700 は押す物の塗りと大事な数字(白地で 5.31:1)",
+    "50": { "$value": "#f2f8f7", "$type": "color" },
+    "100": { "$value": "#def2ee", "$type": "color" },
+    "300": { "$value": "#71decc", "$type": "color" },
+    "400": { "$value": "#38c7b4", "$type": "color" },
+    "500": { "$value": "#00a493", "$type": "color" },
+    "700": { "$value": "#00796d", "$type": "color" },
+    "800": { "$value": "#0e645a", "$type": "color" },
+    "900": { "$value": "#18463f", "$type": "color" }
+  },
+  "tone": {
+    "$description": "機能ごとの色(予定・タスク・お金・メモ・Gmail・旅行)。予定のカテゴリなど「データの色」に使う",
+    "schedule": { "$value": "#5e8bbc", "$type": "color" },
+    "task": { "$value": "#3f9c82", "$type": "color" },
+    "money": { "$value": "#7b71c0", "$type": "color" },
+    "notes": { "$value": "#d08a55", "$type": "color" },
+    "gmail": { "$value": "#dc6355", "$type": "color" },
+    "trip": { "$value": "#4e9e9b", "$type": "color" }
+  },
+  "signal": {
+    "$description": "意味を持つ3色(達成・注意・危険)。Tailwind の success / warning / danger",
+    "success": { "$value": "{tone.task}", "$type": "color" },
+    "warning": { "$value": "#cf9448", "$type": "color" },
+    "danger": { "$value": "{tone.gmail}", "$type": "color" }
+  }
+}

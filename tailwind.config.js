@@ -1,3 +1,5 @@
+import { SignalDanger, SignalSuccess, SignalWarning } from "./src/styles/tokens.generated.js";
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
@@ -18,9 +20,10 @@ export default {
         // ここだけ浮いていた（達成率のバーや「優先度 高」の赤が典型）。
         // CSS変数ではなく数値のままにしているのは、bg-success/70 のような
         // 不透明度つきの書き方を残すため（var() だと透過が効かない）。
-        success: "#3F9C82",
-        warning: "#CF9448",
-        danger: "#DC6355",
+        // 値は tokens/color.json(Style Dictionary)の signal.*。
+        success: SignalSuccess,
+        warning: SignalWarning,
+        danger: SignalDanger,
       },
       // 文字の太さは3段（UI/UX 調査メモ 第4弾 B-2）: 本文400・見出しと強調600・大きな数字700。
       // 端末の文字はヒラギノで、iPhone には W3・W6・W7 しか無い。500 は W3 に、800 は W7 に
