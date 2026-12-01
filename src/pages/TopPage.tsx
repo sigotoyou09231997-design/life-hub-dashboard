@@ -46,12 +46,6 @@ function greeting(hour: number): string {
   return "こんばんは";
 }
 
-/** 見出しの写真(public/home-photos/。あいさつと同じ時間の区切りで、朝・昼・夜の富士山を出し分ける)。 */
-function timeOfDay(hour: number): "morning" | "day" | "night" {
-  if (hour >= 4 && hour < 11) return "morning";
-  if (hour >= 11 && hour < 18) return "day";
-  return "night";
-}
 
 /** 区切りの見出し。見出しはカードの外（参考にしたアプリの形）。 */
 function SectionHead({ title, to, trailing, icon: Icon }: { title: string; to?: string; trailing?: ReactNode; icon?: LucideIcon }) {
@@ -88,7 +82,6 @@ export default function TopPage() {
   const motionRef = useHubMotion<HTMLDivElement>();
   const today = todayStr();
   const dates = aheadDates(today);
-  const tod = timeOfDay(new Date().getHours());
 
   // 何日かにまたがる予定(宿泊など)は初日の date しか索引に載らないので、全部見てから絞る(src/lib/eventSpan.ts)。
   // 「削除しました・元に戻す」の5秒間は、まだ本当には消していない(src/lib/deferredDelete.ts)ので、ホームでも除く。
@@ -237,19 +230,8 @@ export default function TopPage() {
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>
       {/* 1. 今日の見出し。2色の2行(2026-11-30、X の参考 @AmenaiSabuwala の「Sunlight in. / Bills down.」):
           あいさつを灰、日付を黒で、同じ大きさ・太さに並べる。右に点描のロゴの絵(src/components/ui/DotMatrix.tsx)。 */}
-      {/* 2026-12-02「海外アプリ風」: 見出しの後ろに時間帯の写真(飾りなので読み上げない)。文字は写真の上に白で、
-          下に濃い影の帯を敷いて読みやすさを保つ。お金のカードは写真の下の端に重ねる。 */}
-      <header className="lh-today lh-today--photo" data-time={tod}>
-        <img
-          className="lh-today__photo"
-          src={`/home-photos/${tod}-800.webp`}
-          srcSet={`/home-photos/${tod}-800.webp 800w, /home-photos/${tod}-1600.webp 1600w`}
-          sizes="(min-width: 1024px) 70vw, 100vw"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          fetchPriority="high"
-        />
+      {/* 2026-12-02: 写真はアプリ全体の背景(src/lib/pageBackground.ts)。あいさつと日付は写真の上に白い字で。 */}
+      <header className="lh-today">
         <div className="lh-today__text">
           <h1 className="lh-today__headline">
             <span className="lh-today__hello">{greeting(new Date().getHours())}。</span>

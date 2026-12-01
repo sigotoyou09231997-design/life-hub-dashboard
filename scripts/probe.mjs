@@ -12,7 +12,7 @@
 //   --marker "<css>"         「見えた」と数える部品(既定: Gmail は最初のメール、ほかは見出し)
 //   --film                   押した直後をコマ送りで撮り、1枚に並べる(/tmp/probe/film-*.png。並べるには python3 + PIL)
 //   --profile                押した直後の重い関数を、自分の時間・呼び出し先を含む時間で洗い出す
-//   --contrast               主な7画面(スマホ幅・PC幅)の文字を機械で測り、読みやすさの目安 4.5:1 に届かない文字の数と色の内訳を出す
+//   --contrast               主な7画面(スマホ幅・PC幅)の文字を機械で測り、読みやすさの目安 4.5:1 に届かない文字の数と色の内訳を出す(--list で1件ずつ・場所つき。--routes=/a,/b で画面を指定)
 //   --corners                主な画面(スマホ幅・PC幅)で、丸い角から中身がはみ出している所と、枠から飛び出している所を、実際の描かれた位置から測って出す
 //   --shot                   スマホ幅とPC幅のスクリーンショット(/tmp/probe/shot-*.png。PC幅は --pc-width 1980 --pc-height 1050 で変えられる)
 //   --port 5175              開発サーバーの番号(既定 5175。動いていなければ、空の Supabase 設定で自動で立てて、終わったら落とす)
@@ -266,7 +266,7 @@ async function shotMode(browser) {
 
 /** 主な画面の文字の読みやすさ(WCAG の 4.5:1)を、実際に描かれた色から測る。第5弾 C-1 で、「薄い文字」が直ったかを数字で確かめるために作った。 */
 async function contrastMode(browser) {
-  const routes = ["/", "/schedule", "/records/expense", "/records/notes", "/trips", "/settings", "/gmail"];
+  const routes = opt("routes", "/,/schedule,/records/expense,/records/notes,/trips,/settings,/gmail").split(",");
   let total = 0, failed = 0;
   const kinds = new Map();
   for (const [label, vp] of [["スマホ", { width: 390, height: 800 }], ["PC", { width: 1440, height: 900 }]]) {
@@ -291,12 +291,13 @@ async function contrastMode(browser) {
           const L1 = lum({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) }), L2 = lum(bg);
           const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); n++;
           const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700; const need = size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5;
-          if (ratio < need) fails.push({ ratio: ratio.toFixed(1), color: cs.color, text: t.textContent.trim().slice(0, 14) });
+          if (ratio < need) fails.push({ ratio: ratio.toFixed(1), color: cs.color, text: t.textContent.trim().slice(0, 14), where: `${el.tagName.toLowerCase()}.${String(el.className || "").trim().split(/\s+/).slice(0, 3).join(".")} ← ${el.parentElement ? `${el.parentElement.tagName.toLowerCase()}.${String(el.parentElement.className || "").trim().split(/\s+/).slice(0, 2).join(".")}` : ""}` });
         }
         return { n, fails };
       });
       total += res.n; failed += res.fails.length;
       res.fails.forEach((f) => kinds.set(`${f.color} ${f.ratio}:1`, (kinds.get(`${f.color} ${f.ratio}:1`) ?? 0) + 1));
+      if (flag("list")) res.fails.forEach((f) => console.log(`  ${label} ${r}  ${f.ratio}:1  「${f.text}」  ${f.where}`));
     }
     await ctx.close();
   }

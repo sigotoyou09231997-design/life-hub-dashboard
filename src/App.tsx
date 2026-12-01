@@ -23,6 +23,7 @@ import { InAppFeedbackButton } from "./components/feedback/FeedbackButton";
 import { AddChooserHost } from "./components/layout/AddChooser";
 import { UpdateBanner } from "./components/ui/UpdateBanner";
 import { AmbientBackground } from "./components/layout/AmbientBackground";
+import { pageBackground } from "./lib/pageBackground";
 import { PageSkeleton } from "./components/ui/PageSkeleton";
 import { AppHeader } from "./components/layout/AppHeader";
 import { DemoBanner } from "./components/layout/DemoBanner";
@@ -313,7 +314,7 @@ export default function App() {
     // 待ちが終わらない時は useBootStallWatch が1回だけ読み込み直し、それでもだめならボタンを出す(src/lib/bootStall.ts)。
     return (
       <>
-        <AmbientBackground />
+        <AmbientBackground photo={pageBackground(location.pathname, new Date().getHours())} />
         <div className="min-h-screen">
           {/* 待っている間は、白いままにせず画面の形の下書きを出す(0.6秒たってから。src/components/ui/PageSkeleton.tsx)。 */}
           {!bootGaveUp && <PageSkeleton delayMs={600} />}
@@ -356,7 +357,7 @@ export default function App() {
 
   return (
     <AppProviders>
-      <AmbientBackground />
+      <AmbientBackground photo={pageBackground(location.pathname, new Date().getHours())} />
       <UpdateBanner />
       <div className="app-viewport">
         {/* キーボードで開いた時、最初の Tab で出る「本文へ移動」(src/components/layout/SkipLink.tsx)。 */}
