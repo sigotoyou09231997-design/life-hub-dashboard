@@ -19,6 +19,26 @@ export function sheetTopOf(container: { top: number }, header: { bottom: number 
   return Math.max(0, Math.round(header.bottom - container.top));
 }
 
+/**
+ * 見出しの下端を、レイアウト上の位置(offsetTop の積み上げ)で測る。画面上の位置(getBoundingClientRect)は
+ * 出てくる時の動き(下から浮き上がる translate)の途中の値になり、シートの始まりが 20px あまり下にずれて、
+ * 見出しのすぐ下の字(更新履歴の説明・お金管理のタブ)が写真の上にはみ出していた(2026-12-02 に測って確認)。
+ */
+function layoutBottomWithin(container: HTMLElement, el: HTMLElement): number {
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== container) {
+    top += node.offsetTop;
+    const parent = node.offsetParent as HTMLElement | null;
+    if (!parent || !container.contains(parent)) {
+      // 入れ物までたどれない(入れ物が位置の基準になっていない)時は、画面上の位置に戻す。
+      return sheetTopOf(container.getBoundingClientRect(), el.getBoundingClientRect());
+    }
+    node = parent;
+  }
+  return Math.max(0, Math.round(top + el.offsetHeight));
+}
+
 export function usePageSheet(pathname: string): void {
   useLayoutEffect(() => {
     const container = document.querySelector<HTMLElement>(".page-transition");
@@ -27,7 +47,7 @@ export function usePageSheet(pathname: string): void {
     const update = () => {
       frame = 0;
       const header = container.querySelector<HTMLElement>(HEADER_SELECTOR);
-      const top = sheetTopOf(container.getBoundingClientRect(), header?.getBoundingClientRect() ?? null);
+      const top = header ? layoutBottomWithin(container, header) : 0;
       container.style.setProperty("--sheet-top", `${top}px`);
     };
     const schedule = () => {

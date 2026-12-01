@@ -283,3 +283,5 @@ html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
   /* PC はシートを広い板に(左右と下に少し余白)。 */
   .app-shell .page-transition::before { border-radius: 2rem; right: 0.75rem; bottom: 0.5rem; }
 }
+/* 更新履歴の札(「デザイン」「その他」…)の字: 薄い紺 60% は、新着の行の面の上で 4.5:1 に届かなかった(probe --contrast で確認)。補足の灰にそろえる。 */
+.app-shell .changelog-entry__area { color: var(--ink-2); }
