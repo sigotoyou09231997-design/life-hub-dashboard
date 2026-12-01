@@ -62,8 +62,10 @@
   right: 0;
   bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
   display: flex;
+  /* カードは中身の高さに(いちばん背の高いカードにそろえると、短いカードの下が空いた)。下端でそろえる。 */
+  align-items: flex-end;
   gap: 0.75rem;
-  padding: 0.5rem max(1rem, calc(50% - 11rem));
+  padding: 0.5rem max(1rem, calc(50% - 10rem));
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -71,13 +73,11 @@
 }
 .trip-map__cards::-webkit-scrollbar { display: none; }
 .trip-map__card {
-  display: grid;
-  flex: 0 0 min(86vw, 22rem);
-  grid-template-columns: minmax(0, 1fr) 6rem;
-  grid-template-rows: 1fr auto;
-  column-gap: 0.875rem;
-  row-gap: 0.75rem;
-  padding: 1rem;
+  display: flex;
+  flex: 0 0 min(82vw, 20rem);
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
   border-radius: 1.5rem;
   background: #ffffff;
   box-shadow: var(--shadow-float);
@@ -86,35 +86,14 @@
   transform: scale(0.96);
   transition: transform 260ms var(--ease-out-expo);
 }
-.trip-map__card.is-current { transform: none; }
+.trip-map__card.is-current { transform: none; box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-float); }
 .trip-map__pick {
   display: flex;
-  grid-column: 1;
   min-width: 0;
   align-items: flex-start;
   text-align: left;
 }
 .trip-map__pick:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: 1rem; }
-/* 右の四角(参考では写真の位置)。大きな番号と「/ 全部の数」。 */
-.trip-map__tile {
-  display: flex;
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  border-radius: 1rem;
-  background: var(--hero-surface);
-  color: var(--brand-800);
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-}
-.trip-map__tile small { font-size: var(--fs-caption); font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
-.trip-map__card.is-current .trip-map__tile { background: var(--action); color: #ffffff; }
-.trip-map__card.is-current .trip-map__tile small { color: rgba(255, 255, 255, 0.9); }
 .trip-map__body { display: flex; min-width: 0; flex-direction: column; gap: 0.2rem; }
 .trip-map__body strong { color: var(--ink); font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .trip-map__body small {
@@ -137,8 +116,7 @@
   display: inline-flex;
   min-height: 2.25rem;
   align-items: center;
-  grid-column: 1;
-  justify-self: start;
+  align-self: flex-start;
   gap: 0.3rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;

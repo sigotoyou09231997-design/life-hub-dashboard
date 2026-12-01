@@ -101,7 +101,8 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
       <div className="trip-map__cards" ref={trackRef} aria-label="場所(横に送ると地図が切り替わります)">
         {stops.map((stop, at) => (
           <article key={stop.place.id ?? at} data-index={at} className={`trip-map__card${at === index && !showRoute ? " is-current" : ""}`}>
-            {/* 参考(X @jenidesignns)のカードと同じ並び: 左に文字とボタン、右に四角(参考は写真。場所の写真は無いので番号)。 */}
+            {/* カードは名前・時刻と住所・Googleマップで開くだけ(2026-12-02、本人「大きな数字はいらない・要らない情報は消していい」)。
+                何か所目かは下の横長の札で分かる。 */}
             <button type="button" className="trip-map__pick" onClick={() => select(at)}>
               <span className="trip-map__body">
                 <strong>{stop.place.name}</strong>
@@ -116,10 +117,6 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
               Googleマップで開く
               <ExternalLink size={13} aria-hidden="true" />
             </a>
-            <span className="trip-map__tile" aria-hidden="true">
-              {at + 1}
-              <small>/ {stops.length}</small>
-            </span>
           </article>
         ))}
       </div>
