@@ -98,7 +98,7 @@ export default function NotePage() {
 
   return (
     <div className="spatial-page notes-page micro-contrast pb-10 lg:pb-8" style={AREA_ACCENT_STYLE.notes}>
-      <PageHeader title="メモ・リスト" subtitle={notesStatus ?? ""} backTo="/" />
+      <PageHeader title="メモ・リスト" subtitle={notesStatus ?? ""} backTo="/" photo="notes" />
 
       <div className="spatial-page-tabs mx-5 mb-4 lg:mx-8 lg:mb-6 lg:max-w-[420px]">
         <Tabs

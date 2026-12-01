@@ -151,3 +151,71 @@
   .lh-tile { transition: none; }
   .lh-tile:active, .lh-tile:hover { transform: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   4. 機能の画面の見出しも写真の帯に(予定・お金管理・メモ・ふりかえり。src/components/ui/PageHeader.tsx の photo)。
+      ホームより低く(中身を押し下げすぎない)。写真は画面ごとに日本の景色(public/page-photos/)。
+   ------------------------------------------------------------------------ */
+.spatial-page-header.page-photo-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 9.5rem;
+  align-items: flex-end;
+  margin: 0.5rem 1rem 1rem;
+  padding: 1.25rem 1.25rem 1.125rem;
+  border-radius: var(--r-hero);
+  background: #1d2b33;
+  box-shadow: 0 1px 2px rgba(16, 38, 34, 0.08), 0 20px 40px -20px rgba(16, 38, 34, 0.35);
+}
+.page-photo-header__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: lh-photo-in 1200ms var(--ease-out-expo) both;
+}
+.page-photo-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(8, 18, 22, 0.8) 0%, rgba(8, 18, 22, 0.45) 55%, rgba(8, 18, 22, 0.15) 100%);
+}
+.app-shell .page-photo-header :is(.spatial-page-header__title, h1) {
+  color: #ffffff !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.25);
+}
+.page-photo-header h1 + p { color: rgba(255, 255, 255, 0.9) !important; }
+/* 「戻る」は写真の上のすりガラスの丸。 */
+.app-shell .page-photo-header a[aria-label="戻る"] {
+  margin-left: 0;
+  margin-right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.app-shell .page-photo-header a[aria-label="戻る"] svg { color: #ffffff !important; }
+@supports (animation-timeline: scroll()) {
+  .page-photo-header__img {
+    animation: lh-photo-in 1200ms var(--ease-out-expo) both, lh-photo-drift linear both;
+    animation-timeline: auto, scroll(nearest);
+    animation-range: normal, 0 16rem;
+  }
+}
+@media (min-width: 1024px) {
+  .spatial-page-header.page-photo-header {
+    min-height: 11.5rem;
+    margin: 0.25rem 2rem 1.25rem;
+    padding: 1.75rem 2rem 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-photo-header__img { animation: none !important; scale: 1.04; }
+}
