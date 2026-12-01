@@ -1,0 +1,130 @@
+/* 2026-12-02 夜: 背景の写真をやめて、白い地に戻した(本人「やっぱり背景画像デザインからこれくらい戻して」)。
+   参考は X の @uiuxjosh「Calendar Dashboard」と @augustasdesign「cute dashboard design」— どちらも写真なし・明るい地・
+   細い縁のカード・淡い色の左メニュー(選んでいる所は白い札)。写真の時に入れたもののうち、残すのは次の4つだけ:
+   - 押す物・選んでいる物はロゴの青緑 700(本人「ボタンやナビの黒が気になる」。参考の2つは黒だが、ここは青緑のまま)
+   - 下のナビはすりガラスの白いカプセル
+   - Gmail は大きな数字のタイル
+   - 更新履歴の札の字を濃く(読みやすさの目安に届いていなかった)
+   main.css の最後の方の1行を外せば、前に戻る。 */
+
+:root {
+  --action: var(--brand-700);
+  --action-hover: var(--brand-800);
+  --shadow-button: 0 1px 2px rgba(0, 77, 69, 0.18), 0 10px 22px -8px rgba(0, 77, 69, 0.5);
+}
+
+/* ---------------------------------------------------------------------------
+   1. 下のナビ(スマホ): すりガラスの白いカプセル(白い地の上でも分かるよう、細い縁と柔らかい影)。
+      選んでいる所は青緑の丸、＋は青緑の丸。
+   ------------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(16, 38, 34, 0.06), 0 18px 40px -14px rgba(16, 38, 34, 0.28);
+    -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    backdrop-filter: blur(22px) saturate(1.4);
+  }
+  .glass-nav nav :is(a, button) svg,
+  .glass-nav nav :is(a, button) span:not(.absolute) { color: var(--ink-2) !important; }
+  .glass-nav nav :is(a, button).is-active > svg {
+    background: var(--action);
+    color: #ffffff !important;
+  }
+  .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-800) !important; }
+  .glass-nav nav .nav-add .nav-add__circle {
+    background: var(--action);
+    box-shadow: var(--shadow-button);
+  }
+  .glass-nav nav .nav-add svg { color: #ffffff !important; }
+  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
+  .glass-nav nav :is(a, button):focus-visible { box-shadow: inset 0 0 0 2px var(--action); }
+}
+
+/* ---------------------------------------------------------------------------
+   2. PC の左のメニュー: 淡い面の板(@uiuxjosh・@augustasdesign の左メニュー)。
+      選んでいる行は塗りつぶさず、白い札＋細い縁＋小さな影(@augustasdesign)。字は墨、絵は青緑。
+   ------------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .desktop-sidebar {
+    margin: 0.75rem;
+    height: calc(100dvh - 1.5rem) !important;
+    border-radius: var(--r-hero);
+    background: var(--fill) !important;
+    box-shadow: none !important;
+  }
+}
+.sidebar-link--active,
+.sidebar-link--active:hover {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+.sidebar-link--active span { color: var(--ink) !important; }
+.sidebar-link--active svg { color: var(--brand-700) !important; }
+
+/* ---------------------------------------------------------------------------
+   3. 更新履歴の札(「デザイン」「その他」…)の字: 薄い紺 60% は、新着の行の面の上で 4.5:1 に届かなかった(probe --contrast)。
+   ------------------------------------------------------------------------ */
+.app-shell .changelog-entry__area { color: var(--ink-2); }
+
+/* ---------------------------------------------------------------------------
+   4. Gmail のタイル(ホーム): 大きな数字の四角(1枚目は青緑、2枚目は淡い青緑)
+   ------------------------------------------------------------------------ */
+.lh-section--gmail .warm-card.lh-group:has(.lh-gmail-tiles) {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.lh-section--gmail .warm-card.lh-group:has(.lh-gmail-tiles) > .lh-row--foot { display: none; }
+.lh-gmail-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.lh-tile {
+  display: flex;
+  min-height: 8.75rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: var(--r-card);
+  background: var(--hero-surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 220ms var(--press-ease), box-shadow 220ms ease;
+}
+.lh-tile--ink {
+  background: var(--action);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
+}
+.lh-tile__icon { opacity: 0.85; }
+.lh-tile__num {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.lh-tile__num small {
+  margin-left: 0.15em;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lh-tile__label { font-size: var(--fs-caption); font-weight: 600; }
+.lh-tile--ink .lh-tile__label { color: rgba(255, 255, 255, 0.9); }
+.lh-tile:not(.lh-tile--ink) .lh-tile__label { color: var(--ink-2); }
+.lh-tile:active { transform: scale(0.97); }
+.lh-tile:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .lh-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-hover); }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .lh-tile { transition: none; }
+  .lh-tile:active, .lh-tile:hover { transform: none; }
+}
