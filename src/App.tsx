@@ -23,8 +23,6 @@ import { InAppFeedbackButton } from "./components/feedback/FeedbackButton";
 import { AddChooserHost } from "./components/layout/AddChooser";
 import { UpdateBanner } from "./components/ui/UpdateBanner";
 import { AmbientBackground } from "./components/layout/AmbientBackground";
-import { pageBackground } from "./lib/pageBackground";
-import { usePageSheet } from "./hooks/usePageSheet";
 import { PageSkeleton } from "./components/ui/PageSkeleton";
 import { AppHeader } from "./components/layout/AppHeader";
 import { DemoBanner } from "./components/layout/DemoBanner";
@@ -89,8 +87,6 @@ export default function App() {
   const pageMotionRef = usePageMotion<HTMLDivElement>(location.pathname);
   useDesignMotion(location.pathname);
   useExpandNavigation();
-  // 写真の上に乗る白いシートの始まりを、画面ごとの見出しの下端に合わせる(src/hooks/usePageSheet.ts)。
-  usePageSheet(location.pathname);
   // 場所リマインドの見張り。下の早期returnより前に置く(フックの数を変えないため)。
   // リマインドが1件も無いうちは位置情報に触らないので、使っていない人には何も起きない。
   usePlaceReminderWatch();
@@ -317,7 +313,7 @@ export default function App() {
     // 待ちが終わらない時は useBootStallWatch が1回だけ読み込み直し、それでもだめならボタンを出す(src/lib/bootStall.ts)。
     return (
       <>
-        <AmbientBackground photo={pageBackground(location.pathname, new Date().getHours())} />
+        <AmbientBackground />
         <div className="min-h-screen">
           {/* 待っている間は、白いままにせず画面の形の下書きを出す(0.6秒たってから。src/components/ui/PageSkeleton.tsx)。 */}
           {!bootGaveUp && <PageSkeleton delayMs={600} />}
@@ -360,7 +356,7 @@ export default function App() {
 
   return (
     <AppProviders>
-      <AmbientBackground photo={pageBackground(location.pathname, new Date().getHours())} />
+      <AmbientBackground />
       <UpdateBanner />
       <div className="app-viewport">
         {/* キーボードで開いた時、最初の Tab で出る「本文へ移動」(src/components/layout/SkipLink.tsx)。 */}

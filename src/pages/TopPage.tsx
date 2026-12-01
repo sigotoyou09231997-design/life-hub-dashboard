@@ -231,7 +231,6 @@ export default function TopPage() {
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>
       {/* 1. 今日の見出し。2色の2行(2026-11-30、X の参考 @AmenaiSabuwala の「Sunlight in. / Bills down.」):
           あいさつを灰、日付を黒で、同じ大きさ・太さに並べる。右に点描のロゴの絵(src/components/ui/DotMatrix.tsx)。 */}
-      {/* 2026-12-02: 写真はアプリ全体の背景(src/lib/pageBackground.ts)。あいさつと日付は写真の上に白い字で。 */}
       <header className="lh-today">
         <div className="lh-today__text">
           <h1 className="lh-today__headline">
