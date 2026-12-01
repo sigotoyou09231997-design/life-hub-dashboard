@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-245",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "背景の写真を見出しの所だけにして、見やすくしました",
+    description:
+      "背景の写真が見えるのは、上の見出しの所だけになりました。その下は角の丸い白いシートに中身がまとまり、スクロールするとシートが写真の上をせり上がります。写真の上に小さな字やカードがばらばらに乗っていたのをやめました。",
+  },
+  {
     id: "2026-12-02-244",
     date: "2026-12-02",
     area: "その他",

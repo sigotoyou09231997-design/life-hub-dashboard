@@ -72,13 +72,11 @@ html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
 .app-main { background: transparent !important; }
 
 /* ---------------------------------------------------------------------------
-   2. 写真の上に直接のる字は白
+   2. 写真の上に直接のる字(画面の見出しだけ)は白。その下は白いシート(下の 7)なので、ふだんの墨の字。
    ------------------------------------------------------------------------ */
 .app-shell .spatial-page-header :is(.spatial-page-header__title, h1),
 .app-shell .mail-page-title,
-.lh-home .lh-today__date,
-.app-shell .lh-section__title,
-.app-shell .lh-section__head > h2 {
+.lh-home .lh-today__date {
   color: var(--on-photo) !important;
   text-shadow: var(--on-photo-shadow);
 }
@@ -88,12 +86,6 @@ html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
   color: var(--on-photo-2) !important;
   text-shadow: var(--on-photo-shadow);
 }
-.app-shell .lh-section__head .warm-card__go {
-  color: var(--on-photo) !important;
-  border-color: rgba(255, 255, 255, 0.6) !important;
-  text-shadow: var(--on-photo-shadow);
-}
-.lh-section__icon { background: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; }
 .lh-today__art { display: none; }
 /* 「戻る」は写真の上のすりガラスの丸。 */
 .app-shell .spatial-page-header a[aria-label="戻る"] {
@@ -230,25 +222,11 @@ html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
 }
 
 /* ---------------------------------------------------------------------------
-   6. 写真の上にのる、残りの字(probe.mjs --contrast --list で洗い出した所)
+   6. 写真の上にのる、見出しまわりの残りの字(probe.mjs --contrast --list で洗い出した所)
    ------------------------------------------------------------------------ */
 .app-header .app-header__mobile-brand { color: var(--on-photo) !important; text-shadow: var(--on-photo-shadow); }
-.app-shell .lh-section__note,
 .app-shell .mail-page-header .text-emerald-600 { color: var(--on-photo-2) !important; text-shadow: var(--on-photo-shadow); }
 .app-shell .mail-page-header .text-danger { color: #ffd2cc !important; text-shadow: var(--on-photo-shadow); }
-.app-shell .trips-head h2,
-.app-shell .action-list__title,
-.app-shell nav[aria-label="設定の目次"] ~ * section > p.lg\:block,
-.app-shell section > p.hidden.lg\:col-span-2 { color: var(--on-photo) !important; text-shadow: var(--on-photo-shadow); }
-/* PC の設定の目次: 写真の上に白い板を敷く(中の字は今までどおり)。 */
-@media (min-width: 1024px) {
-  .app-shell nav[aria-label="設定の目次"] {
-    padding: 0.75rem 0.5rem;
-    border-radius: var(--r-card);
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
-  }
-}
 /* 中身の中のタブ(下線の形。サブスクの「一覧・カレンダー・分析」・予定の「すべて・予定・タスク」・AI の絞り込み):
    画面の上に直接置かれると写真の上に灰の字がのるので、帯そのものに白い板を敷く(カードの中なら白の上の白で変わらない)。 */
 .app-main .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs):not([role="dialog"] *) {
@@ -263,15 +241,47 @@ html:has(.ambient-background[data-bg]) body { background: #1d2b33; }
   text-shadow: var(--on-photo-shadow);
 }
 .app-shell .trip-detail-hero__content p { color: var(--on-photo-2) !important; }
-/* 更新履歴の日付・説明、アカウントの一言、AI の最新情報の注記、ルートの「まだ入っていない」。 */
-.app-shell .changelog-date h2,
-.app-shell .account-footer-tagline,
-.app-shell .ai-news-foot,
-.app-shell .ai-news-note,
-.app-shell .spatial-page-content > p.text-xs.text-slate-500 {
-  color: var(--on-photo-2) !important;
-  text-shadow: var(--on-photo-shadow);
-}
-.app-shell .changelog-date h2 { color: var(--on-photo) !important; }
 /* ルートの「まだ入っていない」の箱は半透明の白だった → 写真の上では不透明の白に(中の灰の字はそのまま)。 */
 .app-shell .trip-route__day-empty { background: var(--surface); }
+
+/* ---------------------------------------------------------------------------
+   7. 白いシート(2026-12-02、本人「背景画像を入れたら見にくい・ごちゃごちゃ」)
+      X で海外の作例(@dodoo_darling の天気アプリほか)を見て、写真は上の見出しの所だけに見せ、その下は
+      角の丸い白い1枚のシートに中身を全部のせる形にした。シートの始まり(--sheet-top)は各画面の見出しの下端
+      (src/hooks/usePageSheet.ts が測る)。スクロールすると、シートが写真の上をせり上がって見える(写真は固定)。
+   ------------------------------------------------------------------------ */
+.app-shell .page-transition {
+  position: relative;
+  isolation: isolate;
+}
+.app-shell .page-transition::before {
+  content: "";
+  position: absolute;
+  inset: var(--sheet-top, 0px) 0 0 0;
+  z-index: -1;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--canvas);
+  box-shadow: 0 -18px 40px -20px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+/* シートの上端と中身の間に余白(見出しの下の余白は写真の側に残す)。 */
+/* 古い層に margin-bottom の指定が重なっているので !important(無いとタブがシートの縁にくっついた)。 */
+.app-shell .page-transition :is(.lh-today, .spatial-page-header, .mail-page-header, .trip-detail-hero) { margin-bottom: 1.25rem !important; }
+.lh-home .lh-today { padding-bottom: 0.5rem; }
+@media (max-width: 1023px) {
+  /* シートを下のナビの裏まで伸ばす(前は中身の終わりの下に写真の帯が見えていた)。余白は .page-transition の側に移す。 */
+  .app-shell .app-main:not(.app-main--fixed) { padding-bottom: 0 !important; }
+  .app-shell .app-main:not(.app-main--fixed) > .page-transition {
+    min-height: calc(100dvh - 4rem);
+    padding-bottom: 7.25rem;
+  }
+  .app-shell:has(.feedback-button) .app-main:not(.app-main--fixed) > .page-transition { padding-bottom: 10.25rem; }
+  /* ホームはあいさつの所を少し高くして、写真を見せる。 */
+  .lh-home .lh-today { min-height: 9.5rem; justify-content: flex-end; }
+}
+@media (min-width: 1024px) {
+  /* PC はシートを広い板に(左右と下に少し余白)。 */
+  .app-shell .page-transition::before { border-radius: 2rem; right: 0.75rem; bottom: 0.5rem; }
+}
+/* 更新履歴の札(「デザイン」「その他」…)の字: 薄い紺 60% は、新着の行の面の上で 4.5:1 に届かなかった(probe --contrast で確認)。補足の灰にそろえる。 */
+.app-shell .changelog-entry__area { color: var(--ink-2); }
