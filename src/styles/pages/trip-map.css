@@ -62,8 +62,9 @@
   right: 0;
   bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
   display: flex;
-  /* カードは中身の高さに(いちばん背の高いカードにそろえると、短いカードの下が空いた)。下端でそろえる。 */
-  align-items: flex-end;
+  /* カードは全部同じ高さ(いちばん背の高いカードにそろえる)。中身の量で高さが変わると、上下の位置がそろわず
+     落ち着かなかった(2026-12-02、本人「下の上下の高さが違う」)。空いた分は、ボタンを下端に寄せて吸収する。 */
+  align-items: stretch;
   gap: 0.75rem;
   padding: 0.5rem max(1rem, calc(50% - 10rem));
   overflow-x: auto;
@@ -86,11 +87,10 @@
   background: #ffffff;
   box-shadow: var(--shadow-float);
   scroll-snap-align: center;
-  /* 選んでいないカードは少し小さく(透けさせると中のボタンの字が 4.5:1 を切った。axe で確認)。 */
-  transform: scale(0.96);
-  transition: transform 260ms var(--ease-out-expo);
+  /* 選んでいないカードを縮めるのはやめた(高さがそろわなくなる)。選んでいるカードは青緑の縁で分かる。 */
+  transition: box-shadow 260ms ease;
 }
-.trip-map__card.is-current { transform: none; box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-float); }
+.trip-map__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-float); }
 .trip-map__pick {
   display: flex;
   min-width: 0;
@@ -121,6 +121,7 @@
   min-height: 2.25rem;
   align-items: center;
   align-self: flex-start;
+  margin-top: auto;
   gap: 0.3rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;

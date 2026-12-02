@@ -49,13 +49,12 @@
   border-radius: var(--r-nested);
   background: var(--fill);
   scroll-snap-align: center;
-  transform: scale(0.96);
-  transition: transform 260ms var(--ease-out-expo), background-color 260ms ease, box-shadow 260ms ease;
+  /* 縮めない(上下の位置がそろわなくなる。大きな地図と同じ決まり)。選んでいるカードは白＋青緑の縁。 */
+  transition: background-color 260ms ease, box-shadow 260ms ease;
 }
 .lh-week__card.is-current {
   background: var(--surface);
   box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft);
-  transform: none;
 }
 .lh-week__card-head { display: flex; align-items: baseline; gap: 0.5rem; }
 .lh-week__card-head strong { color: var(--ink); font-size: var(--fs-body); font-weight: 700; }
@@ -128,15 +127,14 @@
   color: var(--ink);
   text-align: left;
   scroll-snap-align: center;
-  transform: scale(0.96);
-  transition: transform 260ms var(--ease-out-expo), box-shadow 260ms ease;
+  transition: box-shadow 260ms ease;
 }
-.subs-deck__card.is-current { transform: none; box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft); }
+.subs-deck__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft); }
 .subs-deck__card:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
 .subs-deck__top { display: flex; align-items: center; gap: 0.625rem; }
 .subs-deck__date { color: var(--ink-2); font-size: var(--fs-caption); }
 .subs-deck__title { font-size: var(--fs-body); font-weight: 700; line-height: 1.35; }
-.subs-deck__amount { font-size: 1.5rem; font-weight: 800; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
+.subs-deck__amount { margin-top: auto; font-size: 1.5rem; font-weight: 800; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
 @media (min-width: 1024px) {
   .subs-deck { margin-inline: 0; padding-inline: 0.25rem; scroll-padding-inline: 0.25rem; scroll-snap-type: x proximity; }
   .subs-deck__card { width: 15rem; scroll-snap-align: start; }
