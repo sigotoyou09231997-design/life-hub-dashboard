@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-253",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "横に並ぶカードの高さをそろえました",
+    description:
+      "大きな地図・ホームの「今日と、この先」・サブスクのカレンダーで、横に並ぶカードの上下の位置がカードごとにずれていたのをそろえました。どのカードも同じ高さになり、ボタンは下の端にそろいます。いま選んでいるカードは青緑の縁で分かります。",
+  },
+  {
     id: "2026-12-02-252",
     date: "2026-12-02",
     area: "デザイン",
