@@ -21,21 +21,28 @@
 .lh-home button.lh-week__day:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
 /* 日ごとのカードの列 */
+/* カードの幅は1つの値(--card-w)で決め、真ん中に置くための左右の余白もそこから出す。
+   列は外枠より左右に 1rem ずつ広い(margin -1rem)ので、余白は (外枠の幅 + 2rem - カードの幅) / 2。 */
 .lh-week__deck {
+  --card-w: min(19rem, 74vw);
   display: flex;
   align-items: stretch;
   gap: 0.75rem;
   margin: 0.875rem -1rem 0;
-  padding: 0.25rem max(1rem, calc((100% - min(80%, 19rem)) / 2)) 0.75rem;
+  padding: 0.25rem calc((100% + 2rem - var(--card-w)) / 2) 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
 .lh-week__deck::-webkit-scrollbar { display: none; }
+/* 幅は flex-basis に min() で書かない — iPhone の Safari はそれを無視して中身(長い予定名)の幅まで広げ、
+   カードの左右が切れた(2026-12-02、本人のスクショ。WebKit で幅 518px・左に 76px はみ出すのを再現)。 */
 .lh-week__card {
   display: flex;
-  flex: 0 0 min(80%, 19rem);
+  flex: 0 0 auto;
+  width: var(--card-w);
+  min-width: 0;
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.875rem 1rem 0.75rem;
@@ -86,7 +93,7 @@
   /* 止める位置は内側の余白の内側に(scroll-padding が無いと、ブラウザが列の左端ぴったりに止めてカードの左が切れた)。 */
   /* PC は外枠に内側の余白が無い(帯が自分で 1rem 持つ)ので、列も 1rem。止める位置も同じ(scroll-padding が無いと左端ぴったりに止まって切れた)。 */
   .lh-week__deck { margin-inline: 0; padding-inline: 1rem; scroll-padding-inline: 1rem; scroll-snap-type: x proximity; }
-  .lh-week__card { flex-basis: 19rem; scroll-snap-align: start; }
+  .lh-week__card { width: 19rem; scroll-snap-align: start; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -96,10 +103,11 @@
 .subs-calendar__cell { transition: background-color 220ms ease, box-shadow 220ms ease; }
 .subs-calendar__cell.is-selected { background: var(--hero-surface); box-shadow: inset 0 0 0 2px var(--brand-500); }
 .subs-deck {
+  --card-w: min(15rem, 66vw);
   display: flex;
   gap: 0.75rem;
   margin-inline: -1rem;
-  padding: 0.25rem max(1rem, calc((100% - min(72%, 15rem)) / 2)) 0.75rem;
+  padding: 0.25rem calc((100% + 2rem - var(--card-w)) / 2) 0.75rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -108,7 +116,9 @@
 .subs-deck::-webkit-scrollbar { display: none; }
 .subs-deck__card {
   display: flex;
-  flex: 0 0 min(72%, 15rem);
+  flex: 0 0 auto;
+  width: var(--card-w);
+  min-width: 0;
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem 1.125rem;
@@ -129,9 +139,12 @@
 .subs-deck__amount { font-size: 1.5rem; font-weight: 800; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
 @media (min-width: 1024px) {
   .subs-deck { margin-inline: 0; padding-inline: 0.25rem; scroll-padding-inline: 0.25rem; scroll-snap-type: x proximity; }
-  .subs-deck__card { flex-basis: 15rem; scroll-snap-align: start; }
+  .subs-deck__card { width: 15rem; scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .subs-deck__card, .subs-calendar__cell { transition: none; }
   .subs-deck__card { transform: none; }
 }
+/* カードの中は幅が狭いので、時刻の列を詰めて予定の名前に幅を回す(時刻の無いタスクの行は空けない)。 */
+.lh-week__card .lh-week__time { width: auto; min-width: 2.75rem; flex: none; }
+.lh-week__card .lh-week__row.is-task .lh-week__time:empty { display: none; }
