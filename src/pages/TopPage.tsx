@@ -225,7 +225,8 @@ export default function TopPage() {
 
   // 7日の帯と、その下の行(src/lib/homeLayout.ts)。
   const strip = weekStrip(dates, eventsResult ?? [], tasks, today);
-  const upcoming = upcomingRows(eventsResult ?? [], tasks, dates);
+  // 7日ぶん全部(日ごとのカードに分けて出す。1日のカードには最大5行・残りは「ほかN件」。src/components/home/HomeWeekStrip.tsx)。
+  const upcoming = upcomingRows(eventsResult ?? [], tasks, dates, 100);
 
   return (
     <div className={`warm-home lh-home${hide.money ? " lh-home--no-money" : ""}${hide.trips ? " lh-home--no-trips" : ""}${subs.rows.length === 0 ? " lh-home--no-subs" : ""}`} ref={motionRef}>

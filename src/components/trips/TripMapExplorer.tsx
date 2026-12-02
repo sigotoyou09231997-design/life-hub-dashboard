@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSwipeDeck } from "../../hooks/useSwipeDeck";
 import { ArrowLeft, ExternalLink, MapPin, Route as RouteIcon } from "lucide-react";
 import type { TripRoutePlace, TripScheduleItem } from "../../types";
 import { buildMapEmbedUrl, buildMapSearchUrl, buildRouteEmbedUrl } from "../../lib/googleMaps";
@@ -23,9 +24,9 @@ interface Props {
  */
 export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
   const stops = buildRouteTimeline(places, schedule);
-  const [index, setIndex] = useState(0);
+  // 横すべりで真ん中に来たカードを、選んでいる場所にする(指で送るだけで地図が付いてくる。src/hooks/useSwipeDeck.ts)。
+  const { trackRef, index, scrollToIndex } = useSwipeDeck(places.length);
   const [showRoute, setShowRoute] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
 
   // 開いている間は裏のページを止め、Esc で閉じる。最初のカーソルは「戻る」に置く。
@@ -44,27 +45,9 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
     };
   }, [onClose]);
 
-  // 横すべりで真ん中に来たカードを、選んでいる場所にする(指で送るだけで地図が付いてくる)。
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || typeof IntersectionObserver !== "function") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        const at = visible ? Number((visible.target as HTMLElement).dataset.index) : NaN;
-        if (!Number.isNaN(at)) setIndex(at);
-      },
-      { root: track, threshold: [0.6, 0.9] },
-    );
-    track.querySelectorAll("[data-index]").forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, [places.length]);
-
   const select = (at: number) => {
-    setIndex(at);
     setShowRoute(false);
-    const card = trackRef.current?.querySelector<HTMLElement>(`[data-index="${at}"]`);
-    card?.scrollIntoView?.({ behavior: "smooth", inline: "center", block: "nearest" });
+    scrollToIndex(at);
   };
 
   const current = stops[Math.min(index, stops.length - 1)];
@@ -100,7 +83,7 @@ export function TripMapExplorer({ places, schedule, label, onClose }: Props) {
 
       <div className="trip-map__cards" ref={trackRef} aria-label="場所(横に送ると地図が切り替わります)">
         {stops.map((stop, at) => (
-          <article key={stop.place.id ?? at} data-index={at} className={`trip-map__card${at === index && !showRoute ? " is-current" : ""}`}>
+          <article key={stop.place.id ?? at} data-deck-index={at} className={`trip-map__card${at === index && !showRoute ? " is-current" : ""}`}>
             {/* カードは名前・時刻と住所・Googleマップで開くだけ(2026-12-02、本人「大きな数字はいらない・要らない情報は消していい」)。
                 何か所目かは下の横長の札で分かる。 */}
             <button type="button" className="trip-map__pick" onClick={() => select(at)}>

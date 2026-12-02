@@ -110,3 +110,4 @@
 @import "./look/current/teal-and-glass.css" layer(app);
 @import "./components/sheet-drag.css" layer(app);
 @import "./pages/trip-map.css" layer(app);
+@import "./pages/home-week-deck.css" layer(app);

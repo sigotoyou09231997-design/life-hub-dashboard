@@ -1,0 +1,137 @@
+/* ホームの「今日と、この先」: 7日の帯と日ごとのカードの連動(2026-12-02。src/components/home/HomeWeekStrip.tsx)。
+   大きな地図(pages/trip-map.css)と同じ動き — 選んでいないカードは少し小さく、選んでいるカードは青緑の縁。 */
+
+/* 帯: 選んでいる日は青緑の塗り。今日(選んでいない時)は青緑の細い輪で分かるようにする。 */
+.lh-home .lh-week__day { transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease; }
+.lh-home .lh-week__day.is-today:not(.is-selected) {
+  background: transparent;
+  color: var(--brand-800);
+  box-shadow: inset 0 0 0 1.5px var(--brand-500);
+}
+.lh-home .lh-week__day.is-today:not(.is-selected) :is(small, em) { color: var(--brand-800); }
+.lh-home .lh-week__day.is-today:not(.is-selected) .lh-week__dot { background: var(--brand-500); }
+.lh-home .lh-week__day.is-selected {
+  background: var(--action);
+  color: #ffffff;
+  box-shadow: var(--shadow-button);
+}
+.lh-home .lh-week__day.is-selected :is(small, em) { color: #ffffff; }
+.lh-home .lh-week__day.is-selected .lh-week__dot { background: #ffffff; }
+.lh-home button.lh-week__day { cursor: pointer; }
+.lh-home button.lh-week__day:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* 日ごとのカードの列 */
+.lh-week__deck {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin: 0.875rem -1rem 0;
+  padding: 0.25rem max(1rem, calc((100% - min(80%, 19rem)) / 2)) 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.lh-week__deck::-webkit-scrollbar { display: none; }
+.lh-week__card {
+  display: flex;
+  flex: 0 0 min(80%, 19rem);
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem 0.75rem;
+  border-radius: var(--r-nested);
+  background: var(--fill);
+  scroll-snap-align: center;
+  transform: scale(0.96);
+  transition: transform 260ms var(--ease-out-expo), background-color 260ms ease, box-shadow 260ms ease;
+}
+.lh-week__card.is-current {
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft);
+  transform: none;
+}
+.lh-week__card-head { display: flex; align-items: baseline; gap: 0.5rem; }
+.lh-week__card-head strong { color: var(--ink); font-size: var(--fs-body); font-weight: 700; }
+.lh-week__today {
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--action);
+  color: #ffffff;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+.lh-week__card .lh-week__rows { margin-top: 0; }
+.lh-week__card-empty { flex: 1; margin: 0.25rem 0; color: var(--ink-2); font-size: var(--fs-caption); }
+.lh-week__card-foot {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.15rem;
+  margin-top: auto;
+  color: var(--brand-800);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  text-decoration: none;
+}
+.lh-week__card-foot:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; border-radius: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-week__card, .lh-home .lh-week__day { transition: none; }
+  .lh-week__card { transform: none; }
+}
+
+/* PC: 横に広いので、カードは左から並べる(真ん中に寄せると左に大きな空きができた)。選ぶのは左端のカード。 */
+@media (min-width: 1024px) {
+  /* 止める位置は内側の余白の内側に(scroll-padding が無いと、ブラウザが列の左端ぴったりに止めてカードの左が切れた)。 */
+  /* PC は外枠に内側の余白が無い(帯が自分で 1rem 持つ)ので、列も 1rem。止める位置も同じ(scroll-padding が無いと左端ぴったりに止まって切れた)。 */
+  .lh-week__deck { margin-inline: 0; padding-inline: 1rem; scroll-padding-inline: 1rem; scroll-snap-type: x proximity; }
+  .lh-week__card { flex-basis: 19rem; scroll-snap-align: start; }
+}
+
+/* ---------------------------------------------------------------------------
+   サブスクのカレンダーの請求カード(src/components/subscriptions/SubscriptionCalendar.tsx)。
+   ホームの日ごとのカードと同じ動き。送ると、その請求日のマスが青緑の輪で光る。
+   ------------------------------------------------------------------------ */
+.subs-calendar__cell { transition: background-color 220ms ease, box-shadow 220ms ease; }
+.subs-calendar__cell.is-selected { background: var(--hero-surface); box-shadow: inset 0 0 0 2px var(--brand-500); }
+.subs-deck {
+  display: flex;
+  gap: 0.75rem;
+  margin-inline: -1rem;
+  padding: 0.25rem max(1rem, calc((100% - min(72%, 15rem)) / 2)) 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.subs-deck::-webkit-scrollbar { display: none; }
+.subs-deck__card {
+  display: flex;
+  flex: 0 0 min(72%, 15rem);
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-align: left;
+  scroll-snap-align: center;
+  transform: scale(0.96);
+  transition: transform 260ms var(--ease-out-expo), box-shadow 260ms ease;
+}
+.subs-deck__card.is-current { transform: none; box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft); }
+.subs-deck__card:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+.subs-deck__top { display: flex; align-items: center; gap: 0.625rem; }
+.subs-deck__date { color: var(--ink-2); font-size: var(--fs-caption); }
+.subs-deck__title { font-size: var(--fs-body); font-weight: 700; line-height: 1.35; }
+.subs-deck__amount { font-size: 1.5rem; font-weight: 800; letter-spacing: var(--tracking-title); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .subs-deck { margin-inline: 0; padding-inline: 0.25rem; scroll-padding-inline: 0.25rem; scroll-snap-type: x proximity; }
+  .subs-deck__card { flex-basis: 15rem; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subs-deck__card, .subs-calendar__cell { transition: none; }
+  .subs-deck__card { transform: none; }
+}
