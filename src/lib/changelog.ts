@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-02-252",
+    date: "2026-12-02",
+    area: "デザイン",
+    title: "ホームの予定のカードが左右で切れていたのを直しました",
+    description:
+      "iPhoneで、ホームの「今日と、この先」のカードが、長い名前の予定があると横に広がり、左右が切れていました。カードの幅を決まった大きさにして、長い名前は「…」で省くようにしました。サブスクのカレンダーと大きな地図のカードも同じように直しています。",
+  },
+  {
     id: "2026-12-02-251",
     date: "2026-12-02",
     area: "デザイン",
