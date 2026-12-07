@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-07-254",
+    date: "2026-12-07",
+    area: "ホーム",
+    title: "iPhone で画面全体が横に動いてしまうのを直しました",
+    description:
+      "ホームの「今日と、この先」の横に送るカードがあると、iPhone で画面ごと横にずれて左右が切れていました。画面全体は横に動かないようにし、カードの列だけが横に送れるようにしました。",
+  },
+  {
     id: "2026-12-02-253",
     date: "2026-12-02",
     area: "デザイン",

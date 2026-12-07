@@ -26,6 +26,11 @@ body,
   position: relative;
   z-index: 0;
   padding: 0;
+  /* 画面全体を横に動かさない(2026-12-07、本人のスクショ「横スクロールしすぎ」)。
+     iPhone の Safari は、ホームの横に送るカードの列(overflow-x: auto)の中身の幅を、外枠が overflow: hidden でも
+     ページの幅に数えてしまい、ページが 390px → 約1,900px に広がって指で横に動いた(WebKit で再現)。
+     clip はスクロールの入れ物を作らないので、sticky の見出しや中の横スクロールはそのまま動く。 */
+  overflow-x: clip;
 }
 
 .app-shell {
