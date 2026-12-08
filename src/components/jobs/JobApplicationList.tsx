@@ -161,9 +161,9 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
             className="field-shell w-full !pl-9"
           />
         </div>
-        {/* job-filter-chips: 横に流せる列が、選んだボタンの影を四角く切って後ろに灰色の四角が見えていた(2026-12-09 iPhone)。
-            Gmail の絞り込み(.mail-filter-chips)と同じく、影の分だけ内側に余白を取る(styles/pages/jobs.css)。 */}
-        <div className="job-filter-chips flex gap-1.5 overflow-x-auto" role="group" aria-label="段階で絞る">
+        {/* chip-scroll-row: 横に流せる列が、選んだボタンの影を四角く切って後ろに灰色の四角が見えていた(2026-12-09 iPhone)。
+            影の分だけ内側に余白を取る(styles/components/chip-scroll-row.css)。 */}
+        <div className="chip-scroll-row flex gap-1.5 overflow-x-auto" role="group" aria-label="段階で絞る">
           {chips.map((chip) => (
             <button
               key={chip.value}

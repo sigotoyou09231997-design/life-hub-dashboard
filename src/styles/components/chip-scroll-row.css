@@ -1,0 +1,12 @@
+/* 絞り込みのチップを横に並べて、はみ出したら横に流せる列(就活タブ・メモの種類など)。
+   横に流せる列(overflow-x:auto)は、選んだボタンの影を四角く切り、後ろに灰色の四角が見えていた
+   (2026-12-09 iPhone で就活タブ、全ページ点検でメモの種類も)。Gmail の .mail-filter-chips と同じく、
+   影の分だけ内側に余白を取り、その分を外へ逃がして見た目の位置は変えない。 */
+.chip-scroll-row {
+  margin: -0.375rem -0.2rem -1.5rem;
+  padding: 0.375rem 0.2rem 1.5rem;
+  scrollbar-width: none;
+}
+.chip-scroll-row::-webkit-scrollbar { display: none; }
+/* 列の中で選んだボタンは、主ボタンの長い影ではなく小さな影にする(長い影は余白に収まらない)。 */
+.chip-scroll-row .lh-chip[aria-pressed="true"] { box-shadow: var(--shadow-soft); }
