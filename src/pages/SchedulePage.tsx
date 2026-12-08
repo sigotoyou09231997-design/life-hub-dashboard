@@ -384,6 +384,7 @@ export default function SchedulePage() {
         {editingJob && (
           <JobApplicationForm
             initial={editingJob === "new" ? undefined : editingJob}
+            existing={jobsResult ?? []}
             onSaved={() => {
               setEditingJob(null);
               showToast("保存しました");

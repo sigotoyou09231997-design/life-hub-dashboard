@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Briefcase, CalendarCheck2, ChevronDown, Hourglass, Pencil, Trash2 } from "lucide-react";
+import { Briefcase, CalendarCheck2, ChevronDown, Clock, Hourglass, Pencil, Search, Trash2 } from "lucide-react";
 import type { JobApplication } from "../../types";
 import { formatCompactDate, todayStr } from "../../lib/date";
-import { getJobStage, groupJobApplications, isNextDatePast } from "../../lib/jobApplications";
+import {
+  JOB_STAGES,
+  STALE_AFTER_DAYS,
+  daysSinceApplied,
+  filterJobApplications,
+  getJobStage,
+  groupJobApplications,
+  isNextDatePast,
+  isStaleApplication,
+  type JobStageFilter,
+} from "../../lib/jobApplications";
 import { replyWaitingForCompany, type ReplyWaitingItem } from "../../lib/replyWaiting";
 import { Badge } from "../ui/Badge";
 import { Card } from "../ui/Card";
@@ -28,6 +38,9 @@ function JobRow({
   const stage = getJobStage(application.stage);
   const past = isNextDatePast(application, todayStr());
   const waiting = replyWaiting ? replyWaitingForCompany(application.companyName, replyWaiting) : undefined;
+  const now = Date.now();
+  const elapsed = daysSinceApplied(application, now);
+  const stale = isStaleApplication(application, now);
 
   return (
     <Card className="flex items-start justify-between gap-3 p-4">
@@ -52,6 +65,15 @@ function JobRow({
             "次の予定は未定"
           )}
         </p>
+        {/* 応募済み・書類選考のあいだは、出してから何日たったかを出す。2週間を過ぎて動きが無いものは
+            結果の連絡を見落としているか止まっている見込みが高いので、目立たせる。 */}
+        {(application.stage === "applied" || application.stage === "document") && !application.nextDate && (
+          <p className={`mt-1 flex items-center gap-1.5 text-xs ${stale ? "font-medium text-danger" : "text-slate-500"}`}>
+            <Clock size={13} aria-hidden="true" />
+            応募から{elapsed}日
+            {stale && <span>・{STALE_AFTER_DAYS}日以上動きなし（結果の連絡を確かめましょう）</span>}
+          </p>
+        )}
         {/* こちらから返信したのに、会社から何日も返事が無い。押すとそのメールを開く。 */}
         {waiting && (
           <Link
@@ -89,7 +111,21 @@ function JobRow({
 export function JobApplicationList({ applications, onEdit, onDelete, onAdd, replyWaiting }: Props) {
   // 終わったぶんは、数だけ見えていれば普段は畳んでおきたい(応募が増えるほど下に伸びるため)。
   const [showClosed, setShowClosed] = useState(false);
-  const { active, closed } = groupJobApplications(applications);
+  // 応募が増えると一覧が長くなるので、会社名などで探す・段階で絞る(2026-12-08)。
+  const [query, setQuery] = useState("");
+  const [stageFilter, setStageFilter] = useState<JobStageFilter>("all");
+  const filtered = filterJobApplications(applications, query, stageFilter);
+  const { active, closed } = groupJobApplications(filtered);
+  const narrowing = query.trim() !== "" || stageFilter !== "all";
+  // 探している時・終わった段階で絞った時は、終わった応募も畳まずに見せる(探した物が隠れないように)。
+  const closedOpen = showClosed || narrowing;
+  const countOf = (filter: JobStageFilter) => filterJobApplications(applications, "", filter).length;
+  const chips: { value: JobStageFilter; label: string }[] = [
+    { value: "all", label: "すべて" },
+    { value: "active", label: "選考中" },
+    // 0件の段階は出さない(押しても何も出ないボタンを並べない)。
+    ...JOB_STAGES.filter((stage) => countOf(stage.value) > 0).map((stage) => ({ value: stage.value, label: stage.label })),
+  ];
 
   if (applications.length === 0) {
     return (
@@ -105,7 +141,41 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
 
   return (
     <div className="space-y-3">
-      {active.length > 0 ? (
+      <div className="grid gap-2.5">
+        <div className="relative">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="会社名・職種・メモで探す"
+            aria-label="応募先を探す"
+            className="field-shell w-full !pl-9"
+          />
+        </div>
+        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1" role="group" aria-label="段階で絞る">
+          {chips.map((chip) => (
+            <button
+              key={chip.value}
+              type="button"
+              onClick={() => setStageFilter(chip.value)}
+              aria-pressed={stageFilter === chip.value}
+              className="lh-chip"
+            >
+              {chip.label} {countOf(chip.value)}
+            </button>
+          ))}
+        </div>
+        {narrowing && (
+          <p className="text-xs text-slate-500" aria-live="polite">
+            {filtered.length}件見つかりました
+          </p>
+        )}
+      </div>
+
+      {narrowing && filtered.length === 0 ? (
+        <EmptyState card icon={Search} title="当てはまる応募先はありません" description="言葉や段階を変えて探してみてください。" />
+      ) : active.length > 0 ? (
         <div className="space-y-2.5">
           {active.map((application) => (
             <JobRow
@@ -117,7 +187,7 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
             />
           ))}
         </div>
-      ) : (
+      ) : narrowing ? null : (
         <EmptyState
           card
           icon={Briefcase}
@@ -132,16 +202,16 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
           <button
             type="button"
             onClick={() => setShowClosed((value) => !value)}
-            aria-expanded={showClosed}
+            aria-expanded={closedOpen}
             className="glass-row flex min-h-11 w-full items-center justify-between rounded-xl px-4 text-sm font-medium text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >
             <span>終わった応募 {closed.length}件</span>
             <ChevronDown
               size={17}
-              style={{ transform: showClosed ? "rotate(180deg)" : undefined, transition: "transform 220ms" }}
+              style={{ transform: closedOpen ? "rotate(180deg)" : undefined, transition: "transform 220ms" }}
             />
           </button>
-          {showClosed && (
+          {closedOpen && (
             <div className="mt-2.5 space-y-2.5">
               {closed.map((application) => (
                 <JobRow key={application.id} application={application} onEdit={onEdit} onDelete={onDelete} />
