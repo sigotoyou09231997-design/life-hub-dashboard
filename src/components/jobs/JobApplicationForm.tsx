@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { Building2, CalendarClock, CheckSquare, StickyNote } from "lucide-react";
+import { AlertTriangle, Building2, CalendarClock, CheckSquare, StickyNote } from "lucide-react";
 import { db } from "../../db/schema";
 import type { JobApplication, JobApplicationStage } from "../../types";
-import { JOB_STAGES, jobEventTitle, jobPreparationTask } from "../../lib/jobApplications";
+import { formatCompactDate, toDateStr } from "../../lib/date";
+import { JOB_STAGES, findSameCompany, getJobStage, jobEventTitle, jobPreparationTask } from "../../lib/jobApplications";
+import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
 import { DateField } from "../ui/DateField";
 import { Field } from "../ui/Field";
@@ -19,6 +21,8 @@ const STAGE_OPTIONS = JOB_STAGES.map((stage) => ({ value: stage.value, label: st
 
 interface Props {
   initial?: JobApplication;
+  /** すでにある応募先。同じ会社への二重応募に気づけるよう、会社名を入れた時点で知らせるのに使う。 */
+  existing?: JobApplication[];
   onSaved: () => void;
   onCancel: () => void;
 }
@@ -28,7 +32,7 @@ interface Props {
  * カレンダーへ入れるかどうかを選べるだけで、入れた後は普通の予定として扱う
  * (応募先を消しても予定は残る)。作った予定のidだけ覚えて、二重に作らないようにする。
  */
-export function JobApplicationForm({ initial, onSaved, onCancel }: Props) {
+export function JobApplicationForm({ initial, existing = [], onSaved, onCancel }: Props) {
   const showToast = useToast();
   const [companyName, setCompanyName] = useState(initial?.companyName ?? "");
   const [role, setRole] = useState(initial?.role ?? "");
@@ -44,6 +48,9 @@ export function JobApplicationForm({ initial, onSaved, onCancel }: Props) {
   const [saving, setSaving] = useState(false);
 
   const alreadyLinked = Boolean(initial?.linkedEventId);
+  // 同じ会社の応募先。お見送りになった会社へもう一度出してしまう・同じ会社に別の窓口から
+  // 二重に出してしまう、を防ぐ(2026-12-08: 不合格だった会社に気づかず再応募した例があった)。
+  const sameCompany = findSameCompany(companyName, existing, initial?.id);
   const isNew = !initial;
   // 会社名を打ち終える前から出しておきたいので、空のうちは仮の名前で組み立てる
   // (保存するときは record から作り直すので、この仮の名前は記録に入らない)。
@@ -122,6 +129,27 @@ export function JobApplicationForm({ initial, onSaved, onCancel }: Props) {
           required
           autoFocus
         />
+        {sameCompany.length > 0 && (
+          <div role="status" aria-label="同じ会社の応募先" className="rounded-xl border border-danger/30 bg-danger/5 px-3 py-2.5 text-xs text-slate-700">
+            <p className="flex items-center gap-1.5 font-semibold text-danger">
+              <AlertTriangle size={14} aria-hidden="true" />
+              同じ会社がすでに{sameCompany.length}件あります
+            </p>
+            <ul className="mt-1.5 space-y-1">
+              {sameCompany.slice(0, 5).map((application) => {
+                const sameStage = getJobStage(application.stage);
+                return (
+                  <li key={application.id ?? application.createdAt} className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-medium">{application.companyName}</span>
+                    {application.role && <span className="text-slate-500">{application.role}</span>}
+                    <Badge tone={sameStage.tone}>{sameStage.label}</Badge>
+                    <span className="text-slate-400">{formatCompactDate(toDateStr(new Date(application.createdAt)))}登録</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
         <Input
           label="職種"
           optional

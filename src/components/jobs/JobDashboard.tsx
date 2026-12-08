@@ -1,6 +1,7 @@
 import type { JobApplication } from "../../types";
 import { todayStr } from "../../lib/date";
 import { summarizeJobApplications } from "../../lib/jobStats";
+import { STALE_AFTER_DAYS, isStaleApplication } from "../../lib/jobApplications";
 import { Card } from "../ui/Card";
 import { ProgressBar } from "../ui/ProgressBar";
 
@@ -20,6 +21,8 @@ function rate(value: number | null): string {
 export function JobDashboard({ applications }: { applications: JobApplication[] }) {
   if (applications.length === 0) return null;
   const stats = summarizeJobApplications(applications, todayStr());
+  const now = Date.now();
+  const stale = applications.filter((application) => isStaleApplication(application, now)).length;
 
   return (
     <Card className="job-dashboard p-5 lg:p-6">
@@ -50,6 +53,12 @@ export function JobDashboard({ applications }: { applications: JobApplication[] 
           {stats.overdue > 0 && (
             <span className="text-danger">・日が過ぎたままなのが{stats.overdue}件</span>
           )}
+        </p>
+      )}
+
+      {stale > 0 && (
+        <p className="mt-1.5 text-xs text-danger">
+          応募済み・書類選考のまま{STALE_AFTER_DAYS}日以上動きが無いのが{stale}件(結果の連絡を見落としていないか確かめましょう)
         </p>
       )}
 

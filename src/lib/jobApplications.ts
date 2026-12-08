@@ -127,3 +127,95 @@ function dayBefore(dateStr: string | undefined): string | undefined {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
+
+/* ---------------------------------------------------------------------------
+   応募が100件を超えてきたときの道具(2026-12-08)。
+   同じ会社への二重応募を防ぐ・一覧を探す・動きの止まった応募を見つける。
+   ------------------------------------------------------------------------ */
+
+/** 会社名を比べるための形。「株式会社」などの法人の種類・空白・全角半角・大文字小文字の違いを無視する。
+ * 「株式会社ABC」「ABC株式会社」「(株)ＡＢＣ」をすべて同じ会社として扱うため。 */
+export function normalizeCompanyName(name: string): string {
+  return name
+    .normalize("NFKC")
+    .replace(/株式会社|有限会社|合同会社|合資会社|合名会社|一般社団法人|\(株\)|\(有\)|㈱|㈲/g, "")
+    .replace(/[\s・.,'"「」『』()（）]/g, "")
+    .toLowerCase();
+}
+
+/**
+ * 同じ会社の、すでにある応募先。
+ *
+ * 名前を比べるのは normalizeCompanyName の形で。片方がもう片方を含むものも拾う
+ * (「SHIP」と「SHIP株式会社 東京支社」など)。ただし短すぎる名前(1文字)で
+ * 含むかどうかを見ると関係ない会社まで当たるので、含む判定は2文字以上のときだけ。
+ * 編集中の応募先自身は excludeId で外す。
+ */
+export function findSameCompany(
+  companyName: string,
+  applications: JobApplication[],
+  excludeId?: string,
+): JobApplication[] {
+  const key = normalizeCompanyName(companyName);
+  if (!key) return [];
+  return applications.filter((application) => {
+    if (excludeId && application.id === excludeId) return false;
+    const other = normalizeCompanyName(application.companyName);
+    if (!other) return false;
+    if (other === key) return true;
+    if (key.length < 2 || other.length < 2) return false;
+    return other.includes(key) || key.includes(other);
+  });
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** 登録(応募)してから何日たったか。今日登録したものは 0。 */
+export function daysSinceApplied(application: Pick<JobApplication, "createdAt">, now: number): number {
+  return Math.max(0, Math.floor((now - application.createdAt) / DAY_MS));
+}
+
+/** 「動きが止まっている」とみなす日数。書類選考の結果は1〜2週間で来ることが多いので、それを過ぎたら印を出す。 */
+export const STALE_AFTER_DAYS = 14;
+
+/**
+ * 応募済み・書類選考のまま、次の予定もなく STALE_AFTER_DAYS 日以上たった応募先か。
+ * 結果の連絡を見落としているか、返事が来ないまま止まっている見込みが高い。
+ * 面接の段階は次の予定(nextDate)で別に印が出るので、ここでは数えない。
+ */
+export function isStaleApplication(application: JobApplication, now: number): boolean {
+  if (application.stage !== "applied" && application.stage !== "document") return false;
+  if (application.nextDate) return false;
+  return daysSinceApplied(application, now) >= STALE_AFTER_DAYS;
+}
+
+/** 一覧の絞り込み。"all" = すべて、"active" = 選考中だけ、それ以外は段階そのもの。 */
+export type JobStageFilter = "all" | "active" | JobApplicationStage;
+
+/**
+ * 一覧を探す。言葉は会社名・職種・メモのどれかに含まれればよい(会社名は normalizeCompanyName の形でも見る)。
+ * 空白で区切った言葉は、すべて含むものだけ残す。
+ */
+export function filterJobApplications(
+  applications: JobApplication[],
+  query: string,
+  stageFilter: JobStageFilter,
+): JobApplication[] {
+  const words = query
+    .normalize("NFKC")
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  return applications.filter((application) => {
+    const stage = getJobStage(application.stage);
+    if (stageFilter === "active" && stage.closed) return false;
+    if (stageFilter !== "all" && stageFilter !== "active" && stage.value !== stageFilter) return false;
+    if (words.length === 0) return true;
+    const haystack = [application.companyName, application.role ?? "", application.memo ?? ""]
+      .join("\n")
+      .normalize("NFKC")
+      .toLowerCase();
+    const company = normalizeCompanyName(application.companyName);
+    return words.every((word) => haystack.includes(word) || company.includes(normalizeCompanyName(word)));
+  });
+}
