@@ -39,3 +39,11 @@
 @media (prefers-reduced-motion: reduce) {
   .lh-join { transition: none; }
 }
+
+/* 予定の行・ホームの行の中の「参加」(pill・compact): 主ボタンの長い影(--shadow-button、下へ約24px)は、
+   行の中に収まらず、次の行の地に切られて、ボタンの後ろに四角い灰色の面が見えていた(2026-12-09 iPhone)。
+   行の中のボタンは、短く小さな影にする。予定を開いた画面の上の幅いっぱいのボタン(block)は今のまま。 */
+.lh-join.lh-join--pill,
+.lh-join.lh-join--compact {
+  box-shadow: 0 1px 2px rgba(0, 77, 69, 0.18), 0 2px 6px -2px rgba(0, 77, 69, 0.28);
+}
