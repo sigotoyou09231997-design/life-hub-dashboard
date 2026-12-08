@@ -43,13 +43,37 @@ function JobRow({
   const stale = isStaleApplication(application, now);
 
   return (
-    <Card className="flex items-start justify-between gap-3 p-4">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="truncate font-semibold text-slate-800">{application.companyName}</p>
-          <Badge tone={stage.tone}>{stage.label}</Badge>
+    // 編集・削除のボタンは上の段(会社名の横)だけに置き、日付・メモはカードの幅いっぱいに使う。
+    // 前はボタンの列がカードの下まで幅を取り、長いメモが右側を空けたまま細く折れていた(2026-12-09 iPhone)。
+    <Card className="p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="min-w-0 break-words font-semibold text-slate-800">{application.companyName}</p>
+            <Badge tone={stage.tone}>{stage.label}</Badge>
+          </div>
+          {application.role && <p className="mt-0.5 truncate text-xs text-slate-500">{application.role}</p>}
         </div>
-        {application.role && <p className="mt-0.5 truncate text-xs text-slate-500">{application.role}</p>}
+        <div className="-mr-1 -mt-1 flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onEdit(application)}
+            aria-label={`${application.companyName}を編集`}
+            className="rounded-lg p-2 text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          >
+            <Pencil size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => onDelete(application)}
+            aria-label={`${application.companyName}を削除`}
+            className="rounded-lg p-2 text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
+      </div>
+      <div>
         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
           <CalendarCheck2 size={13} />
           {application.nextDate ? (
@@ -84,25 +108,9 @@ function JobRow({
             返信待ち {waiting.waitingDays}日（{waiting.email.subject || "件名なし"}）
           </Link>
         )}
-        {application.memo && <p className="mt-1.5 whitespace-pre-wrap text-xs text-slate-500">{application.memo}</p>}
-      </div>
-      <div className="flex shrink-0 items-center gap-1">
-        <button
-          type="button"
-          onClick={() => onEdit(application)}
-          aria-label={`${application.companyName}を編集`}
-          className="rounded-lg p-2 text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
-        >
-          <Pencil size={16} />
-        </button>
-        <button
-          type="button"
-          onClick={() => onDelete(application)}
-          aria-label={`${application.companyName}を削除`}
-          className="rounded-lg p-2 text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/50"
-        >
-          <Trash2 size={16} />
-        </button>
+        {application.memo && (
+          <p className="mt-1.5 whitespace-pre-wrap break-words text-xs text-slate-500">{application.memo}</p>
+        )}
       </div>
     </Card>
   );
@@ -153,7 +161,9 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
             className="field-shell w-full !pl-9"
           />
         </div>
-        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1" role="group" aria-label="段階で絞る">
+        {/* job-filter-chips: 横に流せる列が、選んだボタンの影を四角く切って後ろに灰色の四角が見えていた(2026-12-09 iPhone)。
+            Gmail の絞り込み(.mail-filter-chips)と同じく、影の分だけ内側に余白を取る(styles/pages/jobs.css)。 */}
+        <div className="job-filter-chips flex gap-1.5 overflow-x-auto" role="group" aria-label="段階で絞る">
           {chips.map((chip) => (
             <button
               key={chip.value}
@@ -162,7 +172,8 @@ export function JobApplicationList({ applications, onEdit, onDelete, onAdd, repl
               aria-pressed={stageFilter === chip.value}
               className="lh-chip"
             >
-              {chip.label} {countOf(chip.value)}
+              {chip.label}
+              <span className="lh-chip__count">{countOf(chip.value)}</span>
             </button>
           ))}
         </div>

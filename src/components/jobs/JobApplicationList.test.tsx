@@ -41,7 +41,7 @@ describe("応募先の一覧を探す・絞る", () => {
   it("段階のボタンで絞り、件数がボタンに出る。0件の段階のボタンは出さない", async () => {
     const user = userEvent.setup();
     renderList();
-    await user.click(screen.getByRole("button", { name: "一次面接 1" }));
+    await user.click(screen.getByRole("button", { name: /^一次面接\s*1$/ }));
     expect(screen.getByText("Qasee株式会社")).toBeTruthy();
     expect(screen.queryByText("株式会社Relic")).toBeNull();
     expect(screen.queryByRole("button", { name: /^内定/ })).toBeNull();

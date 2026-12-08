@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-09-256",
+    date: "2026-12-09",
+    area: "予定・タスク",
+    title: "就活の応募先カードのメモを横幅いっぱいに表示するようにしました",
+    description:
+      "編集・削除のボタンを会社名の横だけに置き、メモが右側を空けたまま細く折れないようにしました。段階で絞るボタンの後ろに出ていた四角い影も消しました。",
+  },
+  {
     id: "2026-12-08-255",
     date: "2026-12-08",
     area: "予定・タスク",
