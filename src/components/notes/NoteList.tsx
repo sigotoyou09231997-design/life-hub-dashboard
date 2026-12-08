@@ -65,7 +65,8 @@ export function NoteList({ notes, onEdit, onDelete, onAdd }: Props) {
 
       {/* 絞り込みのチップは、選んでいる物だけ黒く塗る(ページのタブと同じ。UI/UX 調査メモ 第2弾 P-4/S-3。
           前は青緑の枠で、選んでいる方が軽く見えていた)。 */}
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 lg:flex-wrap lg:justify-end" role="group" aria-label="種類フィルター">
+      {/* chip-scroll-row: 横に流せる列が、選んだボタンの影を四角く切って後ろに灰色の四角が見えていた(2026-12-09 全ページ点検)。 */}
+      <div className="chip-scroll-row flex gap-1.5 overflow-x-auto lg:flex-wrap lg:justify-end" role="group" aria-label="種類フィルター">
         <button
           type="button"
           onClick={() => setTypeFilter("all")}

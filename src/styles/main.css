@@ -111,4 +111,4 @@
 @import "./components/sheet-drag.css" layer(app);
 @import "./pages/trip-map.css" layer(app);
 @import "./pages/home-week-deck.css" layer(app);
-@import "./pages/jobs.css" layer(app);
+@import "./components/chip-scroll-row.css" layer(app);
