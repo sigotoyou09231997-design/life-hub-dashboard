@@ -1,0 +1,13 @@
+/* 就活タブ(予定・タスク > 就活)。 */
+
+/* 段階の絞り込みの列。横に流せる列(overflow-x:auto)は、選んだボタンの影を四角く切り、
+   後ろに灰色の四角が見えていた(2026-12-09 iPhone)。Gmail の .mail-filter-chips と同じく、
+   影の分だけ内側に余白を取り、その分を外へ逃がして見た目の位置は変えない。 */
+.job-filter-chips {
+  margin: -0.375rem -0.2rem -1.5rem;
+  padding: 0.375rem 0.2rem 1.5rem;
+  scrollbar-width: none;
+}
+.job-filter-chips::-webkit-scrollbar { display: none; }
+/* 列の中で選んだボタンは、主ボタンの長い影ではなく小さな影にする(長い影は余白に収まらない)。 */
+.job-filter-chips .lh-chip[aria-pressed="true"] { box-shadow: var(--shadow-soft); }
