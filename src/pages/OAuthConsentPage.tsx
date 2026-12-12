@@ -108,7 +108,7 @@ function Consent({ details, onDecide }: { details: ConsentDetails; onDecide: (ap
         <div className="flex gap-2 border border-red-200 bg-red-50/70 p-3 text-xs leading-relaxed text-red-700" role="alert">
           <ShieldAlert size={16} className="mt-0.5 shrink-0" />
           <p>
-            この接続の戻り先は、ChatGPT(chatgpt.com・openai.com)ではありません。名前は誰でも自由に付けられるので、
+            この接続の戻り先は、ChatGPT・Claude(chatgpt.com・openai.com・claude.ai・claude.com)ではありません。名前は誰でも自由に付けられるので、
             心当たりがなければ、許可せずに閉じてください。この画面からは、許可できません。
           </p>
         </div>
@@ -121,6 +121,7 @@ function Consent({ details, onDecide }: { details: ConsentDetails; onDecide: (ap
             "旅行の一覧と、旅行ごとの日程を読む",
             "旅行を新しく作る",
             "旅行に日程を足す(あなたが入れた予定を、消したり書き換えたりはしません)",
+            "予定・タスク・メモ・就活の応募先を読む(見るだけ。足したり、変えたり、消したりはできません)",
           ].map((line) => (
             <li key={line} className="flex gap-2">
               <Check size={15} className="mt-1 shrink-0 text-accent" />
@@ -129,7 +130,7 @@ function Consent({ details, onDecide }: { details: ConsentDetails; onDecide: (ap
           ))}
         </ul>
         <p className="pt-1 text-xs leading-relaxed text-slate-500">
-          日記・家計・メモ・メールなど、旅行以外のデータは対象外です。接続は、LIFE HUB の「アカウント」画面の「接続しているアプリ」から、いつでも外せます。
+          日記・家計・メールなど、これら以外のデータは対象外です。接続は、LIFE HUB の「アカウント」画面の「接続しているアプリ」から、いつでも外せます。
         </p>
       </div>
 

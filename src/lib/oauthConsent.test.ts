@@ -62,6 +62,8 @@ describe("接続の戻り先が ChatGPT か", () => {
       "https://chatgpt.com/connector/oauth/abc123",
       "https://platform.openai.com/apps-manage/oauth",
       "https://openai.com/x",
+      "https://claude.ai/api/mcp/auth_callback",
+      "https://claude.com/api/mcp/auth_callback",
     ]) {
       expect(isTrustedRedirect(ok), ok).toBe(true);
     }
@@ -72,6 +74,9 @@ describe("接続の戻り先が ChatGPT か", () => {
       "https://chatgpt.com.evil.example/cb",
       "https://evilchatgpt.com/cb",
       "https://notopenai.com/cb",
+      "https://claude.ai.evil.example/cb",
+      "https://evilclaude.ai/cb",
+      "http://claude.ai/cb",
       "https://chatgpt.com@evil.example/cb",
       "http://chatgpt.com/cb",
       "javascript:alert(1)",

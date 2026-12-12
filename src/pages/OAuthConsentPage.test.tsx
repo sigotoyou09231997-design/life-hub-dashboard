@@ -57,7 +57,8 @@ describe("接続の同意画面", () => {
     expect(screen.getByText("chatgpt.com")).toBeTruthy();
     expect(screen.getByText(/旅行に日程を足す/)).toBeTruthy();
     expect(screen.getByText(/消したり書き換えたりはしません/)).toBeTruthy();
-    expect(screen.getByText(/旅行以外のデータは対象外/)).toBeTruthy();
+    expect(screen.getByText(/これら以外のデータは対象外/)).toBeTruthy();
+    expect(screen.getByText(/予定・タスク・メモ・就活の応募先を読む/)).toBeTruthy();
     expect(screen.getByText(/「接続しているアプリ」から、いつでも外せます/)).toBeTruthy();
     expect((screen.getByRole("button", { name: "許可する" }) as HTMLButtonElement).disabled).toBe(false);
   });
@@ -85,7 +86,7 @@ describe("接続の同意画面", () => {
     mocks.deny.mockResolvedValue({ data: { redirect_url: "https://chatgpt.com.evil.example/cb?error=access_denied" }, error: null });
     render(<OAuthConsentPage />);
     expect(await screen.findByRole("alert")).toBeTruthy();
-    expect(screen.getByText(/ChatGPT\(chatgpt.com・openai.com\)ではありません/)).toBeTruthy();
+    expect(screen.getByText(/ChatGPT・Claude\(chatgpt.com・openai.com・claude.ai・claude.com\)ではありません/)).toBeTruthy();
     expect(screen.getByText("chatgpt.com.evil.example")).toBeTruthy();
     expect((screen.getByRole("button", { name: "許可する" }) as HTMLButtonElement).disabled).toBe(true);
 
