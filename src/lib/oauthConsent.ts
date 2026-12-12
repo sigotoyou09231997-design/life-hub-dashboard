@@ -18,8 +18,8 @@ const PENDING_KEY = "lifehub.pendingOAuthConsent";
 /** Supabase の認可の依頼は短時間で期限が切れる。預かった印も、同じくらいで捨てる。 */
 const PENDING_TTL_MS = 15 * 60 * 1000;
 
-/** 接続を許してよい戻り先のドメイン(ChatGPT)。サブドメインも含める。 */
-export const TRUSTED_REDIRECT_HOSTS = ["chatgpt.com", "openai.com"];
+/** 接続を許してよい戻り先のドメイン(ChatGPT と Claude)。サブドメインも含める。claude.ai は Claude Duet から接続した時の戻り先(2026-12-12)。 */
+export const TRUSTED_REDIRECT_HOSTS = ["chatgpt.com", "openai.com", "claude.ai", "claude.com"];
 
 /** /oauth/consent。Supabase の「Site URL の末尾の / + パスの先頭の /」で、/ が重なって来ることがある。 */
 export function isOAuthConsentPath(pathname: string): boolean {
@@ -41,7 +41,7 @@ export function redirectHost(uri: string): string | null {
   }
 }
 
-/** 戻り先が ChatGPT(OpenAI)か。https だけ。 */
+/** 戻り先が ChatGPT(OpenAI)か Claude(Anthropic)か。https だけ。 */
 export function isTrustedRedirect(uri: string): boolean {
   try {
     const url = new URL(uri);
