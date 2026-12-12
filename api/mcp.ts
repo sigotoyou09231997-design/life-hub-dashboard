@@ -1,6 +1,6 @@
 import { createHash, createPublicKey, verify as verifySignature } from "node:crypto";
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { MAX_ITEMS, deliverTripPlan, normalizeDate, parseItems } from "./receiveTripPlan.js";
+import { MAX_ITEMS, deliverTripPlan, normalizeDate, normalizeTime, parseItems } from "./receiveTripPlan.js";
 
 /**
  * LIFE HUB の ChatGPT プラグイン用の MCP サーバー(ステートレスな Streamable HTTP・応答は JSON)。
@@ -29,7 +29,7 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, parseItems } from "./receive
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
  */
 
-export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.1.0" };
+export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.2.0" };
 
 /** 受け付ける MCP の版。クライアントが挙げた版が無ければ、先頭(いちばん新しい)を返す。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -44,6 +44,9 @@ export const GET_EVENTS = "get_events";
 export const GET_TASKS = "get_tasks";
 export const SEARCH_NOTES = "search_notes";
 export const GET_JOB_APPLICATIONS = "get_job_applications";
+// 足すだけのツール(SQL 044 で、OAuth のトークンに tasks・calendar_events への insert だけを許した)。消す・書き換えはしない。
+export const ADD_TASK = "add_task";
+export const ADD_EVENT = "add_event";
 
 const ITEM_TYPES = ["transport", "lodging", "meal", "sightseeing", "other"];
 
@@ -284,6 +287,50 @@ export const GET_JOB_APPLICATIONS_TOOL = tool({
   securitySchemes: OAUTH,
 });
 
+const ADD_ONLY = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+export const ADD_TASK_TOOL = tool({
+  name: ADD_TASK,
+  title: "LIFE HUB にタスクを足す",
+  description: `ユーザーの LIFE HUB に、タスクを1つ足す(足すだけ。すでにあるタスクの変更・完了・削除はできない)。同じ題名・同じ期限のタスクをもう一度足そうとしても、二重にはならない。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    required: ["title"],
+    properties: {
+      title: { type: "string", description: "タスクの題名。例: 履歴書を送る" },
+      dueDate: { type: "string", description: "期限の日。YYYY-MM-DD。決まっている時だけ。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+      dueTime: { type: "string", description: "期限の時刻。HH:mm(24時間)。dueDate があって、時刻も決まっている時だけ。", pattern: "^\\d{1,2}:\\d{2}$" },
+      priority: { type: "string", enum: ["low", "medium", "high"], description: "優先度。省くと medium。" },
+      category: { type: "string", description: "分類。省いてよい。" },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: ADD_ONLY,
+  securitySchemes: OAUTH,
+});
+
+export const ADD_EVENT_TOOL = tool({
+  name: ADD_EVENT,
+  title: "LIFE HUB に予定を足す",
+  description: `ユーザーの LIFE HUB のカレンダーに、予定を1つ足す(足すだけ。すでにある予定の変更・削除はできない)。同じ日付・開始時刻・題名の予定をもう一度足そうとしても、二重にはならない。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    required: ["title", "date"],
+    properties: {
+      title: { type: "string", description: "予定の題名。例: 面接(株式会社〇〇)" },
+      date: { type: "string", description: "予定の日。YYYY-MM-DD(年つき)", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+      startTime: { type: "string", description: "開始時刻。HH:mm(24時間)。決まっている時だけ。", pattern: "^\\d{1,2}:\\d{2}$" },
+      endTime: { type: "string", description: "終了時刻。HH:mm。決まっている時だけ。", pattern: "^\\d{1,2}:\\d{2}$" },
+      allDay: { type: "boolean", description: "終日の予定なら true。時刻は入れない。" },
+      location: { type: "string", description: "場所。決まっている時だけ。" },
+      memo: { type: "string", description: "メモ。決まっている時だけ。" },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: ADD_ONLY,
+  securitySchemes: OAUTH,
+});
+
 export const TOOLS: Tool[] = [
   SEND_TRIP_PLAN_TOOL,
   LIST_TRIPS_TOOL,
@@ -294,6 +341,8 @@ export const TOOLS: Tool[] = [
   GET_TASKS_TOOL,
   SEARCH_NOTES_TOOL,
   GET_JOB_APPLICATIONS_TOOL,
+  ADD_TASK_TOOL,
+  ADD_EVENT_TOOL,
 ];
 
 const INSTRUCTIONS =
@@ -492,6 +541,8 @@ function shortText(value: unknown, max: number): string | undefined {
 }
 
 const DEVICE_ID = "chatgpt";
+/** タスク・予定を足すツールの device_id。ChatGPT からも Claude からも使うので、どちらの名前も付けない。 */
+const MCP_DEVICE_ID = "mcp";
 const MAX_TRIP_DAYS = 60;
 
 interface TripRow {
@@ -810,6 +861,107 @@ async function getJobApplications(args: unknown, user: Login, ctx: McpContext): 
   });
 }
 
+// ---------------------------------------------------------------- 足すだけのツール(タスク・予定)
+
+/** 足す側の失敗。403 は、トークンは正しいのに DB が書き込みを止めた(SQL 044 が未実行)ので、ログインし直しとは言わない。 */
+function addFailure(reply: RestReply, baseUrl: string): ToolResult | null {
+  if (reply.status === 403) return toolResult(false, "LIFE HUB 側で、この接続からの書き込みがまだ許可されていません。LIFE HUB の持ち主に、準備(SQL 044)が済んでいるか確かめてもらってください。");
+  return restFailure(reply, baseUrl);
+}
+
+const PRIORITIES = ["low", "medium", "high"];
+
+async function addTask(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const title = shortText(value.title, 200);
+  if (!title) return toolResult(false, "タスクの題名(title)を入れてください。");
+  let dueDate: string | undefined;
+  if (value.dueDate !== undefined && value.dueDate !== null && value.dueDate !== "") {
+    dueDate = normalizeDate(value.dueDate);
+    if (!dueDate) return toolResult(false, "期限(dueDate)は YYYY-MM-DD で入れてください。");
+  }
+  let dueTime: string | undefined;
+  if (value.dueTime !== undefined && value.dueTime !== null && value.dueTime !== "") {
+    dueTime = normalizeTime(value.dueTime);
+    if (!dueTime) return toolResult(false, "期限の時刻(dueTime)は HH:mm で入れてください。");
+    if (!dueDate) return toolResult(false, "期限の時刻(dueTime)を入れる時は、期限の日(dueDate)も入れてください。");
+  }
+  const priority = value.priority === undefined || value.priority === null || value.priority === "" ? "medium" : value.priority;
+  if (typeof priority !== "string" || !PRIORITIES.includes(priority)) return toolResult(false, "優先度(priority)は low・medium・high のどれかにしてください。");
+  const category = shortText(value.category, 50);
+
+  const now = new Date().toISOString();
+  const row = {
+    id: stableId(`task|${user.userId}|${title}|${dueDate ?? ""}`),
+    user_id: user.userId,
+    device_id: MCP_DEVICE_ID,
+    title,
+    priority,
+    due_date: dueDate ?? null,
+    due_time: dueTime ?? null,
+    category: category ?? null,
+    completed: false,
+    repeat: "none",
+    created_at: now,
+    updated_at: now,
+  };
+  // 同じタスク(同じ題名・同じ期限)がすでにあれば、そのまま(上書きしない・消えていたら戻さない)。
+  const reply = await rest("tasks?on_conflict=id", user.token, { method: "POST", body: [row], prefer: "resolution=ignore-duplicates,return=representation" });
+  const failure = addFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const added = Array.isArray(reply.data) && reply.data.length > 0;
+  const label = `「${title}」(${dueDate ? `期限 ${dueDate}${dueTime ? ` ${dueTime}` : ""}` : "期限なし"})`;
+  const message = added ? `LIFE HUB のタスクに足しました: ${label}` : `同じタスクがすでにあるので、そのままにしました: ${label}`;
+  return toolResult(true, message, { added, task: { title, dueDate: dueDate ?? null, dueTime: dueTime ?? null, priority, category: category ?? null } });
+}
+
+async function addEvent(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const title = shortText(value.title, 200);
+  if (!title) return toolResult(false, "予定の題名(title)を入れてください。");
+  const date = normalizeDate(value.date);
+  if (!date) return toolResult(false, "予定の日(date)を YYYY-MM-DD で入れてください。");
+  const allDay = value.allDay === true;
+  let startTime: string | undefined;
+  let endTime: string | undefined;
+  if (!allDay) {
+    if (value.startTime !== undefined && value.startTime !== null && value.startTime !== "") {
+      startTime = normalizeTime(value.startTime);
+      if (!startTime) return toolResult(false, "開始時刻(startTime)は HH:mm で入れてください。");
+    }
+    if (value.endTime !== undefined && value.endTime !== null && value.endTime !== "") {
+      endTime = normalizeTime(value.endTime);
+      if (!endTime) return toolResult(false, "終了時刻(endTime)は HH:mm で入れてください。");
+    }
+  }
+  const location = shortText(value.location, 200);
+  const memo = shortText(value.memo, 1000);
+
+  const now = new Date().toISOString();
+  const row = {
+    id: stableId(`event|${user.userId}|${date}|${startTime ?? ""}|${title}`),
+    user_id: user.userId,
+    device_id: MCP_DEVICE_ID,
+    title,
+    date,
+    start_time: startTime ?? null,
+    end_time: endTime ?? null,
+    all_day: allDay,
+    location: location ?? null,
+    memo: memo ?? null,
+    created_at: now,
+    updated_at: now,
+  };
+  // 同じ予定(同じ日付・開始時刻・題名)がすでにあれば、そのまま(上書きしない・消えていたら戻さない)。
+  const reply = await rest("calendar_events?on_conflict=id", user.token, { method: "POST", body: [row], prefer: "resolution=ignore-duplicates,return=representation" });
+  const failure = addFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const added = Array.isArray(reply.data) && reply.data.length > 0;
+  const label = `${date} ${allDay ? "終日" : `${startTime ?? "--:--"}${endTime ? `〜${endTime}` : ""}`} 「${title}」`;
+  const message = added ? `LIFE HUB の予定に足しました: ${label}` : `同じ予定がすでにあるので、そのままにしました: ${label}`;
+  return toolResult(true, message, { added, event: { title, date, startTime: startTime ?? null, endTime: endTime ?? null, allDay, location: location ?? null, memo: memo ?? null } });
+}
+
 /** ツール1つを呼ぶ。ログインが要るツールは、トークンを確かめてから、その人の権限で動く。知らないツールは null。 */
 export async function callTool(name: string, args: unknown, ctx: McpContext): Promise<ToolResult | null> {
   if (name === SEND_TRIP_PLAN) {
@@ -820,7 +972,7 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       ...(skipped !== undefined ? { skipped } : {}),
     });
   }
-  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS].includes(name)) return null;
+  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT].includes(name)) return null;
 
   const verified = await verifyAccessToken(ctx.accessToken);
   if (!verified.ok) return authRequiredResult(ctx.baseUrl, verified.reason);
@@ -840,6 +992,10 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       return searchNotes(args, user, ctx);
     case GET_JOB_APPLICATIONS:
       return getJobApplications(args, user, ctx);
+    case ADD_TASK:
+      return addTask(args, user, ctx);
+    case ADD_EVENT:
+      return addEvent(args, user, ctx);
     default:
       return getTripSchedule(args, user, ctx);
   }

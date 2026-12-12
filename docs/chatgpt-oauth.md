@@ -32,6 +32,8 @@ ChatGPT ──(5) ツールを呼ぶ + トークン──▶ /api/mcp ──(6) 
 **読むだけのツール(2026-12-12、Claude Duet 用に追加。SQL 043)**:
 `get_events`(予定・期間指定)/ `get_tasks`(タスク)/ `search_notes`(メモ)/ `get_job_applications`(就活の応募先)。
 読む表は `supabase/sql/043_oauth_read_core.sql` の配列で決まる(4表。**書くことは DB が止める**。日記・家計・Gmail の接続情報・給与は 028 のまま読めない)。
+**足すツール(2026-12-12。SQL 044)**: `add_task` / `add_event`。tasks と calendar_events の**足す(insert)だけ**を、OAuth のトークンに許す(044 は本人が SQL Editor で流す)。
+ID は中身から決まる値(同じ題名・期限、または同じ日付・時刻・題名は二重にならず、消したものは戻らない)。notes・就活は読むだけのまま。流す前は「準備(SQL 044)が済んでいるか確かめて」と返る。
 043 を本番で流すまでは、この4つのツールは「空」を返す(エラーにはならない)。家計などを読ませるなら、043 の配列に表を足してもう一度流す。
 同意画面の戻り先(`src/lib/oauthConsent.ts` の `TRUSTED_REDIRECT_HOSTS`)は ChatGPT 用の2つだけ — Claude Duet から接続する時は、戻り先のドメインを確かめて足す。
 

@@ -100,10 +100,15 @@ describe("SQL を番号順に流す", () => {
       select c.relname
       from pg_class c join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = 'public' and c.relkind in ('r','p') and c.relrowsecurity
-        and c.relname not in ('trips','trip_schedule')
+        and c.relname not in ('trips','trip_schedule', ${INSERTABLE_TABLES.map((t) => `'${t}'`).join(",")})
         and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = c.relname and p.policyname = 'oauth clients blocked')
     `);
     expect(missing.rows.map((row) => row.relname)).toEqual([]);
+    // 例外の2表(044 で insert を許した)は、更新と削除の制限が付いている。
+    for (const table of INSERTABLE_TABLES) {
+      const cannot = await db.query<{ policyname: string }>(`select policyname from pg_policies where schemaname = 'public' and tablename = '${table}' and policyname like 'oauth clients%' order by 1`);
+      expect(cannot.rows.map((row) => row.policyname), table).toEqual(["oauth clients cannot delete", "oauth clients cannot update"]);
+    }
   });
 
   it("RLS が付いていない表は無い(付いていないと、公開鍵だけで読み書きできてしまう)", async () => {
@@ -125,6 +130,10 @@ describe("SQL を番号順に流す", () => {
 
 /** 043 で、OAuth のトークンに「読む」ことだけ許した表。 */
 const READABLE_TABLES = ["calendar_events", "tasks", "notes", "job_applications"];
+/** 044 で、OAuth のトークンに「足す(insert)」ことも許した表(更新・削除は止まったまま)。 */
+const INSERTABLE_TABLES = ["tasks", "calendar_events"];
+/** 読むだけのまま(足すことは止まっている)の表。 */
+const READ_ONLY_TABLES = READABLE_TABLES.filter((t) => !INSERTABLE_TABLES.includes(t));
 
 describe("028: OAuth で接続したアプリのトークンの届く範囲", () => {
   it("アプリ自身のログインは、これまでどおり(読む・更新・削除)", async () => {
@@ -1292,13 +1301,15 @@ describe("043: 予定・タスク・メモ・就活は、OAuth のトークン�
     }
   });
 
-  it("書くことは、追加・更新・削除ともできない(行は変わらない)", async () => {
+  it("更新と削除は、4つの表ともできない。追加は、メモと就活ではできない(行は変わらない)", async () => {
     for (const table of READABLE_TABLES) {
       const id = ROWS[table].match(/'([0-9a-f]{8}-bbbb[^']+)'/)![1];
-      await expect(
-        as("authenticated", OAUTH, () => db.query(ROWS[table].replace(id, `d${id.slice(1)}`))),
-        `${table} の追加`,
-      ).rejects.toThrow();
+      if (READ_ONLY_TABLES.includes(table)) {
+        await expect(
+          as("authenticated", OAUTH, () => db.query(ROWS[table].replace(id, `d${id.slice(1)}`))),
+          `${table} の追加`,
+        ).rejects.toThrow();
+      }
       expect(await as("authenticated", OAUTH, () => rows(`update public.${table} set deleted_at = now() where id = '${id}' returning id`)), `${table} の更新`).toBe(0);
       expect(await as("authenticated", OAUTH, () => rows(`delete from public.${table} where id = '${id}' returning id`)), `${table} の削除`).toBe(0);
       expect(await as("authenticated", APP, () => count(`select count(*)::int as n from public.${table} where deleted_at is null`)), `${table} は残っている`).toBe(1);
@@ -1313,5 +1324,53 @@ describe("043: 予定・タスク・メモ・就活は、OAuth のトークン�
     for (const table of ["diary_entries", "transactions", "fixed_costs", "salaries", "gmail_server_accounts", "subscription_details"]) {
       expect(await as("authenticated", OAUTH, () => count(`select count(*)::int as n from public.${table}`)), table).toBe(0);
     }
+  });
+});
+
+describe("044: タスクと予定は、OAuth のトークンで足せる(更新・削除はできない)", () => {
+  const TASK_ID = "e1e1e1e1-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const EVENT_ID = "e2e2e2e2-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const addTask = (id: string, user = USER) =>
+    `insert into public.tasks (id, user_id, device_id, title, priority, repeat, completed) values ('${id}','${user}','mcp','足したタスク','medium','none',false) on conflict (id) do nothing returning id`;
+  const addEvent = (id: string, user = USER) =>
+    `insert into public.calendar_events (id, user_id, device_id, title, date) values ('${id}','${user}','mcp','足した予定','2026-12-20') on conflict (id) do nothing returning id`;
+
+  it("tasks と calendar_events に、OAuth のトークンで1行足せる。同じ id の再送は増えない", async () => {
+    expect(await as("authenticated", OAUTH, () => rows(addTask(TASK_ID)))).toBe(1);
+    expect(await as("authenticated", OAUTH, () => rows(addEvent(EVENT_ID)))).toBe(1);
+    // 足した行は残る(as は取り消すので、アプリ自身のトークンで同じ行を足して、残すために)。
+    await db.exec(`insert into public.tasks (id, user_id, device_id, title, priority, repeat, completed) values ('${TASK_ID}','${USER}','mcp','足したタスク','medium','none',false)`);
+    await db.exec(`insert into public.calendar_events (id, user_id, device_id, title, date) values ('${EVENT_ID}','${USER}','mcp','足した予定','2026-12-20')`);
+    expect(await as("authenticated", OAUTH, () => rows(addTask(TASK_ID)))).toBe(0);
+    expect(await as("authenticated", OAUTH, () => rows(addEvent(EVENT_ID)))).toBe(0);
+  });
+
+  it("他人の名前では足せない", async () => {
+    await expect(as("authenticated", OAUTH, () => db.query(addTask("e3e3e3e3-bbbb-4ccc-8ddd-eeeeeeeeeeee", OTHER)))).rejects.toThrow();
+    await expect(as("authenticated", OAUTH, () => db.query(addEvent("e4e4e4e4-bbbb-4ccc-8ddd-eeeeeeeeeeee", OTHER)))).rejects.toThrow();
+  });
+
+  it("足した行でも、更新と削除はできない(0行)", async () => {
+    for (const [table, id] of [["tasks", TASK_ID], ["calendar_events", EVENT_ID]]) {
+      expect(await as("authenticated", OAUTH, () => rows(`update public.${table} set title = '書き換え' where id = '${id}' returning id`)), `${table} の更新`).toBe(0);
+      expect(await as("authenticated", OAUTH, () => rows(`update public.${table} set deleted_at = now() where id = '${id}' returning id`)), `${table} の削除の印`).toBe(0);
+      expect(await as("authenticated", OAUTH, () => rows(`delete from public.${table} where id = '${id}' returning id`)), `${table} の削除`).toBe(0);
+    }
+  });
+
+  it("メモと就活には、足せない。日記・家計・Gmail の接続情報にも、足せない", async () => {
+    await expect(
+      as("authenticated", OAUTH, () => db.query(`insert into public.notes (id, user_id, device_id, title, body) values ('e5e5e5e5-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','メモ','本文')`)),
+    ).rejects.toThrow();
+    await expect(
+      as("authenticated", OAUTH, () => db.query(`insert into public.job_applications (id, user_id, device_id, company_name, stage) values ('e6e6e6e6-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','テスト社','applied')`)),
+    ).rejects.toThrow();
+    await expect(
+      as("authenticated", OAUTH, () => db.query(`insert into public.diary_entries (id, user_id, device_id, date, body, mood) values ('e7e7e7e7-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','2026-12-01','x','good')`)),
+    ).rejects.toThrow();
+  });
+
+  it("アプリ自身のログインは、これまでどおり(足した行を更新できる)", async () => {
+    expect(await as("authenticated", APP, () => rows(`update public.tasks set title = '直した' where id = '${TASK_ID}' returning id`))).toBe(1);
   });
 });
