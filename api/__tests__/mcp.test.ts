@@ -10,6 +10,10 @@ import handler, {
   SEND_TRIP_PLAN_TOOL,
   SUPPORTED_PROTOCOL_VERSIONS,
   TOOLS,
+  GET_EVENTS,
+  GET_TASKS,
+  SEARCH_NOTES,
+  GET_JOB_APPLICATIONS,
   authRequiredResult,
   bearerToken,
   handleMcpBody,
@@ -77,6 +81,8 @@ class FakeSupabase {
   jwksFetches = 0;
   trips: Record<string, unknown>[] = [];
   schedule: Record<string, unknown>[] = [];
+  /** 読むだけの表(予定・タスク・メモ・就活)。読む(GET)以外は、DB の側で止まる作りに合わせて 405 を返す。 */
+  readOnly: Record<string, Record<string, unknown>[]> = { calendar_events: [], tasks: [], notes: [], job_applications: [] };
   /** 次のREST呼び出しを、この状態で失敗させる(ステータス)。 */
   failNext?: number;
   rpcReply: { status: number; body: unknown } = { status: 200, body: { ok: true, received: 1 } };
@@ -111,6 +117,10 @@ class FakeSupabase {
       const status = this.failNext;
       this.failNext = undefined;
       return this.reply(status, { message: "failed" });
+    }
+    if (table in this.readOnly) {
+      if (method !== "GET") return this.reply(405, null);
+      return this.reply(200, this.readOnly[table].filter((row) => row.deleted_at == null));
     }
     const store = table === "trips" ? this.trips : this.schedule;
     if (method === "GET") {
@@ -218,12 +228,14 @@ describe("initialize / ping / 通知", () => {
 // ---------------------------------------------------------------- tools/list
 
 describe("tools/list", () => {
-  it("5つのツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
+  it("9つのツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
     const reply = (await handleMcpMessage(rpc("tools/list"))) as { result: { tools: typeof TOOLS } };
     const byName = Object.fromEntries(reply.result.tools.map((tool) => [tool.name, tool]));
-    expect(Object.keys(byName).sort()).toEqual([ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN].sort());
+    expect(Object.keys(byName).sort()).toEqual(
+      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS].sort(),
+    );
     expect(byName[SEND_TRIP_PLAN].securitySchemes).toEqual([{ type: "noauth" }]);
-    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE]) {
+    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) {
       expect(byName[name].securitySchemes[0].type, name).toBe("oauth2");
       // ChatGPT が読む場所(_meta)にも同じものを置く。
       expect(byName[name]._meta.securitySchemes, name).toEqual(byName[name].securitySchemes);
@@ -235,6 +247,7 @@ describe("tools/list", () => {
     expect(TOOLS.find((t) => t.name === LIST_TRIPS)?.annotations.readOnlyHint).toBe(true);
     expect(TOOLS.find((t) => t.name === GET_TRIP_SCHEDULE)?.annotations.readOnlyHint).toBe(true);
     expect(TOOLS.find((t) => t.name === CREATE_TRIP)?.annotations.readOnlyHint).toBe(false);
+    for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) expect(TOOLS.find((t) => t.name === name)?.annotations.readOnlyHint, name).toBe(true);
     expect(TOOLS.map((t) => t.name).some((name) => /delete|remove|update/.test(name))).toBe(false);
     // 金額の項目は、どのツールも持たない(GPTの見積もりが旅行の費用に積まれないように)。
     expect(JSON.stringify(TOOLS.map((t) => t.inputSchema))).not.toMatch(/amount|price/);
@@ -736,4 +749,88 @@ describe("サーバー関数の相対 import", () => {
       });
     }
   }
+});
+
+// ---------------------------------------------------------------- 読むだけのツール(予定・タスク・メモ・就活)
+
+describe("読むだけのツール", () => {
+  it("get_events: 期間を指定して予定を返す。消した予定は出さない。読む(GET)だけで、その人のトークンを使う", async () => {
+    supa.readOnly.calendar_events.push(
+      { title: "面接", date: "2026-12-15", end_date: null, start_time: "19:30", end_time: "20:30", all_day: false, location: "オンライン", memo: null, category: "就活", deleted_at: null },
+      { title: "消した予定", date: "2026-12-16", deleted_at: "2026-12-01T00:00:00Z" },
+    );
+    const token = supa.token();
+    const result = await callAs(token, GET_EVENTS, { from: "2026-12-14", to: "2026-12-20" });
+    expect(result.isError).toBe(false);
+    expect(result.content[0].text).toContain("面接");
+    expect(result.content[0].text).toContain("19:30〜20:30");
+    expect(result.content[0].text).not.toContain("消した予定");
+    expect(result.structuredContent.events).toHaveLength(1);
+    const call = supa.calls[0];
+    expect(call.method).toBe("GET");
+    expect(call.headers.authorization).toBe(`Bearer ${token}`);
+    expect(call.url).toContain("date=lte.2026-12-20");
+    expect(call.url).toContain("end_date.gte.2026-12-14");
+    expect(call.url).toContain("deleted_at=is.null");
+  });
+
+  it("get_events: 期間を省くと今日から14日間。逆の期間と長すぎる期間は、直すか断る", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-12T15:30:00Z")); // 日本時間では 12/13 0:30
+    try {
+      const result = await callAs(supa.token(), GET_EVENTS, {});
+      expect(result.structuredContent).toMatchObject({ from: "2026-12-13", to: "2026-12-26" });
+    } finally {
+      vi.useRealTimers();
+    }
+    const reversed = await callAs(supa.token(), GET_EVENTS, { from: "2026-12-20", to: "2026-12-10" });
+    expect(reversed.isError).toBe(true);
+    const long = await callAs(supa.token(), GET_EVENTS, { from: "2026-01-01", to: "2030-01-01" });
+    expect(long.structuredContent.to).toBe("2026-05-01");
+  });
+
+  it("get_tasks: 既定は未完了だけ。includeCompleted で完了も含める", async () => {
+    supa.readOnly.tasks.push({ title: "履歴書を書く", priority: "high", due_date: "2026-12-14", due_time: null, category: null, completed: false, deleted_at: null });
+    const open = await callAs(supa.token(), GET_TASKS, {});
+    expect(open.content[0].text).toContain("履歴書を書く");
+    expect(supa.calls[0].url).toContain("completed=eq.false");
+    supa.calls.length = 0;
+    await callAs(supa.token(), GET_TASKS, { includeCompleted: true });
+    expect(supa.calls[0].url).not.toContain("completed=eq.false");
+  });
+
+  it("search_notes: 検索語から、絞り込みの区切りになる文字を外す(式を壊されない)。長い本文は切る", async () => {
+    supa.readOnly.notes.push({ title: "買い物", body: "あ".repeat(1000), type: "list", tags: [], pinned: true, updated_at: "2026-12-10T00:00:00Z", deleted_at: null });
+    const result = await callAs(supa.token(), SEARCH_NOTES, { query: "買い物),title.eq.x,(" });
+    expect(result.isError).toBe(false);
+    const url = supa.calls[0].url;
+    const filter = decodeURIComponent(url.split("or=")[1].split("&")[0]);
+    expect(filter).toBe("(title.ilike.*買い物 title.eq.x*,body.ilike.*買い物 title.eq.x*)");
+    expect((result.structuredContent.notes as { body: string }[])[0].body.length).toBeLessThan(700);
+  });
+
+  it("get_job_applications: 段階を日本語にして返す。会社名の絞り込みもできる", async () => {
+    supa.readOnly.job_applications.push({ company_name: "株式会社テスト", role: "エンジニア", stage: "rejected", next_date: null, next_time: null, memo: null, deleted_at: null });
+    const result = await callAs(supa.token(), GET_JOB_APPLICATIONS, { company: "テスト" });
+    expect(result.content[0].text).toContain("株式会社テスト");
+    expect(result.content[0].text).toContain("不合格");
+    expect(supa.calls[0].url).toContain("company_name=ilike.*");
+  });
+
+  it("どの読むツールも、ログインが無ければ何も読まない。失敗(403)はログインし直しの案内になる", async () => {
+    for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) {
+      const result = await callAs(undefined, name, {});
+      expect(result.isError, name).toBe(true);
+      expect(result._meta?.["mcp/www_authenticate"]?.[0], name).toContain("resource_metadata");
+    }
+    expect(supa.calls).toEqual([]);
+    supa.failNext = 403;
+    const denied = await callAs(supa.token(), GET_TASKS, {});
+    expect(denied.isError).toBe(true);
+  });
+
+  it("読むツールは、書く(POST・PATCH・DELETE)を一度も使わない", async () => {
+    for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) await callAs(supa.token(), name, {});
+    expect([...supa.restMethods]).toEqual(["GET"]);
+  });
 });

@@ -29,6 +29,12 @@ ChatGPT ──(5) ツールを呼ぶ + トークン──▶ /api/mcp ──(6) 
 | `add_schedule_items` | 日程を**足す**(旅行の期間の外は入れない・1回200件まで・金額は無し) |
 | `get_trip_schedule` | 日程を読む(500件まで) |
 
+**読むだけのツール(2026-12-12、Claude Duet 用に追加。SQL 043)**:
+`get_events`(予定・期間指定)/ `get_tasks`(タスク)/ `search_notes`(メモ)/ `get_job_applications`(就活の応募先)。
+読む表は `supabase/sql/043_oauth_read_core.sql` の配列で決まる(4表。**書くことは DB が止める**。日記・家計・Gmail の接続情報・給与は 028 のまま読めない)。
+043 を本番で流すまでは、この4つのツールは「空」を返す(エラーにはならない)。家計などを読ませるなら、043 の配列に表を足してもう一度流す。
+同意画面の戻り先(`src/lib/oauthConsent.ts` の `TRUSTED_REDIRECT_HOSTS`)は ChatGPT 用の2つだけ — Claude Duet から接続する時は、戻り先のドメインを確かめて足す。
+
 守り: 削除しない/既存の行を上書きしない(`ON CONFLICT DO NOTHING`)。予定のIDは(旅行・日付・時刻・題名)から決まる値で、
 二重送信で増えず、本人が消した予定は戻らない。`send_trip_plan`(送信コード版)は、これまでどおり認証なしで使える。
 

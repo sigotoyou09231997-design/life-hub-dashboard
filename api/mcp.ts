@@ -29,7 +29,7 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, parseItems } from "./receive
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
  */
 
-export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB 旅行プランナー", version: "2.0.0" };
+export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.1.0" };
 
 /** 受け付ける MCP の版。クライアントが挙げた版が無ければ、先頭(いちばん新しい)を返す。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -39,6 +39,11 @@ export const LIST_TRIPS = "list_trips";
 export const CREATE_TRIP = "create_trip";
 export const ADD_SCHEDULE_ITEMS = "add_schedule_items";
 export const GET_TRIP_SCHEDULE = "get_trip_schedule";
+// 読むだけのツール(SQL 043 で、OAuth のトークンに読み取りだけを許した表)。
+export const GET_EVENTS = "get_events";
+export const GET_TASKS = "get_tasks";
+export const SEARCH_NOTES = "search_notes";
+export const GET_JOB_APPLICATIONS = "get_job_applications";
 
 const ITEM_TYPES = ["transport", "lodging", "meal", "sightseeing", "other"];
 
@@ -221,7 +226,75 @@ export const GET_TRIP_SCHEDULE_TOOL = tool({
   securitySchemes: OAUTH,
 });
 
-export const TOOLS: Tool[] = [SEND_TRIP_PLAN_TOOL, LIST_TRIPS_TOOL, CREATE_TRIP_TOOL, ADD_SCHEDULE_ITEMS_TOOL, GET_TRIP_SCHEDULE_TOOL];
+
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+export const GET_EVENTS_TOOL = tool({
+  name: GET_EVENTS,
+  title: "LIFE HUB の予定を見る",
+  description: `ユーザーの LIFE HUB のカレンダーの予定を、期間を指定して返す(読むだけ。追加・変更はできない)。from と to を省くと、今日から14日間。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    properties: {
+      from: { type: "string", description: "この日から。YYYY-MM-DD。省くと今日(日本時間)。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+      to: { type: "string", description: "この日まで。YYYY-MM-DD。省くと from の13日後。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: READ_ONLY,
+  securitySchemes: OAUTH,
+});
+
+export const GET_TASKS_TOOL = tool({
+  name: GET_TASKS,
+  title: "LIFE HUB のタスクを見る",
+  description: `ユーザーの LIFE HUB のタスク(期限が近い順、200件まで)を返す(読むだけ)。既定では未完了だけ。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    properties: { includeCompleted: { type: "boolean", description: "true なら完了したタスクも含める。既定は false。" } },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: READ_ONLY,
+  securitySchemes: OAUTH,
+});
+
+export const SEARCH_NOTES_TOOL = tool({
+  name: SEARCH_NOTES,
+  title: "LIFE HUB のメモを探す",
+  description: `ユーザーの LIFE HUB のメモ・リスト(ピン留め→新しい順、30件まで)を返す(読むだけ)。query を入れると、題名と本文にその言葉があるものだけ。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    properties: { query: { type: "string", description: "探す言葉。省くと全部(新しい順)。" } },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: READ_ONLY,
+  securitySchemes: OAUTH,
+});
+
+export const GET_JOB_APPLICATIONS_TOOL = tool({
+  name: GET_JOB_APPLICATIONS,
+  title: "LIFE HUB の就活の応募先を見る",
+  description: `ユーザーの LIFE HUB の就活タブにある応募先(会社名・段階・次の予定)を返す(読むだけ)。応募する前に、同じ会社に応募済みか・不合格や辞退でないかを確かめるのに使う。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    properties: { company: { type: "string", description: "会社名の一部。省くと全部。" } },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: READ_ONLY,
+  securitySchemes: OAUTH,
+});
+
+export const TOOLS: Tool[] = [
+  SEND_TRIP_PLAN_TOOL,
+  LIST_TRIPS_TOOL,
+  CREATE_TRIP_TOOL,
+  ADD_SCHEDULE_ITEMS_TOOL,
+  GET_TRIP_SCHEDULE_TOOL,
+  GET_EVENTS_TOOL,
+  GET_TASKS_TOOL,
+  SEARCH_NOTES_TOOL,
+  GET_JOB_APPLICATIONS_TOOL,
+];
 
 const INSTRUCTIONS =
   "旅程を作り、ユーザーが LIFE HUB への登録を頼んだ時にだけツールを呼ぶ。LIFE HUB に直接作る時は list_trips → (create_trip) → add_schedule_items の順。送信コードを使う時は send_trip_plan。";
@@ -440,6 +513,45 @@ interface ScheduleRow {
   type: string;
 }
 
+interface EventRow {
+  title: string;
+  date: string;
+  end_date: string | null;
+  start_time: string | null;
+  end_time: string | null;
+  all_day: boolean | null;
+  location: string | null;
+  memo: string | null;
+  category: string | null;
+}
+
+interface TaskRow {
+  title: string;
+  priority: string;
+  due_date: string | null;
+  due_time: string | null;
+  category: string | null;
+  completed: boolean;
+}
+
+interface NoteRow {
+  title: string;
+  body: string | null;
+  type: string | null;
+  tags: string[] | null;
+  pinned: boolean | null;
+  updated_at: string;
+}
+
+interface JobRow {
+  company_name: string;
+  role: string | null;
+  stage: string;
+  next_date: string | null;
+  next_time: string | null;
+  memo: string | null;
+}
+
 interface Login {
   userId: string;
   token: string;
@@ -592,6 +704,112 @@ async function getTripSchedule(args: unknown, user: Login, ctx: McpContext): Pro
   });
 }
 
+// ---------------------------------------------------------------- 読むだけのツール(予定・タスク・メモ・就活)
+
+/** PostgREST の絞り込みに入れる文字列から、区切りになる文字を外す(, ( ) * と引用符)。 */
+function filterText(value: string): string {
+  return value.replace(/[,()*"'\\%_]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+}
+
+function todayInTokyo(now: Date = new Date()): string {
+  return new Date(now.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
+}
+
+function addDays(date: string, days: number): string {
+  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+}
+
+const MAX_RANGE_DAYS = 120;
+
+async function getEvents(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const from = normalizeDate(value.from) ?? todayInTokyo();
+  let to = normalizeDate(value.to) ?? addDays(from, 13);
+  if (to < from) return toolResult(false, "to は from と同じか、それより後の日にしてください。");
+  if (to > addDays(from, MAX_RANGE_DAYS)) to = addDays(from, MAX_RANGE_DAYS);
+  // 期間にかかる予定: 始まりが to 以前で、終わり(end_date が無ければ始まりの日)が from 以降。
+  const reply = await rest(
+    `calendar_events?deleted_at=is.null&date=lte.${to}&or=(end_date.gte.${from},and(end_date.is.null,date.gte.${from}))&select=title,date,end_date,start_time,end_time,all_day,location,memo,category&order=date.asc,start_time.asc.nullsfirst&limit=300`,
+    user.token,
+  );
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const rows = (Array.isArray(reply.data) ? reply.data : []) as EventRow[];
+  const lines = rows.map(
+    (row) =>
+      `- ${row.date}${row.end_date && row.end_date !== row.date ? `〜${row.end_date}` : ""} ${row.all_day ? "終日" : `${row.start_time ?? "--:--"}${row.end_time ? `〜${row.end_time}` : ""}`} ${row.title}${row.location ? `(${row.location})` : ""}`,
+  );
+  const message = rows.length === 0 ? `${from}〜${to} の予定はありません。` : `${from}〜${to} の予定(${rows.length}件):\n${lines.join("\n")}`;
+  return toolResult(true, message, {
+    from,
+    to,
+    events: rows.map((row) => ({ title: row.title, date: row.date, endDate: row.end_date, startTime: row.start_time, endTime: row.end_time, allDay: !!row.all_day, location: row.location, memo: row.memo, category: row.category })),
+  });
+}
+
+async function getTasks(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const includeCompleted = value.includeCompleted === true;
+  const reply = await rest(
+    `tasks?deleted_at=is.null${includeCompleted ? "" : "&completed=eq.false"}&select=title,priority,due_date,due_time,category,completed&order=due_date.asc.nullslast,due_time.asc.nullslast&limit=200`,
+    user.token,
+  );
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const rows = (Array.isArray(reply.data) ? reply.data : []) as TaskRow[];
+  const lines = rows.map((row) => `- ${row.completed ? "[済] " : ""}${row.title}(${row.due_date ? `期限 ${row.due_date}${row.due_time ? ` ${row.due_time}` : ""}` : "期限なし"}、優先度 ${row.priority})`);
+  const message = rows.length === 0 ? (includeCompleted ? "タスクはありません。" : "未完了のタスクはありません。") : `タスク(${rows.length}件):\n${lines.join("\n")}`;
+  return toolResult(true, message, {
+    tasks: rows.map((row) => ({ title: row.title, priority: row.priority, dueDate: row.due_date, dueTime: row.due_time, category: row.category, completed: row.completed })),
+  });
+}
+
+const NOTE_BODY_MAX = 600;
+
+async function searchNotes(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const query = typeof value.query === "string" ? filterText(value.query) : "";
+  const filter = query ? `&or=(title.ilike.*${encodeURIComponent(query)}*,body.ilike.*${encodeURIComponent(query)}*)` : "";
+  const reply = await rest(`notes?deleted_at=is.null${filter}&select=title,body,type,tags,pinned,updated_at&order=pinned.desc,updated_at.desc&limit=30`, user.token);
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const rows = (Array.isArray(reply.data) ? reply.data : []) as NoteRow[];
+  const cut = (text: string) => (text.length > NOTE_BODY_MAX ? `${text.slice(0, NOTE_BODY_MAX)}…` : text);
+  const lines = rows.map((row) => `- ${row.pinned ? "📌 " : ""}${row.title}: ${cut(row.body ?? "").replace(/\s+/g, " ")}`);
+  const message = rows.length === 0 ? (query ? `「${query}」に合うメモはありません。` : "メモはまだありません。") : `メモ(${rows.length}件):\n${lines.join("\n")}`;
+  return toolResult(true, message, {
+    notes: rows.map((row) => ({ title: row.title, body: cut(row.body ?? ""), type: row.type, tags: row.tags ?? [], pinned: !!row.pinned, updatedAt: row.updated_at })),
+  });
+}
+
+const STAGE_LABEL: Record<string, string> = {
+  applied: "応募済み",
+  document: "書類選考中",
+  interview1: "一次面接",
+  interview2: "二次面接",
+  final: "最終面接",
+  offer: "内定",
+  rejected: "不合格",
+  declined: "辞退",
+};
+
+async function getJobApplications(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const company = typeof value.company === "string" ? filterText(value.company) : "";
+  const filter = company ? `&company_name=ilike.*${encodeURIComponent(company)}*` : "";
+  const reply = await rest(`job_applications?deleted_at=is.null${filter}&select=company_name,role,stage,next_date,next_time,memo&order=updated_at.desc&limit=200`, user.token);
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const rows = (Array.isArray(reply.data) ? reply.data : []) as JobRow[];
+  const lines = rows.map(
+    (row) => `- ${row.company_name}${row.role ? `(${row.role})` : ""}: ${STAGE_LABEL[row.stage] ?? row.stage}${row.next_date ? `、次 ${row.next_date}${row.next_time ? ` ${row.next_time}` : ""}` : ""}`,
+  );
+  const message = rows.length === 0 ? (company ? `「${company}」の応募先は登録されていません。` : "応募先はまだ登録されていません。") : `応募先(${rows.length}件):\n${lines.join("\n")}`;
+  return toolResult(true, message, {
+    applications: rows.map((row) => ({ company: row.company_name, role: row.role, stage: row.stage, stageLabel: STAGE_LABEL[row.stage] ?? row.stage, nextDate: row.next_date, nextTime: row.next_time, memo: row.memo })),
+  });
+}
+
 /** ツール1つを呼ぶ。ログインが要るツールは、トークンを確かめてから、その人の権限で動く。知らないツールは null。 */
 export async function callTool(name: string, args: unknown, ctx: McpContext): Promise<ToolResult | null> {
   if (name === SEND_TRIP_PLAN) {
@@ -602,7 +820,7 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       ...(skipped !== undefined ? { skipped } : {}),
     });
   }
-  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE].includes(name)) return null;
+  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS].includes(name)) return null;
 
   const verified = await verifyAccessToken(ctx.accessToken);
   if (!verified.ok) return authRequiredResult(ctx.baseUrl, verified.reason);
@@ -614,6 +832,14 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       return createTrip(args, user, ctx);
     case ADD_SCHEDULE_ITEMS:
       return addScheduleItems(args, user, ctx);
+    case GET_EVENTS:
+      return getEvents(args, user, ctx);
+    case GET_TASKS:
+      return getTasks(args, user, ctx);
+    case SEARCH_NOTES:
+      return searchNotes(args, user, ctx);
+    case GET_JOB_APPLICATIONS:
+      return getJobApplications(args, user, ctx);
     default:
       return getTripSchedule(args, user, ctx);
   }

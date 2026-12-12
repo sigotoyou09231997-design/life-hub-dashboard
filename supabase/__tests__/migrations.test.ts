@@ -123,6 +123,9 @@ describe("SQL を番号順に流す", () => {
   });
 });
 
+/** 043 で、OAuth のトークンに「読む」ことだけ許した表。 */
+const READABLE_TABLES = ["calendar_events", "tasks", "notes", "job_applications"];
+
 describe("028: OAuth で接続したアプリのトークンの届く範囲", () => {
   it("アプリ自身のログインは、これまでどおり(読む・更新・削除)", async () => {
     expect(await as("authenticated", APP, () => count("select count(*)::int as n from public.diary_entries"))).toBe(1);
@@ -138,7 +141,7 @@ describe("028: OAuth で接続したアプリのトークンの届く範囲", ()
   it("旅行・日程以外の表は、1つも読めない(Gmail の接続情報・日記・家計・メモ・受信箱など)", async () => {
     const tables = (await db.query<{ relname: string }>(`
       select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
-      where n.nspname = 'public' and c.relkind in ('r','p') and c.relrowsecurity and c.relname not in ('trips','trip_schedule')
+      where n.nspname = 'public' and c.relkind in ('r','p') and c.relrowsecurity and c.relname not in ('trips','trip_schedule', ${READABLE_TABLES.map((t) => `'${t}'`).join(",")})
     `)).rows.map((row) => row.relname);
     expect(tables).toContain("gmail_server_accounts");
     expect(tables).toContain("diary_entries");
@@ -1269,3 +1272,46 @@ describe("040: 日程の移動の目的地の住所", () => {
   });
 });
 
+
+describe("043: 予定・タスク・メモ・就活は、OAuth のトークンでも読める(書けない)", () => {
+  const ROWS: Record<string, string> = {
+    calendar_events: `insert into public.calendar_events (id, user_id, device_id, title, date) values ('c1c1c1c1-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','pc','面接','2026-12-15')`,
+    tasks: `insert into public.tasks (id, user_id, device_id, title, priority, repeat) values ('c2c2c2c2-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','pc','履歴書','high','none')`,
+    notes: `insert into public.notes (id, user_id, device_id, title, body) values ('c3c3c3c3-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','pc','メモ','本文')`,
+    job_applications: `insert into public.job_applications (id, user_id, device_id, company_name, stage) values ('c4c4c4c4-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','pc','テスト社','applied')`,
+  };
+
+  beforeAll(async () => {
+    for (const sql of Object.values(ROWS)) await db.exec(sql);
+  });
+
+  it("4つの表は、OAuth のトークンで、自分の行を読める。他人のトークンには見えない", async () => {
+    for (const table of READABLE_TABLES) {
+      expect(await as("authenticated", OAUTH, () => count(`select count(*)::int as n from public.${table}`)), table).toBe(1);
+      expect(await as("authenticated", { sub: OTHER, role: "authenticated", client_id: "chatgpt-client" }, () => count(`select count(*)::int as n from public.${table}`)), table).toBe(0);
+    }
+  });
+
+  it("書くことは、追加・更新・削除ともできない(行は変わらない)", async () => {
+    for (const table of READABLE_TABLES) {
+      const id = ROWS[table].match(/'([0-9a-f]{8}-bbbb[^']+)'/)![1];
+      await expect(
+        as("authenticated", OAUTH, () => db.query(ROWS[table].replace(id, `d${id.slice(1)}`))),
+        `${table} の追加`,
+      ).rejects.toThrow();
+      expect(await as("authenticated", OAUTH, () => rows(`update public.${table} set deleted_at = now() where id = '${id}' returning id`)), `${table} の更新`).toBe(0);
+      expect(await as("authenticated", OAUTH, () => rows(`delete from public.${table} where id = '${id}' returning id`)), `${table} の削除`).toBe(0);
+      expect(await as("authenticated", APP, () => count(`select count(*)::int as n from public.${table} where deleted_at is null`)), `${table} は残っている`).toBe(1);
+    }
+  });
+
+  it("アプリ自身のログインは、これまでどおり書ける", async () => {
+    expect(await as("authenticated", APP, () => rows("update public.notes set title = '直した' where id = 'c3c3c3c3-bbbb-4ccc-8ddd-eeeeeeeeeeee' returning id"))).toBe(1);
+  });
+
+  it("読ませない表(日記・家計・Gmail の接続情報など)は、今までどおり読めない", async () => {
+    for (const table of ["diary_entries", "transactions", "fixed_costs", "salaries", "gmail_server_accounts", "subscription_details"]) {
+      expect(await as("authenticated", OAUTH, () => count(`select count(*)::int as n from public.${table}`)), table).toBe(0);
+    }
+  });
+});
