@@ -3,6 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler, {
   ADD_SCHEDULE_ITEMS,
+  ADD_EVENT,
+  ADD_TASK,
   CREATE_TRIP,
   GET_TRIP_SCHEDULE,
   LIST_TRIPS,
@@ -83,6 +85,8 @@ class FakeSupabase {
   schedule: Record<string, unknown>[] = [];
   /** 読むだけの表(予定・タスク・メモ・就活)。読む(GET)以外は、DB の側で止まる作りに合わせて 405 を返す。 */
   readOnly: Record<string, Record<string, unknown>[]> = { calendar_events: [], tasks: [], notes: [], job_applications: [] };
+  /** 読むだけの表のうち、足す(POST)ことも許している表(SQL 044)。 */
+  insertable = new Set(["tasks", "calendar_events"]);
   /** 次のREST呼び出しを、この状態で失敗させる(ステータス)。 */
   failNext?: number;
   rpcReply: { status: number; body: unknown } = { status: 200, body: { ok: true, received: 1 } };
@@ -119,6 +123,16 @@ class FakeSupabase {
       return this.reply(status, { message: "failed" });
     }
     if (table in this.readOnly) {
+      if (method === "POST" && this.insertable.has(table)) {
+        const incoming = (Array.isArray(body) ? body : [body]) as Record<string, unknown>[];
+        const inserted: Record<string, unknown>[] = [];
+        for (const row of incoming) {
+          if (this.readOnly[table].some((existing) => existing.id === row.id)) continue; // ignore-duplicates(消した行も戻さない)
+          this.readOnly[table].push({ deleted_at: null, ...row });
+          inserted.push(row);
+        }
+        return this.reply(201, inserted);
+      }
       if (method !== "GET") return this.reply(405, null);
       return this.reply(200, this.readOnly[table].filter((row) => row.deleted_at == null));
     }
@@ -228,14 +242,14 @@ describe("initialize / ping / 通知", () => {
 // ---------------------------------------------------------------- tools/list
 
 describe("tools/list", () => {
-  it("9つのツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
+  it("11のツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
     const reply = (await handleMcpMessage(rpc("tools/list"))) as { result: { tools: typeof TOOLS } };
     const byName = Object.fromEntries(reply.result.tools.map((tool) => [tool.name, tool]));
     expect(Object.keys(byName).sort()).toEqual(
-      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS].sort(),
+      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT].sort(),
     );
     expect(byName[SEND_TRIP_PLAN].securitySchemes).toEqual([{ type: "noauth" }]);
-    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) {
+    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT]) {
       expect(byName[name].securitySchemes[0].type, name).toBe("oauth2");
       // ChatGPT が読む場所(_meta)にも同じものを置く。
       expect(byName[name]._meta.securitySchemes, name).toEqual(byName[name].securitySchemes);
@@ -248,6 +262,9 @@ describe("tools/list", () => {
     expect(TOOLS.find((t) => t.name === GET_TRIP_SCHEDULE)?.annotations.readOnlyHint).toBe(true);
     expect(TOOLS.find((t) => t.name === CREATE_TRIP)?.annotations.readOnlyHint).toBe(false);
     for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) expect(TOOLS.find((t) => t.name === name)?.annotations.readOnlyHint, name).toBe(true);
+    for (const name of [ADD_TASK, ADD_EVENT]) {
+      expect(TOOLS.find((t) => t.name === name)?.annotations, name).toEqual({ readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+    }
     expect(TOOLS.map((t) => t.name).some((name) => /delete|remove|update/.test(name))).toBe(false);
     // 金額の項目は、どのツールも持たない(GPTの見積もりが旅行の費用に積まれないように)。
     expect(JSON.stringify(TOOLS.map((t) => t.inputSchema))).not.toMatch(/amount|price/);
@@ -832,5 +849,101 @@ describe("読むだけのツール", () => {
   it("読むツールは、書く(POST・PATCH・DELETE)を一度も使わない", async () => {
     for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) await callAs(supa.token(), name, {});
     expect([...supa.restMethods]).toEqual(["GET"]);
+  });
+});
+
+// ---------------------------------------------------------------- 足すだけのツール(タスク・予定)
+
+describe("add_task", () => {
+  it("タスクを1つ足す。固定の列(device_id・repeat・completed)を入れ、返す文に題名と期限が入る", async () => {
+    const token = supa.token();
+    const result = await callAs(token, ADD_TASK, { title: "履歴書を送る", dueDate: "2026-12-15", dueTime: "9:00", priority: "high", category: "就活" });
+    expect(result.isError).toBe(false);
+    expect(result.content[0].text).toContain("LIFE HUB のタスクに足しました");
+    expect(result.content[0].text).toContain("履歴書を送る");
+    expect(result.content[0].text).toContain("2026-12-15 09:00");
+    const post = supa.calls.find((c) => c.method === "POST")!;
+    expect(post.url).toBe(`${SUPA}/rest/v1/tasks?on_conflict=id`);
+    expect(post.headers.authorization).toBe(`Bearer ${token}`);
+    expect(post.headers.prefer).toContain("resolution=ignore-duplicates");
+    const [row] = post.body as Record<string, unknown>[];
+    expect(row).toMatchObject({ user_id: USER, device_id: "mcp", title: "履歴書を送る", priority: "high", due_date: "2026-12-15", due_time: "09:00", category: "就活", completed: false, repeat: "none" });
+    expect(row.id).toBe(stableId(`task|${USER}|履歴書を送る|2026-12-15`));
+  });
+
+  it("既定は priority=medium・期限なし。二重に送っても増えない(消した行も戻さない)", async () => {
+    const first = await callAs(supa.token(), ADD_TASK, { title: "牛乳を買う" });
+    expect(first.content[0].text).toContain("期限なし");
+    expect(supa.readOnly.tasks).toHaveLength(1);
+    expect(supa.readOnly.tasks[0]).toMatchObject({ priority: "medium", due_date: null });
+    const again = await callAs(supa.token(), ADD_TASK, { title: "牛乳を買う" });
+    expect(again.isError).toBe(false);
+    expect(again.content[0].text).toContain("すでにある");
+    expect(again.structuredContent.added).toBe(false);
+    expect(supa.readOnly.tasks).toHaveLength(1);
+    // 本人が消した(deleted_at が付いた)後に同じものを送っても、戻らない。
+    supa.readOnly.tasks[0].deleted_at = "2026-12-12T00:00:00Z";
+    await callAs(supa.token(), ADD_TASK, { title: "牛乳を買う" });
+    expect(supa.readOnly.tasks).toHaveLength(1);
+    expect(supa.readOnly.tasks[0].deleted_at).not.toBeNull();
+  });
+
+  it("題名が無い・日付や時刻や優先度が不正なら、何も送らずに断る", async () => {
+    for (const args of [{}, { title: "  " }, { title: "x", dueDate: "2026-02-30" }, { title: "x", dueDate: "明日" }, { title: "x", dueDate: "2026-12-15", dueTime: "25:00" }, { title: "x", dueTime: "09:00" }, { title: "x", priority: "urgent" }]) {
+      const result = await callAs(supa.token(), ADD_TASK, args);
+      expect(result.isError, JSON.stringify(args)).toBe(true);
+    }
+    expect(supa.calls).toEqual([]);
+  });
+
+  it("ログインが無ければ何も送らない。DB が止めた(403)時は、ログインし直しではなく準備の案内にする", async () => {
+    const anon = await callAs(undefined, ADD_TASK, { title: "x" });
+    expect(anon.isError).toBe(true);
+    expect(anon._meta?.["mcp/www_authenticate"]?.[0]).toContain("resource_metadata");
+    expect(supa.calls).toEqual([]);
+    supa.failNext = 403;
+    const denied = await callAs(supa.token(), ADD_TASK, { title: "x" });
+    expect(denied.isError).toBe(true);
+    expect(denied.content[0].text).toContain("044");
+    expect(denied._meta?.["mcp/www_authenticate"]).toBeUndefined();
+  });
+});
+
+describe("add_event", () => {
+  it("予定を1つ足す。固定の列を入れ、返す文に日付・時刻・題名が入る", async () => {
+    const result = await callAs(supa.token(), ADD_EVENT, { title: "面接", date: "2026-12-15", startTime: "19:30", endTime: "20:30", location: "オンライン", memo: "URL はメール" });
+    expect(result.isError).toBe(false);
+    expect(result.content[0].text).toContain("LIFE HUB の予定に足しました");
+    expect(result.content[0].text).toContain("2026-12-15 19:30〜20:30");
+    expect(result.content[0].text).toContain("面接");
+    const post = supa.calls.find((c) => c.method === "POST")!;
+    expect(post.url).toBe(`${SUPA}/rest/v1/calendar_events?on_conflict=id`);
+    expect(post.headers.prefer).toContain("resolution=ignore-duplicates");
+    const [row] = post.body as Record<string, unknown>[];
+    expect(row).toMatchObject({ user_id: USER, device_id: "mcp", title: "面接", date: "2026-12-15", start_time: "19:30", end_time: "20:30", all_day: false, location: "オンライン", memo: "URL はメール" });
+    expect(row.id).toBe(stableId(`event|${USER}|2026-12-15|19:30|面接`));
+  });
+
+  it("終日なら時刻は入れない。二重に送っても増えない", async () => {
+    const result = await callAs(supa.token(), ADD_EVENT, { title: "休み", date: "2026-12-24", allDay: true, startTime: "10:00" });
+    expect(result.content[0].text).toContain("終日");
+    expect(supa.readOnly.calendar_events[0]).toMatchObject({ all_day: true, start_time: null, end_time: null });
+    const again = await callAs(supa.token(), ADD_EVENT, { title: "休み", date: "2026-12-24", allDay: true });
+    expect(again.content[0].text).toContain("すでにある");
+    expect(supa.readOnly.calendar_events).toHaveLength(1);
+  });
+
+  it("題名・日付が無い、時刻が不正なら、何も送らずに断る", async () => {
+    for (const args of [{ date: "2026-12-15" }, { title: "x" }, { title: "x", date: "2026/13/01" }, { title: "x", date: "2026-12-15", startTime: "9時" }, { title: "x", date: "2026-12-15", endTime: "99:99" }]) {
+      const result = await callAs(supa.token(), ADD_EVENT, args);
+      expect(result.isError, JSON.stringify(args)).toBe(true);
+    }
+    expect(supa.calls).toEqual([]);
+  });
+
+  it("足すツールは、更新(PATCH)・削除(DELETE)を一度も使わない", async () => {
+    await callAs(supa.token(), ADD_TASK, { title: "a" });
+    await callAs(supa.token(), ADD_EVENT, { title: "b", date: "2026-12-15" });
+    expect([...supa.restMethods]).toEqual(["POST"]);
   });
 });

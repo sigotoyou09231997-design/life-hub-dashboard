@@ -59,6 +59,7 @@ describe("接続の同意画面", () => {
     expect(screen.getByText(/消したり書き換えたりはしません/)).toBeTruthy();
     expect(screen.getByText(/これら以外のデータは対象外/)).toBeTruthy();
     expect(screen.getByText(/予定・タスク・メモ・就活の応募先を読む/)).toBeTruthy();
+    expect(screen.getByText(/予定とタスクを足す/)).toBeTruthy();
     expect(screen.getByText(/「接続しているアプリ」から、いつでも外せます/)).toBeTruthy();
     expect((screen.getByRole("button", { name: "許可する" }) as HTMLButtonElement).disabled).toBe(false);
   });
