@@ -123,6 +123,7 @@ function Consent({ details, onDecide }: { details: ConsentDetails; onDecide: (ap
             "旅行に日程を足す(あなたが入れた予定を、消したり書き換えたりはしません)",
             "予定・タスク・メモ・就活の応募先を読む(見るだけ)",
             "予定とタスクを足す(あなたが入れたものを、消したり書き換えたりはしません)",
+            "就活の応募先の段階と次の予定を変え、メモに書き足す(会社名やこれまでのメモは変えません。消すこともしません)",
           ].map((line) => (
             <li key={line} className="flex gap-2">
               <Check size={15} className="mt-1 shrink-0 text-accent" />
