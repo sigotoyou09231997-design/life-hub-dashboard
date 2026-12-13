@@ -1310,7 +1310,13 @@ describe("043: 予定・タスク・メモ・就活は、OAuth のトークン�
           `${table} の追加`,
         ).rejects.toThrow();
       }
-      expect(await as("authenticated", OAUTH, () => rows(`update public.${table} set deleted_at = now() where id = '${id}' returning id`)), `${table} の更新`).toBe(0);
+      const markDeleted = `update public.${table} set deleted_at = now() where id = '${id}' returning id`;
+      if (table === "job_applications") {
+        // 045 で、就活は決まった列だけ更新できるようになった。削除の印(deleted_at)は変えられず、更新ごと止まる。
+        await expect(as("authenticated", OAUTH, () => db.query(markDeleted)), `${table} の削除の印`).rejects.toThrow();
+      } else {
+        expect(await as("authenticated", OAUTH, () => rows(markDeleted)), `${table} の更新`).toBe(0);
+      }
       expect(await as("authenticated", OAUTH, () => rows(`delete from public.${table} where id = '${id}' returning id`)), `${table} の削除`).toBe(0);
       expect(await as("authenticated", APP, () => count(`select count(*)::int as n from public.${table} where deleted_at is null`)), `${table} は残っている`).toBe(1);
     }
@@ -1372,5 +1378,71 @@ describe("044: タスクと予定は、OAuth のトークンで足せる(更新�
 
   it("アプリ自身のログインは、これまでどおり(足した行を更新できる)", async () => {
     expect(await as("authenticated", APP, () => rows(`update public.tasks set title = '直した' where id = '${TASK_ID}' returning id`))).toBe(1);
+  });
+});
+
+describe("045: 就活の応募先は、OAuth のトークンで、段階・次の予定・メモへの書き足しだけ変えられる", () => {
+  // 043 の describe で入れた行(持ち主は USER・会社名「テスト社」・段階 applied・メモなし)を使う。as は最後に取り消すので、行は元のまま。
+  const JOB_ID = "c4c4c4c4-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const update = (set: string, id = JOB_ID) => `update public.job_applications set ${set} where id = '${id}' returning id`;
+
+  beforeAll(async () => {
+    await db.exec(`update public.job_applications set memo = '12/1 応募' where id = '${JOB_ID}'`);
+  });
+
+  it("段階・次の予定・メモへの書き足しは、変えられる(device_id は mcp に付け替えられる)", async () => {
+    expect(
+      await as("authenticated", OAUTH, () =>
+        rows(update(`stage = 'interview1', next_date = '2026-12-20', next_time = '19:30', memo = memo || E'\\n12/13 一次面接の案内', device_id = 'mcp', updated_at = now()`)),
+      ),
+    ).toBe(1);
+    expect(await as("authenticated", OAUTH, () => rows(update(`stage = 'rejected', next_date = null, next_time = null`)))).toBe(1);
+  });
+
+  it("会社名・職種・削除の印・持ち主・予定とのつながり・mcp 以外の device_id は、変えられない(更新ごと止まる)", async () => {
+    for (const set of [
+      "company_name = '別の会社'",
+      "role = '書き換え'",
+      "deleted_at = now()",
+      `user_id = '${OTHER}'`,
+      "linked_event_id = 'f0f0f0f0-bbbb-4ccc-8ddd-eeeeeeeeeeee'",
+      "device_id = 'pc2'",
+      "stage = 'offer', company_name = '別の会社'",
+    ]) {
+      await expect(as("authenticated", OAUTH, () => db.query(update(set))), set).rejects.toThrow();
+    }
+  });
+
+  it("メモは足すことしかできない(前の文を消す・書き換えるのは止まる)", async () => {
+    for (const set of ["memo = null", "memo = ''", "memo = '書き換えた'", "memo = '12/1 応'"]) {
+      await expect(as("authenticated", OAUTH, () => db.query(update(set))), set).rejects.toThrow();
+    }
+  });
+
+  it("他人の応募先は変えられない。消した応募先にも触れない", async () => {
+    expect(await as("authenticated", { sub: OTHER, role: "authenticated", client_id: "chatgpt-client" }, () => rows(update("stage = 'rejected'")))).toBe(0);
+    const DELETED = "c5c5c5c5-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+    await db.exec(`insert into public.job_applications (id, user_id, device_id, company_name, stage, deleted_at) values ('${DELETED}','${USER}','pc','消した社','applied', now())`);
+    await expect(as("authenticated", OAUTH, () => db.query(update("stage = 'rejected'", DELETED)))).rejects.toThrow();
+  });
+
+  it("就活の表への追加と削除は、これまでどおりできない。予定・タスク・メモの更新もできない", async () => {
+    await expect(
+      as("authenticated", OAUTH, () => db.query(`insert into public.job_applications (id, user_id, device_id, company_name, stage) values ('e8e8e8e8-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','新しい社','applied')`)),
+    ).rejects.toThrow();
+    expect(await as("authenticated", OAUTH, () => rows(`delete from public.job_applications where id = '${JOB_ID}' returning id`))).toBe(0);
+    expect(await as("authenticated", OAUTH, () => rows("update public.notes set title = 'x' where id = 'c3c3c3c3-bbbb-4ccc-8ddd-eeeeeeeeeeee' returning id"))).toBe(0);
+    expect(await as("authenticated", OAUTH, () => rows("update public.tasks set title = 'x' where id = 'c2c2c2c2-bbbb-4ccc-8ddd-eeeeeeeeeeee' returning id"))).toBe(0);
+  });
+
+  it("アプリ自身のログインは、これまでどおり(会社名もメモも自由に直せる)", async () => {
+    expect(await as("authenticated", APP, () => rows(update("company_name = '直した社', memo = '書き直し', device_id = 'pc2'")))).toBe(1);
+  });
+
+  it("就活の表に残る OAuth 用の制限は、追加と削除の2つ", async () => {
+    const left = await db.query<{ policyname: string }>(
+      "select policyname from pg_policies where schemaname = 'public' and tablename = 'job_applications' and policyname like 'oauth clients%' order by 1",
+    );
+    expect(left.rows.map((row) => row.policyname)).toEqual(["oauth clients blocked", "oauth clients cannot delete"]);
   });
 });

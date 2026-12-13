@@ -29,7 +29,7 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, normalizeTime, parseItems } 
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
  */
 
-export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.2.0" };
+export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.3.0" };
 
 /** 受け付ける MCP の版。クライアントが挙げた版が無ければ、先頭(いちばん新しい)を返す。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -47,6 +47,7 @@ export const GET_JOB_APPLICATIONS = "get_job_applications";
 // 足すだけのツール(SQL 044 で、OAuth のトークンに tasks・calendar_events への insert だけを許した)。消す・書き換えはしない。
 export const ADD_TASK = "add_task";
 export const ADD_EVENT = "add_event";
+export const UPDATE_JOB_APPLICATION = "update_job_application";
 
 const ITEM_TYPES = ["transport", "lodging", "meal", "sightseeing", "other"];
 
@@ -331,6 +332,35 @@ export const ADD_EVENT_TOOL = tool({
   securitySchemes: OAUTH,
 });
 
+/** 就活の段階。値はアプリ(src/lib/jobApplications.ts の JOB_STAGES)と同じ。 */
+const JOB_STAGES = ["applied", "document", "interview1", "interview2", "final", "offer", "rejected", "declined"];
+
+export const UPDATE_JOB_APPLICATION_TOOL = tool({
+  name: UPDATE_JOB_APPLICATION,
+  title: "LIFE HUB の就活の応募先を更新する",
+  description: `ユーザーの LIFE HUB の就活タブにある応募先1件の、段階・次の予定を変え、メモに1行足す。会社名・職種の変更、メモの書き換え・削除、応募先の削除はできない(メモは足すだけ)。選考の連絡(面接の日程・結果)が届いて、ユーザーが就活タブへの反映を頼んだ時に使う。会社名が複数の応募先に当たった時は、何も変えずに候補を返すので、会社名を正確にしてもう一度呼ぶ。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    required: ["company"],
+    properties: {
+      company: { type: "string", description: "どの応募先か。会社名(一部でもよい)。例: リベルクラフト" },
+      stage: {
+        type: "string",
+        enum: JOB_STAGES,
+        description: "新しい段階。applied=応募済み、document=書類選考、interview1=一次面接、interview2=二次面接、final=最終面接、offer=内定、rejected=不合格(お見送り)、declined=辞退。変えない時は省く。",
+      },
+      nextDate: { type: "string", description: "次の予定(面接など)の日。YYYY-MM-DD。変えない時は省く。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+      nextTime: { type: "string", description: "次の予定の時刻。HH:mm(24時間)。nextDate と一緒に。", pattern: "^\\d{1,2}:\\d{2}$" },
+      clearNext: { type: "boolean", description: "次の予定(日付・時刻)を空にする時は true(結果が出て、次の予定が無くなった時など)。nextDate とは一緒に使えない。" },
+      memoAppend: { type: "string", description: "メモの最後に足す1行。いつ・どこから・何が来たかを書く。例: 12/13 18:00 doda 書類選考通過、一次面接の日程調整の依頼" },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  // 消さない・メモは足すだけ。段階と次の予定は上書きするが、元に戻せる変更。
+  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+  securitySchemes: OAUTH,
+});
+
 export const TOOLS: Tool[] = [
   SEND_TRIP_PLAN_TOOL,
   LIST_TRIPS_TOOL,
@@ -343,6 +373,7 @@ export const TOOLS: Tool[] = [
   GET_JOB_APPLICATIONS_TOOL,
   ADD_TASK_TOOL,
   ADD_EVENT_TOOL,
+  UPDATE_JOB_APPLICATION_TOOL,
 ];
 
 const INSTRUCTIONS =
@@ -595,6 +626,7 @@ interface NoteRow {
 }
 
 interface JobRow {
+  id?: string;
   company_name: string;
   role: string | null;
   stage: string;
@@ -962,6 +994,110 @@ async function addEvent(args: unknown, user: Login, ctx: McpContext): Promise<To
   return toolResult(true, message, { added, event: { title, date, startTime: startTime ?? null, endTime: endTime ?? null, allDay, location: location ?? null, memo: memo ?? null } });
 }
 
+// ---------------------------------------------------------------- 就活の応募先を更新するツール
+
+/** 会社名を見比べるために、表記の揺れ(株式会社・(株)・全角半角・空白)をそろえる。 */
+export function normalizeCompany(name: string): string {
+  return name
+    .normalize("NFKC")
+    .replace(/株式会社|有限会社|合同会社|\(株\)|\(有\)|㈱/g, "")
+    .replace(/\s+/g, "")
+    .toLowerCase();
+}
+
+function describeNext(date: string | null | undefined, time: string | null | undefined): string {
+  return date ? `${date}${time ? ` ${time}` : ""}` : "なし";
+}
+
+async function updateJobApplication(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const company = shortText(value.company, 100);
+  if (!company || !filterText(company)) return toolResult(false, "どの応募先か(company)を、会社名で入れてください。");
+
+  let stage: string | undefined;
+  if (value.stage !== undefined && value.stage !== null && value.stage !== "") {
+    if (typeof value.stage !== "string" || !JOB_STAGES.includes(value.stage)) return toolResult(false, `段階(stage)は ${JOB_STAGES.join("・")} のどれかにしてください。`);
+    stage = value.stage;
+  }
+  let nextDate: string | undefined;
+  if (value.nextDate !== undefined && value.nextDate !== null && value.nextDate !== "") {
+    nextDate = normalizeDate(value.nextDate);
+    if (!nextDate) return toolResult(false, "次の予定の日(nextDate)は YYYY-MM-DD で入れてください。");
+  }
+  let nextTime: string | undefined;
+  if (value.nextTime !== undefined && value.nextTime !== null && value.nextTime !== "") {
+    nextTime = normalizeTime(value.nextTime);
+    if (!nextTime) return toolResult(false, "次の予定の時刻(nextTime)は HH:mm で入れてください。");
+    if (!nextDate) return toolResult(false, "次の予定の時刻(nextTime)を入れる時は、日(nextDate)も入れてください。");
+  }
+  const clearNext = value.clearNext === true;
+  if (clearNext && nextDate) return toolResult(false, "次の予定を空にする(clearNext)と、次の予定を入れる(nextDate)は、一緒には使えません。");
+  const memoAppend = shortText(value.memoAppend, 500);
+  if (!stage && !nextDate && !clearNext && !memoAppend) return toolResult(false, "変えること(stage・nextDate・clearNext・memoAppend のどれか)を入れてください。");
+
+  // どの応募先かを決める。1件に決まらない時は、何も変えずに候補を返す(違う会社を書き換えないため)。
+  const reply = await rest(
+    `job_applications?deleted_at=is.null&company_name=ilike.*${encodeURIComponent(filterText(company))}*&select=id,company_name,role,stage,next_date,next_time,memo&order=updated_at.desc&limit=20`,
+    user.token,
+  );
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const rows = (Array.isArray(reply.data) ? reply.data : []) as JobRow[];
+  if (rows.length === 0) return toolResult(false, `「${company}」の応募先は就活タブにありません。会社名を確かめてください(新しく足すことはできません)。`);
+  let target: JobRow | undefined = rows.length === 1 ? rows[0] : undefined;
+  if (!target) {
+    const exact = rows.filter((row) => normalizeCompany(row.company_name) === normalizeCompany(company));
+    if (exact.length === 1) target = exact[0];
+  }
+  if (!target || !target.id) {
+    const names = rows.map((row) => `- ${row.company_name}${row.role ? `(${row.role})` : ""}: ${STAGE_LABEL[row.stage] ?? row.stage}`);
+    return toolResult(false, `「${company}」に当たる応募先が${rows.length}件あるので、どれも変えていません。会社名を正確にして、もう一度呼んでください。\n${names.join("\n")}`, {
+      candidates: rows.map((row) => ({ company: row.company_name, role: row.role, stage: row.stage })),
+    });
+  }
+
+  const patch: Record<string, unknown> = {
+    // 端末の同期は、自分の端末の印(device_id)が付いた行を「自分の変更の跳ね返り」として読み飛ばす(src/lib/sync.ts)。
+    // 元の行を作った端末にも反映されるよう、MCP の印に付け替える。
+    device_id: MCP_DEVICE_ID,
+    updated_at: new Date().toISOString(),
+  };
+  const changes: string[] = [];
+  if (stage && stage !== target.stage) {
+    patch.stage = stage;
+    changes.push(`段階 ${STAGE_LABEL[target.stage] ?? target.stage} → ${STAGE_LABEL[stage]}`);
+  }
+  if (nextDate) {
+    patch.next_date = nextDate;
+    patch.next_time = nextTime ?? null;
+    changes.push(`次の予定 ${describeNext(target.next_date, target.next_time)} → ${describeNext(nextDate, nextTime)}`);
+  } else if (clearNext && (target.next_date || target.next_time)) {
+    patch.next_date = null;
+    patch.next_time = null;
+    changes.push(`次の予定 ${describeNext(target.next_date, target.next_time)} → なし`);
+  }
+  if (memoAppend) {
+    patch.memo = target.memo ? `${target.memo}\n${memoAppend}` : memoAppend;
+    changes.push(`メモに足した: ${memoAppend}`);
+  }
+  if (changes.length === 0) return toolResult(true, `「${target.company_name}」は、もうその内容なので、変えていません。`, { updated: false, company: target.company_name });
+
+  const updated = await rest(`job_applications?id=eq.${encodeURIComponent(target.id)}`, user.token, { method: "PATCH", body: patch, prefer: "return=representation" });
+  // DB が更新を止めた時(SQL 045 が未実行)は、行が1つも返らない(RLS は止めた行を黙って外す)。
+  if (updated.status >= 200 && updated.status < 300 && !(Array.isArray(updated.data) && updated.data.length > 0)) {
+    return toolResult(false, "LIFE HUB 側で、この接続からの就活の応募先の更新がまだ許可されていません。LIFE HUB の持ち主に、準備(SQL 045)が済んでいるか確かめてもらってください。");
+  }
+  const updateFailure = addFailure(updated, ctx.baseUrl);
+  if (updateFailure) return updateFailure;
+  return toolResult(true, `「${target.company_name}」を更新しました。\n${changes.map((c) => `- ${c}`).join("\n")}`, {
+    updated: true,
+    company: target.company_name,
+    stage: (patch.stage as string | undefined) ?? target.stage,
+    nextDate: "next_date" in patch ? patch.next_date : target.next_date,
+    nextTime: "next_time" in patch ? patch.next_time : target.next_time,
+  });
+}
+
 /** ツール1つを呼ぶ。ログインが要るツールは、トークンを確かめてから、その人の権限で動く。知らないツールは null。 */
 export async function callTool(name: string, args: unknown, ctx: McpContext): Promise<ToolResult | null> {
   if (name === SEND_TRIP_PLAN) {
@@ -972,7 +1108,7 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       ...(skipped !== undefined ? { skipped } : {}),
     });
   }
-  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT].includes(name)) return null;
+  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION].includes(name)) return null;
 
   const verified = await verifyAccessToken(ctx.accessToken);
   if (!verified.ok) return authRequiredResult(ctx.baseUrl, verified.reason);
@@ -996,6 +1132,8 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       return addTask(args, user, ctx);
     case ADD_EVENT:
       return addEvent(args, user, ctx);
+    case UPDATE_JOB_APPLICATION:
+      return updateJobApplication(args, user, ctx);
     default:
       return getTripSchedule(args, user, ctx);
   }

@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-13-259",
+    date: "2026-12-13",
+    area: "就活",
+    title: "Claude などから、就活の応募先の段階・次の予定・メモを更新できるようにしました",
+    description:
+      "LIFE HUB につないだ Claude などに「〇〇は不合格だった」「〇〇の一次面接は12/20 19時」と頼むと、就活タブの応募先の段階と次の予定が変わり、メモの最後に1行足されます。会社名や職種、これまでのメモは変えられず、応募先を消すこともできません。会社名が複数の応募先に当たった時は、何も変えずに聞き返します。使うには、データベースの準備(SQL 045)が必要です。",
+  },
+  {
     id: "2026-12-09-258",
     date: "2026-12-09",
     area: "予定・タスク",

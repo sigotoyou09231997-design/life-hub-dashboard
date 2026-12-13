@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler, {
   ADD_SCHEDULE_ITEMS,
   ADD_EVENT,
+  UPDATE_JOB_APPLICATION,
   ADD_TASK,
   CREATE_TRIP,
   GET_TRIP_SCHEDULE,
@@ -87,6 +88,8 @@ class FakeSupabase {
   readOnly: Record<string, Record<string, unknown>[]> = { calendar_events: [], tasks: [], notes: [], job_applications: [] };
   /** 読むだけの表のうち、足す(POST)ことも許している表(SQL 044)。 */
   insertable = new Set(["tasks", "calendar_events"]);
+  /** 読むだけの表のうち、更新(PATCH)も許している表(SQL 045)。外すと、DB が止めた時と同じく 0 行が返る。 */
+  updatable = new Set(["job_applications"]);
   /** 次のREST呼び出しを、この状態で失敗させる(ステータス)。 */
   failNext?: number;
   rpcReply: { status: number; body: unknown } = { status: 200, body: { ok: true, received: 1 } };
@@ -133,8 +136,23 @@ class FakeSupabase {
         }
         return this.reply(201, inserted);
       }
+      if (method === "PATCH") {
+        // RLS が止めた更新は、エラーではなく 0 行になる(PostgREST)。
+        if (!this.updatable.has(table)) return this.reply(200, []);
+        const id = (params.get("id") ?? "").replace("eq.", "");
+        const target = this.readOnly[table].find((row) => row.id === id && row.deleted_at == null);
+        if (!target) return this.reply(200, []);
+        Object.assign(target, body as Record<string, unknown>);
+        return this.reply(200, [target]);
+      }
       if (method !== "GET") return this.reply(405, null);
-      return this.reply(200, this.readOnly[table].filter((row) => row.deleted_at == null));
+      let found = this.readOnly[table].filter((row) => row.deleted_at == null);
+      const like = params.get("company_name");
+      if (like) {
+        const word = like.replace(/^ilike\.\*|\*$/g, "").toLowerCase();
+        found = found.filter((row) => String(row.company_name).toLowerCase().includes(word));
+      }
+      return this.reply(200, found);
     }
     const store = table === "trips" ? this.trips : this.schedule;
     if (method === "GET") {
@@ -242,21 +260,21 @@ describe("initialize / ping / 通知", () => {
 // ---------------------------------------------------------------- tools/list
 
 describe("tools/list", () => {
-  it("11のツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
+  it("12のツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
     const reply = (await handleMcpMessage(rpc("tools/list"))) as { result: { tools: typeof TOOLS } };
     const byName = Object.fromEntries(reply.result.tools.map((tool) => [tool.name, tool]));
     expect(Object.keys(byName).sort()).toEqual(
-      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT].sort(),
+      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION].sort(),
     );
     expect(byName[SEND_TRIP_PLAN].securitySchemes).toEqual([{ type: "noauth" }]);
-    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT]) {
+    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION]) {
       expect(byName[name].securitySchemes[0].type, name).toBe("oauth2");
       // ChatGPT が読む場所(_meta)にも同じものを置く。
       expect(byName[name]._meta.securitySchemes, name).toEqual(byName[name].securitySchemes);
     }
   });
 
-  it("消す・上書きする種類のツールは無い。読むだけのものには readOnlyHint を付ける", () => {
+  it("消す種類のツールは無い。読むだけのものには readOnlyHint を付ける。更新できるのは就活の応募先だけ", () => {
     for (const tool of TOOLS) expect(tool.annotations.destructiveHint, tool.name).toBe(false);
     expect(TOOLS.find((t) => t.name === LIST_TRIPS)?.annotations.readOnlyHint).toBe(true);
     expect(TOOLS.find((t) => t.name === GET_TRIP_SCHEDULE)?.annotations.readOnlyHint).toBe(true);
@@ -265,7 +283,9 @@ describe("tools/list", () => {
     for (const name of [ADD_TASK, ADD_EVENT]) {
       expect(TOOLS.find((t) => t.name === name)?.annotations, name).toEqual({ readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false });
     }
-    expect(TOOLS.map((t) => t.name).some((name) => /delete|remove|update/.test(name))).toBe(false);
+    expect(TOOLS.map((t) => t.name).some((name) => /delete|remove/.test(name))).toBe(false);
+    // 書き換えるツールは、就活の応募先の更新(段階・次の予定・メモへの書き足しだけ。SQL 045)の1つだけ。
+    expect(TOOLS.map((t) => t.name).filter((name) => /update/.test(name))).toEqual([UPDATE_JOB_APPLICATION]);
     // 金額の項目は、どのツールも持たない(GPTの見積もりが旅行の費用に積まれないように)。
     expect(JSON.stringify(TOOLS.map((t) => t.inputSchema))).not.toMatch(/amount|price/);
   });
@@ -945,5 +965,102 @@ describe("add_event", () => {
     await callAs(supa.token(), ADD_TASK, { title: "a" });
     await callAs(supa.token(), ADD_EVENT, { title: "b", date: "2026-12-15" });
     expect([...supa.restMethods]).toEqual(["POST"]);
+  });
+});
+
+describe("update_job_application", () => {
+  const seedJob = (overrides: Record<string, unknown> = {}) => {
+    const row = { id: "j1j1j1j1-bbbb-4ccc-8ddd-eeeeeeeeeeee", user_id: USER, device_id: "pc", company_name: "株式会社リベルクラフト", role: "AIエンジニア", stage: "interview1", next_date: "2026-12-13", next_time: "10:30", memo: "12/11 応募", deleted_at: null, ...overrides };
+    supa.readOnly.job_applications.push(row);
+    return row;
+  };
+  const patches = () => supa.calls.filter((c) => c.method === "PATCH");
+
+  it("段階を変え、次の予定を空にし、メモの最後に1行足す。device_id は mcp に付け替える", async () => {
+    const row = seedJob();
+    const token = supa.token();
+    const result = await callAs(token, UPDATE_JOB_APPLICATION, { company: "リベルクラフト", stage: "rejected", clearNext: true, memoAppend: "12/20 メールで不合格の連絡" });
+    expect(result.isError).toBe(false);
+    expect(result.content[0].text).toContain("「株式会社リベルクラフト」を更新しました");
+    expect(result.content[0].text).toContain("段階 一次面接 → 不合格");
+    expect(result.content[0].text).toContain("次の予定 2026-12-13 10:30 → なし");
+    const [patch] = patches();
+    expect(patch.url).toBe(`${SUPA}/rest/v1/job_applications?id=eq.${row.id}`);
+    expect(patch.headers.authorization).toBe(`Bearer ${token}`);
+    expect(patch.body).toMatchObject({ stage: "rejected", next_date: null, next_time: null, memo: "12/11 応募\n12/20 メールで不合格の連絡", device_id: "mcp" });
+    // 会社名・職種・削除の印には触らない。
+    expect(Object.keys(patch.body as object).sort()).toEqual(["device_id", "memo", "next_date", "next_time", "stage", "updated_at"]);
+    expect(row).toMatchObject({ company_name: "株式会社リベルクラフト", role: "AIエンジニア", deleted_at: null });
+  });
+
+  it("次の予定を入れる。メモが空なら、足す1行だけになる", async () => {
+    seedJob({ memo: null, next_date: null, next_time: null });
+    const result = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "リベルクラフト", nextDate: "2026-12-20", nextTime: "9:00", memoAppend: "二次面接の案内" });
+    expect(result.isError).toBe(false);
+    expect(patches()[0].body).toMatchObject({ next_date: "2026-12-20", next_time: "09:00", memo: "二次面接の案内" });
+    expect(patches()[0].body).not.toHaveProperty("stage");
+  });
+
+  it("会社名が複数に当たったら、どれも変えずに候補を返す。表記の揺れを除いて1つに決まれば、それを変える", async () => {
+    seedJob({ id: "a1", company_name: "株式会社テスト" });
+    seedJob({ id: "a2", company_name: "テスト工業株式会社" });
+    const ambiguous = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "テスト工", stage: "rejected" });
+    expect(ambiguous.isError).toBe(false);
+    expect(patches()[0].url).toContain("id=eq.a2");
+    supa.calls = [];
+    const two = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "テス", stage: "rejected" });
+    expect(two.isError).toBe(true);
+    expect(two.content[0].text).toContain("2件");
+    expect(two.structuredContent.candidates).toHaveLength(2);
+    expect(patches()).toEqual([]);
+    const exact = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "(株)テスト", stage: "document" });
+    expect(exact.isError).toBe(true); // 「(株)テスト」は絞り込みの文字(括弧)を外すと「株 テスト」になり、どちらにも当たらない
+    const exact2 = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "テスト", stage: "document" });
+    expect(exact2.isError).toBe(false);
+    expect(patches()[0].url).toContain("id=eq.a1");
+  });
+
+  it("見つからない・変えることが無い・値が不正なら、何も変えずに断る", async () => {
+    seedJob();
+    for (const args of [
+      { company: "存在しない社", stage: "rejected" },
+      { company: "リベルクラフト" },
+      { stage: "rejected" },
+      { company: "リベルクラフト", stage: "passed" },
+      { company: "リベルクラフト", nextDate: "12/20" },
+      { company: "リベルクラフト", nextTime: "10:00" },
+      { company: "リベルクラフト", nextDate: "2026-12-20", clearNext: true },
+    ]) {
+      const result = await callAs(supa.token(), UPDATE_JOB_APPLICATION, args);
+      expect(result.isError, JSON.stringify(args)).toBe(true);
+    }
+    expect(patches()).toEqual([]);
+  });
+
+  it("もう同じ内容なら、更新しない", async () => {
+    seedJob();
+    const result = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "リベルクラフト", stage: "interview1" });
+    expect(result.isError).toBe(false);
+    expect(result.structuredContent.updated).toBe(false);
+    expect(patches()).toEqual([]);
+  });
+
+  it("DB が更新を止めた(SQL 045 が未実行で 0 行)時は、準備の案内を返す。ログインが無ければ何も読まない", async () => {
+    seedJob();
+    supa.updatable.clear();
+    const denied = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "リベルクラフト", stage: "rejected" });
+    expect(denied.isError).toBe(true);
+    expect(denied.content[0].text).toContain("045");
+    supa.calls = [];
+    const anon = await callAs(undefined, UPDATE_JOB_APPLICATION, { company: "リベルクラフト", stage: "rejected" });
+    expect(anon.isError).toBe(true);
+    expect(supa.calls).toEqual([]);
+  });
+
+  it("消した応募先は変えない(削除・追加は一度も使わない)", async () => {
+    seedJob({ deleted_at: "2026-12-01T00:00:00Z" });
+    const result = await callAs(supa.token(), UPDATE_JOB_APPLICATION, { company: "リベルクラフト", stage: "rejected" });
+    expect(result.isError).toBe(true);
+    expect([...supa.restMethods]).toEqual(["GET"]);
   });
 });
