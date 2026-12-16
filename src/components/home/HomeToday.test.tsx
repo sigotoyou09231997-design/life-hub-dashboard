@@ -89,6 +89,23 @@ describe("ホームの「今日」", () => {
     expect(onComplete).toHaveBeenCalledWith("task-1");
   });
 
+  it("演出の途中で画面が隠れたら(別のアプリへ移った・閉じた)、待たずに完了を伝える。あとで2回目は伝えない", () => {
+    vi.useFakeTimers();
+    const onComplete = vi.fn();
+    renderToday(list([row({ key: "t1", kind: "task", title: "請求書を送る", lead: "17:00", taskId: "task-1" })]), { onComplete });
+    fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
+    expect(onComplete).not.toHaveBeenCalled();
+    act(() => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(onComplete).toHaveBeenCalledWith("task-1");
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
   it("会議のリンクがある予定には「参加」、期限切れが出し切れない時は「ほかN件」", () => {
     renderToday(
       list([row({ key: "e1", title: "面談", meeting: { service: "Google Meet", url: "https://meet.google.com/abc-defg-hij" } })], { overdueMore: 2 }),

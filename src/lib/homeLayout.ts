@@ -69,7 +69,8 @@ export function tripRing(trip: { status: string; startDate: string; endDate: str
   if (trip.status === "ongoing" || today <= trip.endDate) {
     const nth = Math.max(1, 1 - days);
     const total = Math.max(1, differenceInCalendarDays(parseISO(trip.endDate), parseISO(trip.startDate)) + 1);
-    return { top: "旅行中", value: String(nth), unit: "日目", ratio: Math.min(1, nth / total) };
+    // 帯の札に「旅行中」と出るので、輪の上の字は「いま」(同じ言葉を2回出さない)。
+    return { top: "いま", value: String(nth), unit: "日目", ratio: Math.min(1, nth / total) };
   }
   return null;
 }
@@ -221,7 +222,12 @@ interface TodayInput<E, T> {
 }
 
 /**
- * 「今日」の一覧: 期限切れのやること(古い順に3件まで)→ 終日の予定 → 時刻のある予定とやること(時刻順)→ 時刻の無いやること。
+ * 「今日」の一覧。上から:
+ *   1. 期限切れのやること … 期日が今日より前の物は古い順に3件まで(残りは「ほかN件」)。今日の時刻を過ぎた物は、今日の用事なので全部出す
+ *   2. 終日の予定
+ *   3. これからの予定とやること(時刻順。進行中の予定もここ。次の予定に「あと19分」の印)
+ *   4. 時刻の無いやること(「今日中」)
+ *   5. もう終わった今日の予定(薄く。これからの物を先に見せるため、下へ回す)
  * 1つも無い日は、この先の予定とやることを3行まで(左に「あした」などの日)。
  */
 export function todayRows<E extends EventLike, T extends TaskLike>({ events, tasks, overdue, today, nowMinutes }: TodayInput<E, T>): TodayList {
@@ -229,7 +235,9 @@ export function todayRows<E extends EventLike, T extends TaskLike>({ events, tas
     .filter((task) => !task.completed && !task.parentTaskId)
     .sort((a, b) => `${a.dueDate ?? ""} ${a.dueTime ?? ""}`.localeCompare(`${b.dueDate ?? ""} ${b.dueTime ?? ""}`));
   const lateIds = new Set(late.map((task) => task.id).filter(Boolean));
-  const lateRows: TodayRow[] = late.slice(0, OVERDUE_ROWS).map((task) => ({
+  const lateBefore = late.filter((task) => (task.dueDate ?? "") < today);
+  const lateToday = late.filter((task) => task.dueDate === today);
+  const lateRows: TodayRow[] = [...lateBefore.slice(0, OVERDUE_ROWS), ...lateToday].map((task) => ({
     key: `late:${task.id ?? task.title}`,
     kind: "task",
     date: task.dueDate ?? today,
@@ -295,8 +303,9 @@ export function todayRows<E extends EventLike, T extends TaskLike>({ events, tas
     else timed.push({ at, order: 1, row: { ...row, lead: task.dueTime ?? "", leadTone: "time" } });
   }
 
-  const rows = [...lateRows, ...allDay, ...timed.sort((a, b) => a.at - b.at || a.order - b.order).map((entry) => entry.row), ...untimed];
-  if (rows.length > 0) return { rows, overdueMore: Math.max(0, late.length - OVERDUE_ROWS), fallback: false };
+  const timedRows = timed.sort((a, b) => a.at - b.at || a.order - b.order).map((entry) => entry.row);
+  const rows = [...lateRows, ...allDay, ...timedRows.filter((row) => !row.past), ...untimed, ...timedRows.filter((row) => row.past)];
+  if (rows.length > 0) return { rows, overdueMore: Math.max(0, lateBefore.length - OVERDUE_ROWS), fallback: false };
 
   const ahead = upcomingRows(events, tasks, aheadDates(today).slice(1), UPCOMING_ROWS).map<TodayRow>((row) => ({
     key: row.key,
@@ -338,10 +347,11 @@ export interface SpendPreset {
   store?: string;
 }
 
-/** いつもの支出を探す日数・1回押すだけで入れてよい金額の上限・店の名前をそのまま出す長さの上限。 */
+/** いつもの支出を探す日数・1回押すだけで入れてよい金額の上限・店の名前をそのまま出す長さの上限・「いつもの」と呼ぶ回数。 */
 const PRESET_LOOKBACK_DAYS = 90;
 const PRESET_MAX_AMOUNT = 5000;
 const PRESET_LABEL_MAX = 6;
+const PRESET_MIN_COUNT = 2;
 
 interface SpendRow {
   type: string;
@@ -355,12 +365,13 @@ interface SpendRow {
 }
 
 /**
- * 「いつもの支出」: 直近90日の支出を「名前＋金額」でまとめ、回数の多い順(同じなら新しい順)に、名前の違う物を limit 件。
+ * 「いつもの支出」: 直近90日の支出を「名前＋金額」でまとめ、2回以上入れた物を、回数の多い順(同じなら日付の新しい順)に、
+ * 名前の違う物を limit 件。1回きりの買い物は「いつもの」にしない。
  * 固定費と、5,000円を超える物は入れない(1回押すだけで記録するので、間違えても小さく済む物だけ)。
  */
 export function quickSpendPresets(rows: SpendRow[], today: string, limit = SPEND_PRESETS): SpendPreset[] {
   const since = toDateStr(addDays(parseISO(today), -PRESET_LOOKBACK_DAYS));
-  const groups = new Map<string, { preset: SpendPreset; count: number; last: number }>();
+  const groups = new Map<string, { preset: SpendPreset; count: number; lastDate: string; last: number }>();
   for (const row of rows) {
     if (row.type !== "expense" || row.isFixed || !(row.amount > 0) || row.amount > PRESET_MAX_AMOUNT) continue;
     if (row.date < since || row.date > today) continue;
@@ -369,10 +380,12 @@ export function quickSpendPresets(rows: SpendRow[], today: string, limit = SPEND
     const key = `${label}|${row.amount}`;
     const preset: SpendPreset = { key, label, amount: row.amount, category: row.category, method: row.method, store: store || undefined };
     const group = groups.get(key);
-    if (!group) groups.set(key, { preset, count: 1, last: row.createdAt });
+    if (!group) groups.set(key, { preset, count: 1, lastDate: row.date, last: row.createdAt });
     else {
       group.count += 1;
-      if (row.createdAt > group.last) {
+      // 記録に使う支払い方法と店の名前は、いちばん新しい回の物。
+      if (row.date > group.lastDate || (row.date === group.lastDate && row.createdAt > group.last)) {
+        group.lastDate = row.date;
         group.last = row.createdAt;
         group.preset = preset;
       }
@@ -380,7 +393,8 @@ export function quickSpendPresets(rows: SpendRow[], today: string, limit = SPEND
   }
   const picked: SpendPreset[] = [];
   const names = new Set<string>();
-  for (const group of [...groups.values()].sort((a, b) => b.count - a.count || b.last - a.last)) {
+  const usual = [...groups.values()].filter((group) => group.count >= PRESET_MIN_COUNT);
+  for (const group of usual.sort((a, b) => b.count - a.count || b.lastDate.localeCompare(a.lastDate) || b.last - a.last)) {
     if (names.has(group.preset.label)) continue;
     names.add(group.preset.label);
     picked.push(group.preset);

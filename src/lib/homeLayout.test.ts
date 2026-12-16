@@ -43,7 +43,8 @@ describe("ホームの土台(日付・旅行の数え方)", () => {
     // 30日より先は、輪がほぼ空(細い印だけ)。
     expect(tripRing({ status: "planning", startDate: "2027-03-01", endDate: "2027-03-03" }, today)?.ratio).toBe(0.04);
     expect(tripRing({ status: "planning", startDate: today, endDate: "2026-12-16" }, today)).toEqual({ top: "本日", value: "出発", unit: "", ratio: 1 });
-    expect(tripRing({ status: "ongoing", startDate: "2026-12-13", endDate: "2026-12-16" }, today)).toEqual({ top: "旅行中", value: "2", unit: "日目", ratio: 0.5 });
+    // 旅行中は「いま 2日目」(帯の札に「旅行中」と出るので、輪では言い直さない)。
+    expect(tripRing({ status: "ongoing", startDate: "2026-12-13", endDate: "2026-12-16" }, today)).toEqual({ top: "いま", value: "2", unit: "日目", ratio: 0.5 });
     expect(tripRing({ status: "completed", startDate: "2026-12-01", endDate: "2026-12-03" }, today)).toBeNull();
   });
 
@@ -89,7 +90,7 @@ describe("ホームの「今日」(2026-12-17: 予定とやることを1つの�
     expect(list.rows.map((r) => (r.taskId ? "○" : "-")).join("")).toBe("○--○-○");
   });
 
-  it("次の予定に「あと19分」の印(1件だけ)。始まっている予定は「進行中」、終わった予定は薄くする", () => {
+  it("次の予定に「あと19分」の印(1件だけ)。始まっている予定は「進行中」。終わった予定は薄くして、これからの物の下へ回す", () => {
     const events = [
       ev("朝会", today, { startTime: "08:00", endTime: "08:30" }),
       ev("作業", today, { startTime: "09:00", endTime: "10:00" }),
@@ -97,22 +98,33 @@ describe("ホームの「今日」(2026-12-17: 予定とやることを1つの�
       ev("歯医者", today, { startTime: "18:30" }),
     ];
     const rows = todayRows({ events, tasks: [], overdue: [], today, nowMinutes: nineForty }).rows;
-    expect(rows.map((r) => `${r.title}:${r.badge ?? ""}:${r.leadTone}:${r.past ? "past" : ""}`)).toEqual(["朝会::time:past", "作業:進行中:time:", "定例:あと19分:next:", "歯医者::time:"]);
+    expect(rows.map((r) => `${r.title}:${r.badge ?? ""}:${r.leadTone}:${r.past ? "past" : ""}`)).toEqual(["作業:進行中:time:", "定例:あと19分:next:", "歯医者::time:", "朝会::time:past"]);
+    // 時刻の無いやることは、終わった予定より上。
+    const withTask = todayRows({ events, tasks: [tk("買い物", today)], overdue: [], today, nowMinutes: nineForty }).rows;
+    expect(withTask.map((r) => r.title)).toEqual(["作業", "定例", "歯医者", "買い物", "朝会"]);
     // 夜になって今日の予定が全部終わったら、印は付かない。
     expect(todayRows({ events, tasks: [], overdue: [], today, nowMinutes: 23 * 60 }).rows.some((r) => r.badge)).toBe(false);
   });
 
-  it("期限切れは古い順に3件まで。残りは件数だけ返す(「ほかN件」)。今日の時刻を過ぎた物は期限切れの方にだけ出す", () => {
-    const overdue = [
-      tk("d", today, { dueTime: "08:00" }),
-      tk("a", "2026-12-01"),
-      tk("b", "2026-12-10"),
-      tk("c", "2026-12-13"),
-      tk("e", today, { dueTime: "09:00" }),
-    ];
-    const list = todayRows({ events: [], tasks: [...overdue, tk("f", today)], overdue, today, nowMinutes: nineForty });
-    expect(list.rows.map((r) => `${r.lead}:${r.title}:${r.sub}`)).toEqual(["期限切れ:a:12/1 まで", "期限切れ:b:12/10 まで", "期限切れ:c:きのうまで", "今日中:f:その他"]);
+  it("期日が今日より前の期限切れは、古い順に3件まで。残りは件数だけ返す(「ほかN件」)", () => {
+    const overdue = [tk("d", "2026-12-13"), tk("a", "2026-11-20"), tk("b", "2026-12-01"), tk("c", "2026-12-10"), tk("e", "2026-12-12")];
+    const list = todayRows({ events: [], tasks: [tk("f", today)], overdue, today, nowMinutes: nineForty });
+    expect(list.rows.map((r) => `${r.lead}:${r.title}:${r.sub}`)).toEqual(["期限切れ:a:11/20 まで", "期限切れ:b:12/1 まで", "期限切れ:c:12/10 まで", "今日中:f:その他"]);
     expect(list.overdueMore).toBe(2);
+  });
+
+  it("今日の時刻を過ぎたやることは、今日の用事なので「ほかN件」に隠さず全部出す(期限切れの方にだけ。時刻の行には重ねない)", () => {
+    const overdue = [tk("d", today, { dueTime: "08:00" }), tk("a", "2026-12-01"), tk("b", "2026-12-10"), tk("c", "2026-12-13"), tk("e", today, { dueTime: "09:00" })];
+    const list = todayRows({ events: [], tasks: [...overdue, tk("f", today)], overdue, today, nowMinutes: nineForty });
+    expect(list.rows.map((r) => `${r.lead}:${r.title}:${r.sub}`)).toEqual([
+      "期限切れ:a:12/1 まで",
+      "期限切れ:b:12/10 まで",
+      "期限切れ:c:きのうまで",
+      "期限切れ:d:今日 08:00 まで",
+      "期限切れ:e:今日 09:00 まで",
+      "今日中:f:その他",
+    ]);
+    expect(list.overdueMore).toBe(0);
   });
 
   it("場所に会議の URL がそのまま入っている予定は、ひとことに URL を出さない(その行には「参加」が出る)", () => {
@@ -188,7 +200,7 @@ describe("ホームのお金(2026-12-17: 使うペースと、いつもの支出
     ...extra,
   });
 
-  it("いつもの支出: 回数の多い順(同じなら新しい順)に、名前の違う物を2つ。店の名前が長ければ分類の名前で出す", () => {
+  it("いつもの支出: 2回以上入れた物を、回数の多い順(同じなら日付の新しい順)に、名前の違う物を2つ。店の名前が長ければ分類の名前で出す", () => {
     const today = "2026-12-14";
     const presets = quickSpendPresets(
       [
@@ -205,13 +217,25 @@ describe("ホームのお金(2026-12-17: 使うペースと、いつもの支出
     expect(presets.map((p) => `${p.label} ¥${p.amount}`)).toEqual(["ランチ ¥900", "コンビニ ¥500"]);
     // 記録に使うのは、いちばん新しい回の支払い方法と店の名前。
     expect(presets[0]).toMatchObject({ category: "食費", method: "PayPay", store: "ランチ" });
-    expect(quickSpendPresets([row("とても長い名前のスーパーマーケット", 1280, "2026-12-13", 9, { category: "日用品" })], today)[0].label).toBe("日用品");
+    const long = (date: string, at: number) => row("とても長い名前のスーパーマーケット", 1280, date, at, { category: "日用品" });
+    expect(quickSpendPresets([long("2026-12-12", 8), long("2026-12-13", 9)], today)[0].label).toBe("日用品");
+  });
+
+  it("いつもの支出: 1回きりの買い物は入れない。回数が同じなら、最近使った方が先", () => {
+    const today = "2026-12-14";
+    expect(quickSpendPresets([row("映画", 1900, "2026-12-13", 9)], today)).toEqual([]);
+    const presets = quickSpendPresets(
+      [row("パン屋", 480, "2026-11-01", 1), row("パン屋", 480, "2026-11-02", 2), row("カフェ", 620, "2026-12-01", 3), row("カフェ", 620, "2026-12-10", 4)],
+      today,
+    );
+    expect(presets.map((p) => p.label)).toEqual(["カフェ", "パン屋"]);
   });
 
   it("いつもの支出に入れない物: 固定費・収入・5,000円を超える物・90日より前・先の日付", () => {
     const today = "2026-12-14";
     expect(
       quickSpendPresets(
+        // どれも2回ずつ入っている(回数の決まりではなく、それぞれの理由で外れることを確かめる)。
         [
           row("家賃", 4000, "2026-12-01", 1, { isFixed: true }),
           row("給与", 3000, "2026-12-01", 2, { type: "income" }),
@@ -219,7 +243,7 @@ describe("ホームのお金(2026-12-17: 使うペースと、いつもの支出
           row("古い", 500, "2026-08-01", 4),
           row("先", 500, "2026-12-20", 5),
           row("0円", 0, "2026-12-01", 6),
-        ],
+        ].flatMap((item) => [item, { ...item, createdAt: item.createdAt + 100 }]),
         today,
       ),
     ).toEqual([]);

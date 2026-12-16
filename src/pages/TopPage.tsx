@@ -176,10 +176,26 @@ export default function TopPage() {
   const heading = format(parseISO(today), "M月d日 EEEE", { locale: ja });
   const blocks = `${hide.money ? " no-money" : ""}${hide.schedule ? " no-today" : ""}${hide.trips ? " no-trip" : ""}${concerns.length === 0 ? " no-attention" : ""}`;
 
+  // 4. 次の旅行: 写真の帯。旅行がまだ無ければ、1行の入口。
+  const tripBlock = !hide.trips && (
+    <section key="trip" className="hm-block hm-block--trip" data-reveal={desktop ? "2" : "4"} aria-label="次の旅行">
+      {tripsResult === undefined ? (
+        <div className="hm-card hm-trip is-loading" aria-hidden="true" />
+      ) : featuredTrip ? (
+        <HomeTrip trip={featuredTrip} cover={tripCover} ring={tripRing(featuredTrip, today)} when={shortRange(featuredTrip.startDate, featuredTrip.endDate)} facts={tripFacts} desktop={desktop} />
+      ) : (
+        <HomeTripInvite />
+      )}
+    </section>
+  );
+  // 「使う機能」で全部を隠していて、気になることも無い時。真っ白にしない。
+  const nothingToShow = hide.money && hide.schedule && hide.trips && concerns.length === 0;
+
   return (
     <div className={`hm-home${blocks}`} ref={motionRef}>
       {/* 画面の大見出し。見た目には出さない(上の帯とナビで分かる)が、読み上げと見出しの移動のために置く。 */}
       <h1 className="sr-only">ホーム</h1>
+
       {/* 1. お金。給与がまだ無い時は「今月の支出」(その場で1件入れる欄・給与の登録への入口)。 */}
       {!hide.money && (
         <section className="hm-block hm-block--money" data-reveal="1" aria-label="今月のお金">
@@ -193,12 +209,15 @@ export default function TopPage() {
         </section>
       )}
 
+      {/* PC は旅行が右上(お金の隣)なので、並べる順も2番目にする(Tab で進む順を、見た目の順にそろえる)。スマホはいちばん下。 */}
+      {desktop && tripBlock}
+
       {/* 別のアカウントから届いた、旅行への招待(supabase/sql/034)。無い間は何も出ない。 */}
       <TripInviteBanner />
 
       {/* 2. 今日: 期限切れのやること → 今日の予定とやること(時刻の順)。 */}
       {!hide.schedule && (
-        <section className="hm-block hm-block--today" data-reveal="2" aria-labelledby="hm-today-title">
+        <section className="hm-block hm-block--today" data-reveal={desktop ? "3" : "2"} aria-labelledby="hm-today-title">
           <div className="hm-sec">
             <h2 id="hm-today-title">今日</h2>
             <span className="hm-sec__note">{heading}</span>
@@ -212,7 +231,7 @@ export default function TopPage() {
 
       {/* 3. 気になること(その時に当てはまる物だけ)。無い日は欄ごと出さない。 */}
       {concerns.length > 0 && (
-        <section className="hm-block hm-block--attention" data-reveal="3" aria-labelledby="hm-attention-title">
+        <section className="hm-block hm-block--attention" data-reveal={desktop ? "4" : "3"} aria-labelledby="hm-attention-title">
           <div className="hm-sec">
             <h2 id="hm-attention-title">気になること</h2>
             <span className="hm-sec__note">{concerns.length}件</span>
@@ -221,24 +240,17 @@ export default function TopPage() {
         </section>
       )}
 
-      {/* 4. 次の旅行: 写真の帯。旅行がまだ無ければ、1行の入口。 */}
-      {!hide.trips && (
-        <section className="hm-block hm-block--trip" data-reveal="4" aria-label="次の旅行">
-          {tripsResult === undefined ? (
-            <div className="hm-card hm-trip is-loading" aria-hidden="true" />
-          ) : featuredTrip ? (
-            <HomeTrip
-              trip={featuredTrip}
-              cover={tripCover}
-              ring={tripRing(featuredTrip, today)}
-              when={shortRange(featuredTrip.startDate, featuredTrip.endDate)}
-              facts={tripFacts}
-              desktop={desktop}
-            />
-          ) : (
-            <HomeTripInvite />
-          )}
-        </section>
+      {!desktop && tripBlock}
+
+      {nothingToShow && (
+        <div className="hm-empty">
+          <p>いま、ホームに出す物はありません。ホームに出す機能は、設定の「使う機能」で選べます。</p>
+          <div className="hm-empty__keys">
+            <Link to="/settings?section=settings-features" className="hm-key hm-key--sm">
+              使う機能を選ぶ
+            </Link>
+          </div>
+        </div>
       )}
 
       <HomeMailSheet open={mailOpen} onClose={() => setMailOpen(false)} email={mail?.latest ?? null} count={mail?.count ?? 0} />

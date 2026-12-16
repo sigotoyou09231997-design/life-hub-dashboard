@@ -21,7 +21,7 @@ interface Props {
 export function HomeMailSheet({ open, onClose, email, count }: Props) {
   const sender = email ? parseSender(email.from) : null;
   return (
-    <Sheet open={open} onClose={onClose} title="メール" compact>
+    <Sheet open={open} onClose={onClose} title="メール">
       {email && sender && (
         <div className="hm-mail">
           <div className="hm-mail__head">

@@ -52,14 +52,35 @@ function TaskRow({ row, onComplete }: { row: TodayRow; onComplete: (taskId: stri
   const latestRef = useRef({ onComplete, taskId: row.taskId });
   latestRef.current = { onComplete, taskId: row.taskId };
 
-  useEffect(
-    () => () => {
-      timersRef.current.forEach((timer) => window.clearTimeout(timer));
-      const { onComplete: write, taskId } = latestRef.current;
-      if (pendingRef.current && taskId) write(taskId);
-    },
-    [],
-  );
+  useEffect(() => {
+    // 予約した動きの一覧(同じ配列に足していくだけで、入れ替えない)。
+    const timers = timersRef.current;
+    // 演出の途中で画面が隠れた・閉じた時は、待たずに書き込む(押してすぐ別のアプリへ移っても、完了にしたことを落とさない)。
+    const flush = () => {
+      if (!pendingRef.current) return false;
+      pendingRef.current = false;
+      timers.forEach((timer) => window.clearTimeout(timer));
+      const { onComplete: run, taskId } = latestRef.current;
+      if (taskId) run(taskId);
+      return true;
+    };
+    const onHide = () => {
+      // 書き込んだのに完了が届かなかった時は、行を元へ戻す(演出の途中の形のまま残さない)。
+      if (flush()) timers.push(window.setTimeout(() => setPhase(null), FALLBACK_MS));
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") onHide();
+    };
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", onHide);
+      document.removeEventListener("visibilitychange", onVisibility);
+      // 画面を移った時(この行ごと消える時)も同じ。
+      flush();
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
 
   function later(fn: () => void, ms: number) {
     timersRef.current.push(window.setTimeout(fn, ms));

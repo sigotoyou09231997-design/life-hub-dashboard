@@ -33,6 +33,8 @@ describe("ホームの「次の旅行」", () => {
     const { container } = renderTrip(false);
     const toggle = screen.getByRole("button", { name: "秋の京都の準備の進み具合を開く" });
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    // 押すと開くと分かる印(下向きの山かっこ)が、帯の中にある。
+    expect(container.querySelector(".hm-trip__plate .hm-trip__chev")).toBeTruthy();
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector(".hm-trip.is-open")).toBeTruthy();
@@ -46,9 +48,10 @@ describe("ホームの「次の旅行」", () => {
   });
 
   it("PC は、帯を押すとそのまま旅行へ移る(準備の進み具合は開かない)", () => {
-    renderTrip(true);
+    const { container } = renderTrip(true);
     expect(screen.getByRole("link", { name: /秋の京都/ }).getAttribute("href")).toBe("/trips/trip-1");
     expect(screen.queryByRole("button")).toBeNull();
+    expect(container.querySelector(".hm-trip__chev")).toBeNull();
   });
 
   it("旅行がまだ無い時は、旅行計画への1行の入口", () => {

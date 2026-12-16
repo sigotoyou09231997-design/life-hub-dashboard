@@ -1,6 +1,6 @@
 import { useId, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, ChevronRight, Plane } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, Plane } from "lucide-react";
 import type { Trip } from "../../types";
 import type { TripCoverResult } from "../../hooks/useTripCover";
 import { tripBandNote, tripPrepLead, tripPrepSteps, type TripFacts, type TripRing } from "../../lib/homeLayout";
@@ -61,7 +61,11 @@ export function HomeTrip({ trip, cover, ring, when, facts, desktop }: Props) {
         <TripCoverArt cover={cover} className="hm-trip__photo" size="thumb" />
       )}
       <span className="hm-trip__plate">
-        <small>{trip.status === "ongoing" ? "旅行中" : "次の旅行"}</small>
+        <small>
+          {trip.status === "ongoing" ? "旅行中" : "次の旅行"}
+          {/* スマホは帯を押すと下に開くので、その印(開くと上向きになる)。PC はそのまま旅行へ移るので出さない。 */}
+          {!desktop && <ChevronDown className="hm-trip__chev" size={13} strokeWidth={2.6} aria-hidden="true" />}
+        </small>
         <strong>{trip.name || trip.destination}</strong>
         {note && <span>{note}</span>}
       </span>

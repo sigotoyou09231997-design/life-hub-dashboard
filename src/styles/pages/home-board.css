@@ -198,12 +198,21 @@
 }
 .hm-money__keys .hm-key--primary { flex: 0 0 auto; padding: 0 1rem; }
 .hm-key__wide { display: none; }
+/* いつもの支出: 上に名前、下に金額の2段(横1列だと、3つ並べた時に名前が1文字で切れた)。 */
+.hm-money__keys .hm-money__preset {
+  flex-direction: column;
+  gap: 0.1875rem;
+  padding: 0.3125rem 0.5rem;
+}
 .hm-money__preset-name {
-  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 700;
   text-overflow: ellipsis;
 }
-.hm-money__preset b { font-weight: 800; font-variant-numeric: tabular-nums; }
+.hm-money__preset b { font-size: 0.875rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 /* いつもの支出を押すと、金額の札が数字へ飛ぶ(--dx・--dy は HomeMoney.tsx が測って入れる)。 */
 .hm-fly {
   position: absolute;
@@ -383,13 +392,13 @@
 .hm-row__lead.is-next { color: var(--brand-700); }
 .hm-row__lead.is-muted {
   color: var(--ink-3);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
 }
 .hm-row__lead.is-late {
   color: var(--late);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
 }
 .hm-row__copy,
@@ -415,7 +424,7 @@
   margin-top: 0.0625rem;
   overflow: hidden;
   color: var(--ink-3);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -447,7 +456,7 @@
   border-radius: var(--r-pill);
   background: var(--selected-soft);
   color: var(--brand-800);
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -657,9 +666,17 @@
 .hm-trip__plate small {
   display: block;
   color: rgba(255, 255, 255, 0.88);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
+/* スマホ: 帯を押すと下に開く印。開いている間は上向き。 */
+.hm-trip__chev {
+  display: inline-block;
+  margin-left: 0.25rem;
+  vertical-align: -0.125rem;
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.hm-trip.is-open .hm-trip__chev { transform: rotate(180deg); }
 .hm-trip__plate strong {
   display: block;
   margin-top: 0.125rem;
@@ -675,7 +692,7 @@
   display: block;
   margin-top: 0.1875rem;
   overflow: hidden;
-  font-size: 0.71875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -708,7 +725,7 @@
   justify-content: center;
   line-height: 1;
 }
-.hm-trip__ring-text small { font-size: 0.6875rem; font-weight: 700; }
+.hm-trip__ring-text small { font-size: 0.75rem; font-weight: 700; }
 .hm-trip__ring-text b {
   margin-top: 0.125rem;
   font-size: 1.25rem;
@@ -717,7 +734,7 @@
 }
 .hm-trip__ring-text b i {
   margin-left: 1px;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-style: normal;
   letter-spacing: 0;
 }
@@ -812,7 +829,7 @@
 .hm-trip.is-open .hm-track li:nth-child(3) i { transition-delay: 380ms; }
 .hm-trip.is-open .hm-track li:nth-child(4) i { transition-delay: 500ms; }
 .hm-track li b { color: var(--ink-2); font-size: 0.75rem; font-weight: 700; }
-.hm-track li small { color: var(--ink-3); font-size: 0.6875rem; font-weight: 600; }
+.hm-track li small { color: var(--ink-3); font-size: 0.75rem; font-weight: 600; }
 .hm-trip__open {
   display: flex;
   width: 100%;
@@ -968,6 +985,8 @@
     margin-top: 0;
   }
   .hm-home.no-money .hm-block--trip { grid-column: 1 / span 6; }
+  /* 旅行を隠している時は、お金のカードを下の「今日」と同じ幅にそろえる(右の端が食い違わないように)。 */
+  .hm-home.no-trip .hm-block--money { grid-column: 1 / span 7; }
   /* 旅行がまだ無い時の1行の入口は、帯のように引き伸ばさない。 */
   .hm-block--trip > .hm-attention { flex: 1; align-self: flex-start; }
   .hm-block--today { grid-column: span 7; }
@@ -988,8 +1007,9 @@
   .hm-money__hint { font-size: 0.8125rem; }
   .hm-money.is-loading { min-height: 14.75rem; }
   .hm-money__keys { gap: 0.625rem; padding: 1.125rem 1.5rem calc(1.1875rem + var(--key-depth)); }
-  .hm-money__keys .hm-key { flex: 0 0 auto; padding: 0 1rem; font-size: 0.875rem; }
-  .hm-key__wide { display: inline; }
+  /* ボタンは中身の幅。カードが狭い時(1024px 前後)は、名前を省いて縮む(カードの外へ出さない)。 */
+  .hm-money__keys .hm-key { flex: 0 1 auto; padding: 0 1rem; font-size: 0.875rem; }
+  .hm-money__keys .hm-money__preset { min-width: 4.5rem; padding: 0.3125rem 0.875rem; }
 
   .hm-list { padding: 0.1875rem 1.25rem; }
   .hm-row,
@@ -1019,4 +1039,29 @@
   .hm-trip__ring-text small { font-size: 0.75rem; }
   .hm-trip__ring-text b { font-size: 2.125rem; }
   .hm-trip__ring-text b i { font-size: 0.8125rem; }
+}
+/* 広い PC では、主のボタンを「支出を記録」と言い切る(カードが狭い間は「記録」)。 */
+@media (min-width: 1280px) {
+  .hm-key__wide { display: inline; }
+}
+
+/* ---------------------------------------------------------------------------
+   Windows のハイコントラスト(forced-colors): 影と地の色が消えるので、影で描いている縁を線で描く
+   ------------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .hm-card,
+  .hm-key,
+  .hm-entry__cat,
+  .hm-entry__amount,
+  .hm-badge,
+  .hm-arow__icon,
+  .hm-trip__plate { border: 1px solid CanvasText; }
+  .hm-key:disabled { border-color: GrayText; color: GrayText; }
+  .hm-entry__cat[aria-pressed="true"] { border: 2px solid Highlight; }
+  .hm-check::before { border: 2px solid ButtonText; }
+  .hm-check[aria-pressed="true"]::before { border-color: Highlight; background: Highlight; }
+  .hm-money__bar { border: 1px solid CanvasText; }
+  .hm-money__bar i,
+  .hm-track li.is-done i { background: Highlight; }
+  .hm-trip__ring-value { stroke: Highlight; }
 }

@@ -120,9 +120,11 @@ describe("ホームの「お金」", () => {
   });
 
   it("いつもの支出を押すと、その金額で今日の支出を1件記録する。「元に戻す」でその1件を消す", async () => {
-    mocks.rows = [spend("ランチ", 900, 1), spend("ランチ", 900, 2), spend("コンビニ", 500, 3)];
+    mocks.rows = [spend("ランチ", 900, 1), spend("ランチ", 900, 2), spend("ランチ", 900, 3), spend("コンビニ", 500, 4), spend("コンビニ", 500, 5), spend("映画", 1900, 6)];
     renderMoney(budget());
     const lunch = await screen.findByRole("button", { name: /ランチ\s*¥900\s*を記録/ });
+    // 1回きりの買い物(映画)は、いつもの支出にしない。
+    expect(screen.queryByRole("button", { name: /映画/ })).toBeNull();
     expect(screen.getByRole("button", { name: /コンビニ\s*¥500\s*を記録/ })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "履歴を見る" })).toBeNull();
     await userEvent.click(lunch);

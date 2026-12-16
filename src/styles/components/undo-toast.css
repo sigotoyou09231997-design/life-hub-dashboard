@@ -9,6 +9,9 @@
   /* ボタンの分だけ横に長くなるので、PC でも広がりすぎないように。 */
   max-width: min(100%, 30rem);
   padding-right: 0.5rem;
+  /* ボタンの字と残り時間の線の色。お知らせの地は墨(--ink)なので、明るい青緑にする(墨の上で 10:1)。
+     前は --accent を使っていたが、--accent が墨になった時(2026-11-30)に、地と同じ色になって見えなくなっていた。 */
+  --undo-toast-accent: var(--brand-300, #71decc);
 }
 
 .undo-toast__message {
@@ -31,7 +34,7 @@
   min-height: 2.75rem;
   border-radius: 0.6rem;
   padding: 0 0.75rem;
-  color: var(--accent, #3cbab2);
+  color: var(--undo-toast-accent);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -45,7 +48,7 @@
 
 .undo-toast__action:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--accent, #3cbab2);
+  box-shadow: 0 0 0 2px var(--undo-toast-accent);
 }
 
 /* 残り時間の線。右から左へ縮み、なくなった時にお知らせが閉じる(時間は toastStore が数える)。 */
@@ -55,7 +58,7 @@
   bottom: 0;
   left: 0;
   height: 3px;
-  background: var(--accent, #3cbab2);
+  background: var(--undo-toast-accent);
   transform-origin: left center;
   animation: undo-toast-countdown var(--undo-toast-duration, 5000ms) linear forwards;
 }

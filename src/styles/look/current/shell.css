@@ -113,10 +113,15 @@
     width: 3rem;
     height: 1.9375rem;
     border-radius: 1rem;
-    background: rgba(14, 100, 90, 0.1);
+    background: rgba(14, 100, 90, 0.16);
     box-shadow: none;
-    transform: translate(calc(var(--ind-x, 0px) + (var(--ind-w, 0px) - 3rem) / 2), calc(var(--ind-y, 0px) + 0.125rem));
+    --nav-pill-at: translate(calc(var(--ind-x, 0px) + (var(--ind-w, 0px) - 3rem) / 2), calc(var(--ind-y, 0px) + 0.125rem));
+    transform: var(--nav-pill-at);
     transition: transform 450ms var(--spring), opacity 200ms ease;
+  }
+  /* 動きを減らす設定でも、印の場所は合わせる(look/palette/navigation.css は transform ごと消すので、置く場所だけ戻す。滑る動きは無い)。 */
+  @media (prefers-reduced-motion: reduce) {
+    .glass-nav nav::before { transform: var(--nav-pill-at) !important; }
   }
   .glass-nav nav .nav-add .nav-add__circle {
     width: 3.25rem;
@@ -171,3 +176,13 @@
 .sidebar-link[data-tone="review"] { --chip: #5a9fc8; }
 .sidebar-link--active,
 .sidebar-link--active:hover { box-shadow: var(--shadow-rest) !important; }
+
+/* ---------------------------------------------------------------------------
+   Windows のハイコントラスト(forced-colors): 色の面が消えるので、まん中の「＋」と、選んでいる所の印を線で描く
+   ------------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .glass-nav nav .nav-add .nav-add__circle { border: 2px solid ButtonText; }
+  .glass-nav nav .nav-add svg { color: ButtonText !important; }
+  .glass-nav nav::before { border: 1px solid Highlight; }
+  .app-header--home .app-header__home-search { border: 1px solid CanvasText; }
+}
