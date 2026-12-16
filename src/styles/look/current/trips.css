@@ -264,7 +264,6 @@ div.warm-card.lh-savings.subs-saved {
 .task-progress > div { background-image: none !important; }
 
 /* 読みやすさ(白地で 4.5:1 以上): 「明日」「あと2日」の橙・日曜/祝日の赤・収入などの緑の文字を、同じ色みのまま濃く。 */
-.lh-subs__row.is-soon .lh-subs__days { color: #b45309; }
 .planning-week__date small,
 .planning-week__date.is-sun b,
 .planning-week__date.is-sun span,

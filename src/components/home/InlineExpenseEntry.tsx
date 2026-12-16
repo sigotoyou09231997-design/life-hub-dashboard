@@ -24,7 +24,8 @@ export function parseAmountInput(raw: string): number | null {
 }
 
 /**
- * 今月の記録が0件の時、ホームの黒いカードの中で、その場で支出を1件入れる(UI/UX 調査メモ 第5弾 A-3、2026-10-13)。
+ * 今月の記録が0件で給与もまだ無い時、ホームのお金のカード(HomeMoneyUnset.tsx)の中で、その場で支出を1件入れる
+ * (UI/UX 調査メモ 第5弾 A-3、2026-10-13。見た目は 2026-12-17 に、いまのホームの形にそろえた: 金額は溝、押す所は厚みのあるボタン)。
  *
  * 「¥0」が主役だと、最初の1件を入れたくならない。金額を打つ → カテゴリを選ぶ → 「記録する」だけ。
  * 保存は、「収支を追加」(src/components/expense/ExpenseForm.tsx)と同じ項目・同じ書き込み(db.transactions.add)。
@@ -76,42 +77,40 @@ export function InlineExpenseEntry() {
   }
 
   return (
-    <form className="lh-inline-entry" onSubmit={handleSubmit}>
-      <span className="lh-money__label">今月の支出</span>
-      <label className="lh-inline-entry__amount">
-        <small aria-hidden="true">¥</small>
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="0"
-          aria-label="金額(円)"
-          value={amount}
-          onChange={(event) => setAmount(event.target.value)}
-        />
-      </label>
-      <p className="warm-amount__note">今月はまだ記録がありません。最初の1件を入れてみましょう</p>
-      <div className="lh-inline-entry__cats" role="group" aria-label="カテゴリ">
-        {categories.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className="lh-inline-entry__cat"
-            aria-pressed={name === category}
-            onClick={() => setPicked(name)}
-          >
-            {name}
+    <form className="hm-entry" onSubmit={handleSubmit}>
+      <div className="hm-money__body">
+        <span className="hm-money__head">
+          <span className="hm-money__label">今月の支出</span>
+        </span>
+        <label className="hm-entry__amount">
+          <small aria-hidden="true">¥</small>
+          <input
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="0"
+            aria-label="金額(円)"
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+          />
+        </label>
+        <p className="hm-money__hint">今月はまだ記録がありません。最初の1件を入れてみましょう</p>
+        <div className="hm-entry__cats" role="group" aria-label="カテゴリ">
+          {categories.map((name) => (
+            <button key={name} type="button" className="hm-entry__cat" aria-pressed={name === category} onClick={() => setPicked(name)}>
+              {name}
+            </button>
+          ))}
+          <button type="button" className="hm-entry__cat hm-entry__more" onClick={() => openQuickAdd("expense")}>
+            くわしく
           </button>
-        ))}
-        <button type="button" className="lh-inline-entry__more" onClick={() => openQuickAdd("expense")}>
-          くわしく
-        </button>
+        </div>
       </div>
-      <div className="lh-money__actions">
-        <button type="submit" className="lh-money__cta" disabled={numericAmount === null || saving}>
+      <div className="hm-money__keys">
+        <button type="submit" className="hm-key hm-key--primary" disabled={numericAmount === null || saving}>
           記録する
         </button>
-        <Link to="/records/expense?new=salary" className="warm-card__foot">
+        <Link to="/records/expense?new=salary" className="hm-key">
           給与を登録する
         </Link>
       </div>

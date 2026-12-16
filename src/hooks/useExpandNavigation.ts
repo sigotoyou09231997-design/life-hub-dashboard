@@ -8,12 +8,12 @@ import { useNavigate } from "react-router-dom";
  * 参考: X の uixalamin「Interactive Widgets」(押したカードが広がる)。ブラウザの View Transitions を使い、
  * 押したカードの絵を、次の画面の中身(.page-transition)の大きさまで伸ばしながら入れ替える。
  *
- * - 対象は EXPAND_SELECTOR のリンク(ホームのお金・旅行のカード、旅行の一覧のカード、data-expand を付けた所)だけ。
+ * - 対象は EXPAND_SELECTOR のリンク(旅行の一覧のカードと、data-expand を付けた所 = ホームのお金・旅行の帯)だけ。
  * - 使えないブラウザ・「視差効果を減らす」・修飾キー付き・新しいタブ・外のサイト・カードの中のボタンでは何もしない
  *   (いつもの React Router の移動になる)。
  * - 画面の中身はまだ読み込み中(PageSkeleton)のこともあるので、少しだけ(最大 0.5 秒)待ってから入れ替える。
  */
-export const EXPAND_SELECTOR = "a.lh-money, a.warm-trip, a.trip-slide, a.trip-archive__row, a[data-expand]";
+export const EXPAND_SELECTOR = "a.trip-slide, a.trip-archive__row, a[data-expand]";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => Promise<void> | void) => { finished: Promise<void> };

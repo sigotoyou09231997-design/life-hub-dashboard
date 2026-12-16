@@ -16,11 +16,9 @@
       「中身がちょうど入る幅」にして、長い金額のタイルだけ横に広がり、短いタイル(「26日」など)が譲る。
       ふだんの金額では3枚とも同じ幅のまま(見た目は変わらない)。
    ------------------------------------------------------------------------ */
-.lh-money__stats--home,
 .subs-total__stats {
   grid-template-columns: repeat(3, minmax(min-content, 1fr));
 }
-.lh-money__stats--home dd,
 .subs-total__stats dd {
   white-space: nowrap;
 }

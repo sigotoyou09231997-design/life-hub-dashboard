@@ -13,7 +13,6 @@
    :root を前に付けて、各画面の font-family（時刻の丸ゴシック・.tabular-nums の inherit）より強くする。 */
 :root .num,
 /* ホーム: お金のカード・今日のまとめの件数 */
-:root .warm-amount,
 :root .lh-money__stats dd,
 :root .warm-brief__count,
 /* お金管理: まとめ・履歴の金額、貯金目標 */
@@ -64,13 +63,6 @@
   white-space: nowrap;
   pointer-events: none;
   animation: num-delta-float 1300ms var(--ease-out-expo, ease-out) both;
-}
-
-/* ホームの黒いカードの上では、白に寄せた青緑で。 */
-.lh-money .num-delta {
-  background: rgba(124, 194, 184, 0.22);
-  color: #9be6df;
-  box-shadow: 0 0 0 1px rgba(124, 194, 184, 0.28);
 }
 
 @keyframes num-delta-float {

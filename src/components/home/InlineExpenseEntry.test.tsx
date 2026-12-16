@@ -77,7 +77,7 @@ describe("parseAmountInput", () => {
   });
 });
 
-describe("InlineExpenseEntry(ホームの黒いカードの中で、その場で支出を入れる)", () => {
+describe("InlineExpenseEntry(ホームのお金のカードの中で、その場で支出を入れる)", () => {
   it("金額が無いあいだは「記録する」を押せない", async () => {
     renderEntry();
     expect((screen.getByRole("button", { name: "記録する" }) as HTMLButtonElement).disabled).toBe(true);

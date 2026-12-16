@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
  * 白＋青緑の上塗り（src/styles/look/palette/）の「動き」の部分。2026-10-12。
  *
  *  1. 金額や件数が、画面に入ったときに 0 から数え上がる（カウントアップ）
- *  2. ホームの黒いお金カードが、PC でマウスの位置に合わせて少し傾く
+ *  2. (やめた) ホームのお金カードが PC でマウスに合わせて傾く動きは、2026-12-17 のホームのまとめ直しで外した
  *  3. カードの上を、マウスの位置に合わせた薄い光が追いかける（PC）
- *  4. 黒いカードに、現れたとき一度だけ光沢が流れる
+ *  4. お金管理の残高・サブスクの合計に、現れたとき一度だけ光沢が流れる(ホームでは出さない)
  *  5. 下のナビで、選んでいる項目の後ろの青緑のつまみが滑って移る
  *
  * **見た目だけ**。データにも、ボタンを押したときの処理にも触らない。ページ側の JSX にも
@@ -20,8 +20,8 @@ import { useEffect, useRef } from "react";
  */
 
 const COUNT_SELECTOR = [
-  ".warm-amount",
-  ".warm-trip__count-num",
+  // ホームの「今月あと使える」(給与がまだ無い時は「今月の支出」)と、旅行の輪の数字。
+  ".hm-count",
   ".warm-brief__count",
   ".finance-control-center > .finance-balance-module p.tabular-nums",
   ".lh-money__stats dd",
@@ -30,8 +30,7 @@ const COUNT_SELECTOR = [
   ".subs-total__stats dd",
 ].join(",");
 
-const TILT_SELECTOR = ".lh-home > a.lh-money";
-const SHEEN_SELECTOR = `${TILT_SELECTOR}, .lh-home > .lh-money.is-unset, .finance-control-center > .finance-balance-module, .subs-total`;
+const SHEEN_SELECTOR = ".finance-control-center > .finance-balance-module, .subs-total";
 const GLOW_SELECTOR = `.warm-card, .glass-card, ${SHEEN_SELECTOR}`;
 
 const NUMBER_PATTERN = /\d{1,3}(?:,\d{3})+|\d+/g;
@@ -170,23 +169,16 @@ export function useDesignMotion(routeKey: string) {
     };
   }, [routeKey]);
 
-  // 2・3. マウスに合わせた傾きと光（PC のみ）
+  // 3. マウスに合わせた光（PC のみ）
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let glowCard: HTMLElement | null = null;
-    let tiltCard: HTMLElement | null = null;
     let pending: PointerEvent | null = null;
     let frame = 0;
 
-    const clearTilt = () => {
-      if (!tiltCard) return;
-      tiltCard.style.removeProperty("--tilt-x");
-      tiltCard.style.removeProperty("--tilt-y");
-      tiltCard = null;
-    };
     const clearGlow = () => {
       if (!glowCard) return;
       glowCard.style.removeProperty("--mx");
@@ -214,17 +206,6 @@ export function useDesignMotion(routeKey: string) {
         glowCard.style.setProperty("--mx", `${event.clientX - rect.left}px`);
         glowCard.style.setProperty("--my", `${event.clientY - rect.top}px`);
       }
-
-      const tilt = target?.closest<HTMLElement>(TILT_SELECTOR) ?? null;
-      if (tilt !== tiltCard) clearTilt();
-      if (tilt) {
-        tiltCard = tilt;
-        const rect = tilt.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        tilt.style.setProperty("--tilt-x", `${(-y * 7).toFixed(2)}deg`);
-        tilt.style.setProperty("--tilt-y", `${(x * 9).toFixed(2)}deg`);
-      }
     };
 
     const handleMove = (event: PointerEvent) => {
@@ -232,19 +213,11 @@ export function useDesignMotion(routeKey: string) {
       pending = event;
       if (!frame) frame = window.requestAnimationFrame(apply);
     };
-    const handleLeave = () => {
-      clearTilt();
-      clearGlow();
-    };
-    // 押した瞬間は傾きを戻す（押した先が別の画面へ移る時に、傾いたまま残らないように）。
-    const handleDown = () => clearTilt();
-
+    const handleLeave = () => clearGlow();
     document.addEventListener("pointermove", handleMove, { passive: true });
-    document.addEventListener("pointerdown", handleDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", handleLeave);
     return () => {
       document.removeEventListener("pointermove", handleMove);
-      document.removeEventListener("pointerdown", handleDown);
       document.documentElement.removeEventListener("pointerleave", handleLeave);
       if (frame) window.cancelAnimationFrame(frame);
       handleLeave();

@@ -181,8 +181,7 @@ body .text-sm { line-height: 1.5; }
 .glass-nav a,
 .card-interactive,
 .is-pressable,
-.note-widget,
-.hub-tap {
+.note-widget {
   transition:
     transform 260ms var(--press-ease),
     box-shadow 260ms var(--press-ease),

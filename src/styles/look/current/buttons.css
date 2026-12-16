@@ -5,7 +5,6 @@
 .app-button.bg-accent,
 .app-shell .app-button.bg-accent,
 .spatial-page .app-button.bg-accent,
-.lh-money__cta,
 .lh-empty .app-button.bg-accent {
   border: 0;
   background: var(--action);

@@ -54,10 +54,8 @@ const EXCLUDE_SELECTOR = [
   ".desktop-sidebar",
   // 出現の動きを付けない印。長い一覧の、先頭の数行より後ろ(Gmail の一覧。GmailInbox.tsx)。
   "[data-no-reveal]",
-  // HOMEの根っこ。暖色刷新で .hub-home → .warm-home に変わったので、両方を挙げて
-  // おく(古い方はもう出て来ないが、名前が戻ったときに黙って壊れないように)。
-  ".warm-home",
-  ".hub-home",
+  // ホームの根っこ(src/pages/TopPage.tsx)。ホームは自前の出現(useHubMotion)を持っている。
+  ".hm-home",
 ].join(",");
 
 function collectBlocks(root: HTMLElement): HTMLElement[] {
@@ -78,7 +76,7 @@ function collectBlocks(root: HTMLElement): HTMLElement[] {
  *  2. `.is-page-reveal` … ブロックが順にせり上がって現れる一度きりの出現
  *
  * ページ側のJSXには一切触らない。ルートが変わるたびに面を数え直すので、今後
- * 増える画面も自動で同じ作法に乗る。HOME(`.warm-home`)は自前で useHubMotion を
+ * 増える画面も自動で同じ作法に乗る。HOME(`.hm-home`)は自前で useHubMotion を
  * 持っているので、ここでは何もしない。
  *
  * 出現の見た目は foundation/motion.css の `.is-page-reveal` が持つ。HOMEの `[data-reveal]` を
@@ -97,7 +95,7 @@ export function usePageMotion<T extends HTMLElement>(routeKey: string) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    if (root.querySelector(".warm-home, .hub-home")) return;
+    if (root.querySelector(".hm-home")) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

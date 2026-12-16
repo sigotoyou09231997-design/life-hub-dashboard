@@ -25,13 +25,11 @@
 /* ---------------------------------------------------------------------------
    1. 大きな金額: ¥ は数字の 0.5 倍・上にそろえる・少し細く。数字は詰めて等幅。
    ------------------------------------------------------------------------ */
-.yen-figure,
-.lh-home > .lh-money .warm-amount {
+.yen-figure {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.025em;
 }
-.yen-figure__mark,
-.lh-home > .lh-money .warm-amount small {
+.yen-figure__mark {
   display: inline-block;
   margin-right: 0.08em;
   font-size: 0.5em;
@@ -41,20 +39,7 @@
   /* 数字の上端(数字の高さのおよそ 0.7 倍)に ¥ の上端をそろえる。 */
   vertical-align: 0.62em;
 }
-.yen-figure__sign,
-.lh-home > .lh-money .warm-amount__sign { margin-right: 0.04em; }
-
-/* ホーム「今月、あと使える」: ¥ が小さくなったぶん、数字を一回り大きく(320px でも7桁が1行に収まる幅)。 */
-.lh-home > .lh-money .warm-amount {
-  /* 前は flex の baseline 並びで、¥ を上にそろえられなかった(flex の中では vertical-align が効かない)。
-     1行の文字の並びに戻す(折り返しは white-space: nowrap のまま)。 */
-  display: block;
-  font-size: var(--fs-key-num);
-  line-height: 1.05;
-}
-@media (min-width: 1024px) {
-  .lh-home > .lh-money .warm-amount { font-size: var(--fs-key-num-pc); }
-}
+.yen-figure__sign { margin-right: 0.04em; }
 
 /* お金管理「使えるお金」: 細い字(500)だと大きな数字が薄く見えるので 700 に。 */
 .finance-control-center > .finance-balance-module p.num.yen-figure {
@@ -69,13 +54,11 @@
 /* ---------------------------------------------------------------------------
    2. 小さな数字のタイル: 白いカードの中に、薄い灰の角丸の面を1つずつ。名前は上・小さな灰、数字は下・太字。
    ------------------------------------------------------------------------ */
-.lh-money__stats--home,
 .lh-finance__stats {
   gap: 0.5rem;
   row-gap: 0.5rem;
   margin-top: 1.125rem;
 }
-.lh-money__stats--home > div,
 .lh-finance__stats > div {
   min-width: 0;
   padding: 0.75rem 0.875rem 0.8125rem;
@@ -83,7 +66,6 @@
   border-radius: var(--r-nested);
   background: var(--fill);
 }
-.lh-money__stats--home dt,
 .lh-finance__stats dt {
   color: var(--ink-2);
   font-size: var(--fs-label);
@@ -91,7 +73,6 @@
   letter-spacing: 0.02em;
   line-height: 1.35;
 }
-.lh-money__stats--home dd,
 .lh-finance__stats dd {
   margin-top: 0.25rem;
   color: var(--ink);
@@ -102,10 +83,6 @@
 .lh-finance__stats dd { font-size: 1.0625rem; }
 @media (min-width: 1024px) {
   .lh-finance__stats dd { font-size: 1.25rem; }
-}
-/* 狭い画面(〜359px)では、3枚並びのタイルの内側の余白を少しだけ詰める(金額が割れないように)。 */
-@media (max-width: 359px) {
-  .lh-money__stats--home > div { padding-inline: 0.5rem; }
 }
 /* 単位(「26日」の「日」)は数字より小さく・灰。 */
 .stat-unit {
@@ -206,8 +183,7 @@
 .app-shell .spatial-page-header__title,
 .spatial-page-header__title,
 .spatial-page-header h1,
-.app-shell .mail-page-title,
-.lh-home .lh-today__date { letter-spacing: var(--tracking-title) !important; }
+.app-shell .mail-page-title { letter-spacing: var(--tracking-title) !important; }
 .lh-section__title,
 .app-shell .lh-section__title,
 .app-shell .warm-card__title { letter-spacing: -0.02em; }

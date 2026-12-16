@@ -65,6 +65,13 @@ export function AppHeader() {
   return (
     <>
       <header className={`glass-header app-header ${pathname === "/" ? "app-header--home" : ""}`}>
+        {/* ホーム(スマホ)は、上を検索の帯にする(2026-12-17)。押すと虫めがねと同じ「まとめて検索」を開く。
+            出すのはスマホのホームだけで、その時は左のアイコン・ロゴ・虫めがね・設定を出さない(look/current/shell.css)。 */}
+        <button type="button" onClick={() => setSearchOpen(true)} className="app-header__home-search">
+          <Search size={17} aria-hidden="true" />
+          <span>予定・支出・メモを検索</span>
+        </button>
+
         <div className="app-header__mobile-left">
           {/* アイコンはアカウント画面へのリンクではなく、切り替えの入口。
               アカウント画面へはそのシートの中から入る(AccountSwitcher)。 */}
@@ -117,7 +124,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="まとめて検索"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
+            className="app-header__icon-search flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
           >
             <Search size={19} />
           </button>
@@ -125,7 +132,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setNotifOpen(true)}
             aria-label="通知"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+            className="app-header__bell relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >
             <Bell size={19} />
             {notificationCount > 0 && (
@@ -135,7 +142,7 @@ export function AppHeader() {
           <Link
             to="/settings"
             aria-label="設定"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
+            className="app-header__icon-settings flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
           >
             <SettingsIcon size={19} />
           </Link>
@@ -143,7 +150,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setAccountOpen(true)}
             aria-label="アカウント"
-            className="hidden shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:block"
+            className="app-header__avatar-end hidden shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:block"
           >
             {avatar}
           </button>

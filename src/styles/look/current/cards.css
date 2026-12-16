@@ -21,8 +21,7 @@
 .lh-group,
 .lh-finance .lh-group,
 .lh-finance .lh-savings,
-.spatial-page .lh-finance .lh-savings,
-.lh-home .warm-card:not(.lh-money) {
+.spatial-page .lh-finance .lh-savings {
   border: 0 !important;
   border-color: transparent !important;
   border-radius: var(--r-card) !important;
@@ -38,14 +37,12 @@
 .glass-card::after { background-image: none !important; }
 
 @media (hover: hover) and (pointer: fine) {
-  a.warm-card:hover,
   .warm-card:hover,
   .glass-card:hover {
     border-color: transparent;
     box-shadow: var(--shadow-card) !important;
     transform: none !important;
   }
-  a.warm-card:hover,
   a.glass-card:hover { box-shadow: var(--shadow-card-hover); }
 }
 
@@ -70,8 +67,7 @@
 .lh-row + .lh-row::before,
 .lh-row--plain + .lh-row--plain::before { background: transparent; }
 .lh-row__icon,
-.lh-row__icon--initial,
-.lh-tone--neutral {
+.lh-row__icon--initial {
   border-radius: 50%;
   background: var(--fill);
   color: var(--ink);

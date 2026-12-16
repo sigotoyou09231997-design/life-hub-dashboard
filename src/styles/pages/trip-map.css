@@ -75,7 +75,7 @@
 .trip-map__cards::-webkit-scrollbar { display: none; }
 .trip-map__card {
   display: flex;
-  /* 幅は flex-basis の min() に書かない(iPhone の Safari が無視して中身の幅に広げる。home-week-deck.css)。 */
+  /* 幅は flex-basis の min() に書かない(iPhone の Safari が無視して中身の幅に広げる。money-subscriptions-deck.css)。 */
   flex: 0 0 auto;
   width: 82vw;
   max-width: 20rem;

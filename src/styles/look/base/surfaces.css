@@ -232,10 +232,6 @@
 
 .app-header--home .app-header__mobile-brand { color: var(--ink); }
 
-.app-shell:has(.warm-home) .sidebar-link:not(.sidebar-link--active) { color: var(--ink-2); }
-.app-shell:has(.warm-home) .sidebar-account__avatar { color: var(--ink-2); }
-.app-shell:has(.warm-home) .glass-nav a > span:not(.absolute) { color: var(--ink-2); }
-
 /* ---- 角丸・影のならし -------------------------------------------------- */
 
 /* 旧デザインの「小さい角丸＋強い縁」を、大きめの角丸と薄い縁に寄せる。
