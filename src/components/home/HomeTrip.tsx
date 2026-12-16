@@ -72,7 +72,7 @@ export function HomeTrip({ trip, cover, ring, when, facts, desktop }: Props) {
   if (desktop) {
     return (
       <Link to={to} className="hm-card hm-trip" data-expand>
-        <span className="hm-trip__band">{band}</span>
+        <div className="hm-trip__band">{band}</div>
       </Link>
     );
   }

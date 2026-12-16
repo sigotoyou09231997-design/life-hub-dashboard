@@ -165,6 +165,12 @@ export function dayLead(date: string, today: string): string {
   return `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
 }
 
+/** 予定の場所。会議の URL がそのまま入っている時は出さない(その行には「参加」が出る)。 */
+function placeText(location: string | undefined): string {
+  const text = location?.trim() ?? "";
+  return /^https?:\/\//i.test(text) ? "" : text;
+}
+
 function overdueSub(task: TaskLike, today: string): string {
   if (!task.dueDate) return "";
   const days = differenceInCalendarDays(parseISO(today), parseISO(task.dueDate));
@@ -243,7 +249,7 @@ export function todayRows<E extends EventLike, T extends TaskLike>({ events, tas
     const meeting = eventMeetingLink(event);
     const base = { key: `e:${event.id ?? event.title}`, kind: "event" as const, date: today, title: event.title, ...(meeting ? { meeting } : {}) };
     if (start === null) {
-      allDay.push({ ...base, lead: "終日", leadTone: "muted", sub: event.location?.trim() ?? "" });
+      allDay.push({ ...base, lead: "終日", leadTone: "muted", sub: placeText(event.location) });
       continue;
     }
     const end = toMinutes(event.endTime);
@@ -257,7 +263,7 @@ export function todayRows<E extends EventLike, T extends TaskLike>({ events, tas
         ...base,
         lead: time ?? "",
         leadTone: "time",
-        sub: [event.location?.trim(), durationLabel(time, event.endTime)].filter(Boolean).join("・"),
+        sub: [placeText(event.location), durationLabel(time, event.endTime)].filter(Boolean).join("・"),
         ...(ongoing ? { badge: "進行中" } : {}),
         ...(past ? { past: true } : {}),
       },

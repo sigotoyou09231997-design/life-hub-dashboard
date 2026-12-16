@@ -128,7 +128,8 @@ export function HomeMoney({ budget }: { budget: PayPeriodBudget }) {
           <span className="hm-money__label">今月あと使える</span>
           <span className="hm-money__payday">給料日まで {budget.period.daysUntilNextPayday}日</span>
         </span>
-        <p ref={amountRef} className={`hm-money__amount${budget.remaining < 0 ? " is-negative" : ""}`}>
+        {/* 8桁を超える金額は、スマホの幅に収まるよう一回り小さくする(pages/home-board.css の .is-long)。 */}
+        <p ref={amountRef} className={`hm-money__amount${budget.remaining < 0 ? " is-negative" : ""}${formatYenDigits(budget.remaining).length >= 10 ? " is-long" : ""}`}>
           {/* 使いすぎた時は「−¥2,309,749」(印は ¥ の前)。 */}
           {yenSign(budget.remaining) && <span className="hm-money__sign">{yenSign(budget.remaining)}</span>}
           <small>¥</small>

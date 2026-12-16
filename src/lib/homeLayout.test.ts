@@ -115,6 +115,18 @@ describe("ホームの「今日」(2026-12-17: 予定とやることを1つの�
     expect(list.overdueMore).toBe(2);
   });
 
+  it("場所に会議の URL がそのまま入っている予定は、ひとことに URL を出さない(その行には「参加」が出る)", () => {
+    const rows = todayRows({
+      events: [ev("面談", today, { startTime: "14:00", endTime: "14:30", location: "https://meet.google.com/abc-defg-hij" }), ev("出張", today, { allDay: true, location: "https://example.com/x" })],
+      tasks: [],
+      overdue: [],
+      today,
+      nowMinutes: nineForty,
+    }).rows;
+    expect(rows.map((r) => `${r.title}|${r.sub}`)).toEqual(["出張|", "面談|30分"]);
+    expect(rows[1].meeting?.url).toBe("https://meet.google.com/abc-defg-hij");
+  });
+
   it("優先度の高いやることは、ひとことの先頭に書く", () => {
     const rows = todayRows({ events: [], tasks: [tk("提出", today, { priority: "high", category: "work" })], overdue: [], today, nowMinutes: 0 }).rows;
     expect(rows[0].sub).toBe("優先度 高・仕事");

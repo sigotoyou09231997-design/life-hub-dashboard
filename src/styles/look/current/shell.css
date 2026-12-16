@@ -19,6 +19,18 @@
 @media (hover: hover) and (pointer: fine) {
   .app-header__add:hover { background: var(--key-primary-hover); }
 }
+/* PC の通知の丸も、押せる物の決まり(下の厚み)。 */
+@media (min-width: 1024px) {
+  .app-header .app-header__bell {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--key-lip), 0 var(--key-depth) 0 var(--key-lip);
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+  .app-header .app-header__bell:active {
+    transform: translateY(var(--key-depth));
+    box-shadow: inset 0 0 0 1px var(--key-lip), 0 0 0 var(--key-lip);
+  }
+}
 @media (max-width: 1023px) {
   .app-header--home {
     grid-template-columns: minmax(0, 1fr) auto;
