@@ -106,7 +106,7 @@ flowchart LR
 
 ## 設計・品質で工夫したこと
 
-- **テスト 3,300 件以上**: Vitest で 294 ファイル・3,303 件（2026-11-30 時点）。同期・お金の計算・日付・旅行のルートなどのロジックから、画面の描画、SQL（PGlite で実際に流す）まで。
+- **テスト 3,400 件以上**: Vitest で 304 ファイル・3,428 件（2026-12-17 時点）。同期・お金の計算・日付・旅行のルートなどのロジックから、画面の描画、SQL（PGlite で実際に流す）まで。
 - **同期の失敗を局所化**: 1件がサーバーに弾かれてもキュー全体を止めず、その行に印を付けて他を送り続けます。通信切れ・トークン切れの時だけ止めて、あとでまとめて再送します。
 - **本番の列チェック**: アプリが送る列が本番の DB に揃っているかをビルド前に確かめ（`scripts/check-prod-schema.mjs`）、マイグレーションの流し忘れのままデプロイされるのを防ぎます。
 - **アクセシビリティ**: `/demo` の主な16画面を PC 幅（1440px）とスマホ幅（390px）で開き、axe-core（WCAG 2.2 A/AA ＋ best-practice）にかけるテスト（`e2e/axe-demo.mjs`）を CI で毎回実行しています。違反は 0 件で、1件でも出れば CI が落ちます。部品単位でも axe-core を Vitest から実行しています。
@@ -174,5 +174,5 @@ GitHub Actions（`.github/workflows/ci.yml`）が、`main` への push と pull 
 - **Live demo (no sign-in, sample data):** https://life-hub-dashboard.vercel.app/demo
 - **Stack:** React 18 + TypeScript + Vite + Tailwind CSS, Dexie (IndexedDB), Supabase (Postgres with RLS, Realtime, Auth), Vercel Functions, vite-plugin-pwa.
 - **Offline-first sync:** the UI reads and writes only IndexedDB. Dexie hooks enqueue changes, which are pushed to Supabase when online. Pulls are incremental on a server-assigned `server_updated_at` cursor, Realtime applies remote changes live, and conflicts resolve last-write-wins on `updatedAt`.
-- **Quality:** 3,300+ Vitest tests, ESLint (typescript-eslint, react-hooks), an axe-core check of 16 `/demo` screens at desktop and phone widths that runs in CI with zero violations, CSS organised by role with cascade layers (`@layer reset, defaults, app`) and verified pixel/computed-style/cascade diff tooling, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
+- **Quality:** 3,400+ Vitest tests, ESLint (typescript-eslint, react-hooks), an axe-core check of 16 `/demo` screens at desktop and phone widths that runs in CI with zero violations, CSS organised by role with cascade layers (`@layer reset, defaults, app`) and verified pixel/computed-style/cascade diff tooling, Storybook, a pre-build check that production has every column the app syncs, and CI on every push and pull request.
 - **Demo mode:** `/demo` boots against a separate IndexedDB with Supabase disabled, so visitors never touch real data.
