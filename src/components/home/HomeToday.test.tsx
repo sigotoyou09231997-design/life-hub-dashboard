@@ -41,6 +41,9 @@ describe("ホームの「今日」", () => {
     expect(screen.getByRole("link", { name: /17:00\s*請求書を送る/ }).getAttribute("href")).toBe("/schedule?view=list");
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "「請求書を送る」を完了にする" })).toBeTruthy();
+    // 読み上げでは「一覧・2項目」と分かる。
+    expect(screen.getByRole("list")).toBeTruthy();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 
   it("丸を押すと、線を引いて行をたたんでから、完了を伝える(その前には伝えない)", () => {

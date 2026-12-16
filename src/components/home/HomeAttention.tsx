@@ -48,7 +48,8 @@ export function HomeAttention({ concerns, onMail }: Props) {
     ...leaving.map((concern) => ({ concern, isLeaving: true })),
   ];
   return (
-    <div className="hm-card hm-list hm-attention">
+    // 一覧として読み上げられるように <ul>(list-style を消すと Safari が一覧と見なさなくなるので、role も付ける)。
+    <ul className="hm-card hm-list hm-attention" role="list">
       {shown.map(({ concern, isLeaving }) => {
         const Icon = ICONS[concern.kind];
         const className = `hm-arow is-${concern.tone}${isLeaving ? " is-leaving" : ""}`;
@@ -71,34 +72,34 @@ export function HomeAttention({ concerns, onMail }: Props) {
             )}
           </>
         );
+        // 消えかけの行は、読み上げにも操作にも出さない。
         if (isLeaving) {
           return (
-            <div key={concern.id} className={className} aria-hidden="true">
-              {body}
-            </div>
+            <li key={concern.id} className="hm-attention__item" aria-hidden="true">
+              <div className={className}>{body}</div>
+            </li>
           );
         }
-        if (concern.action === "mail" && onMail) {
-          return (
-            <button key={concern.id} type="button" className={className} onClick={onMail}>
-              {body}
-            </button>
-          );
-        }
-        if (concern.action === "expense" || concern.action === "event") {
-          const kind = concern.action;
-          return (
-            <button key={concern.id} type="button" className={className} onClick={() => openQuickAdd(kind)}>
-              {body}
-            </button>
-          );
-        }
+        // その場で入力を開く行(最初の支出・最初の予定)。
+        const quickAdd = concern.action === "expense" || concern.action === "event" ? concern.action : null;
         return (
-          <Link key={concern.id} to={concern.to ?? "/"} className={className}>
-            {body}
-          </Link>
+          <li key={concern.id} className="hm-attention__item">
+            {concern.action === "mail" && onMail ? (
+              <button type="button" className={className} onClick={onMail}>
+                {body}
+              </button>
+            ) : quickAdd ? (
+              <button type="button" className={className} onClick={() => openQuickAdd(quickAdd)}>
+                {body}
+              </button>
+            ) : (
+              <Link to={concern.to ?? "/"} className={className}>
+                {body}
+              </Link>
+            )}
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

@@ -168,11 +168,14 @@ export function HomeToday({ list, ready, onComplete, onAdd }: Props) {
   return (
     <div className="hm-card hm-list">
       {list.fallback && <p className="hm-list__note">今日は予定もやることもありません。この先の予定です。</p>}
-      {list.rows.map((row, at) => (
-        <div key={row.key} className="hm-list__item" style={{ "--i": at } as CSSProperties}>
-          {row.taskId ? <TaskRow row={row} onComplete={onComplete} /> : <EventRow row={row} />}
-        </div>
-      ))}
+      {/* 一覧として読み上げられるように <ul>(list-style を消すと Safari が一覧と見なさなくなるので、role も付ける)。 */}
+      <ul className="hm-list__rows" role="list">
+        {list.rows.map((row, at) => (
+          <li key={row.key} className="hm-list__item" style={{ "--i": at } as CSSProperties}>
+            {row.taskId ? <TaskRow row={row} onComplete={onComplete} /> : <EventRow row={row} />}
+          </li>
+        ))}
+      </ul>
       {list.overdueMore > 0 && (
         <Link to="/schedule?view=list" className="hm-list__more">
           期限切れのやること ほか{list.overdueMore}件

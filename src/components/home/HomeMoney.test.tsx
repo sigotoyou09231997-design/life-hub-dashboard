@@ -12,6 +12,8 @@ const mocks = vi.hoisted(() => ({
   added: [] as Record<string, unknown>[],
   deleted: [] as string[],
   quickAdd: [] as string[],
+  /** true の間、書き込みは失敗する(端末の空きが無い時など)。 */
+  failAdd: false,
 }));
 
 vi.mock("../../db/schema", () => ({
@@ -19,6 +21,7 @@ vi.mock("../../db/schema", () => ({
     transactions: {
       where: () => ({ between: () => ({ toArray: async () => mocks.rows }) }),
       add: async (record: Record<string, unknown>) => {
+        if (mocks.failAdd) throw new Error("QuotaExceededError");
         mocks.added.push(record);
         return "t1";
       },
@@ -77,6 +80,7 @@ beforeEach(() => {
   mocks.added = [];
   mocks.deleted = [];
   mocks.quickAdd = [];
+  mocks.failAdd = false;
 });
 afterEach(cleanup);
 
@@ -130,5 +134,15 @@ describe("ホームの「お金」", () => {
     expect(mocks.added).toHaveLength(1);
     await userEvent.click(screen.getByRole("button", { name: "元に戻す" }));
     await waitFor(() => expect(mocks.deleted).toEqual(["t1"]));
+  });
+
+  it("書き込めなかった時は「記録しました」とは言わず、できなかったことを知らせる", async () => {
+    mocks.rows = [spend("ランチ", 900, 1), spend("ランチ", 900, 2)];
+    mocks.failAdd = true;
+    renderMoney(budget());
+    await userEvent.click(await screen.findByRole("button", { name: /ランチ\s*¥900\s*を記録/ }));
+    expect(await screen.findByText("記録できませんでした。もう一度お試しください")).toBeTruthy();
+    expect(screen.queryByText(/を記録しました/)).toBeNull();
+    expect(mocks.added).toHaveLength(0);
   });
 });

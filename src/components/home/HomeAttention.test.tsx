@@ -38,6 +38,9 @@ describe("ホームの「気になること」", () => {
     const setup = screen.getByRole("link", { name: /自宅の住所を入れる/ });
     expect(setup.classList.contains("is-amber")).toBe(true);
     expect(setup.querySelector(".hm-arow__icon.is-setup")).toBeTruthy();
+    // 読み上げでは「一覧・2項目」と分かる。
+    expect(screen.getByRole("list")).toBeTruthy();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 
   it("メールの行は、押すと中身のシートを開く(画面は移らない)。引き落としの行は、お金管理へ移る行(右は山かっこ)", () => {
@@ -72,6 +75,8 @@ describe("ホームの「気になること」", () => {
     );
     const leaving = screen.getByText("me@example.com の連携が切れています").closest(".hm-arow")!;
     expect(leaving.classList.contains("is-leaving")).toBe(true);
+    // 消えかけの行は、読み上げの一覧には数えない。
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
     act(() => {
       vi.advanceTimersByTime(LEAVE_MS + 10);
     });

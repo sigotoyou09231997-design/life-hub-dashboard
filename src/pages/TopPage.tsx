@@ -178,6 +178,8 @@ export default function TopPage() {
 
   return (
     <div className={`hm-home${blocks}`} ref={motionRef}>
+      {/* 画面の大見出し。見た目には出さない(上の帯とナビで分かる)が、読み上げと見出しの移動のために置く。 */}
+      <h1 className="sr-only">ホーム</h1>
       {/* 1. お金。給与がまだ無い時は「今月の支出」(その場で1件入れる欄・給与の登録への入口)。 */}
       {!hide.money && (
         <section className="hm-block hm-block--money" data-reveal="1" aria-label="今月のお金">

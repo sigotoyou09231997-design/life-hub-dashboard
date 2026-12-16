@@ -321,8 +321,14 @@
    ------------------------------------------------------------------------ */
 .hm-list { padding: 0.125rem 1rem; }
 .hm-list--loading { min-height: 10.5rem; }
+.hm-list__rows,
+.hm-attention {
+  margin: 0;
+  list-style: none;
+}
+.hm-list__rows { padding: 0; }
 .hm-list__item + .hm-list__item,
-.hm-arow + .hm-arow,
+.hm-attention__item + .hm-attention__item > .hm-arow,
 .hm-list__more { border-top: 1px solid var(--line-soft); }
 .hm-list__note {
   margin: 0;
@@ -332,7 +338,7 @@
   font-weight: 600;
   line-height: 1.5;
 }
-.hm-list__note + .hm-list__item { border-top: 1px solid var(--line-soft); }
+.hm-list__note + .hm-list__rows { border-top: 1px solid var(--line-soft); }
 .hm-list__more {
   display: flex;
   align-items: center;
@@ -453,8 +459,8 @@
   width: 2.75rem;
   height: 2.75rem;
   flex: none;
-  margin-right: -0.4375rem;
-  padding: 0;
+  /* 押せる範囲は 44px。見える丸(30px)は右の端にそろえ、押せる範囲は左(題の側)へ広げる(行の枠の外へは出さない)。 */
+  padding: 0 0 0 0.875rem;
   border: 0;
   background: none;
   color: #ffffff;
@@ -464,7 +470,7 @@
 .hm-check::before {
   content: "";
   position: absolute;
-  inset: 0.4375rem;
+  inset: 0.4375rem 0 0.4375rem 0.875rem;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: inset 0 0 0 2px var(--check-ring), 0 2px 0 var(--key-lip);
@@ -475,7 +481,8 @@
   transform: translateY(2px);
   box-shadow: inset 0 0 0 2px var(--check-ring), 0 0 0 var(--key-lip);
 }
-.hm-check:focus-visible { outline: 2px solid var(--brand-700); outline-offset: -4px; border-radius: 50%; }
+.hm-check:focus-visible { outline: none; }
+.hm-check:focus-visible::before { outline: 2px solid var(--brand-700); outline-offset: 3px; }
 .hm-check[aria-pressed="true"]::before {
   background: var(--brand-700);
   box-shadow: inset 0 0 0 2px var(--brand-700), 0 2px 0 var(--brand-900);
@@ -499,7 +506,8 @@
 .hm-burst {
   position: absolute;
   top: 50%;
-  left: 50%;
+  /* 丸のまん中(丸は、押せる範囲の右に寄せてある)。 */
+  left: calc(50% + 0.4375rem);
   width: 0;
   height: 0;
   pointer-events: none;
@@ -617,6 +625,20 @@
   background-position: center 42%;
   background-size: cover;
 }
+/* 写真が無い旅行(src/components/trips/TripCoverArt.tsx): 深い青緑の面に、地図の等高線。地名は札に出すので、
+   表紙の中の地名は出さない(旅行の一覧の表紙と同じ扱い。pages/trips-carousel.css)。 */
+.hm-trip .hm-trip__photo.trip-cover-art {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--brand-800);
+  background-image: url("../../assets/trip-contours.svg");
+  background-repeat: no-repeat;
+  background-position: right -3rem center;
+  background-size: auto 240%;
+}
+.hm-trip .hm-trip__photo.trip-cover-art > * { display: none; }
 /* 写真は少しだけ暗く。文字は濃い色の札に入れて、どの写真でも読めるようにする。 */
 .hm-trip__photo::after {
   content: "";
@@ -869,16 +891,23 @@
 /* ---------------------------------------------------------------------------
    開いた時の動き(useHubMotion が [data-reveal] に is-revealed を付ける。土台は pages/home-hub.css)
    ------------------------------------------------------------------------ */
+/* 出たあとのかたまりには、変形もぼかしも残さない。土台は、出たあとも「動かさない変形」と「0 のぼかし」を持ち続けるので、
+   かたまりごとに別の層になり、半端な位置にある文字が1画素ずれて描かれることがあった。終わりの値を「無し」にしても、
+   途中はなめらかに補われる。 */
+.hm-block[data-reveal].is-revealed {
+  transform: none;
+  filter: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   /* 行は1つずつ、下から。 */
   .hm-block.is-revealed .hm-list__item,
-  .hm-block.is-revealed .hm-attention > .hm-arow {
+  .hm-block.is-revealed .hm-attention .hm-arow {
     animation: hm-row-in 500ms cubic-bezier(0.2, 1, 0.3, 1) backwards;
     animation-delay: calc(var(--i, 0) * 45ms + 160ms);
   }
-  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(2) { --i: 1; }
-  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(3) { --i: 2; }
-  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(n + 4) { --i: 3; }
+  .hm-block.is-revealed .hm-attention__item:nth-child(2) { --i: 1; }
+  .hm-block.is-revealed .hm-attention__item:nth-child(3) { --i: 2; }
+  .hm-block.is-revealed .hm-attention__item:nth-child(n + 4) { --i: 3; }
   /* 押す所は、少し遅れてはずんで出る。 */
   .hm-block.is-revealed .hm-money__keys .hm-key { animation: hm-key-in 420ms var(--spring) backwards; animation-delay: 320ms; }
   .hm-block.is-revealed .hm-money__keys .hm-key:nth-child(2) { animation-delay: 390ms; }

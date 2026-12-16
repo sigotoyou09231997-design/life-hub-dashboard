@@ -85,12 +85,16 @@ export function HomeMoney({ budget }: { budget: PayPeriodBudget }) {
       isFixed: false,
       createdAt: Date.now(),
     };
-    void db.transactions.add(record).then((key) => {
-      const id = String(key);
-      showToast(`${preset.label} ¥${preset.amount.toLocaleString("ja-JP")} を記録しました`, {
-        action: { label: "元に戻す", onClick: () => Promise.all([db.transactions.delete(id), deleteProjectTagFor(id)]) },
-      });
-    });
+    db.transactions
+      .add(record)
+      .then((key) => {
+        const id = String(key);
+        showToast(`${preset.label} ¥${preset.amount.toLocaleString("ja-JP")} を記録しました`, {
+          action: { label: "元に戻す", onClick: () => Promise.all([db.transactions.delete(id), deleteProjectTagFor(id)]) },
+        });
+      })
+      // 書き込めなかった時(端末の空きが無い・シークレットの窓など)は、黙って消えたように見せない。
+      .catch(() => showToast("記録できませんでした。もう一度お試しください", "error"));
   }
 
   /** いつもの支出を押した。金額の札を数字へ飛ばし、着いてから記録する(動きを減らす設定なら、すぐ記録する)。 */
