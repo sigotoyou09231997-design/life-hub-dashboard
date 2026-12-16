@@ -16,6 +16,31 @@
   -webkit-backdrop-filter: none;
 }
 
+/* 文字を打つ所・選んで入れる所(.field-shell)は、縁も影も無い溝(薄い面 --fill)。選んでいる間は、内側に青緑の線。 */
+.field-shell,
+.app-header__search-field {
+  border-color: transparent;
+  background: var(--fill);
+  box-shadow: none;
+}
+.field-shell:hover:not(:disabled) { border-color: transparent; }
+.field-shell:focus,
+.field-shell:focus-visible,
+.field-shell:focus-within,
+.field-shell--button.is-open {
+  border-color: transparent;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 2px var(--brand-700);
+  outline: none;
+}
+.field.has-error .field-shell {
+  border-color: transparent;
+  background: #fdf0ee;
+  box-shadow: inset 0 0 0 2px var(--late);
+}
+/* シート(浮いた物)の中の箱は、影を重ねない。細い縁だけで区切る。 */
+:is(.spatial-sheet, .glass-modal) :is(.form-panel, .choice-grid__option, .shopping-total) { box-shadow: 0 0 0 1px var(--line); }
+
 /* お知らせ(下から出る札)と、上の「アップデート」の帯は、文字と同じ黒。 */
 .undo-toast-region .bg-slate-900,
 .bg-slate-900.text-white { background-color: var(--ink) !important; }

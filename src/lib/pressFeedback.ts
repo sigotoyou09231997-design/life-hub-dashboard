@@ -22,12 +22,16 @@
  * 動きを減らす設定（prefers-reduced-motion: reduce）では何もしない。
  */
 
-/** 押すと沈むもの。ここに無い部品（一覧の行のボタン・チェックの丸など）は今までどおり。 */
+/**
+ * 押すと沈むもの。ここに無い部品（一覧の行のボタン・チェックの丸など）は今までどおり。
+ *
+ * 厚みのあるボタン（.app-button・上の帯の「＋」・丸い台のボタン・ホームの .hm-key）は、ここに入れない（2026-12-17）。
+ * 下の厚みのぶんだけ真下へ沈む動きを CSS の :active が受け持つ（look/current/buttons.css）。ここでも縮めると、
+ * 「沈む」と「ちぢむ」が重なって、キーを押した感じにならないため。
+ */
 const PRESS_TARGETS = [
-  // ボタン
-  ".app-button",
+  // ボタン（厚みの無いもの）
   "#page-fab-root > button",
-  ".app-header__add",
   ".sheet-close",
   '.spatial-page-header button[aria-label$="を追加"]',
   '.mail-page-header button[aria-label$="を追加"]',
@@ -36,7 +40,7 @@ const PRESS_TARGETS = [
   ".card-interactive",
   ".is-pressable",
   ".note-widget",
-  // ホーム(2026-12-17 のまとめ直し)の押せる行と、PC の旅行の帯。厚みのあるボタン(.hm-key)は CSS の :active で沈む。
+  // ホーム(2026-12-17 のまとめ直し)の押せる行と、PC の旅行の帯。
   ".hm-arow",
   "a.hm-trip",
   ".warm-brief__item",

@@ -276,31 +276,11 @@ body .text-sm { line-height: 1.5; }
   animation: sheet-rise 420ms var(--press-ease);
 }
 
-/* カードの上を光が滑る反射。TOPのタイルにしか無かったものを、他のページの
-   押せるカードにも広げる(装飾専用・操作は一切受けない)。 */
+/* カードの上を光が滑る反射は 2026-12-17 にやめた(グラデーションを使わない決まり。乗せた時の合図は
+   影が --shadow-rest → --shadow-lift に変わることだけにする)。下の「直下の子を1段持ち上げる」は、
+   反射のために入れた物だが、外すと中の重なり順が変わるので残してある。 */
 @media (hover: hover) and (pointer: fine) {
-  .card-interactive::after,
-  .note-widget::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(104deg, transparent 26%, rgba(255, 255, 255, 0.6) 46%, transparent 66%);
-    opacity: 0;
-    transform: translate3d(-42%, 0, 0);
-    transition: transform 760ms var(--ease-standard), opacity 320ms ease;
-  }
-
-  .card-interactive:hover::after,
-  .note-widget:hover::after {
-    opacity: 0.7;
-    transform: translate3d(42%, 0, 0);
-  }
-
-  /* 反射は中身より後ろに置く。z-indexを持つ擬似要素は、位置指定のない中身より
-     手前に描かれてしまうため、直下の子だけ1段持ち上げる(TOPのタイルと同じ手当て)。
+  /* (以前は反射を中身より後ろに置くための手当てだった。)
 
      面いっぱいに敷く装飾(旅行カードのカバー写真とその上のヴェール、行全体を覆う
      透明ボタン)は絶対配置のままでなければならない。ここで position:relative に
@@ -317,6 +297,4 @@ body .text-sm { line-height: 1.5; }
   .spatial-sheet { animation: none; }
   .spatial-page-header button[aria-label$="を追加"]:active svg,
   .mail-page-header button[aria-label$="を追加"]:active svg { transform: none !important; }
-  .card-interactive::after,
-  .note-widget::after { display: none; }
 }

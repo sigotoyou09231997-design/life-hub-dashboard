@@ -7,7 +7,7 @@
    ------------------------------------------------------------------------ */
 
 .spatial-page .planning-time-rail::before {
-  background: linear-gradient(transparent, var(--line-strong), transparent);
+  background: var(--line-strong);
 }
 
 .spatial-page .planning-time-rail i {

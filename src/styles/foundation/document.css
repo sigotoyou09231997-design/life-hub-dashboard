@@ -265,7 +265,7 @@ body,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .app-button:hover { filter: brightness(1.025) drop-shadow(0 4px 7px rgba(35,58,88,.07)); }
+  .app-button:hover { filter: brightness(1.025); }
   .card-interactive:hover {
     transform: translateY(-3px);
   }

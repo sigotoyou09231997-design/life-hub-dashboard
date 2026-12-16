@@ -55,19 +55,15 @@
 }
 
 /* ---------------------------------------------------------------------------
-   2. 主役カード(ホームの「あと使える」・お金管理の残高・サブスクの合計): 淡い青緑の面・影も縁も無し。
-      大きな数字は墨にそろえる(前は青緑と墨が画面で分かれていた)。中のタイルは白の半透明。
+   2. 主役カード(お金管理の残高・サブスクの合計): ほかのカードと同じ白い板＋同じ影(2026-12-17。前は淡い青緑の面)。
+      主役だと分かるのは、大きな数字の大きさだけ。数字は墨。中のタイルは薄い面(--fill)。
    ------------------------------------------------------------------------ */
 .finance-control-center > .finance-balance-module,
 .app-shell .subs-total {
-  --fill: var(--hero-tile);
-  --fill-strong: #ffffff;
-  --line: rgba(16, 38, 34, 0.1);
-  --line-soft: rgba(16, 38, 34, 0.08);
   border: 0 !important;
-  border-radius: var(--r-hero) !important;
-  background: var(--hero-surface) !important;
-  box-shadow: none !important;
+  border-radius: var(--r-card) !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-rest) !important;
 }
 .finance-balance-module p.num.text-navy,
 .app-shell .subs-total__amount { color: var(--ink) !important; }

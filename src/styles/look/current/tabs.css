@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------------
-   5. タブ・切り替え — 1つずつ離した丸いボタン。選んだ物=墨、ほか=白＋細い縁(--shadow-soft)・灰の字。
-      白い地の上でも押せる物だと分かるように、選んでいない方にも縁を付ける。
+   5. タブ・切り替え(選ぶ物) — 1つずつ離した丸い札。選んだ物=青緑の塗り、ほか=白＋細い縁(--ring)・灰の字。
+      ボタン(キー)と違って、厚みは付けない(押して何かをする物ではなく、見る所を選ぶ物なので)。
    ------------------------------------------------------------------------ */
 /* ページの上のタブ(.spatial-page-tabs)とログイン画面の切り替え(.tabs-primary)。並びの余白は look/palette/ のまま。 */
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab,
@@ -13,7 +13,7 @@
   color: var(--ink-2);
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--ring);
   animation: none !important;
 }
 @media (hover: hover) and (pointer: fine) { .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:hover, .tabs-primary .spatial-tabs .spatial-tabs__tab:hover { color: var(--ink); background: var(--selected-soft); } }
@@ -22,7 +22,7 @@
   background: var(--selected);
   color: var(--on-selected);
   font-weight: 700;
-  box-shadow: var(--shadow-button);
+  box-shadow: none;
 }
 @media (min-width: 1024px) {
   .spatial-page-tabs .spatial-tabs .spatial-tabs__tab { flex-grow: 0; }
@@ -65,7 +65,7 @@
   border: 0 !important;
   background: var(--surface) !important;
   color: var(--ink) !important;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--ring);
 }
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"],
@@ -79,11 +79,11 @@
 .trip-day-pick__chip.is-active {
   background: var(--selected);
   color: var(--on-selected);
-  box-shadow: var(--shadow-button);
+  box-shadow: none;
 }
 .segmented__option[aria-pressed="true"] svg { color: #ffffff !important; }
-/* 形はボタンと同じ丸い札(シートの「時間を決める／終日」「繰り返し」など)。絵を上に積む形だけは、背が高く幅が狭いので
+/* 形はタブと同じ丸い札(シートの「時間を決める／終日」「繰り返し」など)。絵を上に積む形だけは、背が高く幅が狭いので
    入力欄と同じ角(--r-control)のまま。 */
 .segmented__option:not(.segmented__option--stacked),
-.segmented--separate .segmented__option:not(.segmented__option--stacked) { border-radius: var(--r-button); }
+.segmented--separate .segmented__option:not(.segmented__option--stacked) { border-radius: var(--r-pill); }
 .segmented__option--stacked { border-radius: var(--r-control); }

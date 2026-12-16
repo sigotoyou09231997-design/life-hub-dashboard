@@ -89,7 +89,7 @@
 }
 
 .switch__knob {
-  box-shadow: 0 2px 6px rgba(28, 45, 75, 0.26);
+  box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.1);
 }
 
 .choice-grid__icon {

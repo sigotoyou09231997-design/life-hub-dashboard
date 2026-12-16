@@ -164,7 +164,7 @@
   background: var(--selected);
   color: var(--on-selected);
   font-weight: 700;
-  box-shadow: var(--shadow-button);
+  box-shadow: none;
 }
 .subs-calendar__card,
 .subs-saved,

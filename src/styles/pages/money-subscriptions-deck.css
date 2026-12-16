@@ -31,7 +31,7 @@
   scroll-snap-align: center;
   transition: box-shadow 260ms ease;
 }
-.subs-deck__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-soft); }
+.subs-deck__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-rest); }
 .subs-deck__card:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
 .subs-deck__top { display: flex; align-items: center; gap: 0.625rem; }
 .subs-deck__date { color: var(--ink-2); font-size: var(--fs-caption); }

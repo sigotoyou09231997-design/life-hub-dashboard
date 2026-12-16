@@ -185,4 +185,49 @@
   .glass-nav nav .nav-add svg { color: ButtonText !important; }
   .glass-nav nav::before { border: 1px solid Highlight; }
   .app-header--home .app-header__home-search { border: 1px solid CanvasText; }
+
+  /* 全画面のキー・選ぶ札・板・入力欄(2026-12-17): 縁と厚みを影で描いているので、影が消える設定では線で描く。 */
+  .app-button:not(.bg-transparent),
+  .salary-slip-cta__btn,
+  :is(
+      .app-header__add,
+      .app-header__actions > :is(button, a).h-9,
+      .app-shell .spatial-page-header :is(a, button)[aria-label="戻る"],
+      .demo-banner__exit,
+      .trip-carousel__step,
+      .trip-hero-button,
+      .trip-route-link,
+      .trip-route-add,
+      .trip-route__open,
+      .trip-day__sort,
+      .mail-page-header .glass-row,
+      .mail-suggestion__action,
+      .ai-news-refresh,
+      .lh-join
+    ),
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab,
+  .tabs-primary .spatial-tabs .spatial-tabs__tab,
+  .segmented__option,
+  .lh-chip,
+  .subs-chip,
+  .time-quick__chip,
+  .fx-kind,
+  .calendar-mode__btn { border: 1px solid ButtonText !important; }
+  .app-button:not(.bg-transparent):disabled { border-color: GrayText !important; }
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
+  .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
+  .segmented__option[aria-pressed="true"],
+  .lh-chip[aria-pressed="true"],
+  .subs-chip[aria-pressed="true"],
+  .time-quick__chip[aria-pressed="true"],
+  .fx-kind[aria-pressed="true"],
+  .calendar-mode__btn.is-on { border: 2px solid Highlight !important; }
+  .warm-card,
+  .glass-card,
+  .spatial-module,
+  .note-widget,
+  .lh-group,
+  .field-shell,
+  .trip-slide__body,
+  .trip-slide__kicker { border: 1px solid CanvasText !important; }
 }

@@ -122,8 +122,8 @@ function SuggestionBanner({ icon, children, onDismiss, actionLabel, onAction }: 
         <button
           type="button"
           onClick={onAction}
-          // 副ボタンの見た目(白地＋薄い影＋黒い字)。青緑で塗っていたが、主ボタンは黒・青緑はリンクと印だけの決まりに合わせる(2026-11-27)。
-          className="mail-suggestion__action rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          // 白いキー(細い縁＋下の厚み・角 14px)。形と厚みは look/current/buttons.css の .mail-suggestion__action。
+          className="mail-suggestion__action px-3 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
         >
           {actionLabel}
         </button>

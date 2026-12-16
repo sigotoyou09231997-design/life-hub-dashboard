@@ -80,9 +80,9 @@ p.subs-empty::before {
 .subs-unit button[aria-pressed="true"] {
   background: var(--selected) !important;
   color: var(--on-selected) !important;
-  box-shadow: var(--shadow-button);
+  box-shadow: none;
 }
-.trip-day__head .trip-day__sort.is-active { background: var(--selected); color: var(--on-selected); }
+.trip-day__head .trip-day__sort.is-active { background: var(--selected); color: var(--on-selected); box-shadow: var(--shadow-key-primary); }
 /* 旅行の日付の札は2段目なので塗らない(上のタブより弱く)。選んだ日は墨の枠＋墨の字。 */
 .trip-route__day.is-active,
 .trip-day-pick__chip.is-active {

@@ -146,7 +146,7 @@ export function MonthView({
                   disabled
                     ? "text-slate-200"
                     : selected
-                      ? "bg-accent text-white font-semibold shadow-[0_0_0_5px_rgba(79,111,255,.12),0_0_20px_rgba(79,111,255,.3)]"
+                      ? "bg-accent text-white font-semibold shadow-[0_0_0_4px_var(--selected-soft)]"
                       : isToday(day)
                         ? "text-accent font-semibold"
                         : holidayName && inMonth

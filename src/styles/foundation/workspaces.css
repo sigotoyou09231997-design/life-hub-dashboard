@@ -49,7 +49,7 @@
 .planning-module-heading b { color: rgba(41,59,83,.5); font-size: .55rem; letter-spacing: .08em; }
 .planning-timeline-detail { display: grid; min-height: 10.5rem; flex: 1; grid-template-columns: 3rem minmax(0,1fr); gap: .75rem; margin-top: .75rem; }
 .planning-time-rail { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding-block: .2rem; font-variant-numeric: tabular-nums; }
-.planning-time-rail::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 1.55rem; width: 1px; background: linear-gradient(rgba(72,95,124,.1), rgba(72,95,124,.38), rgba(72,95,124,.1)); }
+.planning-time-rail::before { content: ""; position: absolute; top: .5rem; bottom: .5rem; left: 1.55rem; width: 1px; background: var(--line-strong); }
 .planning-time-rail i { position: absolute; left: 1.3rem; width: .52rem; height: .52rem; border: 2px solid rgba(225,237,247,.9); border-radius: 50%; background: #5878df; box-shadow: 0 0 0 3px rgba(78,107,219,.12), 0 0 9px rgba(74,104,214,.4); transform: translateY(-50%); }
 /* 面(background)は持たせない — 中に入る予定の行(.glass-row)自体がくぼみを持つため、
    囲いにも色を敷くとくぼみが二重になり、予定だけ色が違って見えていた。カレンダー・
