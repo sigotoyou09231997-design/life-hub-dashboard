@@ -50,9 +50,6 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 /* アイコンを入れる箱: 丸・36px・薄い灰・中は 18px の灰 */
 .lh-row__icon,
 .lh-row__icon--initial,
-.lh-subs__initial,
-.lh-home .warm-empty__icon,
-.warm-empty__icon,
 .spatial-page .mail-connect-visual__icon,
 .mail-connect-visual__icon,
 .spatial-page .system-section__identity > span,
@@ -75,17 +72,14 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
   color: var(--ink-2);
   box-shadow: none;
 }
-.lh-subs__initial,
 .lh-row__icon--initial { color: var(--ink); }
 /* 灰色のタイルの上(すべての機能)では、丸を白にして見分けられるように。 */
 .glass-row .icon-box { background: #ffffff !important; }
-:is(.lh-row__icon, .warm-empty__icon, .mail-connect-visual__icon, .system-section__identity > span, .trip-new__icon, .cmd-row__icon, .choice-grid__icon, .lh-setup__icon, .icon-box) svg.lucide {
+:is(.lh-row__icon, .mail-connect-visual__icon, .system-section__identity > span, .trip-new__icon, .cmd-row__icon, .choice-grid__icon, .lh-setup__icon, .icon-box) svg.lucide {
   width: 18px !important;
   height: 18px !important;
   color: inherit;
 }
-/* 赤い印(重要な未読など)だけは意味があるので、箱の中のアイコンを赤に。 */
-.lh-row__icon.lh-tone--danger { color: #b42318; }
 /* 検索パレットで選んでいる行の丸は黒(青緑で塗らない)。 */
 @media (hover: hover) and (pointer: fine) {
   .cmd-row.is-active .cmd-row__icon { background: var(--ink); color: #ffffff; }

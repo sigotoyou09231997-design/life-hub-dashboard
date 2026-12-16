@@ -58,7 +58,6 @@
    2. 主役カード(ホームの「あと使える」・お金管理の残高・サブスクの合計): 淡い青緑の面・影も縁も無し。
       大きな数字は墨にそろえる(前は青緑と墨が画面で分かれていた)。中のタイルは白の半透明。
    ------------------------------------------------------------------------ */
-.lh-home > .lh-money:not(.is-unset),
 .finance-control-center > .finance-balance-module,
 .app-shell .subs-total {
   --fill: var(--hero-tile);
@@ -70,18 +69,8 @@
   background: var(--hero-surface) !important;
   box-shadow: none !important;
 }
-.lh-home > .lh-money:not(.is-unset) .warm-amount,
-.lh-home > .lh-money:not(.is-unset) .warm-amount small,
 .finance-balance-module p.num.text-navy,
 .app-shell .subs-total__amount { color: var(--ink) !important; }
-/* 進み具合の線: 地の溝は白、進んだ分は墨(淡い青緑の上で青緑の線は沈む)。 */
-.lh-home .lh-money__bar { background: rgba(255, 255, 255, 0.8) !important; }
-.lh-home .lh-money__bar i { background: var(--ink) !important; }
-/* PC のホームの「今期の内訳」の線と、直近7日の棒も同じ面に合わせる。 */
-.lh-home > .lh-money:not(.is-unset) :is(.lh-money__side, .lh-money__breakdown) :is(.bg-slate-100, .bg-slate-200) { background: rgba(255, 255, 255, 0.8) !important; }
-@media (hover: hover) and (pointer: fine) {
-  .lh-home > .lh-money:not(.is-unset):hover { background: #d6ede7 !important; }
-}
 
 /* ---------------------------------------------------------------------------
    3. PC の左のメニュー: 選んでいる行は墨の札＋白い字(スマホの墨のナビ・選んでいるタブと同じ決まり)。

@@ -126,7 +126,7 @@ export function HomeMoney({ budget }: { budget: PayPeriodBudget }) {
       <Link to="/records/expense" className="hm-money__main" data-expand>
         <span className="hm-money__head">
           <span className="hm-money__label">今月あと使える</span>
-          <span className="hm-money__payday">給料日まで {budget.period.daysUntilNextPayday}日</span>
+          <span className="hm-money__aside">給料日まで {budget.period.daysUntilNextPayday}日</span>
         </span>
         {/* 8桁を超える金額は、スマホの幅に収まるよう一回り小さくする(pages/home-board.css の .is-long)。 */}
         <p ref={amountRef} className={`hm-money__amount${budget.remaining < 0 ? " is-negative" : ""}${formatYenDigits(budget.remaining).length >= 10 ? " is-long" : ""}`}>

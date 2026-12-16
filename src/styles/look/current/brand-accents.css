@@ -25,13 +25,10 @@
 .auth-brand-mark { display: block; margin: 0 auto 0.75rem; color: var(--brand-500); }
 
 /* 空の表示・旅行の表紙・「気になることはありません」の印も、葉からロゴの印へ。 */
-.lh-concern-none svg { color: var(--brand-500) !important; }
 .lh-empty__title::before,
 .notes-empty-control__heading h2::before,
 .destination-empty-control__copy h2::before,
-.lh-week__empty > p::before,
 .planning-compact-empty strong::before,
-.lh-gmail-clear::before,
 .calendar-compact-empty::before,
 p.subs-empty::before {
   width: 1em;
@@ -48,22 +45,18 @@ p.subs-empty::before {
 .app-button.bg-accent,
 .app-shell .app-button.bg-accent,
 .spatial-page .app-button.bg-accent,
-.lh-money__cta,
 .lh-empty .app-button.bg-accent,
 .app-shell .destination-empty-control__action button,
 .app-shell .notes-empty-control__action button,
 .app-header__add,
-.app-header__add:hover,
-.lh-home .lh-add-pill.is-primary,
-.lh-home .lh-add-pill.is-primary:hover {
+.app-header__add:hover {
   background: var(--action);
   color: var(--on-action);
   box-shadow: var(--shadow-button);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-button.bg-accent:hover:not(:disabled),
-  .app-header__add:hover,
-  .lh-home .lh-add-pill.is-primary:hover { background: var(--action-hover); }
+  .app-header__add:hover { background: var(--action-hover); }
 }
 .app-button.bg-accent:active:not(:disabled) { background: var(--action-hover); }
 .app-button.bg-accent:disabled { box-shadow: none !important; }
@@ -142,10 +135,6 @@ input[type="range"] { accent-color: var(--action); }
    5. 今日・選んだ日(カレンダー・7日の帯)。今日の印はどこも墨(--today)。スマホの月のカレンダーは TimeTree と同じ
       「日付を丸で囲む」形のまま(look/base/responsive.css)で、色だけここで同じ墨になる。
    ------------------------------------------------------------------------ */
-.lh-home .lh-week__day.is-today {
-  background: var(--today);
-  box-shadow: var(--shadow-button);
-}
 .subs-calendar__cell.is-today .subs-calendar__day,
 .spatial-calendar__cell.is-today > span:first-child,
 .spatial-calendar__cell.is-today > :first-child,
@@ -156,14 +145,10 @@ input[type="range"] { accent-color: var(--action); }
 .spatial-page .spatial-calendar__cell.is-selected,
 .spatial-page .calendar-workspace__month .spatial-calendar__cell.is-selected { background: var(--selected-soft); }
 .spatial-page .spatial-calendar__cell.is-today:not(.is-selected)::after { background: var(--today) !important; }
-.lh-week__dot.is-task { background: var(--brand-500); }
 
 /* ---------------------------------------------------------------------------
    6. 進み具合・グラフ(絵なので、ロゴの色そのもの)
    ------------------------------------------------------------------------ */
-.lh-home .lh-money__bar { background: var(--brand-100); }
-.lh-home .lh-money__bar i { background: var(--brand-500); }
-.lh-money__col.is-today i { background: var(--brand-500) !important; }
 .bg-success { background-color: var(--brand-500); }
 .task-progress { background: var(--brand-100) !important; }
 .task-progress > div { background-color: var(--brand-500) !important; }
@@ -188,10 +173,7 @@ input[type="range"] { accent-color: var(--action); }
       だけ青緑 700(5.31:1)。
       ほかの数字は黒のまま(全部に色を付けると、どれが大事か分からなくなる)。マイナスは赤のまま。
    ------------------------------------------------------------------------ */
-.lh-home > .lh-money .warm-amount:not(.is-negative),
-.lh-home > .lh-money .warm-amount:not(.is-negative) small,
 .finance-balance-module p.num.text-navy { color: var(--brand-700); }
-.lh-home > .lh-money.is-unset .warm-amount { color: var(--ink) !important; }
 
 /* ---------------------------------------------------------------------------
    8. キーボードで来た時の印: 墨の 2px 線(--accent。白地 18:1・地の灰の上 16:1)

@@ -15,10 +15,10 @@ function card(html: string) {
 
 describe("expandTarget", () => {
   it("ホームのお金のカードを押したら、その移り先を返す", () => {
-    const body = card('<a class="lh-money" href="/records/expense"><span id="inner">¥1,000</span></a>');
+    const body = card('<a class="hm-money__main" data-expand href="/records/expense"><span id="inner">¥1,000</span></a>');
     const found = expandTarget(click(body.querySelector("#inner")!), "/");
     expect(found?.to).toBe("/records/expense");
-    expect(found?.card.className).toBe("lh-money");
+    expect(found?.card.className).toBe("hm-money__main");
   });
 
   it("カードの中のボタン(削除など)では広げない", () => {
@@ -28,7 +28,7 @@ describe("expandTarget", () => {
 
   it("修飾キー付き・新しいタブ・外のサイト・同じ画面では広げない", () => {
     const body = card(
-      '<a class="lh-money" id="a" href="/records/expense"></a><a class="warm-trip" id="b" href="/trips" target="_blank"></a>' +
+      '<a class="hm-money__main" data-expand id="a" href="/records/expense"></a><a class="hm-trip" data-expand id="b" href="/trips" target="_blank"></a>' +
         '<a data-expand id="c" href="https://example.com/x"></a><a class="trip-slide" id="d" href="/trips/a"></a>',
     );
     expect(expandTarget(click(body.querySelector("#a")!, { metaKey: true }), "/")).toBeNull();

@@ -133,7 +133,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
 }
-.hm-money__payday {
+.hm-money__aside {
   color: var(--ink-3);
   font-size: 0.75rem;
   font-weight: 600;
@@ -224,17 +224,96 @@
   72% { transform: translate(calc(-50% + var(--dx) * 0.55), calc(-50% + var(--dy) * 0.82)) scale(1); opacity: 1; }
   100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.5); opacity: 0; }
 }
-/* 給与がまだ無い時の「今月の支出」は、中身は前の形のまま(src/styles/look/current/home.css の .lh-home > .lh-money.is-unset)。
-   板の影と、主のボタンの形だけ、いまのホームの決まりにそろえる。 */
-.hm-unset { display: block; }
-.hm-unset > .lh-money.is-unset {
-  border-radius: 22px;
-  box-shadow: var(--shadow-rest);
+/* 読み込み中は、高さだけ取っておく(給与の有る無しが分かる前に、どちらかの形を出さない)。 */
+.hm-money.is-loading { min-height: 12.75rem; }
+
+/* 給与がまだ無い時(HomeMoneyUnset.tsx): 主役は「今月の支出」。板・見出し・数字・押す所は、上と同じ決まり。 */
+.hm-money__body { padding: 1.125rem 1.125rem 0; }
+.hm-money__facts {
+  margin: 0.875rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
 }
-.hm-unset .lh-money__cta {
+.hm-money__hint {
+  margin: 0.375rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+/* 押せない間のキーは、沈んだまま(金額を入れると、厚みのぶん上がって押せるようになる)。 */
+.hm-key:disabled {
+  transform: translateY(var(--key-depth));
+  background: var(--fill-strong);
+  box-shadow: none;
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* その場で1件入れる欄(InlineExpenseEntry.tsx)。金額は溝(文字を打つ所)、カテゴリは選ぶ札。 */
+.hm-entry__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-top: 0.625rem;
+  padding: 0.5rem 0.875rem 0.5625rem;
   border-radius: 14px;
-  background: var(--key-primary);
-  box-shadow: 0 var(--key-depth) 0 var(--key-primary-lip);
+  background: var(--fill);
+  cursor: text;
+}
+.hm-entry__amount:focus-within { box-shadow: inset 0 0 0 2px var(--brand-700); }
+.hm-entry__amount small {
+  color: var(--ink-2);
+  font-size: 1.3125rem;
+  font-weight: 700;
+}
+.hm-entry__amount input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  outline: none;
+}
+.hm-entry__amount input::placeholder { color: var(--ink-3); opacity: 1; }
+.hm-entry__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+.hm-entry__cat {
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--key-lip);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+.hm-entry__cat[aria-pressed="true"] {
+  background: var(--selected-soft);
+  box-shadow: inset 0 0 0 1.5px var(--brand-700);
+  color: var(--brand-800);
+}
+.hm-entry__cat:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+/* 「くわしく」は選ぶ札ではなく、いつもの入力画面への入口(点線の縁)。 */
+.hm-entry__more {
+  border: 1px dashed var(--check-ring);
+  box-shadow: none;
 }
 
 /* ---------------------------------------------------------------------------
@@ -868,13 +947,17 @@
 
   .hm-sec { margin: 1.75rem 0.125rem 0.625rem; }
   .hm-sec h2 { font-size: 1.0625rem; }
-  .hm-money__main { padding: 1.375rem 1.5rem 0; }
+  .hm-money__main,
+  .hm-money__body { padding: 1.375rem 1.5rem 0; }
   .hm-money__label { font-size: 0.875rem; }
-  .hm-money__payday { font-size: 0.8125rem; }
+  .hm-money__aside { font-size: 0.8125rem; }
   .hm-money__amount { margin-top: 0.75rem; font-size: 3.625rem; }
   .hm-money__amount small { font-size: 1.625rem; }
   .hm-money__bar { margin-top: 1.25rem; }
   .hm-money__meta { margin-top: 0.625rem; font-size: 0.8125rem; }
+  .hm-money__facts,
+  .hm-money__hint { font-size: 0.8125rem; }
+  .hm-money.is-loading { min-height: 14.75rem; }
   .hm-money__keys { gap: 0.625rem; padding: 1.125rem 1.5rem calc(1.1875rem + var(--key-depth)); }
   .hm-money__keys .hm-key { flex: 0 0 auto; padding: 0 1rem; font-size: 0.875rem; }
   .hm-key__wide { display: inline; }

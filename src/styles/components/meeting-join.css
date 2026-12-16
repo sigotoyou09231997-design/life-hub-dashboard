@@ -23,19 +23,6 @@
 .lh-join--compact { min-height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; }
 .lh-join--block { width: 100%; min-height: 3rem; padding: 0 1rem; border-radius: 14px; font-size: 0.9375rem; }
 
-/* ホームの行: 会議のある行だけ、外側が <div>、中の <Link> が日付・時刻・名前を受け持つ */
-.lh-week__row.has-join { padding-right: 0.75rem; }
-.lh-week__rowlink {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
-  align-self: stretch;
-  color: inherit;
-  text-decoration: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lh-join { transition: none; }
 }

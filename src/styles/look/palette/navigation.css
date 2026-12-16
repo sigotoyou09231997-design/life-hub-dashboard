@@ -37,8 +37,7 @@
   .warm-brief__item,
   .spatial-tabs button,
   #page-fab-root > button,
-  .glass-nav nav::before,
-  .lh-home > a.lh-money {
+  .glass-nav nav::before {
     transition: none !important;
     animation: none !important;
     transform: none !important;
@@ -77,10 +76,7 @@
   font-size: var(--fs-page);
 }
 .app-shell .lh-section__title,
-.app-shell .lh-home .warm-brief .warm-card__title,
 .app-shell .warm-card__title {
   font-size: var(--fs-section);
   font-weight: 600;
 }
-/* 黒いお金のカードの「今月のお金」は見出しではなく小さな札なので、段に入れない。 */
-.app-shell .lh-home > .lh-money .warm-card__title { font-size: 0.9rem; }

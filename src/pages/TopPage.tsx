@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { format, parseISO } from "date-fns";
 import { ja } from "date-fns/locale";
-import { ArrowRight } from "lucide-react";
 import { db } from "../db/schema";
 import { todayStr } from "../lib/date";
 import { occursOn } from "../lib/eventSpan";
@@ -25,12 +24,11 @@ import { computeSetupProgress, isSetupChecklistSuppressed } from "../lib/setupCh
 import { isCalendarSyncEnabled } from "../lib/googleCalendar";
 import { pairSubscriptions } from "../lib/subscriptions";
 import { aheadDates, buildConcerns, nextBilling, todayRows, tripRing, type TripFacts } from "../lib/homeLayout";
-import { CountingAmount } from "../components/ui/CountingAmount";
 import { openQuickAdd } from "../components/layout/AddChooser";
 import { toggleTaskCompletion } from "../components/tasks/TaskList";
 import { TripInviteBanner } from "../components/trips/TripInviteBanner";
-import { InlineExpenseEntry } from "../components/home/InlineExpenseEntry";
 import { HomeMoney } from "../components/home/HomeMoney";
+import { HomeMoneyUnset, type MonthSpending } from "../components/home/HomeMoneyUnset";
 import { HomeToday } from "../components/home/HomeToday";
 import { HomeAttention } from "../components/home/HomeAttention";
 import { HomeMailSheet } from "../components/home/HomeMailSheet";
@@ -72,10 +70,10 @@ export default function TopPage() {
     useLiveQuery(() => db.tasks.where("dueDate").anyOf(dates).toArray(), [today]),
   );
 
-  const { data: budget } = usePayPeriodBudget();
+  const { data: budget, loading: budgetLoading } = usePayPeriodBudget();
   // 給与がまだ無い時の「今月のお金」。給与が無くても分かる今月の支出を出す(UI/UX 調査メモ A-4)。
   const monthStart = `${today.slice(0, 7)}-01`;
-  const monthSpending = useLiveQuery(async () => {
+  const monthSpending = useLiveQuery(async (): Promise<MonthSpending> => {
     const rows = await db.transactions.where("date").between(monthStart, today, true, true).toArray();
     const expenses = rows.filter((row) => row.type === "expense");
     const latest = [...expenses].sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt)[0];
@@ -180,51 +178,16 @@ export default function TopPage() {
 
   return (
     <div className={`hm-home${blocks}`} ref={motionRef}>
-      {/* 1. お金。給与がまだ無い時は、今までどおり「今月の支出」(その場で1件入れる形・給与の登録への入口)。 */}
-      {hide.money ? null : budget ? (
+      {/* 1. お金。給与がまだ無い時は「今月の支出」(その場で1件入れる欄・給与の登録への入口)。 */}
+      {!hide.money && (
         <section className="hm-block hm-block--money" data-reveal="1" aria-label="今月のお金">
-          <HomeMoney budget={budget} />
-        </section>
-      ) : (
-        <section className="hm-block hm-block--money lh-home hm-unset" data-reveal="1" aria-label="今月のお金">
-          {/* 中にリンクが2つあるので、カードそのものはリンクにしない。 */}
-          <div className="warm-card lh-money is-unset">
-            {monthSpending?.count === 0 ? (
-              <InlineExpenseEntry />
-            ) : (
-              <>
-                <span className="lh-money__label">今月の支出</span>
-                <p className="warm-amount">
-                  <small>¥</small>
-                  <CountingAmount value={monthSpending?.total} resetKey={monthStart} showDelta />
-                </p>
-                <p className="lh-money__line">
-                  <span>
-                    記録 <b>{monthSpending?.count ?? 0}件</b>
-                  </span>
-                  <span aria-hidden="true">・</span>
-                  <span>
-                    今日 <b>¥{(monthSpending?.today ?? 0).toLocaleString()}</b>
-                  </span>
-                  {monthSpending?.latest && (
-                    <>
-                      <span aria-hidden="true">・</span>
-                      <span>さいご {monthSpending.latest}</span>
-                    </>
-                  )}
-                </p>
-                <p className="warm-amount__note">給与を入れると、給料日まで1日いくら使えるかも出ます</p>
-                <div className="lh-money__actions">
-                  <Link to="/records/expense?new=salary" className="lh-money__cta">
-                    給与を登録する
-                  </Link>
-                  <Link to="/records/expense?tab=history" className="warm-card__foot">
-                    支出を見る <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </>
-            )}
-          </div>
+          {budgetLoading ? (
+            <div className="hm-card hm-money is-loading" aria-hidden="true" />
+          ) : budget ? (
+            <HomeMoney budget={budget} />
+          ) : (
+            <HomeMoneyUnset spending={monthSpending} monthStart={monthStart} />
+          )}
         </section>
       )}
 

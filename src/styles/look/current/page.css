@@ -43,8 +43,6 @@ body,
 /* 明朝をやめる(ページの見出し・ホームの日付・Gmail の見出し・AIの最新情報)。 */
 .app-shell .spatial-page-header__title,
 .app-shell .mail-page-title,
-.lh-home .lh-today__date,
-:root .warm-amount,
 :root .lh-savings__amount,
 :root .subs-total__amount,
 :root .finance-control-center > .finance-balance-module .num,

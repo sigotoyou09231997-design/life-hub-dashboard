@@ -51,13 +51,6 @@
 /* 琥珀の文字(重要の印・注意の文)は、白地で読める濃さに(#CF9448 は 2.6:1)。 */
 .app-shell .text-warning { color: #b45309; }
 
-/* ホームの「AIの最新情報」: 1枚目が画面の左端にくっついていた。ほかのカードと同じ左の余白から始め、送った時もそこで止まる。 */
-.lh-home .ai-news-row {
-  margin-inline: calc(-1 * var(--lh-pad, 0.75rem)) !important;
-  padding-inline: var(--lh-pad, 0.75rem) !important;
-  scroll-padding-inline: var(--lh-pad, 0.75rem);
-}
-
 /* 文字の太さをそろえる: 大きな金額は 700(ふりかえりの「使った金額」・財布の現金)、区切りの見出しは 17/700、メモの題名は太字。 */
 .review-spend-module .text-4xl,
 .finance-cash-module .tabular-nums { font-weight: 700; }
@@ -141,10 +134,6 @@
   font-size: 0.9375rem;
   letter-spacing: 0.02em;
 }
-@media (min-width: 1024px) {
-  .lh-home .trip-cover-art.trip-cover-art--thumb { justify-content: flex-end; align-items: flex-start; padding: 0.875rem 1rem; text-align: left; }
-  .lh-home .trip-cover-art--thumb .trip-cover-art__place { font-size: 1.5rem; }
-}
 
 /* ロゴの葉を、スマホの上の帯の「LIFE HUB」の前にも小さく置く(PC の左のメニューのロゴと同じ印)。 */
 .app-header__mobile-brand::before {
@@ -211,9 +200,7 @@
 .lh-empty__title::before,
 .notes-empty-control__heading h2::before,
 .destination-empty-control__copy h2::before,
-.lh-week__empty > p::before,
 .planning-compact-empty strong::before,
-.lh-gmail-clear::before,
 .calendar-compact-empty::before,
 p.subs-empty::before {
   content: "";
@@ -240,12 +227,6 @@ p.subs-empty::before {
   .mail-split:not(.is-open) { align-items: start; }
   .mail-split:not(.is-open) > .mail-inbox-workspace { max-height: 100%; }
   .mail-split:not(.is-open) .mail-inbox [class*="lg:pb-14"] { padding-bottom: 0.5rem; }
-}
-
-/* PC ホームの「AIの最新情報」: 画像のある記事だけ背が高かった。PC では画像を左の小さな四角にして、3枚の高さをそろえる。 */
-@media (min-width: 1024px) {
-  .lh-section--ainews .ai-news-card { flex-direction: row; align-self: stretch !important; }
-  .lh-section--ainews .ai-news-card__media { width: 6.5rem; flex: 0 0 6.5rem; aspect-ratio: auto; }
 }
 
 /* ルート: 「全地点をGoogleマップで開く」は一覧の下の小さなリンク(右寄せ)。 */

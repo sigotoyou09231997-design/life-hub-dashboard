@@ -2,29 +2,6 @@
    UI/UX 調査メモの対応（2026-10-12）
    ========================================================================= */
 
-/* A-4 給与がまだ無い時の「今月の支出」— 「給与を登録する」と「支出を見る」を並べる */
-.lh-money.is-unset .warm-amount__note { margin: 0.7rem 0 0; font-size: 0.74rem; }
-.lh-money__actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-}
-.lh-money__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.4rem;
-  border-radius: var(--r-pill);
-  padding: 0.35rem 1rem;
-  background: #fff;
-  color: var(--ink);
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition: transform 300ms var(--spring);
-}
-.lh-money.is-unset .warm-card__foot { margin-top: 0; }
-
 /* A-5 使われていない機能 — いちばん下の1行の帯 */
 .warm-usage-band {
   display: flex;
@@ -58,7 +35,6 @@
 }
 
 /* C-6 今日のまとめが全部0件の日は1行 */
-.lh-home .warm-brief.is-clear { gap: 0; }
 .warm-brief__clear {
   display: flex;
   align-items: center;
@@ -245,71 +221,12 @@
 }
 .lh-add-pill:hover { background: var(--selected-soft); }
 .lh-add-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.warm-empty,
 .spatial-page .planning-empty-control--timeline,
 .spatial-page .system-state-control,
 .spatial-page .notes-empty-control__types > div {
   background: transparent;
   border: 1px solid var(--line-strong);
 }
-
-/* 第5弾 A-3(2026-10-13) 記録0件の月の、黒いカードの中の入力。 */
-.lh-inline-entry {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.lh-inline-entry__amount {
-  display: flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  color: #fff;
-  font-weight: 700;
-}
-.lh-inline-entry__amount small {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 1.4rem;
-}
-.lh-inline-entry__amount input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  background: transparent;
-  padding: 0.1rem 0;
-  color: #fff;
-  font-size: 2.6rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  outline: none;
-}
-.lh-inline-entry__amount input::placeholder { color: rgba(255, 255, 255, 0.35); }
-.lh-inline-entry__amount input:focus { border-bottom-color: var(--accent); }
-.lh-inline-entry__cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.7rem;
-}
-.lh-inline-entry__cat,
-.lh-inline-entry__more {
-  min-height: 2.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--r-pill);
-  background: transparent;
-  padding: 0.2rem 0.8rem;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-.lh-inline-entry__cat[aria-pressed="true"] {
-  border-color: #fff;
-  background: #fff;
-  color: var(--ink);
-}
-.lh-inline-entry__more { border-style: dashed; color: rgba(255, 255, 255, 0.6); }
-.lh-money__cta:disabled { opacity: 0.4; }
 
 /* 第5弾 A-4(2026-10-13) 始め方のチェックリスト「LIFE HUB をそろえる」。 */
 /* 第6弾 D-7(2026-10-16): 済んだ項目は「Nつ済み」の1行に畳み、残りは PC では横に並べた小さなカード。 */
