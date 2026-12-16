@@ -112,3 +112,5 @@
 @import "./pages/trip-map.css" layer(app);
 @import "./pages/home-week-deck.css" layer(app);
 @import "./components/chip-scroll-row.css" layer(app);
+@import "./pages/home-board.css" layer(app);
+@import "./look/current/shell.css" layer(app);

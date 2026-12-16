@@ -17,21 +17,21 @@ import { isPathHidden } from "../../lib/hiddenFeatures";
 import { BrandMark } from "../ui/BrandMark";
 
 const PRIMARY_NAV = [
-  { to: "/", label: "ホーム", icon: Home },
-  { to: "/schedule", label: "予定・タスク", icon: CalendarDays },
-  { to: "/records/expense", label: "お金管理", icon: Landmark },
-  { to: "/records/notes", label: "メモ・リスト", icon: NotebookPen },
-  { to: "/gmail", label: "Gmail", icon: Mail },
-  { to: "/trips", label: "旅行計画", icon: Plane },
+  { to: "/", label: "ホーム", icon: Home, tone: "home" },
+  { to: "/schedule", label: "予定・タスク", icon: CalendarDays, tone: "schedule" },
+  { to: "/records/expense", label: "お金管理", icon: Landmark, tone: "money" },
+  { to: "/records/notes", label: "メモ・リスト", icon: NotebookPen, tone: "notes" },
+  { to: "/gmail", label: "Gmail", icon: Mail, tone: "gmail" },
+  { to: "/trips", label: "旅行計画", icon: Plane, tone: "trip" },
 ];
 
 const SECONDARY_NAV = [
-  { to: "/ai-news", label: "AIの最新情報", icon: Newspaper },
-  { to: "/review", label: "ふりかえり", icon: LineChart },
-  { to: "/settings", label: "設定", icon: Settings },
+  { to: "/ai-news", label: "AIの最新情報", icon: Newspaper, tone: "news" },
+  { to: "/review", label: "ふりかえり", icon: LineChart, tone: "review" },
+  { to: "/settings", label: "設定", icon: Settings, tone: "settings" },
 ];
 
-function SidebarLink({ to, label, icon: Icon }: (typeof PRIMARY_NAV)[number]) {
+function SidebarLink({ to, label, icon: Icon, tone }: (typeof PRIMARY_NAV)[number]) {
   const location = useLocation();
   const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
   return (
@@ -40,10 +40,14 @@ function SidebarLink({ to, label, icon: Icon }: (typeof PRIMARY_NAV)[number]) {
       aria-current={active ? "page" : undefined}
       aria-label={label}
       data-label={label}
+      data-tone={tone}
       className={`sidebar-link ${active ? "sidebar-link--active" : ""}`}
     >
       <span className="sidebar-link__indicator" aria-hidden="true" />
-      <Icon size={21} strokeWidth={1.7} />
+      {/* 機能ごとの色の小さな札(2026-12-17。色は look/current/shell.css の [data-tone])。 */}
+      <span className="sidebar-link__chip" aria-hidden="true">
+        <Icon size={15} strokeWidth={2.1} />
+      </span>
       <span>{label}</span>
     </NavLink>
   );

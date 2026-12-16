@@ -58,6 +58,8 @@ const EXCLUDE_SELECTOR = [
   // おく(古い方はもう出て来ないが、名前が戻ったときに黙って壊れないように)。
   ".warm-home",
   ".hub-home",
+  // 2026-12-17 にまとめ直したホームの根っこ(src/pages/TopPage.tsx)。
+  ".hm-home",
 ].join(",");
 
 function collectBlocks(root: HTMLElement): HTMLElement[] {
@@ -97,7 +99,7 @@ export function usePageMotion<T extends HTMLElement>(routeKey: string) {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    if (root.querySelector(".warm-home, .hub-home")) return;
+    if (root.querySelector(".hm-home, .warm-home, .hub-home")) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

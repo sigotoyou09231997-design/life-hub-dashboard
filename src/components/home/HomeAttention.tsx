@@ -1,23 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import type { Concern } from "../../lib/homeLayout";
+import { ChevronRight, Link2Off, Mail, Repeat, Reply, Settings2, TrendingUp, type LucideIcon } from "lucide-react";
+import type { Concern, ConcernKind } from "../../lib/homeLayout";
 import { openQuickAdd } from "../layout/AddChooser";
-import { BrandMark } from "../ui/BrandMark";
 
-/** 解消した行が右へすっと消える時間(ms)。CSS の .is-leaving と同じ長さ。 */
+/** 解消した行が右へすっと消える時間(ms)。CSS の .hm-arow.is-leaving と同じ長さ。 */
 export const LEAVE_MS = 260;
 
+/** 左のアイコン(行の種類ごと)。色は pages/home-board.css の .hm-arow__icon.is-◯◯。 */
+const ICONS: Record<ConcernKind, LucideIcon> = { mail: Mail, waiting: Reply, budget: TrendingUp, billing: Repeat, reauth: Link2Off, setup: Settings2 };
+/** 右が「押して何かをする」ボタンの形になる行。それ以外(見るだけ)は山かっこ。 */
+const WITH_KEY: ConcernKind[] = ["mail", "waiting", "reauth", "setup"];
+
+interface Props {
+  concerns: Concern[];
+  /** メールの行を押した時(中身のシートを開く)。渡さなければ受信トレイへ移る。 */
+  onMail?: () => void;
+}
+
 /**
- * ホームの「気になること」(Cowork「ホームの組み直し」1-2、2026-10-17)。
- * 放っておくと困ること(返信待ち・予算超えの予兆・期限切れ)と、設定が未完のもの(連携切れ・住所)だけを
- * 1行ずつ出す。行 = 色の点 ＋ 一言 ＋ 右に押せる文字。文字の色は黒のまま、点だけ色を付ける。
- * 行の元(どれを出すか)は src/lib/homeLayout.ts の buildConcerns。1件も無い日は、カードを出さず1行の文だけ。
+ * ホームの「気になること」。その時に当てはまる物だけを、同じ形の1行で出す(2026-12-17 に行の形をそろえた。
+ * 元は Cowork「ホームの組み直し」1-2、2026-10-17)。行 = アイコン ＋ 1行とひとこと ＋ 右に押す所1つ。
+ * 行の元(どれを出すか)は src/lib/homeLayout.ts の buildConcerns。1件も無い日は、欄ごと出さない(見出しは呼ぶ側)。
  *
- * 解消した行(返信が来た・住所を入れた)は、すぐ消さずに LEAVE_MS のあいだ右へ流れてから消える(3本目の仕上げ)。
+ * 解消した行(返信が来た・住所を入れた)は、すぐ消さずに LEAVE_MS のあいだ右へ流れてから消える。
  * 「視差効果を減らす」の時は、CSS 側で動きを無くす。
  */
-export function HomeAttention({ concerns }: { concerns: Concern[] }) {
-  // いま出ている行と、消えかけの行(id → 行)。消えかけは LEAVE_MS 後に落とす。
+export function HomeAttention({ concerns, onMail }: Props) {
+  // いま出ている行と、消えかけの行。消えかけは LEAVE_MS 後に落とす。
   const [leaving, setLeaving] = useState<Concern[]>([]);
   const prevRef = useRef<Concern[]>(concerns);
   useEffect(() => {
@@ -31,30 +41,34 @@ export function HomeAttention({ concerns }: { concerns: Concern[] }) {
     return () => window.clearTimeout(timer);
   }, [concerns]);
 
-  if (concerns.length === 0 && leaving.length === 0) {
-    return (
-      <p className="lh-concern-none">
-        <BrandMark size={15} className="lh-concern-none__mark" />
-        気になることはありません
-      </p>
-    );
-  }
+  if (concerns.length === 0 && leaving.length === 0) return null;
+
   const shown: { concern: Concern; isLeaving: boolean }[] = [
     ...concerns.map((concern) => ({ concern, isLeaving: false })),
     ...leaving.map((concern) => ({ concern, isLeaving: true })),
   ];
   return (
-    <div className="warm-card lh-group lh-concern">
+    <div className="hm-card hm-list hm-attention">
       {shown.map(({ concern, isLeaving }) => {
-        const className = `lh-row lh-concern__row${isLeaving ? " is-leaving" : ""}`;
+        const Icon = ICONS[concern.kind];
+        const className = `hm-arow is-${concern.tone}${isLeaving ? " is-leaving" : ""}`;
         const body = (
           <>
-            <i className={`lh-concern__dot is-${concern.tone}`} aria-hidden="true" />
-            <span className="lh-row__copy">
+            <span className={`hm-arow__icon is-${concern.kind}`} aria-hidden="true">
+              <Icon size={16} strokeWidth={2.1} />
+            </span>
+            <span className="hm-arow__copy">
               <strong>{concern.text}</strong>
               {concern.note && <small>{concern.note}</small>}
             </span>
-            <span className="lh-concern__cta">{concern.cta}</span>
+            {WITH_KEY.includes(concern.kind) ? (
+              <span className="hm-key hm-key--sm hm-arow__cta">{concern.cta}</span>
+            ) : (
+              <span className="hm-arow__go">
+                <span className="sr-only">{concern.cta}</span>
+                <ChevronRight size={16} aria-hidden="true" />
+              </span>
+            )}
           </>
         );
         if (isLeaving) {
@@ -64,7 +78,14 @@ export function HomeAttention({ concerns }: { concerns: Concern[] }) {
             </div>
           );
         }
-        if (concern.action) {
+        if (concern.action === "mail" && onMail) {
+          return (
+            <button key={concern.id} type="button" className={className} onClick={onMail}>
+              {body}
+            </button>
+          );
+        }
+        if (concern.action === "expense" || concern.action === "event") {
           const kind = concern.action;
           return (
             <button key={concern.id} type="button" className={className} onClick={() => openQuickAdd(kind)}>

@@ -1,0 +1,880 @@
+/* ホーム(2026-12-17 にまとめ直した4つのかたまり: お金・今日・気になること・次の旅行)。
+   画面は src/pages/TopPage.tsx、部品は src/components/home/、何を出すかは src/lib/homeLayout.ts。
+
+   決まり:
+   - 行の形は1つ。左に時刻かアイコン(幅をそろえる)・まん中に1行とひとこと・右に押す所は1つ。
+   - 影は2種類だけ。置いてある板 = --shadow-rest、浮いた物(シート・お知らせ) = --shadow-lift。色の付いた影は使わない。
+   - 押せる物は、影ではなく「下の厚み」(.hm-key。押すと厚みのぶん沈む)。文字を打つ所は、影も厚みも無い溝。
+   - グラデーションは使わない。色は白の地・墨の字・青緑(押す所と次の予定)・赤(期限切れ)。機能の色は小さなアイコンにだけ。 */
+
+.hm-home {
+  display: flex;
+  flex-direction: column;
+  max-width: 65rem;
+  margin: 0 auto;
+  padding: 0 1rem 1.5rem;
+  color: var(--ink);
+}
+.hm-block { min-width: 0; }
+.hm-block--money { margin-top: 0.25rem; }
+.hm-block--trip { margin-top: 1rem; }
+
+/* 置いてある板 */
+.hm-card {
+  display: block;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+/* 見出し(今日・気になること)。カードの外。 */
+.hm-sec {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1.375rem 0.125rem 0.625rem;
+}
+.hm-sec h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.hm-sec__note {
+  color: var(--ink-3);
+  font-size: 0.78125rem;
+  font-weight: 600;
+}
+.hm-sec__go {
+  margin-left: auto;
+  padding: 0.375rem 0 0.375rem 0.75rem;
+  color: var(--ink-3);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hm-sec__go:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------------------------------------------------------------------------
+   押せる物(キー): 下に厚み。押すと厚みのぶん沈む。
+   ------------------------------------------------------------------------ */
+.hm-key {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--key-lip), 0 var(--key-depth) 0 var(--key-lip);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 200ms;
+}
+.hm-key svg { flex: none; }
+.hm-key:active,
+:is(a, button):active > .hm-key {
+  transform: translateY(var(--key-depth));
+  box-shadow: inset 0 0 0 1px var(--key-lip), 0 0 0 var(--key-lip);
+}
+.hm-key:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+.hm-key--primary {
+  background: var(--key-primary);
+  box-shadow: 0 var(--key-depth) 0 var(--key-primary-lip);
+  color: #ffffff;
+}
+.hm-key--primary:active { box-shadow: 0 0 0 var(--key-primary-lip); }
+.hm-key--sm {
+  min-height: 2.375rem;
+  padding: 0 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8125rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hm-key:hover { background: var(--fill); }
+  .hm-key--primary:hover { background: var(--key-primary-hover); }
+}
+
+/* ---------------------------------------------------------------------------
+   1. お金
+   ------------------------------------------------------------------------ */
+.hm-money { position: relative; }
+.hm-money__main {
+  display: block;
+  padding: 1.125rem 1.125rem 0;
+  border-radius: 22px 22px 0 0;
+  color: inherit;
+  text-decoration: none;
+}
+.hm-money__main:focus-visible { outline: 2px solid var(--brand-700); outline-offset: -2px; }
+.hm-money__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.hm-money__label {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.hm-money__payday {
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hm-money__amount {
+  margin: 0.625rem 0 0;
+  color: var(--ink);
+  font-size: 3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.hm-money__amount small {
+  margin-right: 0.1875rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hm-money__amount.is-negative { color: var(--late); }
+.hm-money__bar {
+  display: block;
+  height: 6px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--fill-strong);
+}
+.hm-money__bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--brand-500);
+  transition: width 900ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.hm-money__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5625rem;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.hm-money__pace { font-weight: 800; white-space: nowrap; }
+.hm-money__pace.is-good { color: var(--brand-700); }
+.hm-money__pace.is-watch { color: #a8590b; }
+.hm-money__pace.is-over { color: var(--late); }
+.hm-money__keys {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem calc(0.9375rem + var(--key-depth));
+}
+.hm-money__keys .hm-key {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0.625rem;
+  font-size: 0.84375rem;
+}
+.hm-money__keys .hm-key--primary { flex: 0 0 auto; padding: 0 1rem; }
+.hm-key__wide { display: none; }
+.hm-money__preset-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hm-money__preset b { font-weight: 800; font-variant-numeric: tabular-nums; }
+/* いつもの支出を押すと、金額の札が数字へ飛ぶ(--dx・--dy は HomeMoney.tsx が測って入れる)。 */
+.hm-fly {
+  position: absolute;
+  z-index: 3;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: hm-fly 420ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes hm-fly {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+  22% { transform: translate(-50%, -135%) scale(1); opacity: 1; }
+  72% { transform: translate(calc(-50% + var(--dx) * 0.55), calc(-50% + var(--dy) * 0.82)) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.5); opacity: 0; }
+}
+/* 給与がまだ無い時の「今月の支出」は、前の形のまま(src/styles/look/current/home.css の .lh-home > .lh-money.is-unset)。 */
+.hm-unset { display: block; }
+
+/* ---------------------------------------------------------------------------
+   2. 今日 / 行の形(気になることと共通)
+   ------------------------------------------------------------------------ */
+.hm-list { padding: 0.125rem 1rem; }
+.hm-list--loading { min-height: 10.5rem; }
+.hm-list__item + .hm-list__item,
+.hm-arow + .hm-arow,
+.hm-list__more { border-top: 1px solid var(--line-soft); }
+.hm-list__note {
+  margin: 0;
+  padding: 0.875rem 0 0.75rem;
+  color: var(--ink-2);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.hm-list__note + .hm-list__item { border-top: 1px solid var(--line-soft); }
+.hm-list__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  color: var(--ink-2);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hm-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.375rem;
+  background: var(--surface);
+}
+.hm-row__main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 3.375rem;
+  padding: 0.5rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.hm-row__main:focus-visible,
+.hm-arow:focus-visible,
+.hm-list__more:focus-visible { outline: 2px solid var(--brand-700); outline-offset: -2px; border-radius: 10px; }
+/* 左の列。時刻・「終日」「今日中」・「期限切れ」。幅は気になることのアイコンとそろえる(題の左端が1本にそろう)。 */
+.hm-row__lead {
+  width: 3rem;
+  flex: none;
+  font-size: 0.84375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.hm-row__lead.is-next { color: var(--brand-700); }
+.hm-row__lead.is-muted {
+  color: var(--ink-3);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hm-row__lead.is-late {
+  color: var(--late);
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+}
+.hm-row__copy,
+.hm-arow__copy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.hm-row__copy strong,
+.hm-arow__copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.90625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.hm-row__copy small,
+.hm-arow__copy small {
+  display: block;
+  margin-top: 0.0625rem;
+  overflow: hidden;
+  color: var(--ink-3);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hm-row.is-past .hm-row__lead,
+.hm-row.is-past strong,
+.hm-row.is-done .hm-row__lead,
+.hm-row.is-done strong { color: var(--ink-3); }
+.hm-row .hm-row__lead,
+.hm-row strong { transition: color 250ms; }
+/* 次の予定の印(「あと19分」「進行中」) */
+.hm-badge {
+  flex: none;
+  padding: 0.25rem 0.5625rem;
+  border-radius: var(--r-pill);
+  background: var(--selected-soft);
+  color: var(--brand-800);
+  font-size: 0.71875rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* やることの丸。押す所は 44px、見える丸は 30px。押すと沈み、緑になってチェックが出る。 */
+.hm-check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  margin-right: -0.4375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hm-check::before {
+  content: "";
+  position: absolute;
+  inset: 0.4375rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--check-ring), 0 2px 0 var(--key-lip);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 150ms;
+}
+.hm-check svg { position: relative; opacity: 0; }
+.hm-check:active::before {
+  transform: translateY(2px);
+  box-shadow: inset 0 0 0 2px var(--check-ring), 0 0 0 var(--key-lip);
+}
+.hm-check:focus-visible { outline: 2px solid var(--brand-700); outline-offset: -4px; border-radius: 50%; }
+.hm-check[aria-pressed="true"]::before {
+  background: var(--brand-700);
+  box-shadow: inset 0 0 0 2px var(--brand-700), 0 2px 0 var(--brand-900);
+  animation: hm-check-bounce 440ms var(--spring) both;
+}
+.hm-check[aria-pressed="true"] svg {
+  opacity: 1;
+  animation: hm-check-draw 260ms cubic-bezier(0.3, 0.8, 0.3, 1) 80ms both;
+}
+@keyframes hm-check-bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.8); }
+  65% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+@keyframes hm-check-draw {
+  from { opacity: 0; transform: scale(0.45); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* チェックした時に散る粒(向き --a・飛ぶ距離 --d は HomeToday.tsx が1粒ずつ入れる)。 */
+.hm-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.hm-burst i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  animation: hm-burst 520ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes hm-burst {
+  0% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(var(--d)) scale(0.7); opacity: 0; }
+}
+/* 予定もやることも無い時(カードは出さず、1行の文と足すボタン) */
+.hm-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.125rem var(--key-depth);
+}
+.hm-empty p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+.hm-empty__keys { display: flex; gap: 0.5rem; }
+
+/* ---------------------------------------------------------------------------
+   3. 気になること
+   ------------------------------------------------------------------------ */
+.hm-arow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.875rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+.hm-arow.is-leaving {
+  opacity: 0;
+  transform: translateX(1.5rem);
+}
+/* アイコンの札。右の空き(0.875rem)は、今日の行の時刻の列(3rem)と題の左端をそろえるため。 */
+.hm-arow__icon {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  margin-right: 0.125rem;
+  border-radius: 11px;
+  background: var(--fill);
+  color: var(--ink-2);
+}
+.hm-arow__icon.is-mail { background: #fdeceb; color: #c4493c; }
+.hm-arow__icon.is-waiting { background: #e8f0fb; color: #3d6fb4; }
+.hm-arow__icon.is-budget { background: #efedfb; color: #6a5fc0; }
+.hm-arow__icon.is-billing { background: #fdf3e3; color: #a66a1b; }
+.hm-arow__icon.is-reauth { background: #eef1f3; color: #5b6b78; }
+.hm-arow__icon.is-setup { background: var(--selected-soft); color: var(--brand-800); }
+.hm-arow__icon.is-trip { background: #e3f3f2; color: #2f8581; }
+.hm-arow__cta { flex: none; margin-bottom: var(--key-depth); }
+.hm-arow__go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------------------------
+   4. 次の旅行(写真の帯)
+   ------------------------------------------------------------------------ */
+.hm-trip {
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+}
+.hm-trip.is-loading { height: 6.5rem; }
+.hm-trip:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+.hm-trip__band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 6.5rem;
+  padding: 0 1rem 0 0.75rem;
+  overflow: hidden;
+  background: #26384a;
+  transition: height 500ms cubic-bezier(0.3, 1.1, 0.3, 1);
+}
+.hm-trip__photo {
+  position: absolute;
+  inset: 0;
+  background-position: center 42%;
+  background-size: cover;
+}
+/* 写真は少しだけ暗く。文字は濃い色の札に入れて、どの写真でも読めるようにする。 */
+.hm-trip__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 14, 20, 0.2);
+}
+.hm-trip__plate {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0.5625rem 0.875rem 0.625rem;
+  border-radius: 14px;
+  background: rgba(8, 14, 20, 0.62);
+}
+.hm-trip__plate small {
+  display: block;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.hm-trip__plate strong {
+  display: block;
+  margin-top: 0.125rem;
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hm-trip__plate > span {
+  display: block;
+  margin-top: 0.1875rem;
+  overflow: hidden;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hm-trip__ring {
+  position: relative;
+  width: 3.875rem;
+  height: 3.875rem;
+  flex: none;
+}
+.hm-trip__ring svg { display: block; width: 100%; height: 100%; }
+.hm-trip__ring-base {
+  fill: rgba(8, 14, 20, 0.58);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 3;
+}
+.hm-trip__ring-value {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-width: 3;
+  transition: stroke-dasharray 1200ms cubic-bezier(0.2, 0.9, 0.2, 1) 350ms;
+}
+.hm-trip__ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.hm-trip__ring-text small { font-size: 0.6875rem; font-weight: 700; }
+.hm-trip__ring-text b {
+  margin-top: 0.125rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.hm-trip__ring-text b i {
+  margin-left: 1px;
+  font-size: 0.6875rem;
+  font-style: normal;
+  letter-spacing: 0;
+}
+/* 帯の上いっぱいの、見えない押す所(スマホ)。 */
+.hm-trip__toggle {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hm-trip__toggle:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; border-radius: 18px; }
+.hm-trip.is-open .hm-trip__band { height: 8rem; }
+/* 準備の進み具合。高さは 0fr → 1fr で開く。閉じている間は visibility: hidden(読み上げ・Tab の対象から外す)。 */
+.hm-trip__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  color: var(--ink);
+  transition: grid-template-rows 500ms cubic-bezier(0.3, 1.1, 0.3, 1), visibility 0s 500ms;
+}
+.hm-trip.is-open .hm-trip__more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 500ms cubic-bezier(0.3, 1.1, 0.3, 1), visibility 0s;
+}
+.hm-trip__more-in {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 1rem;
+}
+/* 節のある線: 宿 → 移動 → 日程 → 持ち物。緑の線は、先頭から続けて済んでいる所まで(--lead = 緑にする区間の数)。 */
+.hm-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-track::before,
+.hm-track::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12.5%;
+  height: 4px;
+  border-radius: 2px;
+}
+.hm-track::before { right: 12.5%; background: var(--fill-strong); }
+.hm-track::after {
+  width: 0;
+  background: var(--brand-500);
+}
+.hm-trip.is-open .hm-track::after {
+  width: calc(25% * var(--lead, 0));
+  transition: width 700ms cubic-bezier(0.3, 1, 0.3, 1) 280ms;
+}
+.hm-track li {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  line-height: 1.3;
+}
+.hm-track li i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 0.125rem;
+  border-radius: 50%;
+  background: #b9cbc5;
+  outline: 3px solid var(--surface);
+  color: #ffffff;
+  transform: scale(0);
+  transition: transform 200ms;
+}
+.hm-track li.is-done i { background: var(--brand-700); }
+.hm-track li i svg { opacity: 0; }
+.hm-track li.is-done i svg { opacity: 1; }
+.hm-trip.is-open .hm-track li i {
+  transform: scale(1);
+  transition: transform 420ms var(--spring);
+}
+.hm-trip.is-open .hm-track li:nth-child(1) i { transition-delay: 140ms; }
+.hm-trip.is-open .hm-track li:nth-child(2) i { transition-delay: 260ms; }
+.hm-trip.is-open .hm-track li:nth-child(3) i { transition-delay: 380ms; }
+.hm-trip.is-open .hm-track li:nth-child(4) i { transition-delay: 500ms; }
+.hm-track li b { color: var(--ink-2); font-size: 0.75rem; font-weight: 700; }
+.hm-track li small { color: var(--ink-3); font-size: 0.6875rem; font-weight: 600; }
+.hm-trip__open {
+  display: flex;
+  width: 100%;
+  margin: 0.875rem 0 calc(0.9375rem + var(--key-depth));
+}
+
+/* ---------------------------------------------------------------------------
+   メールのシート(気になることのメールの行から)
+   ------------------------------------------------------------------------ */
+.hm-mail__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hm-mail__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+.hm-mail__who { flex: 1; min-width: 0; }
+.hm-mail__who strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.hm-mail__who small {
+  display: block;
+  margin-top: 0.0625rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hm-mail__head time {
+  align-self: flex-start;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hm-mail__body {
+  display: -webkit-box;
+  margin: 0.875rem 0 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.84375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.hm-mail__keys {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-bottom: var(--key-depth);
+}
+.hm-mail__all {
+  display: block;
+  margin-top: 0.875rem;
+  padding: 0.375rem 0;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   開いた時の動き(useHubMotion が [data-reveal] に is-revealed を付ける。土台は pages/home-hub.css)
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  /* 行は1つずつ、下から。 */
+  .hm-block.is-revealed .hm-list__item,
+  .hm-block.is-revealed .hm-attention > .hm-arow {
+    animation: hm-row-in 500ms cubic-bezier(0.2, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms + 160ms);
+  }
+  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(2) { --i: 1; }
+  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(3) { --i: 2; }
+  .hm-block.is-revealed .hm-attention > .hm-arow:nth-child(n + 4) { --i: 3; }
+  /* 押す所は、少し遅れてはずんで出る。 */
+  .hm-block.is-revealed .hm-money__keys .hm-key { animation: hm-key-in 420ms var(--spring) backwards; animation-delay: 320ms; }
+  .hm-block.is-revealed .hm-money__keys .hm-key:nth-child(2) { animation-delay: 390ms; }
+  .hm-block.is-revealed .hm-money__keys .hm-key:nth-child(3) { animation-delay: 460ms; }
+  /* 写真は少し寄った所から引く。 */
+  .hm-block.is-revealed .hm-trip__photo { animation: hm-photo-in 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  /* 棒と輪は、出る前は空。出てから伸びる。 */
+  .hm-block:not(.is-revealed) .hm-money__bar i { width: 0 !important; }
+  .hm-block:not(.is-revealed) .hm-trip__ring-value { stroke-dasharray: 0.1 163.4; }
+}
+@keyframes hm-row-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes hm-key-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.86); }
+}
+@keyframes hm-photo-in {
+  from { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-key,
+  .hm-check::before,
+  .hm-money__bar i,
+  .hm-trip__band,
+  .hm-trip__more,
+  .hm-trip__ring-value,
+  .hm-track::after,
+  .hm-track li i,
+  .hm-arow { transition: none !important; }
+  .hm-check[aria-pressed="true"]::before,
+  .hm-check[aria-pressed="true"] svg,
+  .hm-burst i,
+  .hm-fly { animation: none; }
+  .hm-burst,
+  .hm-fly { display: none; }
+  .hm-track li i { transform: scale(1); }
+}
+
+/* ---------------------------------------------------------------------------
+   PC(1024px〜): 上の段 = お金＋旅行、下の段 = 今日＋気になること
+   ------------------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .hm-home {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 1.5rem;
+    /* PC は横幅いっぱいに使う(.page-transition > * の決まり)。左右の空きは上の帯とそろえる。 */
+    padding: 0.5rem 2rem 2rem;
+  }
+  .hm-home > * { grid-column: 1 / -1; }
+  .hm-block--money { grid-column: 1 / span 6; margin-top: 0; }
+  .hm-block--trip {
+    display: flex;
+    grid-row: 1;
+    grid-column: 7 / span 6;
+    align-self: stretch;
+    margin-top: 0;
+  }
+  .hm-home.no-money .hm-block--trip { grid-column: 1 / span 6; }
+  .hm-block--today { grid-column: span 7; }
+  .hm-block--attention { grid-column: span 5; }
+  .hm-home.no-today .hm-block--attention { grid-column: span 7; }
+
+  .hm-sec { margin: 1.75rem 0.125rem 0.75rem; }
+  .hm-sec h2 { font-size: 1.0625rem; }
+  .hm-money__main { padding: 1.375rem 1.5rem 0; }
+  .hm-money__label { font-size: 0.875rem; }
+  .hm-money__payday { font-size: 0.8125rem; }
+  .hm-money__amount { margin-top: 0.75rem; font-size: 3.625rem; }
+  .hm-money__amount small { font-size: 1.625rem; }
+  .hm-money__bar { margin-top: 1.25rem; }
+  .hm-money__meta { margin-top: 0.625rem; font-size: 0.8125rem; }
+  .hm-money__keys { gap: 0.625rem; padding: 1.125rem 1.5rem calc(1.1875rem + var(--key-depth)); }
+  .hm-money__keys .hm-key { flex: 0 0 auto; padding: 0 1rem; font-size: 0.875rem; }
+  .hm-key__wide { display: inline; }
+
+  .hm-list { padding: 0.1875rem 1.25rem; }
+  .hm-row,
+  .hm-row__main { min-height: 3.625rem; }
+  .hm-arow { min-height: 4.125rem; }
+  .hm-row__lead { width: 3.25rem; font-size: 0.875rem; }
+  .hm-row__lead.is-muted,
+  .hm-row__lead.is-late { font-size: 0.75rem; }
+  .hm-arow__icon { margin-right: 0.375rem; }
+  .hm-row__copy strong,
+  .hm-arow__copy strong { font-size: 0.9375rem; }
+  .hm-row__copy small,
+  .hm-arow__copy small { font-size: 0.75rem; }
+
+  .hm-trip { display: flex; flex: 1; border-radius: 24px; }
+  .hm-trip__band {
+    flex: 1;
+    height: auto;
+    min-height: 11rem;
+    padding: 0 1.875rem 0 1.25rem;
+  }
+  .hm-trip__plate { padding: 0.875rem 1.25rem 0.9375rem; border-radius: 18px; }
+  .hm-trip__plate small { font-size: 0.75rem; }
+  .hm-trip__plate strong { margin-top: 0.1875rem; font-size: 1.75rem; }
+  .hm-trip__plate > span { margin-top: 0.3125rem; font-size: 0.8125rem; }
+  .hm-trip__ring { width: 5.75rem; height: 5.75rem; }
+  .hm-trip__ring-text small { font-size: 0.75rem; }
+  .hm-trip__ring-text b { font-size: 2.125rem; }
+  .hm-trip__ring-text b i { font-size: 0.8125rem; }
+}

@@ -20,6 +20,8 @@ import { useEffect, useRef } from "react";
  */
 
 const COUNT_SELECTOR = [
+  // ホームの「今月あと使える」と、旅行の輪の数字(2026-12-17)。
+  ".hm-count",
   ".warm-amount",
   ".warm-trip__count-num",
   ".warm-brief__count",
