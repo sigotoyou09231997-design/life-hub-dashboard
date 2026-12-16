@@ -90,3 +90,8 @@
     padding-right: calc(1.25rem + 3.5rem + 0.75rem);
   }
 }
+
+/* Windows のハイコントラスト(forced-colors)では、地の色と影が消えるので、お知らせの縁を線で描く。 */
+@media (forced-colors: active) {
+  .undo-toast-region > * { border: 1px solid CanvasText; }
+}

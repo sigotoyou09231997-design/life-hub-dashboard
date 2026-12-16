@@ -17,13 +17,12 @@ interface Props {
 }
 
 /**
- * 完了の演出の時間(予定・タスクの TaskItem と同じ段取り): 丸がはずんで粒が散り、取り消し線を左から引く →
- * 行をたたむ → たたみ終わってから完了を書き込む(先に書き込むと、行はその瞬間に一覧から抜けて演出が見えない)。
+ * 完了の演出の時間(予定・タスクの TaskItem と同じ段取り): 丸がはずんで粒が散り、取り消し線を左から引く → 行をたたむ。
+ * 完了の書き込みは、押した時に済ませる(演出のあとに書くと、押してすぐ画面を閉じた時に落ちる)。書き込むと、その行は
+ * 一覧からすぐ抜けるので、演出の間は HomeToday が「押す前の一覧」を出しておく。
  */
 const STRIKE_MS = 460;
 const COLLAPSE_MS = 260;
-/** 書き込んだのに完了が届かない時に、行を元へ戻すまでの時間。 */
-const FALLBACK_MS = 2000;
 /** 散る粒の数と色(機能の色。見た目は pages/home-board.css の .hm-burst)。 */
 const BURST = ["var(--brand-500)", "var(--tone-notes)", "var(--tone-schedule)", "var(--tone-gmail)"];
 const BURST_COUNT = 12;
@@ -43,78 +42,50 @@ function RowCopy({ row, striking }: { row: TodayRow; striking?: boolean }) {
   );
 }
 
-function TaskRow({ row, onComplete }: { row: TodayRow; onComplete: (taskId: string) => void }) {
+interface TaskRowProps {
+  row: TodayRow;
+  /** 完了の演出をしている最中か(HomeToday が持つ)。 */
+  leaving: boolean;
+  /** 丸を押した・右へ払った。 */
+  onStart: (row: TodayRow) => void;
+  /** 演出が終わった(たたみ終わった)。 */
+  onFinish: (key: string) => void;
+}
+
+function TaskRow({ row, leaving, onStart, onFinish }: TaskRowProps) {
   const [phase, setPhase] = useState<"strike" | "collapse" | null>(null);
   const outerRef = useRef<HTMLDivElement>(null);
-  const timersRef = useRef<number[]>([]);
-  /** 演出が終わったら書き込む、の待ちがあるか(途中で画面ごと消えた時に、待たずに書き込むため)。 */
-  const pendingRef = useRef(false);
-  const latestRef = useRef({ onComplete, taskId: row.taskId });
-  latestRef.current = { onComplete, taskId: row.taskId };
+  const finishRef = useRef(onFinish);
+  finishRef.current = onFinish;
 
+  // 完了の演出: 線を引く → たたむ → 終わりを伝える。途中で取り消された(leaving が外れた)時は、元の行に戻す。
   useEffect(() => {
-    // 予約した動きの一覧(同じ配列に足していくだけで、入れ替えない)。
-    const timers = timersRef.current;
-    // 演出の途中で画面が隠れた・閉じた時は、待たずに書き込む(押してすぐ別のアプリへ移っても、完了にしたことを落とさない)。
-    const flush = () => {
-      if (!pendingRef.current) return false;
-      pendingRef.current = false;
-      timers.forEach((timer) => window.clearTimeout(timer));
-      const { onComplete: run, taskId } = latestRef.current;
-      if (taskId) run(taskId);
-      return true;
-    };
-    const onHide = () => {
-      // 書き込んだのに完了が届かなかった時は、行を元へ戻す(演出の途中の形のまま残さない)。
-      if (flush()) timers.push(window.setTimeout(() => setPhase(null), FALLBACK_MS));
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") onHide();
-    };
-    window.addEventListener("pagehide", onHide);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      window.removeEventListener("pagehide", onHide);
-      document.removeEventListener("visibilitychange", onVisibility);
-      // 画面を移った時(この行ごと消える時)も同じ。
-      flush();
-      timers.forEach((timer) => window.clearTimeout(timer));
-    };
-  }, []);
-
-  function later(fn: () => void, ms: number) {
-    timersRef.current.push(window.setTimeout(fn, ms));
-  }
-
-  function write() {
-    pendingRef.current = false;
-    const { onComplete: run, taskId } = latestRef.current;
-    if (taskId) run(taskId);
-    later(() => setPhase(null), FALLBACK_MS);
-  }
-
-  /** 丸を押した・右へ払った。 */
-  function complete() {
-    if (phase || !row.taskId) return;
-    haptic("success");
-    // 動きを減らす設定の時は、演出を飛ばしてすぐ完了にする。
-    if (prefersReducedMotion()) {
-      onComplete(row.taskId);
+    if (!leaving) {
+      setPhase(null);
       return;
     }
     setPhase("strike");
-    pendingRef.current = true;
-    later(() => {
+    const toCollapse = window.setTimeout(() => {
       // たたむ直前の高さを測って、そこから 0 へ動かす(auto からは動かせないため)。
       const el = outerRef.current;
       if (el) el.style.setProperty("--task-row-h", `${el.offsetHeight}px`);
       setPhase("collapse");
     }, STRIKE_MS);
-    later(write, STRIKE_MS + COLLAPSE_MS);
+    const toFinish = window.setTimeout(() => finishRef.current(row.key), STRIKE_MS + COLLAPSE_MS);
+    return () => {
+      window.clearTimeout(toCollapse);
+      window.clearTimeout(toFinish);
+    };
+  }, [leaving, row.key]);
+
+  function complete() {
+    if (leaving || !row.taskId) return;
+    haptic("success");
+    onStart(row);
   }
 
   // 右へ払うと完了(行のボタンはそのまま残す: パソコン・読み上げ・払うのが苦手な人の通り道)。
-  const swipeRight: SwipeAction | undefined = phase ? undefined : { label: "完了", icon: Check, tone: "complete", after: "return", onCommit: complete };
+  const swipeRight: SwipeAction | undefined = leaving ? undefined : { label: "完了", icon: Check, tone: "complete", after: "return", onCommit: complete };
 
   return (
     <div ref={outerRef} className={phase === "collapse" ? "hm-row-wrap task-row--collapsing" : "hm-row-wrap"}>
@@ -162,7 +133,33 @@ function EventRow({ row }: { row: TodayRow }) {
  * 何を出すかは src/lib/homeLayout.ts の todayRows。今日が空の日は、この先の予定を3行まで。
  */
 export function HomeToday({ list, ready, onComplete, onAdd }: Props) {
+  /** 完了の演出をしている行(key)。 */
+  const [leaving, setLeaving] = useState<string[]>([]);
+  /** 演出の間に出しておく、押す前の一覧(書き込むと、その行は list からすぐ抜けるため)。 */
+  const [held, setHeld] = useState<TodayList | null>(null);
+  // 演出が全部終わったら、いまの一覧に戻す。
+  useEffect(() => {
+    if (leaving.length === 0) setHeld(null);
+  }, [leaving.length]);
+
   if (!ready) return <div className="hm-card hm-list hm-list--loading" aria-hidden="true" />;
+
+  const view = held ?? list;
+
+  /** 丸を押した・右へ払った。先に書き込み(「元に戻す」のお知らせは呼ぶ側)、行は演出が終わるまで出しておく。 */
+  const start = (row: TodayRow) => {
+    if (!row.taskId) return;
+    onComplete(row.taskId);
+    // 動きを減らす設定の時は、演出なし(一覧は書き込みに合わせてすぐ変わる)。
+    if (prefersReducedMotion()) return;
+    setHeld((current) => current ?? list);
+    setLeaving((keys) => (keys.includes(row.key) ? keys : [...keys, row.key]));
+  };
+  const finish = (key: string) => {
+    setLeaving((keys) => keys.filter((item) => item !== key));
+    // 演出の終わった行は、出しておいた一覧からも外す(ほかの行の演出が続いている間に、戻って見えないように)。
+    setHeld((current) => (current ? { ...current, rows: current.rows.filter((row) => row.key !== key) } : current));
+  };
 
   const addKeys = (
     <div className="hm-empty__keys">
@@ -177,7 +174,7 @@ export function HomeToday({ list, ready, onComplete, onAdd }: Props) {
     </div>
   );
 
-  if (list.rows.length === 0) {
+  if (view.rows.length === 0) {
     return (
       <div className="hm-empty">
         <p>この1週間、予定もやることもありません。</p>
@@ -188,18 +185,18 @@ export function HomeToday({ list, ready, onComplete, onAdd }: Props) {
 
   return (
     <div className="hm-card hm-list">
-      {list.fallback && <p className="hm-list__note">今日は予定もやることもありません。この先の予定です。</p>}
+      {view.fallback && <p className="hm-list__note">今日は予定もやることもありません。この先の予定です。</p>}
       {/* 一覧として読み上げられるように <ul>(list-style を消すと Safari が一覧と見なさなくなるので、role も付ける)。 */}
       <ul className="hm-list__rows" role="list">
-        {list.rows.map((row, at) => (
+        {view.rows.map((row, at) => (
           <li key={row.key} className="hm-list__item" style={{ "--i": at } as CSSProperties}>
-            {row.taskId ? <TaskRow row={row} onComplete={onComplete} /> : <EventRow row={row} />}
+            {row.taskId ? <TaskRow row={row} leaving={leaving.includes(row.key)} onStart={start} onFinish={finish} /> : <EventRow row={row} />}
           </li>
         ))}
       </ul>
-      {list.overdueMore > 0 && (
+      {view.overdueMore > 0 && (
         <Link to="/schedule?view=list" className="hm-list__more">
-          期限切れのやること ほか{list.overdueMore}件
+          期限切れのやること ほか{view.overdueMore}件
           <ChevronRight size={14} aria-hidden="true" />
         </Link>
       )}

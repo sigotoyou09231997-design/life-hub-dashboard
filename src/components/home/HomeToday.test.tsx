@@ -46,60 +46,110 @@ describe("ホームの「今日」", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
   });
 
-  it("丸を押すと、線を引いて行をたたんでから、完了を伝える(その前には伝えない)", () => {
+  const taskRow = (key: string, title: string, taskId: string) => row({ key, kind: "task", title, lead: "17:00", taskId });
+  /** 書き込みで一覧からその行が抜けたあとの形にする(本物では、完了を書き込むと list からすぐ抜ける)。 */
+  function rerenderToday(view: ReturnType<typeof renderToday>, value: TodayList, onComplete: (id: string) => void) {
+    view.rerender(
+      <MemoryRouter>
+        <HomeToday list={value} ready onComplete={onComplete} onAdd={() => undefined} />
+      </MemoryRouter>,
+    );
+  }
+
+  it("丸を押すと、すぐ完了を伝える(演出を待たない)。行は、線を引いてたたみ終わるまで出しておく", () => {
     vi.useFakeTimers();
     const onComplete = vi.fn();
-    const { container } = renderToday(list([row({ key: "t1", kind: "task", title: "請求書を送る", lead: "17:00", taskId: "task-1" })]), { onComplete });
+    const view = renderToday(list([taskRow("t1", "請求書を送る", "task-1"), taskRow("t2", "買い物", "task-2")]), { onComplete });
+    const { container } = view;
     const check = screen.getByRole("button", { name: "「請求書を送る」を完了にする" });
     fireEvent.click(check);
+    // 押した時に書き込む(このあとすぐ画面を閉じても、完了は落ちない)。
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(onComplete).toHaveBeenCalledWith("task-1");
     expect(check.getAttribute("aria-pressed")).toBe("true");
     expect(container.querySelector(".task-strike.is-striking")).toBeTruthy();
     expect(container.querySelector(".hm-burst")).toBeTruthy();
-    expect(onComplete).not.toHaveBeenCalled();
+    // 書き込みで一覧から抜けても、演出の間は行が残る。
+    rerenderToday(view, list([taskRow("t2", "買い物", "task-2")]), onComplete);
+    expect(screen.getByText("請求書を送る")).toBeTruthy();
     act(() => {
       vi.advanceTimersByTime(470);
     });
     expect(container.querySelector(".task-row--collapsing")).toBeTruthy();
-    expect(onComplete).not.toHaveBeenCalled();
+    expect(screen.getByText("請求書を送る")).toBeTruthy();
     act(() => {
       vi.advanceTimersByTime(270);
     });
+    // たたみ終わったら、行は消える。
+    expect(screen.queryByText("請求書を送る")).toBeNull();
+    expect(screen.getByText("買い物")).toBeTruthy();
     expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(onComplete).toHaveBeenCalledWith("task-1");
-    // 続けて押しても、2回は伝えない。
+  });
+
+  it("演出の間に続けて押しても、2回は伝えない", () => {
+    vi.useFakeTimers();
+    const onComplete = vi.fn();
+    renderToday(list([taskRow("t1", "請求書を送る", "task-1")]), { onComplete });
+    const check = screen.getByRole("button", { name: "「請求書を送る」を完了にする" });
+    fireEvent.click(check);
     fireEvent.click(check);
     expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
+  it("「元に戻す」などで行が一覧に残った時は、演出のあと元の行に戻る(丸は押す前の形)", () => {
+    vi.useFakeTimers();
+    const onComplete = vi.fn();
+    const { container } = renderToday(list([taskRow("t1", "請求書を送る", "task-1")]), { onComplete });
+    fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
+    act(() => {
+      vi.advanceTimersByTime(800);
+    });
+    const check = screen.getByRole("button", { name: "「請求書を送る」を完了にする" });
+    expect(check.getAttribute("aria-pressed")).toBe("false");
+    expect(container.querySelector(".task-row--collapsing")).toBeNull();
+    expect(container.querySelector(".task-strike.is-striking")).toBeNull();
+  });
+
+  it("2つ続けて完了にした時、先に終わった行は、後の行の演出の間に戻って見えない", () => {
+    vi.useFakeTimers();
+    const onComplete = vi.fn();
+    const view = renderToday(list([taskRow("t1", "請求書を送る", "task-1"), taskRow("t2", "買い物", "task-2"), taskRow("t3", "掃除", "task-3")]), { onComplete });
+    fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
+    rerenderToday(view, list([taskRow("t2", "買い物", "task-2"), taskRow("t3", "掃除", "task-3")]), onComplete);
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    fireEvent.click(screen.getByRole("button", { name: "「買い物」を完了にする" }));
+    rerenderToday(view, list([taskRow("t3", "掃除", "task-3")]), onComplete);
+    expect(onComplete).toHaveBeenCalledTimes(2);
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    // 1つ目は演出が終わって消え、2つ目はまだ演出の途中。
+    expect(screen.queryByText("請求書を送る")).toBeNull();
+    expect(screen.getByText("買い物")).toBeTruthy();
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.queryByText("買い物")).toBeNull();
+    expect(screen.getByText("掃除")).toBeTruthy();
   });
 
   it("動きを減らす設定の時は、演出を飛ばしてすぐ完了を伝える", () => {
     motion.reduced = true;
     const onComplete = vi.fn();
-    const { container } = renderToday(list([row({ key: "t1", kind: "task", title: "請求書を送る", lead: "17:00", taskId: "task-1" })]), { onComplete });
+    const { container } = renderToday(list([taskRow("t1", "請求書を送る", "task-1")]), { onComplete });
     fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
     expect(onComplete).toHaveBeenCalledWith("task-1");
     expect(container.querySelector(".hm-burst")).toBeNull();
   });
 
-  it("演出の途中で画面ごと消えても、完了にしたことは落とさない", () => {
+  it("演出の途中で画面ごと消えても、完了は1回だけ(もう書き込んである)", () => {
     vi.useFakeTimers();
     const onComplete = vi.fn();
-    const view = renderToday(list([row({ key: "t1", kind: "task", title: "請求書を送る", lead: "17:00", taskId: "task-1" })]), { onComplete });
+    const view = renderToday(list([taskRow("t1", "請求書を送る", "task-1")]), { onComplete });
     fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
     view.unmount();
-    expect(onComplete).toHaveBeenCalledWith("task-1");
-  });
-
-  it("演出の途中で画面が隠れたら(別のアプリへ移った・閉じた)、待たずに完了を伝える。あとで2回目は伝えない", () => {
-    vi.useFakeTimers();
-    const onComplete = vi.fn();
-    renderToday(list([row({ key: "t1", kind: "task", title: "請求書を送る", lead: "17:00", taskId: "task-1" })]), { onComplete });
-    fireEvent.click(screen.getByRole("button", { name: "「請求書を送る」を完了にする" }));
-    expect(onComplete).not.toHaveBeenCalled();
-    act(() => {
-      window.dispatchEvent(new Event("pagehide"));
-    });
-    expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(onComplete).toHaveBeenCalledWith("task-1");
     act(() => {
       vi.advanceTimersByTime(3000);
     });

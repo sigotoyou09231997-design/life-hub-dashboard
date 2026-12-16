@@ -29,7 +29,8 @@ function Ring({ ring }: { ring: TripRing }) {
       </svg>
       <span className="hm-trip__ring-text">
         <small>{ring.top}</small>
-        <b>
+        {/* 数字と単位で4文字以上(「120日」「12日目」)は、輪の線に当たらないよう一回り小さくする。 */}
+        <b className={[...ring.value, ...ring.unit].length >= 4 ? "is-long" : undefined}>
           {/* 数字だけを別の span に: 開いた時に 0 から数え上がる(useDesignMotion の COUNT_SELECTOR)。 */}
           {/^\d+$/.test(ring.value) ? <span className="hm-count">{ring.value}</span> : ring.value}
           {ring.unit && <i>{ring.unit}</i>}

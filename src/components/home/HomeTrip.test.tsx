@@ -29,6 +29,25 @@ describe("ホームの「次の旅行」", () => {
     expect(container.querySelector(".hm-trip__ring-text")?.textContent).toBe("あと5日");
   });
 
+  it("輪の字が長い時(「120日」「12日目」)は、線に当たらないよう一回り小さくする。短い時はそのまま", () => {
+    const ring = (today: string, value: Trip) =>
+      render(
+        <MemoryRouter>
+          <HomeTrip trip={value} cover={cover} ring={tripRing(value, today)} when="" facts={facts} desktop={false} />
+        </MemoryRouter>,
+      ).container.querySelector(".hm-trip__ring-text b");
+    expect(ring("2026-12-14", trip)?.classList.contains("is-long")).toBe(false);
+    cleanup();
+    const far = ring("2026-08-21", trip);
+    expect(far?.textContent).toBe("120日");
+    expect(far?.classList.contains("is-long")).toBe(true);
+    cleanup();
+    const longTrip: Trip = { ...trip, status: "ongoing", startDate: "2026-12-03", endDate: "2026-12-30" };
+    const ongoing = ring("2026-12-14", longTrip);
+    expect(ongoing?.textContent).toBe("12日目");
+    expect(ongoing?.classList.contains("is-long")).toBe(true);
+  });
+
   it("スマホは、帯を押すと準備の進み具合が開く(もう一度押すと閉じる)。中の「しおりを開く」で旅行へ", () => {
     const { container } = renderTrip(false);
     const toggle = screen.getByRole("button", { name: "秋の京都の準備の進み具合を開く" });

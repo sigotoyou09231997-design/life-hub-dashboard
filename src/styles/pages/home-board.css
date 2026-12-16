@@ -732,6 +732,7 @@
   font-weight: 800;
   letter-spacing: -0.03em;
 }
+.hm-trip__ring-text b.is-long { font-size: 1rem; }
 .hm-trip__ring-text b i {
   margin-left: 1px;
   font-size: 0.75rem;
@@ -905,6 +906,13 @@
   text-align: center;
 }
 
+/* メールのシートが開いている間は、お知らせ(「元に戻す」)を画面の上の端へ移す。シートは中身の高さなので、
+   いつもの位置(下から 6rem)だと「あとで」のボタンに重なって、押しまちがえる。 */
+body:has(.hm-mail) .undo-toast-region {
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  bottom: auto;
+}
+
 /* ---------------------------------------------------------------------------
    開いた時の動き(useHubMotion が [data-reveal] に is-revealed を付ける。土台は pages/home-hub.css)
    ------------------------------------------------------------------------ */
@@ -984,7 +992,8 @@
     align-self: stretch;
     margin-top: 0;
   }
-  .hm-home.no-money .hm-block--trip { grid-column: 1 / span 6; }
+  /* お金を隠している時は、旅行の帯を左へ。幅は下の「今日」と同じにそろえる。 */
+  .hm-home.no-money .hm-block--trip { grid-column: 1 / span 7; }
   /* 旅行を隠している時は、お金のカードを下の「今日」と同じ幅にそろえる(右の端が食い違わないように)。 */
   .hm-home.no-trip .hm-block--money { grid-column: 1 / span 7; }
   /* 旅行がまだ無い時の1行の入口は、帯のように引き伸ばさない。 */
@@ -1038,6 +1047,7 @@
   .hm-trip__ring { width: 5.75rem; height: 5.75rem; }
   .hm-trip__ring-text small { font-size: 0.75rem; }
   .hm-trip__ring-text b { font-size: 2.125rem; }
+  .hm-trip__ring-text b.is-long { font-size: 1.625rem; }
   .hm-trip__ring-text b i { font-size: 0.8125rem; }
 }
 /* 広い PC では、主のボタンを「支出を記録」と言い切る(カードが狭い間は「記録」)。 */

@@ -49,10 +49,13 @@ export function HomeMoney({ budget }: { budget: PayPeriodBudget }) {
   const today = todayStr();
   const since = toDateStr(addDays(parseISO(today), -LOOKBACK_DAYS));
   const recent = useLiveQuery(() => db.transactions.where("date").between(since, today, true, true).toArray(), [since, today]);
-  // 最初に読めた時の並びで固定する(日付が変わったら選び直す)。
+  // ボタンが出たら、その並びで固定する(日付が変わったら選び直す)。まだ1つも無い間は固定しない
+  // (開いたあとに同期で記録が届いた時に、「履歴を見る」のままにしない)。
   const [frozen, setFrozen] = useState<{ day: string; list: SpendPreset[] } | null>(null);
   useEffect(() => {
-    if (recent && frozen?.day !== today) setFrozen({ day: today, list: quickSpendPresets(recent, today) });
+    if (!recent || (frozen?.day === today && frozen.list.length > 0)) return;
+    const list = quickSpendPresets(recent, today);
+    if (frozen?.day !== today || list.length > 0) setFrozen({ day: today, list });
   }, [recent, today, frozen]);
   const presets = frozen?.list ?? NO_PRESETS;
 
