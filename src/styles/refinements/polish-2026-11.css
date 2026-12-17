@@ -55,7 +55,7 @@
   background: #ffffff;
   color: var(--ink);
   font-size: 0.75rem;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
 }
 .trip-day__head b { background: var(--fill); color: var(--ink-2); }
 

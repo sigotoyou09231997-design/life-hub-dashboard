@@ -34,11 +34,11 @@ export function AutoEventToggle() {
         aria-pressed={enabled}
         aria-label="確定した予定の自動入力を切り替え"
         className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 ${
-          enabled ? "bg-accent" : "bg-slate-300"
+          enabled ? "bg-[var(--selected)]" : "bg-slate-300"
         }`}
       >
         <span
-          className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+          className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.1)] transition-transform ${
             enabled ? "translate-x-5" : "translate-x-0"
           }`}
         />

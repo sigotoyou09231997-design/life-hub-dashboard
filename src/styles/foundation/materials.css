@@ -38,7 +38,7 @@
   border: 1px solid var(--surface-edge);
   background-image: none;
   background-color: var(--surface);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
   backdrop-filter: var(--surface-blur);
   -webkit-backdrop-filter: var(--surface-blur);
 }
@@ -51,7 +51,7 @@
   border: 1px solid var(--surface-edge);
   background-image: none;
   background-color: var(--surface);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
   backdrop-filter: var(--surface-blur);
   -webkit-backdrop-filter: var(--surface-blur);
 }
@@ -60,7 +60,7 @@
 .trip-detail-hero {
   border-radius: var(--r-card);
   border-color: var(--surface-edge);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
 }
 
 /* --- カード内の行・くぼみ ------------------------------------------------ */
@@ -109,7 +109,7 @@
 )) {
   border-color: var(--surface-edge);
   background-color: var(--surface);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
   backdrop-filter: var(--surface-blur);
   -webkit-backdrop-filter: var(--surface-blur);
 }
@@ -124,13 +124,13 @@
   border-radius: var(--r-control);
   border-color: var(--surface-edge);
   background: rgba(255, 255, 255, 0.78);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
 }
 
 .spatial-tabs__tab.is-selected {
   border-color: var(--line);
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 .spatial-page .app-button {

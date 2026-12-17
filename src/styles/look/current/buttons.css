@@ -1,7 +1,9 @@
 /* ---------------------------------------------------------------------------
-   4. ボタン
+   4. ボタン = キー(2026-12-17 に、ホームの決まりを全画面へ広げた)
+      押せる物は、影ではなく「下の厚み」(base/tokens.css の --shadow-key / --shadow-key-primary)。押すと厚みのぶん沈む。
+      角は 14px(--r-button)。文字だけのボタンには厚みを付けない。
    ------------------------------------------------------------------------ */
-/* 主ボタン: 墨＋白い字＋下に長い影(値は base/tokens.css の --action)。青緑の上書きは brand-accents.css で同じ値に。 */
+/* 主ボタン: 青緑＋白い字＋濃い青緑の厚み(値は base/tokens.css の --action)。 */
 .app-button.bg-accent,
 .app-shell .app-button.bg-accent,
 .spatial-page .app-button.bg-accent,
@@ -9,11 +11,11 @@
   border: 0;
   background: var(--action);
   color: var(--on-action);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-key-primary);
 }
 @media (hover: hover) and (pointer: fine) { .app-button.bg-accent:hover:not(:disabled) { background: var(--action-hover); } }
 
-/* 副ボタン: 白＋ごく薄い影＋墨の字(主ボタンより静かに) */
+/* 副ボタン: 白＋細い縁と厚み＋墨の字(主ボタンより静かに) */
 .app-button.bg-white\/35,
 .app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger),
 .system-section__actions .app-button:not(.bg-accent),
@@ -21,7 +23,7 @@
   border: 0;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
 }
 .app-button:not(.bg-accent):not(.bg-transparent):not(.text-danger) svg { color: var(--ink); }
 @media (hover: hover) and (pointer: fine) { .app-button:not(.bg-accent):not(.bg-transparent):hover:not(:disabled) { background: var(--fill); } }
@@ -35,20 +37,90 @@
 }
 @media (hover: hover) and (pointer: fine) { .app-button.bg-transparent:hover:not(:disabled) { background: var(--fill) !important; } }
 
-/* 削除などの赤いボタン: 白地に赤い字(面は塗らない) */
+/* 削除などの赤いボタン: 白いキーに赤い字(面は塗らない) */
 .app-button.text-danger {
   border: 0 !important;
   background: var(--surface) !important;
   color: #b42318 !important;
-  box-shadow: var(--shadow-soft) !important;
+  box-shadow: var(--shadow-key) !important;
 }
 
-/* 形は丸い札(角は高さの半分)。 */
+/* 形は角 14px。 */
 .app-button,
 .spatial-page .app-button {
   border-radius: var(--r-button);
   font-weight: 600;
 }
+
+/* ---------------------------------------------------------------------------
+   キーの動き(ここ1か所)。対象は .app-button(文字だけのボタンを除く)と、.lh-key を付けた物
+   (上の帯の丸いボタン・「戻る」・旅行の写真の上・一覧を送る矢印・「デモを終える」・「並べ替え」・Gmail の上の操作・
+   メールの提案の「予定を追加」・AIニュースの更新・「給与明細を読み込む」・「参加する」など)。
+   ホームの .hm-key は pages/home-board.css に同じ決まりで書いてある。
+   ------------------------------------------------------------------------ */
+/* .lh-key の素の見た目: 白い台＋細い縁と厚み。:where で詳細度を 0 にしてあるので、部品ごとの色・形の指定があれば、そちらが勝つ。 */
+:where(.lh-key) {
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-key);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.lh-key--primary) {
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: var(--shadow-key-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.lh-key:not(.lh-key--primary)):hover:not(:disabled) { background: var(--fill); }
+}
+/* 沈んでいる間の当たり判定(下の ::after)の基準にする。位置を自分で決めている物(絶対配置など)は、そのまま。 */
+:where(.app-button, .lh-key) { position: relative; }
+:is(.app-button, .lh-key) {
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 200ms ease;
+}
+/* 押している間(と、押せない間)は、厚みのぶん沈んで厚みが消える。白いキーは細い縁だけ残る
+   (!important は、赤い字のボタンなど、影を !important で決めている指定に勝つため)。 */
+:is(.app-button:not(.bg-transparent), .lh-key):active:not(:disabled),
+:is(.app-button:not(.bg-transparent), .lh-key):disabled {
+  transform: translateY(var(--key-depth));
+  box-shadow: var(--ring) !important;
+}
+/* 青緑のキー(主ボタン・上の帯の「＋」・「参加する」)は、沈むと何も残らない。 */
+:is(.app-button.bg-accent, .lh-key--primary):active:not(:disabled),
+:is(.app-button.bg-accent, .lh-key--primary):disabled { box-shadow: none !important; }
+/* 沈むと、キーの上の端(厚みのぶん)がマウスの指し先から外れて、押したのに何も起きなくなる。押している間だけ、
+   上へ厚みのぶん当たり判定を足す(見えない)。 */
+:is(.app-button:not(.bg-transparent), .lh-key):active:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--key-depth);
+}
+/* キーボードで選んだ印: 青緑の線を外側に(影で描く輪は、厚みの影に上書きされて出ないため、線で出す)。 */
+:is(.app-button, .lh-key):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* 設定・アカウントの箱の下端に並ぶキー: 下の厚み(3px)が箱の外へ出ないよう、そのぶん下を空ける。 */
+.system-section__actions,
+.profile-module__actions { padding-bottom: var(--key-depth); }
+/* 文字の入るキーは、角 14px(丸いのは、絵だけのボタン)。 */
+.app-shell .demo-banner__exit,
+.trip-day__head .trip-day__sort,
+.mail-suggestion__action,
+.mail-reading-pane__close,
+.mail-plan-button,
+.lh-add-pill,
+.mail-page-header .lh-key:not(.rounded-full) { border-radius: var(--r-button); }
+/* メールの「予定に追加する」: スマホでは絵だけになるので、指で押せる大きさを確保する。 */
+.mail-plan-button { min-width: 2.25rem; min-height: 2rem; justify-content: center; }
+/* AIニュースの「更新」(丸い絵だけのボタン)。 */
+.ai-news-refresh { border: 0; }
 
 /* ボタンの中の小さな札(Button の chip)。主ボタンの墨の上に、白を 16% 重ねた面と白い字で件数・金額などを置く
    (白い字で 12:1 以上)。縁は白の細い線で内側に。 */

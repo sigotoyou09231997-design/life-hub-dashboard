@@ -40,7 +40,7 @@
   transition: transform 200ms ease;
 }
 .glass-nav nav .nav-add svg { color: #ffffff; }
-.glass-nav nav .nav-add:focus-visible .nav-add__circle { outline: 2px solid var(--accent); outline-offset: 3px; }
+.glass-nav nav .nav-add:focus-visible .nav-add__circle { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .glass-nav nav .nav-add:active .nav-add__circle { transform: scale(0.94); }
 
 /* 右下に浮いていた「＋」(PageFab)は、ナビの真ん中の「＋」に置き換えた。働きは src/lib/pageAddAction.ts で同じ。 */
@@ -56,7 +56,7 @@
 .feedback-button {
   border: 0 !important;
   background: var(--surface) !important;
-  box-shadow: var(--shadow-card) !important;
+  box-shadow: var(--shadow-rest) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   color: var(--ink) !important;

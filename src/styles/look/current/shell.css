@@ -51,6 +51,7 @@
     border: 0;
     border-radius: var(--r-pill);
     background: var(--fill);
+    box-shadow: var(--ring);
     color: var(--ink-3) !important;
     font-size: 0.875rem;
     text-align: left;
@@ -59,7 +60,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .app-header--home .app-header__home-search span { overflow: hidden; text-overflow: ellipsis; }
-  .app-header--home .app-header__home-search:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+  .app-header--home .app-header__home-search:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .app-header--home .app-header__actions { gap: 0.5rem; }
   .app-header--home .app-header__bell {
     width: 2.625rem;
@@ -136,7 +137,7 @@
     box-shadow: 0 0 0 var(--key-primary-lip);
   }
   .glass-nav nav .nav-add svg { color: #ffffff !important; }
-  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--brand-700); }
+  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--focus-ring); }
   .glass-nav nav :is(a, button):focus-visible { box-shadow: inset 0 0 0 2px var(--brand-700); border-radius: 0.875rem; }
 
   /* ナビが地に付いた分、中身の終わりの余白を戻す(浮いていた時は 7.25rem)。 */
@@ -185,4 +186,41 @@
   .glass-nav nav .nav-add svg { color: ButtonText !important; }
   .glass-nav nav::before { border: 1px solid Highlight; }
   .app-header--home .app-header__home-search { border: 1px solid CanvasText; }
+
+  /* 全画面のキー・選ぶ札・板・入力欄(2026-12-17): 縁と厚みを影で描いているので、影が消える設定では線で描く。 */
+  .app-button:not(.bg-transparent),
+  .lh-key,
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab,
+  .tabs-primary .spatial-tabs .spatial-tabs__tab,
+  .segmented__option,
+  .lh-chip,
+  .subs-chip,
+  .time-quick__chip,
+  .fx-kind,
+  .calendar-mode__btn { border: 1px solid ButtonText !important; }
+  .app-button:not(.bg-transparent):disabled { border-color: GrayText !important; }
+  /* Gmail の上の「自動下書き」の箱(細い縁を影で描いている)。箱の border は「箱の中の行」の決まりで 0 に固定してあるので、
+     外枠(outline)で描く(この箱は押せない入れ物なので、キーボードの印と取り合わない)。 */
+  .app-shell .mail-page-header div.glass-row { outline: 1px solid ButtonText; outline-offset: -1px; }
+  /* スイッチ(地の色で描いている)。 */
+  button[aria-pressed].h-6.w-11,
+  .switch { border: 1px solid ButtonText; }
+  button[aria-pressed="true"].h-6.w-11,
+  [aria-checked="true"] .switch { background: Highlight; }
+  .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
+  .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
+  .segmented__option[aria-pressed="true"],
+  .lh-chip[aria-pressed="true"],
+  .subs-chip[aria-pressed="true"],
+  .time-quick__chip[aria-pressed="true"],
+  .fx-kind[aria-pressed="true"],
+  .calendar-mode__btn.is-on { border: 2px solid Highlight !important; }
+  .warm-card,
+  .glass-card,
+  .spatial-module,
+  .note-widget,
+  .lh-group,
+  .field-shell,
+  .trip-slide__body,
+  .trip-slide__kicker { border: 1px solid CanvasText !important; }
 }

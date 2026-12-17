@@ -18,9 +18,20 @@
 /* 予定の「今日」の時間の目盛り(6・12・18・24)は 8px と小さすぎたので、補足と同じ段の下限 11px に。 */
 .spatial-page .planning-time-rail { font-size: 0.6875rem; }
 
+/* キーボードで選んだ印の色は、全画面で1色(--focus-ring。base/tokens.css)。Tailwind の focus-visible:ring-*(影で描く輪。
+   やることの丸・スイッチ・一覧の中のボタンなど)は、部品ごとに色が分かれていた(墨の 50%・赤 など)ので、輪の色の変数をここで
+   そろえる。:focus-visible を2つ重ねているのは、Tailwind のクラス(同じ強さ)より後ろで勝つため(!important は使わない)。 */
+:focus-visible:focus-visible { --tw-ring-color: var(--focus-ring); }
+/* 印を何も決めていない押せる物(左のメニュー・やることの丸・旅行の日にちの札など)は、ブラウザの既定の青い枠が出ていた。
+   既定も同じ青緑の線にする。:where で詳細度を 0 にしてあるので、部品ごとの指定があれば、そちらが勝つ。 */
+:where(a, button, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* PC の検索欄: 枠も影も消していたので、キーボードで来た時に印が無かった。 */
 .app-header__search-field:focus-visible {
-  outline: 2px solid var(--accent) !important;
+  outline: 2px solid var(--focus-ring) !important;
   outline-offset: 2px;
 }
 
@@ -54,21 +65,15 @@
   .app-shell .swipe-row__surface > .glass-row.is-pressable:not(.note-widget):hover { background: #fafbfb !important; }
 }
 
-/* Gmail の PC の上の操作(自動下書き・今すぐ同期・設定): 薄い灰の面だったのを、ほかの副ボタンと同じ白＋柔らかい影に。 */
-.app-shell .mail-page-header .glass-row:not(.note-widget) {
-  background: #ffffff !important;
-  box-shadow: var(--shadow-soft);
+/* Gmail の PC の上の操作: 「今すぐ同期」「設定」は押す物なので白いキー(.lh-key。look/current/buttons.css)。
+   「自動下書き」の箱は、中のスイッチを入れる入れ物で、箱そのものは押せない。キーの形にせず、細い縁だけの札にする。 */
+.app-shell .mail-page-header div.glass-row {
+  background: transparent !important;
+  box-shadow: var(--ring);
 }
 
-/* 空の表示の主ボタン(旅行の「旅行を追加」・メモの「メモを書く」)だけ青緑で塗られていた。
-   決めごと2(主ボタンは黒、青緑はリンク・進み具合・小さな印だけ)に合わせ、お金管理の「収支を追加」と同じ黒に。 */
-.app-shell .destination-empty-control__action button,
-.app-shell .notes-empty-control__action button {
-  border: 0 !important;
-  background: var(--ink) !important;
-  color: #ffffff !important;
-  box-shadow: var(--shadow-button) !important;
-}
+/* 空の表示の主ボタン(旅行の「旅行を追加」・メモの「メモを書く」)は、ほかの主ボタンと同じ青緑のキー
+   (2026-11 の「主ボタンは黒」の上書きは、2026-12-17 に外した)。 */
 
 /* ------------------------------------------------------------------------
    2026-11-29 本人の判断5つのうち、見た目の3つ。

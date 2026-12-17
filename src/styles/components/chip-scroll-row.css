@@ -8,5 +8,3 @@
   scrollbar-width: none;
 }
 .chip-scroll-row::-webkit-scrollbar { display: none; }
-/* 列の中で選んだボタンは、主ボタンの長い影ではなく小さな影にする(長い影は余白に収まらない)。 */
-.chip-scroll-row .lh-chip[aria-pressed="true"] { box-shadow: var(--shadow-soft); }

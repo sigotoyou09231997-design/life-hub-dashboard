@@ -42,7 +42,7 @@
   border-radius: var(--r-button);
   background: var(--action);
   color: var(--on-action);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-key-primary);
 }
 
 /* PC の左のメニュー: 地と同じ白・枠なし(本文と地続き)。選んでいる所は薄い面＋墨の太字(brand-accents.css)。 */
@@ -80,7 +80,7 @@
 .sidebar-account {
   border: 0;
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 /* ページの見出し 32/700・字間を詰める。補足は 13 の灰。 */

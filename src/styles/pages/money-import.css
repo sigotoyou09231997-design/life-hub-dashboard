@@ -126,20 +126,18 @@
   font-size: var(--fs-caption);
   line-height: 1.6;
 }
+/* 白いキー(色・厚み・押した時の動きは look/current/buttons.css の .lh-key)。ここは形だけ。 */
 .salary-slip-cta__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
   min-height: 2.75rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--accent-ink);
+  margin-bottom: var(--key-depth);
+  border-radius: var(--r-button);
   font-size: var(--fs-body);
   font-weight: 600;
 }
-.salary-slip-cta__btn:active { background: var(--selected-soft); }
 
 /* スマホ: お金管理の一番下のボタン(給与を追加・明細から取込 など)が、右下の「＋」と下のメニューに隠れないよう、下に余白を足す。 */
 @media (max-width: 1023px) {

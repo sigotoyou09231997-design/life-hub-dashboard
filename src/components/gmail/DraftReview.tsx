@@ -122,8 +122,8 @@ function SuggestionBanner({ icon, children, onDismiss, actionLabel, onAction }: 
         <button
           type="button"
           onClick={onAction}
-          // 副ボタンの見た目(白地＋薄い影＋黒い字)。青緑で塗っていたが、主ボタンは黒・青緑はリンクと印だけの決まりに合わせる(2026-11-27)。
-          className="mail-suggestion__action rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          // 白いキー(細い縁＋下の厚み・角 14px)。形と動きは look/current/buttons.css の .lh-key。
+          className="lh-key mail-suggestion__action px-3 py-1.5 text-xs font-semibold"
         >
           {actionLabel}
         </button>
@@ -569,7 +569,7 @@ export function DraftReview({ email, account, onSent, variant = "pane", stacked 
             onClick={() => setPlanImportOpen(true)}
             aria-label="予定に追加する"
             title="このメールの内容から、旅行計画(日程・ルート)・予定・タスクを作る"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 shadow-sm transition-[background-color,transform] duration-200 ease-out active:translate-y-px active:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 motion-reduce:transition-none motion-reduce:active:translate-y-0"
+            className="lh-key mail-plan-button flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold"
           >
             <CalendarPlus size={14} />
             <span className="hidden sm:inline">予定に追加する</span>

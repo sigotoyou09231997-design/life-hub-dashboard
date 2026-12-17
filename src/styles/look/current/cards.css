@@ -27,7 +27,7 @@
   border-radius: var(--r-card) !important;
   background: var(--surface);
   background-image: none;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -40,11 +40,19 @@
   .warm-card:hover,
   .glass-card:hover {
     border-color: transparent;
-    box-shadow: var(--shadow-card) !important;
+    box-shadow: var(--shadow-rest) !important;
     transform: none !important;
   }
-  a.glass-card:hover { box-shadow: var(--shadow-card-hover); }
+  a.glass-card:hover { box-shadow: var(--shadow-lift); }
 }
+
+/* 板の中の板は、影を重ねない(細い縁だけで区切る)。影は「いちばん外の板」が1枚ぶん持つ。
+   !important は、PC で乗せた時の影の指定(上の :hover)に勝つため。 */
+:is(.warm-card, .glass-card, .spatial-module, .finance-ledger-workspace, .mail-inbox-workspace, .mail-reading-pane, .lh-group)
+  :is(.warm-card, .glass-card, .spatial-module, .lh-group) { box-shadow: 0 0 0 1px var(--line) !important; }
+/* 板の中の小さな丸・小さなボタンも同じ(左下のアカウントの丸・旅行の日程の「詳細」)。 */
+.sidebar-account .sidebar-account__avatar,
+.trip-day .sched-detail__btn { box-shadow: 0 0 0 1px var(--line); }
 
 /* 箱の中の行: 薄い面(--fill)。区切り線は使わず余白で分ける。 */
 .glass-row:not(.note-widget),

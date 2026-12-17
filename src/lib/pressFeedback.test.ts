@@ -51,14 +51,24 @@ describe("findPressTarget", () => {
   });
 
   it("ボタンの中のアイコンを押しても、ボタンが沈む", () => {
-    document.body.innerHTML = '<button class="app-button"><svg class="lucide"></svg></button>';
+    document.body.innerHTML = '<button class="sheet-close"><svg class="lucide"></svg></button>';
     const icon = document.querySelector("svg")!;
     expect(findPressTarget(icon)).toBe(document.querySelector("button"));
   });
 
+  it("厚みのあるボタンは、ここでは縮めない（真下へ沈む動きを CSS の :active が受け持つ）", () => {
+    document.body.innerHTML = `
+      <button class="app-button" id="key">保存</button>
+      <button class="app-header__add" id="add">＋</button>
+      <button class="hm-key" id="home-key">＋ 追加</button>`;
+    expect(findPressTarget(document.getElementById("key"))).toBeNull();
+    expect(findPressTarget(document.getElementById("add"))).toBeNull();
+    expect(findPressTarget(document.getElementById("home-key"))).toBeNull();
+  });
+
   it("押せない状態・文字を打つ所・決まっていない部品では沈まない", () => {
     document.body.innerHTML = `
-      <button class="app-button" disabled id="off">a</button>
+      <button class="lh-chip" disabled id="off">a</button>
       <div class="card-interactive"><input id="field" /></div>
       <button id="plain">b</button>`;
     expect(findPressTarget(document.getElementById("off"))).toBeNull();
@@ -88,7 +98,7 @@ describe("installPressFeedback", () => {
   });
 
   it("マウスで押すとすぐ沈み、離すと元の大きさへ戻る", () => {
-    document.body.innerHTML = '<button class="app-button">保存</button>';
+    document.body.innerHTML = '<button class="lh-chip">食費</button>';
     const button = document.querySelector("button")!;
     const calls = mockAnimate(button);
 
@@ -145,7 +155,7 @@ describe("installPressFeedback", () => {
     uninstall();
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce"), media: query }));
     uninstall = installPressFeedback(document);
-    document.body.innerHTML = '<button class="app-button">保存</button>';
+    document.body.innerHTML = '<button class="lh-chip">食費</button>';
     const button = document.querySelector("button")!;
     const calls = mockAnimate(button);
 
@@ -156,7 +166,7 @@ describe("installPressFeedback", () => {
   });
 
   it("右クリックでは沈まない", () => {
-    document.body.innerHTML = '<button class="app-button">保存</button>';
+    document.body.innerHTML = '<button class="lh-chip">食費</button>';
     const button = document.querySelector("button")!;
     const calls = mockAnimate(button);
 

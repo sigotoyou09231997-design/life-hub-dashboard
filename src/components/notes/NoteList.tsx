@@ -110,7 +110,7 @@ export function NoteList({ notes, onEdit, onDelete, onAdd }: Props) {
               <EmptyIllustration kind="notes" size={64} />
               <p><strong>最初のメモを書いてみましょう</strong><span>思いついたこと、やることのチェック、買い物の一覧。書いたものは、ここに並びます。</span></p>
               {onAdd && (
-                <button type="button" onClick={onAdd}>
+                <button type="button" className="lh-key lh-key--primary" onClick={onAdd}>
                   <Plus size={15} />
                   メモを書く
                 </button>

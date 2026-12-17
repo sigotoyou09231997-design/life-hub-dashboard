@@ -27,8 +27,8 @@ div:has(> .spatial-sheet .choice-grid--tiles) > .spatial-sheet-backdrop {
   padding: 0.95rem 1rem 0.9rem;
   border: 0;
   border-radius: 1.25rem;
-  background: var(--fill-strong);
-  box-shadow: none;
+  background: var(--surface);
+  box-shadow: var(--ring);
   text-align: left;
   animation: quick-tile-in 460ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
   transition: background-color 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard), transform 140ms var(--ease-standard);
@@ -52,16 +52,9 @@ div:has(> .spatial-sheet .choice-grid--tiles) > .spatial-sheet-backdrop {
 }
 .choice-grid.choice-grid--tiles .choice-grid__option small { font-size: 0.8rem; line-height: 1.35; }
 
-/* 指を乗せた・キーボードで選んだタイルだけ、白く浮かせる(参考の「New invoice」)。 */
+/* 乗せた札は薄い面に(影は足さない)。キーボードで選んだ印は、ほかと同じ青緑の線(components/forms.css)。 */
 @media (hover: hover) and (pointer: fine) {
-  .choice-grid.choice-grid--tiles .choice-grid__option:hover {
-    background: var(--surface);
-    box-shadow: var(--shadow-float);
-  }
-}
-.choice-grid.choice-grid--tiles .choice-grid__option:focus-visible {
-  background: var(--surface);
-  box-shadow: var(--shadow-float);
+  .choice-grid.choice-grid--tiles .choice-grid__option:hover { background: var(--fill); }
 }
 .choice-grid.choice-grid--tiles .choice-grid__option:active { transform: scale(0.96); }
 

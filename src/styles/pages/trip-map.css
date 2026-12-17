@@ -49,7 +49,7 @@
   border-radius: 50%;
   background: #ffffff;
   color: var(--ink);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
   transition: transform 180ms var(--press-ease);
 }
 .trip-map__round:active { transform: scale(0.94); }
@@ -85,12 +85,12 @@
   padding: 1rem 1.125rem;
   border-radius: 1.5rem;
   background: #ffffff;
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
   scroll-snap-align: center;
   /* 選んでいないカードを縮めるのはやめた(高さがそろわなくなる)。選んでいるカードは青緑の縁で分かる。 */
   transition: box-shadow 260ms ease;
 }
-.trip-map__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-float); }
+.trip-map__card.is-current { box-shadow: 0 0 0 2px var(--brand-500), var(--shadow-lift); }
 .trip-map__pick {
   display: flex;
   min-width: 0;
@@ -184,7 +184,7 @@
   border-radius: 999px;
   background: #ffffff;
   color: var(--ink);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
 }
 .trip-map__bar svg { color: var(--brand-700); flex: none; }
 .trip-map__bar-label { min-width: 0; flex: 1; overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }

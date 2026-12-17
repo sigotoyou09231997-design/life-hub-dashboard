@@ -2,7 +2,7 @@
    触りたくなる操作感と見た目の仕上げ（2026-10-12、UI/UX 調査メモ 第4弾）
 
    A-1 押すと沈んで、ばねで戻る … 動きは src/lib/pressFeedback.ts。ここは押している間の影だけ。
-   B-4 影は2段 …………………… 値は base/tokens.css の --shadow-card / --shadow-float / --shadow-press
+   B-4 影は2段 …………………… 値は base/tokens.css の --shadow-rest / --shadow-lift / --ring
    B-5 アイコンの線をそろえる … このファイル
    B-2 太さ・B-3 角丸の値は look/palette/（--r-*）と tailwind.config.js にある。
 
@@ -21,9 +21,9 @@
    影が短くなる。影を持っている部品だけを並べてある（影の無いチップやナビの項目に、
    押した時だけ影が出ないように）。カードの影には !important 付きのものがあるので、
    こちらも付ける（押している間だけの、ごく短い状態）。
+   厚みのあるボタン(.app-button)は 2026-12-17 にここから外した。沈む動きと厚みの消え方は look/current/buttons.css の :active。
    ------------------------------------------------------------------------ */
 :is(
-  .app-button,
   .card-interactive,
   .note-widget,
   .warm-brief__item,
@@ -35,7 +35,7 @@
   .spatial-page-header button[aria-label$="を追加"],
   .mail-page-header button[aria-label$="を追加"]
 )[data-pressed] {
-  box-shadow: var(--shadow-press) !important;
+  box-shadow: var(--ring) !important;
 }
 
 /* このアプリで一番よく押す「＋」だけは、ほかより深く沈ませる（前の :active の scale(0.9) の意図を残す）。
@@ -109,6 +109,6 @@ svg.lucide:not([stroke-width^="3"]) {
 }
 
 .settings-row-action:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }

@@ -22,7 +22,7 @@
 .choice-grid__option,
 .shopping-total {
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 .field-shell,
@@ -52,7 +52,7 @@
 }
 
 .segmented__option[aria-pressed="true"] {
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 .segmented.segmented--separate {
@@ -69,7 +69,7 @@
 }
 
 .date-popover {
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
 }
 
 .form-actions {
@@ -89,7 +89,7 @@
 }
 
 .switch__knob {
-  box-shadow: 0 2px 6px rgba(28, 45, 75, 0.26);
+  box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.1);
 }
 
 .choice-grid__icon {
@@ -99,7 +99,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .choice-grid__option:hover {
-    box-shadow: var(--shadow-float);
+    box-shadow: var(--shadow-lift);
   }
 }
 
@@ -107,5 +107,5 @@
 .sheet-close:focus-visible,
 .switch-row:focus-visible,
 .choice-grid__option:focus-visible {
-  outline-color: var(--color-accent);
+  outline-color: var(--focus-ring);
 }

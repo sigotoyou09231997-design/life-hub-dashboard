@@ -8,7 +8,7 @@ export function DemoBanner() {
     <div className="demo-banner" role="status">
       <span className="demo-banner__label">デモ</span>
       <span className="demo-banner__text">見本のデータで自由に試せます。保存はこの端末の中だけです。</span>
-      <button type="button" className="demo-banner__exit" onClick={exitDemo}>
+      <button type="button" className="lh-key demo-banner__exit" onClick={exitDemo}>
         デモを終える
       </button>
     </div>

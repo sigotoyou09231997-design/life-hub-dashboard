@@ -26,7 +26,7 @@
   border: 1px solid var(--surface-edge);
   border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
 }
 
 .form-panel__caption {
@@ -282,7 +282,7 @@ textarea.field-shell {
 }
 
 .segmented__option:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -452,7 +452,7 @@ textarea.field-shell {
 }
 
 .time-quick__chip:focus-visible {
-  outline: 3px solid var(--accent, #1b5e57);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -490,7 +490,7 @@ textarea.field-shell {
 .title-when__chip:hover { background: var(--selected-soft); }
 
 .title-when__chip:focus-visible {
-  outline: 3px solid var(--accent, #1b5e57);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -556,7 +556,7 @@ textarea.field-shell {
 }
 
 .sheet-close:hover { color: var(--ink); }
-.sheet-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sheet-close:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 .sheet-body {
   display: flex;
@@ -672,7 +672,7 @@ textarea.field-shell {
 }
 
 .switch-row:hover { background: var(--fill); }
-.switch-row:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.switch-row:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 
 .switch-row__copy {
   display: block;
@@ -693,7 +693,6 @@ textarea.field-shell {
   flex: 0 0 auto;
   border-radius: var(--r-pill);
   background: rgba(23, 46, 78, 0.16);
-  box-shadow: inset 0 1px 2px rgba(10, 24, 46, 0.12);
   transition: background-color 240ms var(--ease-standard);
 }
 
@@ -708,8 +707,9 @@ textarea.field-shell {
   transition: transform 240ms var(--ease-standard);
 }
 
+/* オンは、選んでいる物の色(青緑)。黒はやめた(2026-12-17。タブ・札の選んだ色とそろえる)。 */
 [aria-checked="true"] .switch {
-  background: var(--accent);
+  background: var(--selected);
 }
 
 [aria-checked="true"] .switch__knob {
@@ -737,13 +737,13 @@ textarea.field-shell {
   border: 1px solid var(--surface-edge);
   border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
   color: var(--ink);
   transition: transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard);
 }
 
-.choice-grid__option:hover { box-shadow: var(--shadow-inset), var(--shadow-float); }
-.choice-grid__option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice-grid__option:hover { box-shadow: var(--shadow-inset), var(--shadow-lift); }
+.choice-grid__option:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 .choice-grid__icon {
   display: grid;
@@ -765,7 +765,7 @@ textarea.field-shell {
   border: 1px solid var(--surface-edge);
   border-radius: var(--r-control);
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
 }
 
 .shopping-total small {

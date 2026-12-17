@@ -390,25 +390,25 @@ export default function TripDetailPage() {
         )}
         <div className="trip-detail-hero__veil" aria-hidden="true" />
         <div className="trip-detail-hero__bar">
-          <Link to="/trips" aria-label="旅行の一覧へ戻る" className="trip-hero-button">
+          <Link to="/trips" aria-label="旅行の一覧へ戻る" className="lh-key trip-hero-button">
             <ChevronLeft size={21} />
           </Link>
           <div className="trip-detail-hero__actions">
             {/* 一緒に編集(別のアカウントを招く／参加者を見る・抜ける)。ボタンは1つずつ分ける。 */}
-            <button type="button" onClick={() => setCollabOpen(true)} aria-label="一緒に編集" className="trip-hero-button">
+            <button type="button" onClick={() => setCollabOpen(true)} aria-label="一緒に編集" className="lh-key trip-hero-button">
               <Users size={17} />
             </button>
             {/* しおりの共有リンクと削除は持ち主だけ(招かれて参加している旅行では出さない)。 */}
             {!sharedWithMe && (
-              <button type="button" onClick={() => setSharingTrip(true)} aria-label="しおりを共有" className="trip-hero-button">
+              <button type="button" onClick={() => setSharingTrip(true)} aria-label="しおりを共有" className="lh-key trip-hero-button">
                 <Share2 size={17} />
               </button>
             )}
-            <button type="button" onClick={() => setEditingTrip(true)} aria-label="旅行を編集" className="trip-hero-button">
+            <button type="button" onClick={() => setEditingTrip(true)} aria-label="旅行を編集" className="lh-key trip-hero-button">
               <Pencil size={17} />
             </button>
             {!sharedWithMe && (
-              <button type="button" onClick={handleDelete} aria-label="旅行を削除" className="trip-hero-button trip-hero-button--danger">
+              <button type="button" onClick={handleDelete} aria-label="旅行を削除" className="lh-key trip-hero-button trip-hero-button--danger">
                 <Trash2 size={17} />
               </button>
             )}

@@ -20,17 +20,20 @@ interface TriggerProps {
 /** 押すと下にカレンダーが開くボタン。OSの日付入力(08/22/2026 のアメリカ式)を
  *  使わないための部品で、開くのは app 自身のカレンダー(MonthView)。 */
 function DateTrigger({ value, open, onToggle, placeholder = "日付を選ぶ", ariaLabel, compact }: TriggerProps) {
+  const shown = value ? (compact ? formatShortDate(value) : formatDisplayDate(value)) : placeholder;
   return (
     <button
       type="button"
-      aria-label={ariaLabel}
+      // 読み上げの名前は「何の日付か＋いま入っている値」。見えている字(値)を名前に含めないと、
+      // 声で操作する人が、画面に見えている字を言ってもこのボタンに当たらない(WCAG 2.5.3 Label in Name)。
+      aria-label={ariaLabel ? `${ariaLabel} ${shown}` : undefined}
       aria-expanded={open}
       onClick={onToggle}
       className={`field-shell field-shell--button ${open ? "is-open" : ""} ${value ? "" : "is-empty"}`}
     >
       <span className="flex min-w-0 items-center gap-2 truncate">
         {!compact && <CalendarDays size={16} />}
-        {value ? (compact ? formatShortDate(value) : formatDisplayDate(value)) : placeholder}
+        {shown}
       </span>
       <ChevronDown
         size={16}

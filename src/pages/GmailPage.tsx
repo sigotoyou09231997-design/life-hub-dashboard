@@ -32,7 +32,7 @@ import { PullToRefreshIndicator } from "../components/ui/PullToRefreshIndicator"
 import { recordRecent } from "../lib/recentItems";
 
 const BACK_BUTTON_CLASS =
-  "-ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-900 transition-colors active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+  "lh-key -ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-900 transition-colors active:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
 
 /** PCで一覧からメールを開いた時に、履歴(location.state)へ付ける印。これがある時だけ
  * 「閉じる」をブラウザの「戻る」と同じにする(直前の履歴が、この一覧だと分かっているため)。 */
@@ -67,7 +67,7 @@ function MailReadingPane({ emailId, onClose }: { emailId: string; onClose: () =>
         <button
           type="button"
           onClick={onClose}
-          className="mail-reading-pane__close focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          className="lh-key mail-reading-pane__close"
         >
           <X size={16} aria-hidden="true" />
           閉じる
@@ -255,11 +255,11 @@ export default function GmailPage() {
       aria-pressed={autoDraftEnabled}
       aria-label="自動下書きを切り替え"
       className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 ${
-        autoDraftEnabled ? "bg-accent" : "bg-slate-300"
+        autoDraftEnabled ? "bg-[var(--selected)]" : "bg-slate-300"
       }`}
     >
       <span
-        className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+        className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.1)] transition-transform ${
           autoDraftEnabled ? "translate-x-5" : "translate-x-0"
         }`}
       />
@@ -303,7 +303,7 @@ export default function GmailPage() {
                 type="button"
                 onClick={handleSyncClick}
                 disabled={syncing}
-                className="glass-row flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-slate-600 transition-colors active:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:opacity-50"
+                className="lh-key flex h-11 items-center gap-1.5 px-4 text-sm font-medium disabled:opacity-50"
               >
                 <RefreshCw size={16} className={syncing ? "animate-spin motion-reduce:animate-none" : ""} />
                 今すぐ同期
@@ -311,7 +311,7 @@ export default function GmailPage() {
               <button
                 type="button"
                 onClick={() => navigate("/settings")}
-                className="glass-row flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-slate-600 transition-colors active:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                className="lh-key flex h-11 items-center gap-1.5 px-4 text-sm font-medium"
               >
                 <SettingsIcon size={16} />
                 設定
@@ -330,7 +330,7 @@ export default function GmailPage() {
                 onClick={handleSyncClick}
                 disabled={syncing}
                 aria-label="今すぐ同期"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:opacity-50"
+                className="lh-key flex h-10 w-10 items-center justify-center rounded-full disabled:opacity-50"
               >
                 <RefreshCw size={18} className={syncing ? "animate-spin motion-reduce:animate-none" : ""} />
               </button>

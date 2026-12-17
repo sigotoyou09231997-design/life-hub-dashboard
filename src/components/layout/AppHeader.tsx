@@ -112,7 +112,7 @@ export function AppHeader() {
               ホームには追加の入口が無かった。押すと「何を追加しますか?」(支出・予定・タスク・メモ)。 */}
           {/* 画面に「＋」があればその働き(旅行を追加・新規メール…)、無ければ選ぶシート。
               PC では右下の「＋」を出さないので、ここが唯一の入口(UI/UX 調査メモ 第2弾 P-2)。 */}
-          <button type="button" onClick={pageAdd ? pageAdd.run : openAddChooser} className="app-header__add">
+          <button type="button" onClick={pageAdd ? pageAdd.run : openAddChooser} className="lh-key lh-key--primary app-header__add">
             <Plus size={16} aria-hidden="true" />
             {pageAdd && pageAdd.label !== "追加する" ? pageAdd.label : "追加"}
           </button>
@@ -124,7 +124,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="まとめて検索"
-            className="app-header__icon-search flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
+            className="lh-key app-header__icon-search flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
           >
             <Search size={19} />
           </button>
@@ -132,7 +132,7 @@ export function AppHeader() {
             type="button"
             onClick={() => setNotifOpen(true)}
             aria-label="通知"
-            className="app-header__bell relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+            className="lh-key app-header__bell relative flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           >
             <Bell size={19} />
             {notificationCount > 0 && (
@@ -142,7 +142,7 @@ export function AppHeader() {
           <Link
             to="/settings"
             aria-label="設定"
-            className="app-header__icon-settings flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
+            className="lh-key app-header__icon-settings flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors active:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 lg:hidden"
           >
             <SettingsIcon size={19} />
           </Link>

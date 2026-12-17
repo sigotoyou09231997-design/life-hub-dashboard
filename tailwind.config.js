@@ -53,15 +53,15 @@ export default {
         "3xl": "var(--r-card)",
         full: "var(--r-pill)",
       },
-      // 影は2段（B-4）: 置いてある物＝--shadow-card、浮いている物（お知らせ・上の帯）＝--shadow-float。
+      // 影は2段（B-4）: 置いてある物＝--shadow-rest、浮いている物（お知らせ・上の帯）＝--shadow-lift（値は src/styles/base/tokens.css）。
       // 無印の `shadow` は Tailwind のまま。使っているのはスイッチのつまみだけで、小さな丸には
       // 細く締まった影が要る（CSS の .switch__knob も同じ理由で2段に入れていない）。
       boxShadow: {
-        sm: "var(--shadow-card)",
-        md: "var(--shadow-card)",
-        lg: "var(--shadow-float)",
-        xl: "var(--shadow-float)",
-        "2xl": "var(--shadow-float)",
+        sm: "var(--shadow-rest)",
+        md: "var(--shadow-rest)",
+        lg: "var(--shadow-lift)",
+        xl: "var(--shadow-lift)",
+        "2xl": "var(--shadow-lift)",
       },
       fontFamily: {
         sans: [

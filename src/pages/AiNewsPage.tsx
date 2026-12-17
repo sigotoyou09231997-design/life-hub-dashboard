@@ -18,7 +18,7 @@ export default function AiNewsPage() {
         subtitle="公式の発表とニュースサイトから"
         backTo="/"
         right={
-          <button type="button" className="ai-news-refresh" onClick={() => void refresh()} disabled={loading} aria-label="最新の情報に更新する">
+          <button type="button" className="lh-key ai-news-refresh" onClick={() => void refresh()} disabled={loading} aria-label="最新の情報に更新する">
             <RefreshCw size={16} className={loading ? "ai-news-refresh__spin" : ""} />
           </button>
         }

@@ -7,7 +7,7 @@
    ------------------------------------------------------------------------ */
 
 .spatial-page .planning-time-rail::before {
-  background: linear-gradient(transparent, var(--line-strong), transparent);
+  background: var(--line-strong);
 }
 
 .spatial-page .planning-time-rail i {
@@ -209,7 +209,7 @@
 }
 
 .planning-week__item:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -305,7 +305,7 @@
 
 .calendar-mode__btn:focus-visible,
 .week-view button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

@@ -29,7 +29,7 @@
   border: 0;
   background: #ffffff;
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -99,7 +99,7 @@
   overflow: hidden;
   border-radius: var(--r-card);
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .action-row {
   display: flex;
@@ -118,7 +118,7 @@
 /* 設定などの行の間も線は引かない(行の高さで分ける。base/tokens.css の「面と線」)。 */
 .action-row + .action-row { box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { .action-row:hover { background: var(--fill); } }
-.action-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.action-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .action-row__icon { display: flex; }
 .action-row__label { flex: 1 1 auto; min-width: 0; }
 .action-row__chev { flex-shrink: 0; color: #9aa4a2; }
@@ -131,7 +131,7 @@
   border-radius: var(--r-hero);
   background: var(--surface);
   background-image: none;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   color: var(--ink);
 }
 .subs-total::after,
@@ -154,9 +154,9 @@
 .subs-total .subs-icon { box-shadow: none; }
 .subs-unit button {
   border: 0;
-  background: var(--fill);
+  background: var(--surface);
   color: var(--ink-2);
-  box-shadow: none;
+  box-shadow: var(--ring);
   font-weight: 600;
   animation: none !important;
 }
@@ -164,13 +164,13 @@
   background: var(--selected);
   color: var(--on-selected);
   font-weight: 700;
-  box-shadow: var(--shadow-button);
+  box-shadow: none;
 }
 .subs-calendar__card,
 .subs-saved,
 div.warm-card.lh-savings.subs-saved {
   border: 0 !important;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .week-view__day.is-today { background-color: #fafbfb !important; }
 
@@ -181,17 +181,17 @@ div.warm-card.lh-savings.subs-saved {
   border-left: 0;
   border-radius: var(--r-card);
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .fx-total { border-radius: var(--r-hero); }
 .fx-total__stats { border-color: var(--line-soft); }
-.fx-list { border: 0; box-shadow: var(--shadow-card); border-radius: var(--r-card); }
+.fx-list { border: 0; box-shadow: var(--shadow-rest); border-radius: var(--r-card); }
 .fx-salary .is-fixed { background: var(--accent-ink); }
 .fx-salary .is-subs { background: #5aa197; }
 .fx-salary .is-spent { background: #cfe3df; }
 
 /* 設定の「海外サッカー」: 黒いグラデーションの帯をやめ、白い面に。 */
-.soccer { border: 0; box-shadow: var(--shadow-card); }
+.soccer { border: 0; box-shadow: var(--shadow-rest); }
 .soccer__hero {
   background: #ffffff;
   background-image: none;
@@ -211,7 +211,7 @@ div.warm-card.lh-savings.subs-saved {
   border: 0;
   background: #ffffff;
   color: var(--ink-2);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -221,10 +221,10 @@ div.warm-card.lh-savings.subs-saved {
   border: 0;
   background: #ffffff !important;
   background-image: none !important;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .trip-new__icon { background: var(--fill); color: var(--ink); }
-.trip-archive { border: 0 !important; box-shadow: var(--shadow-card) !important; }
+.trip-archive { border: 0 !important; box-shadow: var(--shadow-rest) !important; }
 
 /* 旅行詳細の中身: 枠の線をやめて影だけ。 */
 .trip-day,
@@ -233,7 +233,7 @@ div.warm-card.lh-savings.subs-saved {
 .trip-route-picks,
 .trip-rtime__body {
   border: 0 !important;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   background: #ffffff;
 }
 .trip-day-panel { box-shadow: none; }
@@ -242,10 +242,10 @@ div.warm-card.lh-savings.subs-saved {
   border: 0;
   border-style: solid;
   background: #ffffff;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
 }
-.trip-route__open { border: 0; background: #ffffff; box-shadow: var(--shadow-soft); }
+.trip-route__open { border: 0; background: #ffffff; box-shadow: var(--shadow-key); }
 
 /* 予定・タスクの「この先1週間」: 種類の色は左の細い線だけ。面は薄い灰1色、タスクの点線の枠もやめる。 */
 .planning-week__item,
@@ -258,7 +258,7 @@ div.warm-card.lh-savings.subs-saved {
 .planning-week__day { border-color: var(--line-soft) !important; }
 
 /* ふりかえりの開閉の帯・設定の操作の区切り */
-.review-usage-fold__toggle { border: 0; box-shadow: var(--shadow-card); background: #ffffff; }
+.review-usage-fold__toggle { border: 0; box-shadow: var(--shadow-rest); background: #ffffff; }
 
 /* 予定・タスクの「今日」の進み具合の輪は、色を青緑1色に(グラフなので塗りのまま)。 */
 .task-progress > div { background-image: none !important; }
