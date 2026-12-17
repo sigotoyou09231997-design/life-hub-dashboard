@@ -32,7 +32,7 @@
   .glass-nav nav :is(a, button).is-active span:not(.absolute) { color: var(--brand-800) !important; }
   .glass-nav nav .nav-add .nav-add__circle {
     background: var(--action);
-    box-shadow: var(--shadow-button);
+    box-shadow: var(--shadow-key-primary);
   }
   .glass-nav nav .nav-add svg { color: #ffffff !important; }
   .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
@@ -56,7 +56,7 @@
 .sidebar-link--active:hover {
   background: var(--surface) !important;
   color: var(--ink) !important;
-  box-shadow: var(--shadow-soft) !important;
+  box-shadow: var(--shadow-key) !important;
 }
 .sidebar-link--active span { color: var(--ink) !important; }
 .sidebar-link--active svg { color: var(--brand-700) !important; }

@@ -122,8 +122,8 @@ function SuggestionBanner({ icon, children, onDismiss, actionLabel, onAction }: 
         <button
           type="button"
           onClick={onAction}
-          // 白いキー(細い縁＋下の厚み・角 14px)。形と厚みは look/current/buttons.css の .mail-suggestion__action。
-          className="mail-suggestion__action px-3 py-1.5 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+          // 白いキー(細い縁＋下の厚み・角 14px)。形と動きは look/current/buttons.css の .lh-key。
+          className="lh-key mail-suggestion__action px-3 py-1.5 text-xs font-semibold"
         >
           {actionLabel}
         </button>

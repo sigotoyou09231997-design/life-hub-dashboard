@@ -13,7 +13,7 @@
   /* --brand-50〜900 の値は tokens/color.json(Style Dictionary)→ base/tokens.generated.css。ここでは書かない。 */
 
   /* 地と押す物(2026-11-30「静かな地」。X の @AmenaiSabuwala の作りへ寄せた)。
-     地は白(本人「背景だけは白がいい」)。カードは白＋ごく細い縁＋長く薄い影(--shadow-card)で地から分ける。
+     地は白(本人「背景だけは白がいい」)。カードは白＋ごく細い縁＋長く薄い影(--shadow-rest)で地から分ける。
      押す物(主ボタン・選んでいるタブ)は黒に近い墨。ロゴの青緑は「ロゴ・大事な数字・グラフ」だけ。 */
   --canvas: #ffffff;
   /* カードではない帯(デモの帯など)の面(ごく薄い青緑)。--ink-2 の字で 6.3:1。 */
@@ -50,8 +50,8 @@
   --ink-black-2: #2a302f;
 
   /* 面と線。--fill は白いカードの中の小さな面(タイル・丸い台)。
-     線の決まり(2026-11-30): 線は「まとまりの外側」だけに使う — カードの縁(--shadow-card の細い縁)・押せる物の縁
-     (--shadow-soft)・中身の中のタブの下線。カードの中の行どうし・見出しと中身の間には引かず、余白(行の高さ)で分ける。
+     線の決まり(2026-11-30): 線は「まとまりの外側」だけに使う — カードの縁(--shadow-rest の細い縁)・押せる物の縁
+     (--shadow-key)・中身の中のタブの下線。カードの中の行どうし・見出しと中身の間には引かず、余白(行の高さ)で分ける。
      例外は「合計」の行だけ(上に --line の1本。足し算の結果だと分かるように)。 */
   --surface: #ffffff;
   --fill: #f1f8f6;
@@ -67,19 +67,16 @@
 
   /* 影は、全画面で2種類だけ(2026-12-17。本人「影が統一されていない。統一感が欲しい」): 置いてある板(--shadow-rest)と、
      浮いた物(--shadow-lift。シート・お知らせ・メニュー)。どちらも、ごく細い縁(1px・影で描くので枠の幅を取らない)＋短い影。
-     色の付いた影は使わない。前からある名前(--shadow-card・--shadow-float など)は、この2つのどちらかを指す。 */
+     色の付いた影は使わない。前の名前(--shadow-card・--shadow-card-hover・--shadow-float)は、2026-12-17 にこの2つへ書き換えて無くした。 */
   --hairline: rgba(16, 38, 34, 0.08);
   --shadow-rest: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 24px -12px rgba(16, 24, 40, 0.16);
   --shadow-lift: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 4px 10px rgba(16, 24, 40, 0.06), 0 24px 44px -14px rgba(16, 24, 40, 0.26);
-  --shadow-card: var(--shadow-rest);
-  --shadow-card-hover: var(--shadow-lift);
-  --shadow-float: var(--shadow-lift);
   --shadow-nav: 0 -1px 0 var(--line);
 
   /* 押せる物(ボタン)は、影ではなく「下の厚み」(--key-depth ぶんの単色。押すと厚みのぶん沈む)。白いキーは細い縁＋厚み、
      主のキーは濃い青緑の厚み(主の色は --action = ロゴの青緑 700)。押している間は厚みが無くなる(--key-flat)。
      選ぶ物(タブ・絞り込みの札・選ぶボタン)には厚みを付けず、細い縁(--ring)だけ。文字を打つ所は、縁も影も無い溝(--fill)。
-     前からある名前の --shadow-soft(白い押せる物)と --shadow-button(主ボタン)は、キーの厚みを指す。 */
+     前の名前(--shadow-soft・--shadow-button・--shadow-press)は、2026-12-17 に --shadow-key・--shadow-key-primary・--ring へ書き換えて無くした。 */
   --key-depth: 3px;
   --key-lip: #d5dfdc;
   --key-primary: var(--action);
@@ -88,9 +85,8 @@
   --ring: inset 0 0 0 1px var(--key-lip);
   --shadow-key: var(--ring), 0 var(--key-depth) 0 var(--key-lip);
   --shadow-key-primary: 0 var(--key-depth) 0 var(--key-primary-lip);
-  --shadow-soft: var(--shadow-key);
-  --shadow-button: var(--shadow-key-primary);
-  --shadow-press: var(--ring);
+  /* キーボードで選んだ印(focus-visible)の線の色。全画面で1色(青緑の濃い方。白の上で 5:1 以上)。 */
+  --focus-ring: var(--brand-700);
   /* やることの丸の縁(白の上で 3:1 以上)と、期限切れ・使いすぎの赤(白の上で 6.5:1)。 */
   --check-ring: #84958f;
   --late: #b42318;

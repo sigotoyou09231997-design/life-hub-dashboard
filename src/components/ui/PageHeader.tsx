@@ -10,7 +10,7 @@ interface Props {
 }
 
 const BACK_BUTTON_CLASS =
-  "-ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors active:bg-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+  "lh-key -ml-3 flex h-10 w-9 shrink-0 items-center justify-center rounded-full text-slate-600 transition-colors active:bg-slate-900/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
 
 export function PageHeader({ title, subtitle, right, backTo }: Props) {
   return (

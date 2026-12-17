@@ -25,7 +25,7 @@
   padding: 1rem 1.125rem;
   border-radius: var(--r-card);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   color: var(--ink);
   text-align: left;
   scroll-snap-align: center;

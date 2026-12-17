@@ -13,7 +13,7 @@
   padding: 0.65rem 1rem;
   /* 第6弾 D-6(2026-10-16): 灰色の帯をやめ、白いカード＋細い線の1行に。 */
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   color: var(--ink-2);
   font-size: var(--fs-caption);
 }
@@ -43,7 +43,7 @@
   padding: 0.85rem 1rem;
   border: 1px solid var(--line);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   color: var(--ink);
   font-size: 0.86rem;
   font-weight: 700;
@@ -139,7 +139,7 @@
    ------------------------------------------------------------------------ */
 .segmented__option[aria-pressed="true"],
 .segmented--separate .segmented__option[aria-pressed="true"] {
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 /* 絞り込みのチップ(メモの種類など)。お金管理のサブスクのチップ(.subs-chip)と同じ形。 */
@@ -157,7 +157,7 @@
   transition: background-color 220ms ease, color 220ms ease;
 }
 .lh-chip:hover { background: #dfe5e5; color: var(--ink); }
-.lh-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lh-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* C-3(第5弾) PC のページ上のタブは、小さく・文字に合わせた幅にする(2026-10-13)。
    PC が横幅いっぱいになって、タブ1つが幅190〜230px・高さ50pxの大きな黒い丸になり、中身より操作の部品の方が
@@ -204,23 +204,18 @@
 .settings-page .system-section {
   min-height: auto;
 }
-/* 「＋予定」「＋タスク」の小さなボタン。青緑の枠の丸(押す所だと分かるように)。 */
+/* 「＋タスクを追加」の小さなボタン。白いキー(色・厚み・押した時の動きは look/current/buttons.css の .lh-key)。 */
 .lh-add-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   min-height: 2rem;
   margin-top: 0.35rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--r-pill);
-  background: transparent;
+  margin-bottom: var(--key-depth);
   padding: 0.2rem 0.8rem;
-  color: var(--accent-ink);
   font-size: 0.78rem;
   font-weight: 700;
 }
-.lh-add-pill:hover { background: var(--selected-soft); }
-.lh-add-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .spatial-page .planning-empty-control--timeline,
 .spatial-page .system-state-control,
 .spatial-page .notes-empty-control__types > div {
@@ -242,7 +237,7 @@
 .lh-setup__todo { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
 .lh-setup__row { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 3.1rem; border: 1px solid var(--line); border-radius: var(--r-control); background: var(--surface); padding: 0.6rem 0.75rem; text-align: left; color: inherit; }
 button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
-.lh-setup__row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lh-setup__row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .lh-setup__icon { display: grid; flex: 0 0 auto; width: 2.1rem; height: 2.1rem; place-items: center; border-radius: var(--r-control); background: var(--selected-soft); color: var(--accent-ink); }
 .lh-setup__copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 0.1rem; }
 .lh-setup__copy strong { font-size: var(--fs-body); font-weight: 700; color: var(--ink); }
@@ -250,7 +245,7 @@ button.lh-setup__row, a.lh-setup__row { cursor: pointer; }
 .lh-setup__cta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.15rem; font-size: var(--fs-caption); font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
 .lh-setup__done { margin-top: 0.45rem; }
 .lh-setup__done-toggle { display: inline-flex; align-items: center; gap: 0.45rem; border: 0; background: transparent; padding: 0.4rem 0.1rem; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-2); cursor: pointer; }
-.lh-setup__done-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 0.5rem; }
+.lh-setup__done-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 0.5rem; }
 .lh-setup__check { display: grid; flex: 0 0 auto; width: 1.3rem; height: 1.3rem; place-items: center; border: 1.5px solid var(--line-strong); border-radius: 50%; color: #fff; }
 .lh-setup__check.is-done { border-color: var(--accent); background: var(--accent); }
 .lh-setup__chevron { transition: transform 240ms var(--ease-out-expo); }

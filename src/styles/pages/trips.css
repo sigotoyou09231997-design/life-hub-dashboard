@@ -217,7 +217,7 @@
 .trip-archive__row:focus-visible,
 .trip-remove:focus-visible,
 .trip-archive__remove:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -408,7 +408,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-memo-note__toggle:focus-visible {
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
 
@@ -613,7 +613,7 @@ a.trip-leg-mode--link {
   border-radius: var(--r-control);
   background: var(--surface);
   box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent), var(--shadow-float);
+    0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent), var(--shadow-lift);
   transform: scale(1.02);
 }
 
@@ -668,7 +668,7 @@ a.trip-leg-mode--link {
 
 .trip-day__sort:focus-visible,
 .trip-timeline__grip:focus-visible {
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -776,7 +776,7 @@ a.trip-leg-mode--link {
   font-weight: 600;
   text-align: left;
 }
-.trip-connector:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; }
+.trip-connector:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .trip-connector__icons { display: inline-flex; gap: 0.1rem; color: var(--ink-2); }
 .trip-connector__time { font-variant-numeric: tabular-nums; }
 .trip-connector small { font-size: 0.7rem; font-weight: 500; color: var(--ink-2, var(--ink-2)); }
@@ -805,7 +805,7 @@ a.trip-leg-mode--link {
   text-align: left;
 }
 .trip-timeline__meta .trip-timeline__place:active { text-decoration: underline; }
-.trip-timeline__meta .trip-timeline__place:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; border-radius: 4px; }
+.trip-timeline__meta .trip-timeline__place:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
 
 /* 予定の詳細(ScheduleDetailLines): 地図・電話・サイトは 28px のアイコンのボタン、文は「詳細」で開く。青緑は押せるものだけ。 */
 .sched-detail__actions {
@@ -824,7 +824,7 @@ a.trip-leg-mode--link {
   border-radius: var(--r-tag);
   background: var(--surface, var(--surface));
   color: var(--accent-ink, var(--accent));
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .sched-detail__btn:active { transform: translateY(1px); }
 /* 仕上げ B-1(2026-10-17): PC(マウス)では、地図・電話・サイトのボタンはその行に乗せた時とキーボードで中に入った時だけ見せる。
@@ -844,7 +844,7 @@ a.trip-leg-mode--link {
 @media (prefers-reduced-motion: reduce) {
   .trip-timeline__body .sched-detail__btn { transition: none; }
 }
-.sched-detail__btn:focus-visible { outline: 2px solid var(--accent, var(--accent)); outline-offset: 2px; }
+.sched-detail__btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .sched-detail__more {
   display: inline-flex;
   align-items: center;
@@ -936,13 +936,13 @@ a.trip-leg-mode--link {
 /* 日程の場所を押して来た時に、着いた場所を少しのあいだ光らせる(時間で見る)。 */
 .trip-rtime__stop.is-focus .trip-rtime__body {
   border-radius: var(--r-control);
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
 .trip-route-card--match {
   border-color: var(--accent, var(--accent));
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
 
@@ -1194,7 +1194,7 @@ a.trip-leg-mode--link {
   border-radius: var(--r-pill);
   border: 1px solid var(--surface-edge);
   background: var(--surface);
-  box-shadow: var(--shadow-inset), var(--shadow-card);
+  box-shadow: var(--shadow-inset), var(--shadow-rest);
   color: var(--accent, var(--accent));
   transition:
     transform 240ms var(--ease-standard),
@@ -1222,7 +1222,7 @@ a.trip-leg-mode--link {
   background: var(--accent, var(--accent));
   color: #fff;
   transform: rotate(180deg);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
 }
 
 .trip-route-arrow[aria-expanded="true"] small {
@@ -1232,7 +1232,7 @@ a.trip-leg-mode--link {
 @media (hover: hover) and (pointer: fine) {
   .trip-route-arrow:hover .trip-route-arrow__mark {
     transform: translateY(2px);
-    box-shadow: var(--shadow-inset), var(--shadow-float);
+    box-shadow: var(--shadow-inset), var(--shadow-lift);
   }
 
   .trip-route-arrow[aria-expanded="true"]:hover .trip-route-arrow__mark {
@@ -1245,7 +1245,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-route-arrow:focus-visible .trip-route-arrow__mark {
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -1450,15 +1450,15 @@ a.trip-leg-mode--link {
   font-size: 0.88rem;
 }
 
+/* 白いキー(色・厚み・動きは look/current/buttons.css の .lh-key)。 */
 .trip-route__day-empty button {
   display: inline-flex;
   min-height: 2.2rem;
   align-items: center;
   gap: 0.35rem;
+  margin-bottom: var(--key-depth);
   padding: 0.4rem 0.9rem;
-  border-radius: var(--r-pill);
-  background: var(--fill);
-  color: var(--accent, var(--accent));
+  border-radius: var(--r-button);
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -1518,7 +1518,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-route-picks__toggle:focus-visible {
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: var(--r-control, 8px);
 }
@@ -2537,7 +2537,7 @@ a.trip-leg-mode--link {
 
 .trip-day-panel__expenses button:focus-visible,
 .trip-day-panel__link:focus-visible {
-  outline: 2px solid var(--accent, var(--accent));
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
 
@@ -2697,7 +2697,7 @@ a.trip-leg-mode--link {
 }
 
 .trip-new:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

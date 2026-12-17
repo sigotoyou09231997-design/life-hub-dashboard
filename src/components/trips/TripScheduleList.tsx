@@ -217,7 +217,7 @@ export function TripScheduleList({ dayList, items, photosBySchedule, expenseBySc
               {canReorder && (
                 <button
                   type="button"
-                  className={`trip-day__sort${sorting ? " is-active" : ""}`}
+                  className={`lh-key trip-day__sort${sorting ? " is-active" : ""}`}
                   onClick={() => setSortingDay(sorting ? null : date)}
                 >
                   {sorting ? <Check size={15} aria-hidden="true" /> : <ArrowUpDown size={15} aria-hidden="true" />}

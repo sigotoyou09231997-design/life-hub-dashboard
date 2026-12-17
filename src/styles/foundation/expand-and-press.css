@@ -14,7 +14,7 @@ html.is-expanding .page-transition { view-transition-name: lh-expand; }
   overflow: hidden;
   border-radius: 1.75rem;
   background: var(--surface, #fff);
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
   animation-duration: 460ms;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

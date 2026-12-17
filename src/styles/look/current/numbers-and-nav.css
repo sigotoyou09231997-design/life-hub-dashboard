@@ -143,10 +143,10 @@
   /* 36px(「戻る」の丸と同じ大きさ。38px だと上の帯が中身より重く見えた)。 */
   width: 2.25rem;
   height: 2.25rem;
-  /* 丸い台は白＋細い縁(--shadow-soft)。白い地の上でも押せる物だと分かる。 */
+  /* 丸い台は白＋細い縁(--shadow-key)。白い地の上でも押せる物だと分かる。 */
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-header__actions > :is(button, a).h-9:hover { background: var(--fill); }
@@ -154,8 +154,8 @@
 .app-header__actions > :is(button, a).h-9:active { background: var(--fill-strong); }
 /* 白い台に影を付けたので、Tailwind の focus-visible:ring(影で描く輪)が消える。キーボードの印は線で出す。 */
 .app-header__actions > :is(button, a).h-9:focus-visible,
-.app-shell .spatial-page-header :is(a, button)[aria-label="戻る"]:focus-visible {
-  outline: 2px solid var(--accent);
+.app-shell :is(.spatial-page-header, .mail-page-header) :is(a, button)[aria-label="戻る"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 /* 通知の点は、丸い台の右上の縁に乗せる(台の中だと点がアイコンに重なって見えた)。白い縁で台から切り離す。 */
@@ -165,18 +165,18 @@
   box-shadow: 0 0 0 2px var(--surface);
 }
 /* ページの見出しの「戻る」: 左に食い込ませていた負の余白をやめ、36px の薄い灰の丸に。 */
-.app-shell .spatial-page-header a[aria-label="戻る"],
-.app-shell .spatial-page-header button[aria-label="戻る"] {
+.app-shell :is(.spatial-page-header, .mail-page-header) :is(a, button)[aria-label="戻る"] {
   width: 2.25rem;
   height: 2.25rem;
   margin-left: 0;
   margin-right: 0.25rem;
   background: var(--surface);
-  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+  filter: none;
+  box-shadow: var(--shadow-key);
 }
 @media (hover: hover) and (pointer: fine) {
-  .app-shell .spatial-page-header a[aria-label="戻る"]:hover,
-  .app-shell .spatial-page-header button[aria-label="戻る"]:hover { background: var(--fill); }
+  .app-shell :is(.spatial-page-header, .mail-page-header) :is(a, button)[aria-label="戻る"]:hover { background: var(--fill); }
 }
 
 /* 見出しの字間: 大きい見出しほど詰める(ページの見出しは --tracking-title・17px の区切りは −0.01em)。本文は 0 のまま。 */

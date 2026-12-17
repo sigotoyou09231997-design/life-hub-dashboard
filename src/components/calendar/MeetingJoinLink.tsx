@@ -24,7 +24,7 @@ export function MeetingJoinLink({ link, variant = "pill", className }: Props) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`lh-join lh-join--${variant}${className ? ` ${className}` : ""}`}
+      className={`lh-key lh-key--primary lh-join lh-join--${variant}${className ? ` ${className}` : ""}`}
       aria-label={`${link.service}で参加(新しいタブで開く)`}
       title={link.url}
       onClick={(event) => event.stopPropagation()}

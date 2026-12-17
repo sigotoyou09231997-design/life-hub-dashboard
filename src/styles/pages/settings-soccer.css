@@ -118,7 +118,7 @@
   color: var(--ink);
   font-size: 0.85rem;
   font-weight: 500;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   transition: transform 120ms ease, border-color 120ms ease;
 }
 .soccer__chip svg:last-child {
@@ -157,7 +157,7 @@
   background: #fff;
   color: var(--ink);
   text-align: left;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 .soccer__tile:active {

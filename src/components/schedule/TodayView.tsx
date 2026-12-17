@@ -96,7 +96,7 @@ export function TodayView({ events, tasks, tripAgenda, onEditEvent, onDeleteEven
             {dueTodayTasks.length === 0 ? (
               <div className="planning-task-clear">
                 <p>{allDueTodayTasks.length > 0 ? "今日のタスクは全部終わりました。" : "今日のタスクはありません。"}</p>
-                <button type="button" className="lh-add-pill" onClick={onAddTask}>
+                <button type="button" className="lh-key lh-add-pill" onClick={onAddTask}>
                   <Plus size={14} aria-hidden="true" />
                   タスクを追加
                 </button>

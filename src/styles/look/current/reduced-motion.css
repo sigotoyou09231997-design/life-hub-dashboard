@@ -4,23 +4,5 @@
 @media (prefers-reduced-motion: reduce) {
   .glass-nav nav .nav-add .nav-add__circle { transition: none; }
   /* キー(ボタン)は、押した時に厚みのぶん下がる位置の変化だけ残し、なめらかに動かすのをやめる。 */
-  .app-button,
-  .spatial-page .app-button,
-  :is(
-      .app-header__add,
-      .app-header__actions > :is(button, a).h-9,
-      .app-shell .spatial-page-header :is(a, button)[aria-label="戻る"],
-      .demo-banner__exit,
-      .trip-carousel__step,
-      .trip-hero-button,
-      .trip-remove,
-      .trip-route-link,
-      .trip-route-add,
-      .trip-route__open,
-      .trip-day__sort,
-      .mail-page-header .glass-row,
-      .mail-suggestion__action,
-      .ai-news-refresh,
-      .lh-join
-    ) { transition: none; }
+  :is(.app-button, .lh-key) { transition: none; }
 }

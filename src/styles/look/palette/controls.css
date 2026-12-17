@@ -21,7 +21,7 @@
 }
 .spatial-page .spatial-tabs button[aria-selected="true"],
 .spatial-tabs .spatial-tabs__tab.is-selected {
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   animation: teal-chip-pop 460ms var(--spring);
 }
 
@@ -36,7 +36,7 @@
 .app-button.bg-accent {
   border-color: transparent;
   background: var(--color-accent);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .app-button.bg-accent:hover { background: color-mix(in srgb, var(--color-accent) 88%, #000); }
 
@@ -48,7 +48,7 @@
 }
 #page-fab-root > button:hover {
   transform: translateY(-2px) rotate(90deg);
-  box-shadow: var(--shadow-float), 0 0 0 6px rgba(27, 94, 87, 0.16);
+  box-shadow: var(--shadow-lift), 0 0 0 6px rgba(27, 94, 87, 0.16);
 }
 
 /* 「あと12分」など。参考の「今日・明日・あと N 日」の色付きの札。 */

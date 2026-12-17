@@ -69,10 +69,10 @@ export function TripCarousel({ trips, onDelete, onCreate }: Props) {
         <span>{trips.length}</span>
         {overflowing && (
           <div className="trip-carousel__nav">
-            <button type="button" className="trip-carousel__step" aria-label="前の旅行" onClick={() => step(-1)}>
+            <button type="button" className="lh-key trip-carousel__step" aria-label="前の旅行" onClick={() => step(-1)}>
               <ChevronLeft size={18} />
             </button>
-            <button type="button" className="trip-carousel__step" aria-label="次の旅行" onClick={() => step(1)}>
+            <button type="button" className="lh-key trip-carousel__step" aria-label="次の旅行" onClick={() => step(1)}>
               <ChevronRight size={18} />
             </button>
           </div>

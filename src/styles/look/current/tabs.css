@@ -31,7 +31,7 @@
 .spatial-page-tabs .spatial-tabs .spatial-tabs__tab:focus-visible,
 .tabs-primary .spatial-tabs .spatial-tabs__tab:focus-visible,
 .subs-unit button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 /* 中身の中のタブ(サブスクの「一覧・カレンダー・分析」・シートの中の切り替え)は、1段下の階層なので
@@ -43,6 +43,12 @@
 }
 .spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab.is-selected {
   font-weight: 700;
+}
+/* 中身の中のタブも、キーボードで選んだ印は同じ青緑の線(下線の列からはみ出さないよう、内側に引く)。 */
+.spatial-tabs:not(.spatial-page-tabs .spatial-tabs):not(.tabs-primary .spatial-tabs) .spatial-tabs__tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  border-radius: 6px;
 }
 
 /* 選ぶボタン(支出/収入・カテゴリ・時刻の候補・絞り込みのチップ) — 同じ決まり */

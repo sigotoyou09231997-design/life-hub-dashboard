@@ -672,14 +672,14 @@ export function TripRouteView({
             dayPlaces.length > 0 ? (
               <div className="trip-route__day-empty">
                 <p>地図に出す場所が選ばれていません。上の「地図に出す場所を選ぶ」で選ぶか、すべて表示に戻せます。</p>
-                <button type="button" onClick={showAllPlaces}>
+                <button type="button" className="lh-key" onClick={showAllPlaces}>
                   すべて表示する
                 </button>
               </div>
             ) : (
               <div className="trip-route__day-empty">
                 <p>この日に回る場所はまだ入っていません。</p>
-                <button type="button" onClick={onAdd}>
+                <button type="button" className="lh-key" onClick={onAdd}>
                   <Plus size={16} />
                   場所を追加
                 </button>
@@ -696,7 +696,7 @@ export function TripRouteView({
               <p className="trip-route__time-note">
                 時刻は日程に入れた時刻です。変えるときは日程を直してください。移動時間は、地図の画面で選んだ移動手段のものです。
               </p>
-              <button type="button" className="trip-route-add" onClick={onAdd}>
+              <button type="button" className="lh-key trip-route-add" onClick={onAdd}>
                 <span><Plus size={18} /></span>
                 場所を追加
               </button>
@@ -898,7 +898,7 @@ export function TripRouteView({
               })}
 
               <li className="trip-route__node trip-route__node--add">
-                <button type="button" className="trip-route-add" onClick={onAdd}>
+                <button type="button" className="lh-key trip-route-add" onClick={onAdd}>
                   <span><Plus size={18} /></span>
                   場所を追加
                 </button>

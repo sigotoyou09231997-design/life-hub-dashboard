@@ -59,7 +59,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .app-header--home .app-header__home-search span { overflow: hidden; text-overflow: ellipsis; }
-  .app-header--home .app-header__home-search:focus-visible { outline: 2px solid var(--brand-700); outline-offset: 2px; }
+  .app-header--home .app-header__home-search:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .app-header--home .app-header__actions { gap: 0.5rem; }
   .app-header--home .app-header__bell {
     width: 2.625rem;
@@ -136,7 +136,7 @@
     box-shadow: 0 0 0 var(--key-primary-lip);
   }
   .glass-nav nav .nav-add svg { color: #ffffff !important; }
-  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--brand-700); }
+  .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--focus-ring); }
   .glass-nav nav :is(a, button):focus-visible { box-shadow: inset 0 0 0 2px var(--brand-700); border-radius: 0.875rem; }
 
   /* ナビが地に付いた分、中身の終わりの余白を戻す(浮いていた時は 7.25rem)。 */
@@ -188,23 +188,7 @@
 
   /* 全画面のキー・選ぶ札・板・入力欄(2026-12-17): 縁と厚みを影で描いているので、影が消える設定では線で描く。 */
   .app-button:not(.bg-transparent),
-  .salary-slip-cta__btn,
-  :is(
-      .app-header__add,
-      .app-header__actions > :is(button, a).h-9,
-      .app-shell .spatial-page-header :is(a, button)[aria-label="戻る"],
-      .demo-banner__exit,
-      .trip-carousel__step,
-      .trip-hero-button,
-      .trip-route-link,
-      .trip-route-add,
-      .trip-route__open,
-      .trip-day__sort,
-      .mail-page-header .glass-row,
-      .mail-suggestion__action,
-      .ai-news-refresh,
-      .lh-join
-    ),
+  .lh-key,
   .spatial-page-tabs .spatial-tabs .spatial-tabs__tab,
   .tabs-primary .spatial-tabs .spatial-tabs__tab,
   .segmented__option,

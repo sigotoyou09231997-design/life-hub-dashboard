@@ -58,7 +58,7 @@ export function SalaryDeductionBreakdown({ salaries, onImportSlip }: Props) {
         {onImportSlip && (
           <div className="salary-slip-cta">
             {latest.grossAmount == null && <p>給与明細（PDF）を読み込むと、総支給と控除の内訳も入ります。</p>}
-            <button type="button" className="salary-slip-cta__btn" onClick={onImportSlip}>
+            <button type="button" className="lh-key salary-slip-cta__btn" onClick={onImportSlip}>
               <FileUp size={16} aria-hidden="true" /> 給与明細を読み込む
             </button>
           </div>

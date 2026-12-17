@@ -52,7 +52,7 @@ p.subs-empty::before {
 .app-header__add:hover {
   background: var(--action);
   color: var(--on-action);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-key-primary);
 }
 @media (hover: hover) and (pointer: fine) {
   .app-button.bg-accent:hover:not(:disabled),
@@ -62,7 +62,7 @@ p.subs-empty::before {
 .app-button.bg-accent:disabled { box-shadow: none !important; }
 
 /* 会議の「参加」も主ボタンと同じ扱い。 */
-.lh-join { background: var(--action); box-shadow: var(--shadow-button); }
+.lh-join { background: var(--action); box-shadow: var(--shadow-key-primary); }
 
 /* ---------------------------------------------------------------------------
    3. 選んでいるタブ・選ぶボタン: 墨の塗り＋白い字。ボタンは1つずつ離したまま。
@@ -118,7 +118,7 @@ input[type="range"] { accent-color: var(--action); }
    700 の主ボタンと青緑が2種類に見えた。押す物の塗りは 700 に一本化し、500 は絵(ロゴ・グラフ・点)だけに)。 */
 .glass-nav nav .nav-add .nav-add__circle {
   background: var(--action);
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--shadow-key-primary);
 }
 .glass-nav nav .nav-add:focus-visible .nav-add__circle { outline-color: var(--action); }
 
@@ -180,7 +180,7 @@ input[type="range"] { accent-color: var(--action); }
    ------------------------------------------------------------------------ */
 /* 各部品の印は var(--accent) / var(--accent) / var(--accent) を使っていて、どれも 700 に読み替わる。
    色を直に書いていた AI の記事のカードだけ、ここで合わせる。 */
-.ai-news-card:focus-visible { outline-color: var(--accent); }
+.ai-news-card:focus-visible { outline-color: var(--focus-ring); }
 
 /* デモの帯の「デモ」の札(墨に白い字)。「デモを終える」の枠と字は components/demo-banner.css が --accent で塗る。 */
 .app-shell .demo-banner__label { background: var(--action); }

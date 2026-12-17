@@ -209,7 +209,7 @@
 }
 
 .planning-week__item:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -305,7 +305,7 @@
 
 .calendar-mode__btn:focus-visible,
 .week-view button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

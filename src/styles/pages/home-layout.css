@@ -11,7 +11,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
   padding: 1.05rem 1.1rem;
   min-width: 0;
 }

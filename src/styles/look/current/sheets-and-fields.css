@@ -6,7 +6,7 @@
   border: 0;
   background: #ffffff;
   background-image: none;
-  box-shadow: var(--shadow-float);
+  box-shadow: var(--shadow-lift);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -45,7 +45,7 @@
 .undo-toast-region .bg-slate-900,
 .bg-slate-900.text-white { background-color: var(--ink) !important; }
 .undo-toast-region .bg-danger { background-color: #b42318 !important; }
-.undo-toast-region > * { border-radius: 14px !important; box-shadow: var(--shadow-float) !important; }
+.undo-toast-region > * { border-radius: 14px !important; box-shadow: var(--shadow-lift) !important; }
 
 /* デモ(/demo)の上の帯: 薄い灰の細い帯(中身のカードと見分ける・影なし)。印は黒、「デモを終える」は白いボタン。
    2026-11-29: 白い札＋影だとスマホで3行・約100pxを取り、どの画面でも最初の1枚目が下へ押されていた。
@@ -74,6 +74,6 @@
   border: 0;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-key);
 }
 @media (hover: hover) and (pointer: fine) { .app-shell .demo-banner__exit:hover { background: var(--fill); color: var(--ink); } }

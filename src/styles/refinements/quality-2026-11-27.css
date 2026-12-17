@@ -10,7 +10,7 @@
     width: auto;
     background: #ffffff;
     color: var(--ink);
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-key);
   }
 }
 
@@ -152,7 +152,7 @@
   overflow: hidden;
   border-radius: var(--r-card);
   background: #ffffff;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 .trip-route-more > summary {
   display: flex;

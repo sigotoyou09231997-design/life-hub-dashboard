@@ -17,7 +17,7 @@
  *   :active ではこの区別ができず、カードの並ぶホームをスクロールするたびに触れたカードが縮む。
  *
  * 影（B-4）は CSS の受け持ち: 押している間だけ data-pressed を付け、components/press-and-icons.css が
- * 影を --shadow-press へ縮める。
+ * 影を --ring へ縮める。
  *
  * 動きを減らす設定（prefers-reduced-motion: reduce）では何もしない。
  */

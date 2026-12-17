@@ -9,7 +9,7 @@
 .spatial-page .trip-detail-hero {
   border-radius: var(--r-card);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-rest);
 }
 
 .spatial-page .trip-detail-hero__photo {
