@@ -249,8 +249,13 @@
   font-weight: 500;
 }
 
+/* 名前は2行まで(長い名前で札が伸びて、写真を覆わないように。全部の字は、開いた先の見出しで読める)。 */
 .trip-slide__name {
+  display: -webkit-box;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: #ffffff;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 6.4vw, 2rem);

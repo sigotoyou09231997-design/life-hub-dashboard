@@ -199,8 +199,10 @@
   .fx-kind,
   .calendar-mode__btn { border: 1px solid ButtonText !important; }
   .app-button:not(.bg-transparent):disabled { border-color: GrayText !important; }
-  /* Gmail の上の「自動下書き」の箱(細い縁を影で描いている)と、スイッチ(地の色で描いている)。 */
-  .app-shell .mail-page-header div.glass-row,
+  /* Gmail の上の「自動下書き」の箱(細い縁を影で描いている)。箱の border は「箱の中の行」の決まりで 0 に固定してあるので、
+     外枠(outline)で描く(この箱は押せない入れ物なので、キーボードの印と取り合わない)。 */
+  .app-shell .mail-page-header div.glass-row { outline: 1px solid ButtonText; outline-offset: -1px; }
+  /* スイッチ(地の色で描いている)。 */
   button[aria-pressed].h-6.w-11,
   .switch { border: 1px solid ButtonText; }
   button[aria-pressed="true"].h-6.w-11,
