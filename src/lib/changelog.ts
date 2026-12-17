@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-17-262",
+    date: "2026-12-17",
+    area: "全体",
+    title: "文章を横幅いっぱいまで使うように",
+    description:
+      "iPhone で、就活カードのメモなどの文章が、行ごとに右側を2〜3割空けて折り返していました。段落の行の長さをそろえる指定を外し、横幅いっぱいまで並ぶようにしました。",
+  },
+  {
     id: "2026-12-17-261",
     date: "2026-12-17",
     area: "デザイン",
