@@ -370,22 +370,21 @@
   text-wrap: balance;
 }
 
+/* (2026-12-17: 下の3つの text-wrap: pretty は外した。iPhone の Safari では段落全体の行をそろえにかかり、
+   右に大きな空きが出ていたため。文章は横幅いっぱいまで使う。base/elements.css の p の所も同じ。) */
 /* 第43弾: メモのカードの本文が、行の頭に「で、」だけ残るような折れ方をしていた(PC幅)。文節で折って、行の長さをならす。 */
 .note-widget__body {
   word-break: auto-phrase;
-  text-wrap: pretty;
 }
 
 /* 第45弾: 設定の各カードの説明文が「データは消／えません」「別／の端末」のように途中で折れていた。文節で折る。 */
 .system-section__description {
   word-break: auto-phrase;
-  text-wrap: pretty;
 }
 
 /* 第46弾: ルートの「日程に入っている場所」の説明が長く、「予／定は」のように途中で折れていた。文節で折る。 */
 .trip-route-picks__lead {
   word-break: auto-phrase;
-  text-wrap: pretty;
 }
 
 /* 第47弾: 日本語の文の折り返しを、アプリ全体で文節にする。

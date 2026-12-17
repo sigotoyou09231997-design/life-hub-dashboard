@@ -90,5 +90,7 @@ body {
 /* もと look/current/finish.css:18 */
 body { line-break: strict; overflow-wrap: break-word; }
 
-/* もと look/current/finish.css:20 */
-p { text-wrap: pretty; }
+/* 文章は横幅いっぱいまで使う(2026-12-17、本人「文章は横幅いっぱいまで」)。
+   以前はすべての段落に text-wrap: pretty を付けていたが、iPhone の Safari はこれで段落全体の行の長さを
+   そろえにかかり、就活カードのメモなどで各行の右に2〜3割の空きが出ていた。段落はふつうの折り返しに戻す。
+   (見出しの balance と、空の状態の短い一言の pretty は、行が少なく読みやすさのためなので残す。) */
