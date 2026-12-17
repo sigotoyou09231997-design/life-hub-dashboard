@@ -15,7 +15,8 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, normalizeTime, parseItems } 
  *   書いた行は、アプリの同期が自動で拾う(src/lib/sync.ts)。
  *
  * 直接書く系の決まり(読み違いがそのまま日程に入るので、守りを固くしている):
- * - **削除はしない。既存の行を上書きもしない。**足すだけ。
+ * - **削除はしない。既存の行を上書きもしない。**足すだけ。(例外は2つだけ: 就活の応募先の更新 update_job_application と、
+ *   予定を1件だけ「消した印」にする delete_event。どちらも決まった列しか変えられず、行そのものは消えない。SQL 045 / 046)
  * - 予定の ID は (旅行・日付・時刻・題名) から決まる値。同じ旅程を2回送っても二重にならず、
  *   本人が消した予定が勝手に戻ることもない(INSERT … ON CONFLICT DO NOTHING)。
  * - 旅行の期間の外の日付は入れない。1回200件まで。金額は受け取らない。
@@ -29,7 +30,7 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, normalizeTime, parseItems } 
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
  */
 
-export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.3.0" };
+export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.4.0" };
 
 /** 受け付ける MCP の版。クライアントが挙げた版が無ければ、先頭(いちばん新しい)を返す。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -48,6 +49,8 @@ export const GET_JOB_APPLICATIONS = "get_job_applications";
 export const ADD_TASK = "add_task";
 export const ADD_EVENT = "add_event";
 export const UPDATE_JOB_APPLICATION = "update_job_application";
+// 予定を1件だけ消す(SQL 046。行は消さず、アプリの「削除」と同じ deleted_at の印を付けるだけ)。
+export const DELETE_EVENT = "delete_event";
 
 const ITEM_TYPES = ["transport", "lodging", "meal", "sightseeing", "other"];
 
@@ -361,6 +364,24 @@ export const UPDATE_JOB_APPLICATION_TOOL = tool({
   securitySchemes: OAUTH,
 });
 
+export const DELETE_EVENT_TOOL = tool({
+  name: DELETE_EVENT,
+  title: "LIFE HUB の予定を1件消す",
+  description: `ユーザーの LIFE HUB のカレンダーから、予定を1件だけ消す(アプリの「削除」と同じ。まとめて消すことはできない)。ユーザーが「この予定を消して」と頼んだ時だけ使う。日付(date)と題名(title)で1件を指す。題名は一部でよい。同じ日に当たる予定が2件以上ある時は、何も消さずに候補を返すので、題名か開始時刻(startTime)を正確にしてもう一度呼ぶ。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    required: ["title", "date"],
+    properties: {
+      title: { type: "string", description: "消す予定の題名(一部でもよい)。例: 面接(山田養蜂場" },
+      date: { type: "string", description: "その予定の日。YYYY-MM-DD(年つき)", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+      startTime: { type: "string", description: "開始時刻。HH:mm(24時間)。同じ日に似た題名が複数ある時の絞り込み用。", pattern: "^\\d{1,2}:\\d{2}$" },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+  securitySchemes: OAUTH,
+});
+
 export const TOOLS: Tool[] = [
   SEND_TRIP_PLAN_TOOL,
   LIST_TRIPS_TOOL,
@@ -374,6 +395,7 @@ export const TOOLS: Tool[] = [
   ADD_TASK_TOOL,
   ADD_EVENT_TOOL,
   UPDATE_JOB_APPLICATION_TOOL,
+  DELETE_EVENT_TOOL,
 ];
 
 const INSTRUCTIONS =
@@ -994,6 +1016,71 @@ async function addEvent(args: unknown, user: Login, ctx: McpContext): Promise<To
   return toolResult(true, message, { added, event: { title, date, startTime: startTime ?? null, endTime: endTime ?? null, allDay, location: location ?? null, memo: memo ?? null } });
 }
 
+// ---------------------------------------------------------------- 予定を1件消すツール
+
+interface EventRow {
+  id: string;
+  title: string;
+  date: string;
+  start_time: string | null;
+  end_time: string | null;
+  all_day: boolean | null;
+}
+
+function describeEvent(row: Pick<EventRow, "title" | "date" | "start_time" | "end_time" | "all_day">): string {
+  const time = row.all_day ? "終日" : `${(row.start_time ?? "--:--").slice(0, 5)}${row.end_time ? `〜${row.end_time.slice(0, 5)}` : ""}`;
+  return `${row.date} ${time} 「${row.title}」`;
+}
+
+/** 予定を1件だけ「消した印」(deleted_at)にする。アプリの削除と同じ形なので、同期で全端末から消える。行そのものは消さない。 */
+async function deleteEvent(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const value = isObject(args) ? args : {};
+  const title = shortText(value.title, 200);
+  if (!title || !normalizeCompany(title)) return toolResult(false, "消す予定の題名(title)を入れてください。");
+  const date = normalizeDate(value.date);
+  if (!date) return toolResult(false, "消す予定の日(date)を YYYY-MM-DD で入れてください。");
+  let startTime: string | undefined;
+  if (value.startTime !== undefined && value.startTime !== null && value.startTime !== "") {
+    startTime = normalizeTime(value.startTime);
+    if (!startTime) return toolResult(false, "開始時刻(startTime)は HH:mm で入れてください。");
+  }
+
+  // その日の予定を読んで、題名(と開始時刻)で絞る。1件に決まらない時は、何も消さずに候補を返す。
+  const reply = await rest(`calendar_events?deleted_at=is.null&date=eq.${date}&select=id,title,date,start_time,end_time,all_day&order=start_time.asc.nullsfirst&limit=100`, user.token);
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const all = (Array.isArray(reply.data) ? reply.data : []) as EventRow[];
+  const word = normalizeCompany(title);
+  let rows = all.filter((row) => typeof row.id === "string" && normalizeCompany(String(row.title ?? "")).includes(word));
+  if (startTime) rows = rows.filter((row) => (row.start_time ?? "").slice(0, 5) === startTime);
+  if (rows.length === 0) return toolResult(false, `${date} に「${title}」に当たる予定はありません。日付と題名を確かめてください。`);
+  let target: EventRow | undefined = rows.length === 1 ? rows[0] : undefined;
+  if (!target) {
+    const exact = rows.filter((row) => normalizeCompany(row.title) === word);
+    if (exact.length === 1) target = exact[0];
+  }
+  if (!target) {
+    return toolResult(false, `「${title}」に当たる予定が${rows.length}件あるので、どれも消していません。題名か開始時刻(startTime)を正確にして、もう一度呼んでください。\n${rows.map((row) => `- ${describeEvent(row)}`).join("\n")}`, {
+      candidates: rows.map((row) => ({ title: row.title, date: row.date, startTime: row.start_time, endTime: row.end_time })),
+    });
+  }
+
+  const now = new Date().toISOString();
+  // 端末の同期が「自分の変更の跳ね返り」として読み飛ばさないよう、MCP の印に付け替える(updateJobApplication と同じ)。
+  const patch = { deleted_at: now, updated_at: now, device_id: MCP_DEVICE_ID };
+  const updated = await rest(`calendar_events?id=eq.${encodeURIComponent(target.id)}&deleted_at=is.null`, user.token, { method: "PATCH", body: patch, prefer: "return=representation" });
+  // DB が更新を止めた時(SQL 046 が未実行)は、行が1つも返らない(RLS は止めた行を黙って外す)。
+  if (updated.status >= 200 && updated.status < 300 && !(Array.isArray(updated.data) && updated.data.length > 0)) {
+    return toolResult(false, "LIFE HUB 側で、この接続からの予定の削除がまだ許可されていません。LIFE HUB の持ち主に、準備(SQL 046)が済んでいるか確かめてもらってください。");
+  }
+  const updateFailure = addFailure(updated, ctx.baseUrl);
+  if (updateFailure) return updateFailure;
+  return toolResult(true, `LIFE HUB の予定を消しました: ${describeEvent(target)}`, {
+    deleted: true,
+    event: { title: target.title, date: target.date, startTime: target.start_time ?? null, endTime: target.end_time ?? null },
+  });
+}
+
 // ---------------------------------------------------------------- 就活の応募先を更新するツール
 
 /** 会社名を見比べるために、表記の揺れ(株式会社・(株)・全角半角・空白)をそろえる。 */
@@ -1108,7 +1195,7 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       ...(skipped !== undefined ? { skipped } : {}),
     });
   }
-  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION].includes(name)) return null;
+  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION, DELETE_EVENT].includes(name)) return null;
 
   const verified = await verifyAccessToken(ctx.accessToken);
   if (!verified.ok) return authRequiredResult(ctx.baseUrl, verified.reason);
@@ -1134,6 +1221,8 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       return addEvent(args, user, ctx);
     case UPDATE_JOB_APPLICATION:
       return updateJobApplication(args, user, ctx);
+    case DELETE_EVENT:
+      return deleteEvent(args, user, ctx);
     default:
       return getTripSchedule(args, user, ctx);
   }
