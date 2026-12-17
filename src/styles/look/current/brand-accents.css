@@ -61,6 +61,10 @@ p.subs-empty::before {
 .app-button.bg-accent:active:not(:disabled) { background: var(--action-hover); }
 .app-button.bg-accent:disabled { box-shadow: none !important; }
 
+/* 空の表示の主ボタン(「旅行を追加」「メモを書く」)の角も、ほかのキーと同じ 14px(前は丸い札)。 */
+.app-shell .destination-empty-control__action button,
+.app-shell .notes-empty-control__action button { border-radius: var(--r-button); }
+
 /* 会議の「参加」も主ボタンと同じ扱い。 */
 .lh-join { background: var(--action); box-shadow: var(--shadow-key-primary); }
 

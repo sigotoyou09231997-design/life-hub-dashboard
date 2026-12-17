@@ -4,7 +4,7 @@
    決まり:
    - 行の形は1つ。左に時刻かアイコン(幅をそろえる)・まん中に1行とひとこと・右に押す所は1つ。
    - 影は2種類だけ。置いてある板 = --shadow-rest、浮いた物(シート・お知らせ) = --shadow-lift。色の付いた影は使わない。
-   - 押せる物は、影ではなく「下の厚み」(.hm-key。押すと厚みのぶん沈む)。文字を打つ所は、影も厚みも無い溝。
+   - 押せる物は、影ではなく「下の厚み」(.hm-key。押すと厚みのぶん沈む)。文字を打つ所は、厚みの無い溝(薄い面＋細い縁)。
    - グラデーションは使わない。色は白の地・墨の字・青緑(押す所と次の予定)・赤(期限切れ)。機能の色は小さなアイコンにだけ。 */
 
 .hm-home {
@@ -276,9 +276,10 @@
   padding: 0.5rem 0.875rem 0.5625rem;
   border-radius: 14px;
   background: var(--fill);
+  box-shadow: var(--ring);
   cursor: text;
 }
-.hm-entry__amount:focus-within { box-shadow: inset 0 0 0 2px var(--brand-700); }
+.hm-entry__amount:focus-within { box-shadow: inset 0 0 0 2px var(--focus-ring); }
 .hm-entry__amount small {
   color: var(--ink-2);
   font-size: 1.3125rem;

@@ -382,6 +382,7 @@ button.lh-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offs
   border-radius: var(--r-control);
   padding: 0.6rem 0.85rem;
   background: var(--fill);
+  box-shadow: var(--ring);
   color: var(--ink-2);
 }
 /* 中の入力欄は自分の印(outline)を消しているので、溝のほうに出す(ほかの入力欄と同じ: 内側に青緑の線)。 */

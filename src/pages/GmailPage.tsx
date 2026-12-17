@@ -330,7 +330,7 @@ export default function GmailPage() {
                 onClick={handleSyncClick}
                 disabled={syncing}
                 aria-label="今すぐ同期"
-                className="lh-key flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-50"
+                className="lh-key flex h-10 w-10 items-center justify-center rounded-full disabled:opacity-50"
               >
                 <RefreshCw size={18} className={syncing ? "animate-spin motion-reduce:animate-none" : ""} />
               </button>

@@ -51,6 +51,7 @@
     border: 0;
     border-radius: var(--r-pill);
     background: var(--fill);
+    box-shadow: var(--ring);
     color: var(--ink-3) !important;
     font-size: 0.875rem;
     text-align: left;
@@ -198,6 +199,12 @@
   .fx-kind,
   .calendar-mode__btn { border: 1px solid ButtonText !important; }
   .app-button:not(.bg-transparent):disabled { border-color: GrayText !important; }
+  /* Gmail の上の「自動下書き」の箱(細い縁を影で描いている)と、スイッチ(地の色で描いている)。 */
+  .app-shell .mail-page-header div.glass-row,
+  button[aria-pressed].h-6.w-11,
+  .switch { border: 1px solid ButtonText; }
+  button[aria-pressed="true"].h-6.w-11,
+  [aria-checked="true"] .switch { background: Highlight; }
   .spatial-page-tabs .spatial-tabs .spatial-tabs__tab.is-selected,
   .tabs-primary .spatial-tabs .spatial-tabs__tab.is-selected,
   .segmented__option[aria-pressed="true"],

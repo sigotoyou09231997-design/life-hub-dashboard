@@ -203,6 +203,7 @@
   border: 0;
   border-radius: var(--r-control);
   background: var(--fill);
+  box-shadow: var(--ring);
   font-size: 0.875rem;
   outline: none;
 }

@@ -16,12 +16,14 @@
   -webkit-backdrop-filter: none;
 }
 
-/* 文字を打つ所・選んで入れる所(.field-shell)は、縁も影も無い溝(薄い面 --fill)。選んでいる間は、内側に青緑の線。 */
+/* 文字を打つ所・選んで入れる所(.field-shell)は、溝: 薄い面(--fill)＋細い縁(--ring。タブや札と同じ線)。厚みは付けない。
+   面だけだと、何も書いていない欄(メモ欄など)が白い地に溶けて、どこに打てるのか分かりにくかった(2026-12-17)。
+   選んでいる間は、細い縁の代わりに、内側に青緑の線(2px)。 */
 .field-shell,
 .app-header__search-field {
   border-color: transparent;
   background: var(--fill);
-  box-shadow: none;
+  box-shadow: var(--ring);
 }
 .field-shell:hover:not(:disabled) { border-color: transparent; }
 .field-shell:focus,

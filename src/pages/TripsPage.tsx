@@ -125,7 +125,7 @@ export default function TripsPage() {
             </div>
             <div className="destination-empty-control__action">
               <span>次の一歩</span>
-              <button type="button" onClick={() => setCreating(true)}><Plus size={15} />旅行を追加</button>
+              <button type="button" className="lh-key lh-key--primary" onClick={() => setCreating(true)}><Plus size={15} />旅行を追加</button>
             </div>
           </Card>
         ) : (

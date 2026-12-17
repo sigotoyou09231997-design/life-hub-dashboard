@@ -225,12 +225,14 @@
   color: #b42318;
 }
 
-/* 下の濃い札。地名・名前・日付・数字・「詳しく見る」をこの中に入れる。 */
+/* 下の濃い札。地名・名前・日付・数字をこの中に入れ、右に → の丸を置く。写真を広く見せるため、札は中身の高さだけ
+   (前は「詳しく見る」の帯が1段あり、写真の下4割が隠れていた。2026-12-17)。 */
 .trip-slide__body {
+  position: relative;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.3rem;
   margin: auto 0.5rem 0.5rem;
-  padding: 0.85rem 0.7rem 0.55rem 0.8rem;
+  padding: 0.8rem 0.85rem;
   border-radius: 1.25rem;
   /* 白い写真の上でも、中の白い字(「詳しく見る」の帯の上を含む)が 4.5:1 を切らない濃さ。 */
   background: rgba(8, 14, 20, 0.7);
@@ -266,20 +268,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 札の中の、少し明るい帯＋青緑の丸の →(カード全体がリンクなので、ここは見た目だけ)。 */
+/* 札の右の、青緑の丸の →(カード全体がリンクなので、ここは見た目だけ)。「詳しく見る」の字は、読み上げ用に残して
+   画面には出さない(丸の → で足りる。字の帯を置くと札が高くなり、写真が隠れる)。 */
 .trip-slide__cta {
-  display: flex;
-  min-height: 3.25rem;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 0.55rem;
-  padding: 0.35rem 0.35rem 0.35rem 1.15rem;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 700;
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: block;
+}
+/* → の丸は、地名と名前の行の右に置く。その2行だけ右を空け、日付と数字の行は札の幅いっぱいに使う(折り返さない)。 */
+.trip-slide__place,
+.trip-slide__name { padding-right: 3.1rem; }
+.trip-slide__cta > span:not(.trip-slide__go) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .trip-slide__go {

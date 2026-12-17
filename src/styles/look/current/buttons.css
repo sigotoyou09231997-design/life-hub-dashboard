@@ -114,8 +114,11 @@
 .trip-day__head .trip-day__sort,
 .mail-suggestion__action,
 .mail-reading-pane__close,
+.mail-plan-button,
 .lh-add-pill,
 .mail-page-header .lh-key:not(.rounded-full) { border-radius: var(--r-button); }
+/* メールの「予定に追加する」: スマホでは絵だけになるので、指で押せる大きさを確保する。 */
+.mail-plan-button { min-width: 2.25rem; min-height: 2rem; justify-content: center; }
 /* AIニュースの「更新」(丸い絵だけのボタン)。 */
 .ai-news-refresh { border: 0; }
 

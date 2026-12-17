@@ -91,16 +91,18 @@ svg.lucide:not([stroke-width^="3"]):is([width="21"], [width="22"], [width="23"],
 .subs-saved__note svg,
 .trip-route-picks__icon { color: var(--ink-2); }
 
-/* サブスクのカレンダーの前の月・次の月: ほかのアイコンのボタンと同じ丸・36px・薄い灰 */
+/* サブスクのカレンダーの前の月・次の月: 予定の月カレンダー・ふりかえりの前後と同じ、絵だけのボタン(面なし。乗せた時だけ薄い面)。 */
 .subs-calendar__nav {
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
   border-radius: 50%;
-  background: var(--fill);
+  background: transparent;
   color: var(--ink-2);
   box-shadow: none;
 }
+@media (hover: hover) and (pointer: fine) { .subs-calendar__nav:hover { background: var(--fill); } }
+.subs-calendar__nav:active { background: var(--fill-strong); }
 
 /* ボタンの中のアイコンには台を付けない(ルートの「＋ 場所を追加」の小さな丸をやめる)。 */
 .trip-route-add span { width: auto; height: auto; background: none; }

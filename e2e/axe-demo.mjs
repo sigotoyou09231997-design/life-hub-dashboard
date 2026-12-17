@@ -35,6 +35,12 @@ const SCREENS = [
   ["ふりかえり", "/review"],
   ["設定", "/settings"],
   ["アカウント", "/account"],
+  // 入力のシートを開いた状態(2026-12-17 に足した。日付のボタンの読み上げ名が、見えている字を含んでいないのを
+  // 見落としていた。一覧の画面だけでは、シートの中の部品は調べられない)。
+  ["予定を追加", "/schedule?new=event"],
+  ["タスクを追加", "/schedule?new=task"],
+  ["収支を追加", "/records/expense?new=expense"],
+  ["メモを書く", "/records/notes?new=note"],
 ];
 
 const VIEWS = [
