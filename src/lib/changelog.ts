@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-22-263",
+    date: "2026-12-22",
+    area: "予定・タスク",
+    title: "Claude から就活タブに応募先を足せるようになりました",
+    description:
+      "Claude に頼むと、新しい応募先を就活タブにまとめて足せます。同じ会社・同じ職種は二重に入りません。応募先が200件を超えた時に、Claude から古いものが見えなかったのも直しました。",
+  },
+  {
     id: "2026-12-17-262",
     date: "2026-12-17",
     area: "全体",
