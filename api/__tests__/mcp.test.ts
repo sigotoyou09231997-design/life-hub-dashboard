@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import handler, {
   ADD_SCHEDULE_ITEMS,
   ADD_EVENT,
+  ADD_JOB_APPLICATIONS,
+  MAX_JOB_APPLICATIONS,
   UPDATE_JOB_APPLICATION,
   DELETE_EVENT,
   ADD_TASK,
@@ -87,8 +89,8 @@ class FakeSupabase {
   schedule: Record<string, unknown>[] = [];
   /** 読むだけの表(予定・タスク・メモ・就活)。読む(GET)以外は、DB の側で止まる作りに合わせて 405 を返す。 */
   readOnly: Record<string, Record<string, unknown>[]> = { calendar_events: [], tasks: [], notes: [], job_applications: [] };
-  /** 読むだけの表のうち、足す(POST)ことも許している表(SQL 044)。 */
-  insertable = new Set(["tasks", "calendar_events"]);
+  /** 読むだけの表のうち、足す(POST)ことも許している表(SQL 044・047)。 */
+  insertable = new Set(["tasks", "calendar_events", "job_applications"]);
   /** 読むだけの表のうち、更新(PATCH)も許している表(SQL 045)。外すと、DB が止めた時と同じく 0 行が返る。 */
   updatable = new Set(["job_applications"]);
   /** 次のREST呼び出しを、この状態で失敗させる(ステータス)。 */
@@ -263,14 +265,14 @@ describe("initialize / ping / 通知", () => {
 // ---------------------------------------------------------------- tools/list
 
 describe("tools/list", () => {
-  it("13のツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
+  it("14のツールを出す。ログインが要るものには oauth2、送信コード版には noauth を付ける", async () => {
     const reply = (await handleMcpMessage(rpc("tools/list"))) as { result: { tools: typeof TOOLS } };
     const byName = Object.fromEntries(reply.result.tools.map((tool) => [tool.name, tool]));
     expect(Object.keys(byName).sort()).toEqual(
-      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION, DELETE_EVENT].sort(),
+      [ADD_SCHEDULE_ITEMS, CREATE_TRIP, GET_TRIP_SCHEDULE, LIST_TRIPS, SEND_TRIP_PLAN, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, ADD_JOB_APPLICATIONS, UPDATE_JOB_APPLICATION, DELETE_EVENT].sort(),
     );
     expect(byName[SEND_TRIP_PLAN].securitySchemes).toEqual([{ type: "noauth" }]);
-    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION, DELETE_EVENT]) {
+    for (const name of [LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, ADD_JOB_APPLICATIONS, UPDATE_JOB_APPLICATION, DELETE_EVENT]) {
       expect(byName[name].securitySchemes[0].type, name).toBe("oauth2");
       // ChatGPT が読む場所(_meta)にも同じものを置く。
       expect(byName[name]._meta.securitySchemes, name).toEqual(byName[name].securitySchemes);
@@ -283,7 +285,7 @@ describe("tools/list", () => {
     expect(TOOLS.find((t) => t.name === GET_TRIP_SCHEDULE)?.annotations.readOnlyHint).toBe(true);
     expect(TOOLS.find((t) => t.name === CREATE_TRIP)?.annotations.readOnlyHint).toBe(false);
     for (const name of [GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS]) expect(TOOLS.find((t) => t.name === name)?.annotations.readOnlyHint, name).toBe(true);
-    for (const name of [ADD_TASK, ADD_EVENT]) {
+    for (const name of [ADD_TASK, ADD_EVENT, ADD_JOB_APPLICATIONS]) {
       expect(TOOLS.find((t) => t.name === name)?.annotations, name).toEqual({ readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false });
     }
     expect(TOOLS.map((t) => t.name).filter((name) => /delete|remove/.test(name))).toEqual([DELETE_EVENT]);
@@ -1144,5 +1146,75 @@ describe("delete_event", () => {
     const anon = await callAs(undefined, DELETE_EVENT, { title: "山田養蜂場", date: "2026-12-17" });
     expect(anon.isError).toBe(true);
     expect(supa.calls).toEqual([]);
+  });
+});
+
+describe("add_job_applications", () => {
+  const jobs = () => supa.readOnly.job_applications;
+  const add = (applications: unknown) => callAs(supa.token(), ADD_JOB_APPLICATIONS, { applications });
+
+  it("応募先をまとめて足す。段階の既定は応募済み、応募した日が created_at に入る", async () => {
+    const result = await add([
+      { company: "株式会社テスト", role: "エンジニア", appliedOn: "2026-10-01", memo: "Green・400万〜" },
+      { company: "サンプル工業", stage: "interview1", nextDate: "2099-01-10", nextTime: "9:30" },
+    ]);
+    expect(result.isError).toBe(false);
+    expect(result.content[0].text).toContain("2件足しました");
+    const post = supa.calls.find((c) => c.method === "POST")!;
+    expect(post.url).toBe(`${SUPA}/rest/v1/job_applications?on_conflict=id`);
+    expect(post.headers.prefer).toContain("resolution=ignore-duplicates");
+    const [first, second] = post.body as Record<string, unknown>[];
+    expect(first).toMatchObject({ user_id: USER, device_id: "mcp", company_name: "株式会社テスト", role: "エンジニア", stage: "applied", next_date: null, memo: "Green・400万〜", created_at: "2026-10-01T03:00:00.000Z" });
+    expect(second).toMatchObject({ company_name: "サンプル工業", role: null, stage: "interview1", next_date: "2099-01-10", next_time: "09:30" });
+    expect(supa.restMethods.has("PATCH")).toBe(false);
+  });
+
+  it("同じ会社・同じ職種は足さない(株式会社の有無や空白は無視)。同じ1回の中の重なりも1件にする", async () => {
+    await add([{ company: "株式会社テスト", role: "Web エンジニア" }]);
+    const again = await add([{ company: "テスト", role: "Webエンジニア" }, { company: "新社" }, { company: "(株)新社" }]);
+    expect(again.structuredContent).toMatchObject({ added: ["新社"], existing: ["テスト(Webエンジニア)", "(株)新社"] });
+    expect(jobs()).toHaveLength(2);
+  });
+
+  it("同じ会社の別の職種は、足さずに知らせる。allowSameCompany なら足す", async () => {
+    await add([{ company: "株式会社テスト", role: "エンジニア" }]);
+    const held = await add([{ company: "テスト", role: "社内SE" }]);
+    expect(held.structuredContent).toMatchObject({ added: [] });
+    expect(held.content[0].text).toContain("同じ会社の別の応募がある");
+    expect(jobs()).toHaveLength(1);
+    const ok = await add([{ company: "テスト", role: "社内SE", allowSameCompany: true }]);
+    expect(ok.structuredContent).toMatchObject({ added: ["テスト(社内SE)"] });
+    expect(jobs()).toHaveLength(2);
+  });
+
+  it("本人が消した応募先は、もう一度送っても戻さず、そう知らせる", async () => {
+    await add([{ company: "消した社" }]);
+    jobs()[0].deleted_at = "2026-12-12T00:00:00Z";
+    const again = await add([{ company: "消した社" }]);
+    expect(again.structuredContent).toMatchObject({ added: [], removed: ["消した社"] });
+    expect(jobs()).toHaveLength(1);
+  });
+
+  it("1件でも書き方が違えば、どれも足さない。何件目かを知らせる", async () => {
+    for (const bad of [{}, { company: "株式会社" }, { company: "x", stage: "済" }, { company: "x", appliedOn: "昨日" }, { company: "x", appliedOn: "2099-01-01" }, { company: "x", nextDate: "1/2" }, { company: "x", nextTime: "10:00" }, "x"]) {
+      const result = await add([{ company: "良い社" }, bad]);
+      expect(result.isError, JSON.stringify(bad)).toBe(true);
+      expect(result.content[0].text).toContain("2件目");
+    }
+    expect((await add([])).isError).toBe(true);
+    expect((await callAs(supa.token(), ADD_JOB_APPLICATIONS, {})).isError).toBe(true);
+    expect((await add(Array.from({ length: MAX_JOB_APPLICATIONS + 1 }, (_, i) => ({ company: `社${i}` })))).isError).toBe(true);
+    expect(supa.calls).toEqual([]);
+  });
+
+  it("ログインが無ければ何も送らない。DB が足すのを止めた(403)時は、準備(SQL 047)の案内にする", async () => {
+    const anon = await callAs(undefined, ADD_JOB_APPLICATIONS, { applications: [{ company: "x" }] });
+    expect(anon._meta?.["mcp/www_authenticate"]?.[0]).toContain("resource_metadata");
+    expect(supa.calls).toEqual([]);
+    const fetchNow = globalThis.fetch;
+    vi.stubGlobal("fetch", vi.fn((url: string, init: RequestInit = {}) => (init.method === "POST" ? Promise.resolve({ ok: false, status: 403, json: async () => ({}) }) : fetchNow(url, init))));
+    const denied = await add([{ company: "x" }]);
+    expect(denied.isError).toBe(true);
+    expect(denied.content[0].text).toContain("047");
   });
 });

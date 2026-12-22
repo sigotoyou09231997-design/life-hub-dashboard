@@ -30,7 +30,7 @@ import { MAX_ITEMS, deliverTripPlan, normalizeDate, normalizeTime, parseItems } 
  * 2026-10-07 に ./receiveTripPlan と書いて実際に落ちた)。TypeScript と vitest は .js を .ts として解決する。
  */
 
-export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.4.0" };
+export const SERVER_INFO = { name: "life-hub-trip-inbox", title: "LIFE HUB", version: "2.5.0" };
 
 /** 受け付ける MCP の版。クライアントが挙げた版が無ければ、先頭(いちばん新しい)を返す。 */
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -49,6 +49,8 @@ export const GET_JOB_APPLICATIONS = "get_job_applications";
 export const ADD_TASK = "add_task";
 export const ADD_EVENT = "add_event";
 export const UPDATE_JOB_APPLICATION = "update_job_application";
+// 就活の応募先を足す(SQL 047 で、OAuth のトークンに job_applications への insert を許した)。
+export const ADD_JOB_APPLICATIONS = "add_job_applications";
 // 予定を1件だけ消す(SQL 046。行は消さず、アプリの「削除」と同じ deleted_at の印を付けるだけ)。
 export const DELETE_EVENT = "delete_event";
 
@@ -364,6 +366,47 @@ export const UPDATE_JOB_APPLICATION_TOOL = tool({
   securitySchemes: OAUTH,
 });
 
+/** 1回で足せる応募先の数。 */
+export const MAX_JOB_APPLICATIONS = 50;
+
+export const ADD_JOB_APPLICATIONS_TOOL = tool({
+  name: ADD_JOB_APPLICATIONS,
+  title: "LIFE HUB の就活タブに応募先を足す",
+  description: `ユーザーの LIFE HUB の就活タブに、新しい応募先を足す(1回${MAX_JOB_APPLICATIONS}件まで)。応募が終わったあとに使う。同じ会社・同じ職種がすでにあれば足さない。同じ会社の別の職種がある時も、足さずに知らせる(別の応募として足してよい時だけ allowSameCompany を true にする)。すでにある応募先の段階や予定を変える時は update_job_application を使う。1件でも書き方が違うものがあれば、どれも足さない。${LOGIN_NOTE}`,
+  inputSchema: {
+    type: "object",
+    required: ["applications"],
+    properties: {
+      applications: {
+        type: "array",
+        minItems: 1,
+        maxItems: MAX_JOB_APPLICATIONS,
+        items: {
+          type: "object",
+          required: ["company"],
+          properties: {
+            company: { type: "string", description: "会社名。例: 株式会社リベルクラフト" },
+            role: { type: "string", description: "職種・ポジション。分かる時だけ。" },
+            stage: {
+              type: "string",
+              enum: JOB_STAGES,
+              description: "いまの段階。applied=応募済み(省くとこれ)、document=書類選考、interview1=一次面接、interview2=二次面接、final=最終面接、offer=内定、rejected=不合格(お見送り)、declined=辞退",
+            },
+            appliedOn: { type: "string", description: "応募した日。YYYY-MM-DD。省くと今日。応募からの日数を数える元になる。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+            nextDate: { type: "string", description: "次の予定(面接など)の日。YYYY-MM-DD。決まっている時だけ。", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+            nextTime: { type: "string", description: "次の予定の時刻。HH:mm(24時間)。nextDate と一緒に。", pattern: "^\\d{1,2}:\\d{2}$" },
+            memo: { type: "string", description: "メモ。どこから応募したか・年収・勤務地など。" },
+            allowSameCompany: { type: "boolean", description: "同じ会社の別の職種がすでにあっても、別の応募として足す時は true。" },
+          },
+        },
+      },
+    },
+  },
+  outputSchema: RESULT_SCHEMA,
+  annotations: ADD_ONLY,
+  securitySchemes: OAUTH,
+});
+
 export const DELETE_EVENT_TOOL = tool({
   name: DELETE_EVENT,
   title: "LIFE HUB の予定を1件消す",
@@ -394,6 +437,7 @@ export const TOOLS: Tool[] = [
   GET_JOB_APPLICATIONS_TOOL,
   ADD_TASK_TOOL,
   ADD_EVENT_TOOL,
+  ADD_JOB_APPLICATIONS_TOOL,
   UPDATE_JOB_APPLICATION_TOOL,
   DELETE_EVENT_TOOL,
 ];
@@ -898,11 +942,14 @@ const STAGE_LABEL: Record<string, string> = {
   declined: "辞退",
 };
 
+/** 就活の一覧で読む上限(PostgREST の既定の上限と同じ)。以前は 200 で、応募先が 200 件を超えると古いものが黙って抜けた。 */
+const JOB_LIST_LIMIT = 1000;
+
 async function getJobApplications(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
   const value = isObject(args) ? args : {};
   const company = typeof value.company === "string" ? filterText(value.company) : "";
   const filter = company ? `&company_name=ilike.*${encodeURIComponent(company)}*` : "";
-  const reply = await rest(`job_applications?deleted_at=is.null${filter}&select=company_name,role,stage,next_date,next_time,memo&order=updated_at.desc&limit=200`, user.token);
+  const reply = await rest(`job_applications?deleted_at=is.null${filter}&select=company_name,role,stage,next_date,next_time,memo&order=updated_at.desc&limit=${JOB_LIST_LIMIT}`, user.token);
   const failure = restFailure(reply, ctx.baseUrl);
   if (failure) return failure;
   const rows = (Array.isArray(reply.data) ? reply.data : []) as JobRow[];
@@ -1130,7 +1177,7 @@ async function updateJobApplication(args: unknown, user: Login, ctx: McpContext)
   const failure = restFailure(reply, ctx.baseUrl);
   if (failure) return failure;
   const rows = (Array.isArray(reply.data) ? reply.data : []) as JobRow[];
-  if (rows.length === 0) return toolResult(false, `「${company}」の応募先は就活タブにありません。会社名を確かめてください(新しく足すことはできません)。`);
+  if (rows.length === 0) return toolResult(false, `「${company}」の応募先は就活タブにありません。会社名を確かめてください。新しい応募先なら add_job_applications で足せます。`);
   let target: JobRow | undefined = rows.length === 1 ? rows[0] : undefined;
   if (!target) {
     const exact = rows.filter((row) => normalizeCompany(row.company_name) === normalizeCompany(company));
@@ -1185,6 +1232,127 @@ async function updateJobApplication(args: unknown, user: Login, ctx: McpContext)
   });
 }
 
+interface NewJob {
+  company: string;
+  role?: string;
+  stage: string;
+  appliedOn?: string;
+  nextDate?: string;
+  nextTime?: string;
+  memo?: string;
+  allowSameCompany: boolean;
+}
+
+const isBlank = (value: unknown) => value === undefined || value === null || value === "";
+
+/** 1件ぶんの入力を確かめる。違う所があれば、理由の文を返す。 */
+function parseNewJob(value: unknown, today: string): NewJob | string {
+  if (!isObject(value)) return "応募先の書き方が違います。";
+  const company = shortText(value.company, 100);
+  if (!company || !normalizeCompany(company)) return "会社名(company)を入れてください。";
+  let stage = "applied";
+  if (!isBlank(value.stage)) {
+    if (typeof value.stage !== "string" || !JOB_STAGES.includes(value.stage)) return `段階(stage)は ${JOB_STAGES.join("・")} のどれかにしてください。`;
+    stage = value.stage;
+  }
+  let appliedOn: string | undefined;
+  if (!isBlank(value.appliedOn)) {
+    appliedOn = normalizeDate(value.appliedOn);
+    if (!appliedOn) return "応募した日(appliedOn)は YYYY-MM-DD で入れてください。";
+    if (appliedOn > today) return "応募した日(appliedOn)に、先の日付は入れられません。";
+  }
+  let nextDate: string | undefined;
+  if (!isBlank(value.nextDate)) {
+    nextDate = normalizeDate(value.nextDate);
+    if (!nextDate) return "次の予定の日(nextDate)は YYYY-MM-DD で入れてください。";
+  }
+  let nextTime: string | undefined;
+  if (!isBlank(value.nextTime)) {
+    nextTime = normalizeTime(value.nextTime);
+    if (!nextTime) return "次の予定の時刻(nextTime)は HH:mm で入れてください。";
+    if (!nextDate) return "次の予定の時刻(nextTime)を入れる時は、日(nextDate)も入れてください。";
+  }
+  return { company, role: shortText(value.role, 200), stage, appliedOn, nextDate, nextTime, memo: shortText(value.memo, 2000), allowSameCompany: value.allowSameCompany === true };
+}
+
+const jobKey = (company: string, role: string | null | undefined) => `${normalizeCompany(company)}|${(role ?? "").replace(/\s+/g, "").toLowerCase()}`;
+const jobLabel = (company: string, role: string | null | undefined) => `${company}${role ? `(${role})` : ""}`;
+
+async function addJobApplications(args: unknown, user: Login, ctx: McpContext): Promise<ToolResult> {
+  const list = isObject(args) && Array.isArray(args.applications) ? args.applications : [];
+  if (list.length === 0) return toolResult(false, "足す応募先(applications)を入れてください。");
+  if (list.length > MAX_JOB_APPLICATIONS) return toolResult(false, `1回で足せるのは${MAX_JOB_APPLICATIONS}件までです。分けて呼んでください。`);
+  const today = todayInTokyo();
+  const jobs: NewJob[] = [];
+  const problems: string[] = [];
+  list.forEach((value, index) => {
+    const parsed = parseNewJob(value, today);
+    if (typeof parsed === "string") problems.push(`- ${index + 1}件目: ${parsed}`);
+    else jobs.push(parsed);
+  });
+  if (problems.length > 0) return toolResult(false, `書き方が違うものがあるので、どれも足していません。\n${problems.join("\n")}`);
+
+  // すでにある応募先と見比べる(二重に足さないため)。
+  const reply = await rest(`job_applications?deleted_at=is.null&select=company_name,role,stage&order=updated_at.desc&limit=${JOB_LIST_LIMIT}`, user.token);
+  const failure = restFailure(reply, ctx.baseUrl);
+  if (failure) return failure;
+  const known = ((Array.isArray(reply.data) ? reply.data : []) as JobRow[]).map((row) => ({ company: row.company_name, role: row.role, stage: row.stage }));
+
+  const now = new Date().toISOString();
+  const rowsToAdd: Record<string, unknown>[] = [];
+  const existing: string[] = [];
+  const sameCompany: string[] = [];
+  for (const job of jobs) {
+    const label = jobLabel(job.company, job.role);
+    if (known.some((row) => jobKey(row.company, row.role) === jobKey(job.company, job.role))) {
+      existing.push(label);
+      continue;
+    }
+    const others = known.filter((row) => normalizeCompany(row.company) === normalizeCompany(job.company));
+    if (others.length > 0 && !job.allowSameCompany) {
+      sameCompany.push(`${label} … すでにあるもの: ${others.map((row) => `${jobLabel(row.company, row.role)} ${STAGE_LABEL[row.stage] ?? row.stage}`).join("、")}`);
+      continue;
+    }
+    rowsToAdd.push({
+      id: stableId(`job|${user.userId}|${jobKey(job.company, job.role)}`),
+      user_id: user.userId,
+      device_id: MCP_DEVICE_ID,
+      company_name: job.company,
+      role: job.role ?? null,
+      stage: job.stage,
+      next_date: job.nextDate ?? null,
+      next_time: job.nextTime ?? null,
+      memo: job.memo ?? null,
+      // アプリは created_at から「応募から何日」を数える(src/lib/jobApplications.ts)。過去の日は、日本時間の正午にする。
+      created_at: job.appliedOn && job.appliedOn !== today ? `${job.appliedOn}T03:00:00.000Z` : now,
+      updated_at: now,
+    });
+    known.push({ company: job.company, role: job.role ?? null, stage: job.stage });
+  }
+
+  let addedRows: JobRow[] = [];
+  if (rowsToAdd.length > 0) {
+    const inserted = await rest("job_applications?on_conflict=id", user.token, { method: "POST", body: rowsToAdd, prefer: "resolution=ignore-duplicates,return=representation" });
+    // 403 は、トークンは正しいのに DB が止めた(SQL 047 が未実行)。
+    if (inserted.status === 403) return toolResult(false, "LIFE HUB 側で、この接続から就活の応募先を足すことがまだ許可されていません。LIFE HUB の持ち主に、準備(SQL 047)が済んでいるか確かめてもらってください。");
+    const insertFailure = restFailure(inserted, ctx.baseUrl);
+    if (insertFailure) return insertFailure;
+    addedRows = (Array.isArray(inserted.data) ? inserted.data : []) as JobRow[];
+  }
+  const added = addedRows.map((row) => jobLabel(row.company_name, row.role));
+  // 送ったのに返ってこなかったもの = 同じ応募先を、前に本人が消している(勝手に戻さない)。
+  const removed = rowsToAdd.map((row) => jobLabel(row.company_name as string, row.role as string | null)).filter((label) => !added.includes(label));
+
+  const section = (title: string, items: string[]) => (items.length > 0 ? `\n${title}(${items.length}件):\n${items.map((item) => `- ${item}`).join("\n")}` : "");
+  const message =
+    `就活タブに${added.length}件足しました。` +
+    section("足した応募先", added) +
+    section("同じ会社・同じ職種がすでにあるので、足していません", existing) +
+    section("同じ会社の別の応募があるので、足していません(別の応募なら allowSameCompany を true に)", sameCompany) +
+    section("前に消した応募先なので、戻していません", removed);
+  return toolResult(true, message, { added, existing, sameCompany, removed });
+}
+
 /** ツール1つを呼ぶ。ログインが要るツールは、トークンを確かめてから、その人の権限で動く。知らないツールは null。 */
 export async function callTool(name: string, args: unknown, ctx: McpContext): Promise<ToolResult | null> {
   if (name === SEND_TRIP_PLAN) {
@@ -1195,7 +1363,7 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       ...(skipped !== undefined ? { skipped } : {}),
     });
   }
-  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, UPDATE_JOB_APPLICATION, DELETE_EVENT].includes(name)) return null;
+  if (![LIST_TRIPS, CREATE_TRIP, ADD_SCHEDULE_ITEMS, GET_TRIP_SCHEDULE, GET_EVENTS, GET_TASKS, SEARCH_NOTES, GET_JOB_APPLICATIONS, ADD_TASK, ADD_EVENT, ADD_JOB_APPLICATIONS, UPDATE_JOB_APPLICATION, DELETE_EVENT].includes(name)) return null;
 
   const verified = await verifyAccessToken(ctx.accessToken);
   if (!verified.ok) return authRequiredResult(ctx.baseUrl, verified.reason);
@@ -1219,6 +1387,8 @@ export async function callTool(name: string, args: unknown, ctx: McpContext): Pr
       return addTask(args, user, ctx);
     case ADD_EVENT:
       return addEvent(args, user, ctx);
+    case ADD_JOB_APPLICATIONS:
+      return addJobApplications(args, user, ctx);
     case UPDATE_JOB_APPLICATION:
       return updateJobApplication(args, user, ctx);
     case DELETE_EVENT:
