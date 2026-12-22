@@ -109,7 +109,11 @@ describe("SQL を番号順に流す", () => {
     for (const table of INSERTABLE_TABLES) {
       const cannot = await db.query<{ policyname: string }>(`select policyname from pg_policies where schemaname = 'public' and tablename = '${table}' and policyname like 'oauth clients%' order by 1`);
       expect(cannot.rows.map((row) => row.policyname), table).toEqual(
-        table === "calendar_events" ? ["oauth clients cannot delete"] : ["oauth clients cannot delete", "oauth clients cannot update"],
+        {
+          calendar_events: ["oauth clients cannot delete"],
+          // 就活は、045 で更新の制限が外れ(代わりに列を確かめるトリガー)、047 で「mcp の行だけ足せる」制限に替わった。
+          job_applications: ["oauth clients cannot delete", "oauth clients insert as mcp"],
+        }[table] ?? ["oauth clients cannot delete", "oauth clients cannot update"],
       );
     }
   });
@@ -134,7 +138,7 @@ describe("SQL を番号順に流す", () => {
 /** 043 で、OAuth のトークンに「読む」ことだけ許した表。 */
 const READABLE_TABLES = ["calendar_events", "tasks", "notes", "job_applications"];
 /** 044 で、OAuth のトークンに「足す(insert)」ことも許した表(更新・削除は止まったまま)。 */
-const INSERTABLE_TABLES = ["tasks", "calendar_events"];
+const INSERTABLE_TABLES = ["tasks", "calendar_events", "job_applications"];
 /** 読むだけのまま(足すことは止まっている)の表。 */
 const READ_ONLY_TABLES = READABLE_TABLES.filter((t) => !INSERTABLE_TABLES.includes(t));
 
@@ -1304,7 +1308,7 @@ describe("043: 予定・タスク・メモ・就活は、OAuth のトークン�
     }
   });
 
-  it("更新と削除は、4つの表ともできない。追加は、メモと就活ではできない(行は変わらない)", async () => {
+  it("更新と削除は、4つの表ともできない。追加は、メモではできない(行は変わらない)", async () => {
     for (const table of READABLE_TABLES) {
       const id = ROWS[table].match(/'([0-9a-f]{8}-bbbb[^']+)'/)![1];
       if (READ_ONLY_TABLES.includes(table)) {
@@ -1370,12 +1374,9 @@ describe("044: タスクと予定は、OAuth のトークンで足せる(更新�
     expect(await as("authenticated", OAUTH, () => rows(`delete from public.calendar_events where id = '${EVENT_ID}' returning id`)), "予定の行の削除").toBe(0);
   });
 
-  it("メモと就活には、足せない。日記・家計・Gmail の接続情報にも、足せない", async () => {
+  it("メモには、足せない。日記・家計・Gmail の接続情報にも、足せない", async () => {
     await expect(
       as("authenticated", OAUTH, () => db.query(`insert into public.notes (id, user_id, device_id, title, body) values ('e5e5e5e5-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','メモ','本文')`)),
-    ).rejects.toThrow();
-    await expect(
-      as("authenticated", OAUTH, () => db.query(`insert into public.job_applications (id, user_id, device_id, company_name, stage) values ('e6e6e6e6-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','テスト社','applied')`)),
     ).rejects.toThrow();
     await expect(
       as("authenticated", OAUTH, () => db.query(`insert into public.diary_entries (id, user_id, device_id, date, body, mood) values ('e7e7e7e7-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','2026-12-01','x','good')`)),
@@ -1432,10 +1433,7 @@ describe("045: 就活の応募先は、OAuth のトークンで、段階・次�
     await expect(as("authenticated", OAUTH, () => db.query(update("stage = 'rejected'", DELETED)))).rejects.toThrow();
   });
 
-  it("就活の表への追加と削除は、これまでどおりできない。予定・タスク・メモの更新もできない", async () => {
-    await expect(
-      as("authenticated", OAUTH, () => db.query(`insert into public.job_applications (id, user_id, device_id, company_name, stage) values ('e8e8e8e8-bbbb-4ccc-8ddd-eeeeeeeeeeee','${USER}','mcp','新しい社','applied')`)),
-    ).rejects.toThrow();
+  it("就活の表の削除は、これまでどおりできない。タスク・メモの更新もできない", async () => {
     expect(await as("authenticated", OAUTH, () => rows(`delete from public.job_applications where id = '${JOB_ID}' returning id`))).toBe(0);
     expect(await as("authenticated", OAUTH, () => rows("update public.notes set title = 'x' where id = 'c3c3c3c3-bbbb-4ccc-8ddd-eeeeeeeeeeee' returning id"))).toBe(0);
     expect(await as("authenticated", OAUTH, () => rows("update public.tasks set title = 'x' where id = 'c2c2c2c2-bbbb-4ccc-8ddd-eeeeeeeeeeee' returning id"))).toBe(0);
@@ -1445,11 +1443,11 @@ describe("045: 就活の応募先は、OAuth のトークンで、段階・次�
     expect(await as("authenticated", APP, () => rows(update("company_name = '直した社', memo = '書き直し', device_id = 'pc2'")))).toBe(1);
   });
 
-  it("就活の表に残る OAuth 用の制限は、追加と削除の2つ", async () => {
+  it("就活の表に残る OAuth 用の制限は、削除と、足す行の決まり(047)の2つ", async () => {
     const left = await db.query<{ policyname: string }>(
       "select policyname from pg_policies where schemaname = 'public' and tablename = 'job_applications' and policyname like 'oauth clients%' order by 1",
     );
-    expect(left.rows.map((row) => row.policyname)).toEqual(["oauth clients blocked", "oauth clients cannot delete"]);
+    expect(left.rows.map((row) => row.policyname)).toEqual(["oauth clients cannot delete", "oauth clients insert as mcp"]);
   });
 });
 
@@ -1504,5 +1502,29 @@ describe("046: 予定は、OAuth のトークンで、1件ずつ「消した印�
       "select policyname from pg_policies where schemaname = 'public' and tablename = 'calendar_events' and policyname like 'oauth clients%' order by 1",
     );
     expect(left.rows.map((row) => row.policyname)).toEqual(["oauth clients cannot delete"]);
+  });
+});
+
+describe("047: 就活の応募先は、OAuth のトークンで足せる(決まった形の行だけ)", () => {
+  const add = (id: string, over: { user?: string; device?: string; extra?: [string, string] } = {}) =>
+    `insert into public.job_applications (id, user_id, device_id, company_name, stage${over.extra ? `, ${over.extra[0]}` : ""}) values ('${id}','${over.user ?? USER}','${over.device ?? "mcp"}','新しい社','applied'${over.extra ? `, ${over.extra[1]}` : ""}) on conflict (id) do nothing returning id`;
+
+  it("自分の応募先を足せる。同じ id の再送は増えない", async () => {
+    const ID = "e8e8e8e8-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+    expect(await as("authenticated", OAUTH, () => rows(add(ID)))).toBe(1);
+    await db.exec(add(ID));
+    expect(await as("authenticated", OAUTH, () => rows(add(ID)))).toBe(0);
+  });
+
+  it("他人の名前・mcp 以外の印・消した印・予定とのつながり付きでは、足せない", async () => {
+    const ID = "e9e9e9e9-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+    await expect(as("authenticated", OAUTH, () => db.query(add(ID, { user: OTHER })))).rejects.toThrow();
+    await expect(as("authenticated", OAUTH, () => db.query(add(ID, { device: "pc" })))).rejects.toThrow();
+    await expect(as("authenticated", OAUTH, () => db.query(add(ID, { extra: ["deleted_at", "now()"] })))).rejects.toThrow();
+    await expect(as("authenticated", OAUTH, () => db.query(add(ID, { extra: ["linked_event_id", "'f0f0f0f0-bbbb-4ccc-8ddd-eeeeeeeeeeee'"] })))).rejects.toThrow();
+  });
+
+  it("アプリ自身のログインは、これまでどおり(どの端末の印でも足せる)", async () => {
+    expect(await as("authenticated", APP, () => rows(add("eaeaeaea-bbbb-4ccc-8ddd-eeeeeeeeeeee", { device: "pc" })))).toBe(1);
   });
 });
