@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { moveInDay, orderScheduleDay } from "../../lib/scheduleOrder";
 import { useLongPressReorder } from "../../hooks/useLongPressReorder";
 import type { Attachment, TripExpense, TripScheduleItem } from "../../types";
@@ -61,6 +61,8 @@ interface Props {
   /** いま見ている日(dayList のどれか)。旅行の画面が持つ — 予定を足した時に、その日へ切り替えるため。 */
   selectedDate: string;
   onSelectDate: (date: string) => void;
+  /** 日の見出しのすぐ下に置く操作(「この日をまとめてナビ」)。並べ替えている間は出さない。 */
+  renderDayAction?: (date: string) => ReactNode;
 }
 
 /**
@@ -102,7 +104,7 @@ interface Props {
  * - ふだんの行は中身だけのまま(つまみを常に出すと、矢印を消した意味が無くなる)。長押しは近道として残す。
  * - つまみはキーボードの ↑ ↓ でも1つずつ動かせる。
  */
-export function TripScheduleList({ dayList, items, photosBySchedule, expenseBySchedule, onEdit, onLocationTap, onReorder, onAddForDate, weather, selectedDate, onSelectDate }: Props) {
+export function TripScheduleList({ dayList, items, photosBySchedule, expenseBySchedule, onEdit, onLocationTap, onReorder, onAddForDate, weather, selectedDate, onSelectDate, renderDayAction }: Props) {
   const chipsRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const hintId = useId();
@@ -230,6 +232,7 @@ export function TripScheduleList({ dayList, items, photosBySchedule, expenseBySc
                 右の <GripVertical size={13} aria-label="つまみ" className="inline align-[-2px]" /> を上下に動かすと、順番を変えられます。行を長押ししても動かせます。
               </p>
             )}
+            {!sorting && dayItems.length > 0 && renderDayAction?.(date)}
             {dayItems.length === 0 ? (
               <button type="button" className="trip-day__add" onClick={() => onAddForDate(date)}>
                 <Plus size={14} />
