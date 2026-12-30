@@ -19,14 +19,16 @@ function nowTime(): string {
   return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 }
 
-/** リンクを押せるボタンの形で。iPhone で Google マップのアプリが開くよう、window.open ではなく本物のリンクにする。 */
+/** ui/Button と同じ見た目のリンク。iPhone で Google マップのアプリが開くよう、window.open ではなく本物のリンクにする。 */
 function NaviAnchor({ href, primary = false, children }: { href: string; primary?: boolean; children: React.ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`trip-day-navi__go app-button${primary ? " is-primary" : ""}`}
+      className={`app-button inline-flex min-h-11 w-full items-center justify-center gap-2 px-4 py-2.5 text-center text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        primary ? "border border-white/25 bg-accent text-white" : "border border-white/60 bg-white/35 text-accent"
+      }`}
     >
       {children}
     </a>

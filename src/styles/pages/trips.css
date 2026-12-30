@@ -2935,23 +2935,6 @@ a.trip-leg-mode--link {
 .trip-day-navi__name small { display: block; color: var(--ink-2); font-size: 0.75rem; font-weight: 400; line-height: 1.5; }
 .trip-day-navi__stops .is-off .trip-day-navi__name,
 .trip-day-navi__stops .is-off .trip-day-navi__time { color: var(--ink-2); font-weight: 400; }
-.trip-day-navi__go {
-  display: flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: center;
-}
-.trip-day-navi__go.is-primary { border-color: transparent; background: var(--accent); color: #fff; }
-.trip-day-navi__go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .trip-day-navi__split { color: var(--ink-2); font-size: 0.8rem; line-height: 1.6; }
 .trip-day-navi__split summary { min-height: 2.75rem; padding: 0.7rem 0; cursor: pointer; }
 .trip-day-navi__split p { margin: 0 0 0.75rem; }
