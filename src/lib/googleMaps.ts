@@ -96,6 +96,18 @@ export function buildFlightSearchUrl(origin: string, destination: string): strin
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}&hl=ja`;
 }
 
+/**
+ * 現在地から順に回る、案内(ナビ)を始めるリンク(「この日をまとめてナビ」)。最後の地点が目的地、手前が経由地。
+ * 出発地を書かないので Google マップが端末の現在地から始め、dir_action=navigate ですぐ案内に入る。
+ */
+export function buildNavigateUrl(queries: string[], mode: TravelMode = "driving"): string {
+  const stops = queries.filter((q) => q.trim());
+  if (stops.length === 0) return buildMapSearchUrl("");
+  const waypoints = stops.slice(0, -1).map((q) => encodeURIComponent(q)).join("%7C");
+  const base = `${buildFromHereSearchUrl(stops[stops.length - 1], mode)}&dir_action=navigate`;
+  return waypoints ? `${base}&waypoints=${waypoints}` : base;
+}
+
 /** 埋め込み地図に渡せる「現在地」。Geolocationの結果をそのまま座標文字列にする。 */
 export function coordsQuery(latitude: number, longitude: number): string {
   return `${latitude.toFixed(6)},${longitude.toFixed(6)}`;

@@ -43,6 +43,7 @@ import { TripCollabSheet } from "../components/trips/TripCollabSheet";
 import { useIsSharedWithMe } from "../hooks/useTripCollab";
 import { TripMyMapsSheet } from "../components/trips/TripMyMapsSheet";
 import { TripLocationRemapSheet } from "../components/trips/TripLocationRemapSheet";
+import { TripDayNavi } from "../components/trips/TripDayNavi";
 import { TripDayRoute } from "../components/trips/TripDayRoute";
 import { TripDayPanel } from "../components/trips/TripDayPanel";
 import { TripDocumentList } from "../components/trips/TripDocumentList";
@@ -469,6 +470,7 @@ export default function TripDetailPage() {
                 weather={weather}
                 selectedDate={activeScheduleDay}
                 onSelectDate={setScheduleDay}
+                renderDayAction={(date) => <TripDayNavi items={schedule} date={date} />}
                 onEdit={(item) => setEditingSchedule(item)}
                 onAddForDate={(date) => {
                   setScheduleDay(date);

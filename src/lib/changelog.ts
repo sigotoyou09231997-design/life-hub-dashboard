@@ -35,6 +35,14 @@ export function splitChangelogBody(entry: Pick<ChangelogEntry, "description" | "
 /** 新しいものが上。 */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-30-264",
+    date: "2026-12-30",
+    area: "旅行",
+    title: "その日に回る場所を、まとめてナビできるように",
+    description:
+      "旅行の日程に「この日をまとめてナビ」を足しました。現在地から、その日の場所を日程の順に Google マップで案内します。時刻を過ぎた場所ははじめから外れていて、寄らない場所はチェックを外せます。車の移動がある日と、移動手段を決めていない日に出ます。",
+  },
+  {
     id: "2026-12-22-263",
     date: "2026-12-22",
     area: "予定・タスク",
